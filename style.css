@@ -735,3 +735,25 @@ h1 { text-shadow: 0 5px 28px rgba(210,156,105,.28); }
 .letter-finish-button { display:block; margin:0 auto; padding:11px 22px; border:1px solid rgba(239,203,139,.5); border-radius:999px; color:#f7e4c6; background:rgba(239,203,139,.1); cursor:pointer; }
 @media(max-width:600px) { .full-letter-panel { max-height:91vh; padding:24px 20px; border-radius:20px; } .full-letter-text { line-height:1.65; } }
 @media(prefers-reduced-motion:reduce) { .full-letter-overlay,.full-letter-panel,.full-letter-text p { transition:none; animation:none; } }
+
+
+/* Ajuste Entrega 11.1: controles musicales a la izquierda para no tapar el sello de Netlify.
+   Se conserva el reproductor, su enlace y su comportamiento original. */
+.music-toggle {
+  right: auto;
+  left: 20px;
+}
+.music-dock {
+  right: auto;
+  left: 18px;
+}
+@media (max-width: 560px) {
+  .music-toggle {
+    right: auto;
+    left: 12px;
+  }
+  .music-dock {
+    right: auto;
+    left: 10px;
+  }
+}
