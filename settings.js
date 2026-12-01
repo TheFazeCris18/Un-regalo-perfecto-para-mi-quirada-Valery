@@ -13,7 +13,7 @@
  */
 window.ADVENT_SETTINGS = {
   backgroundMusic: "",
-  youtubeUrl: "",
+  youtubeUrl: "https://www.youtube.com/watch?v=uZKYPdn-dKY&list=RDuZKYPdn-dKY&start_radio=1",
   autoStartMusic: true,
   musicVolume: 0.35,
   cloud: {
