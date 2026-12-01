@@ -129,12 +129,52 @@
       setTimeout(() => node.remove(), 3000);
     }
   }
+  // Fotos en movimiento: una cinta que se desplaza sola, con el texto debajo de cada foto.
+  function buildPhotoMarquee(photos) {
+    const marquee = document.createElement("div");
+    marquee.className = "photo-marquee";
+    const track = document.createElement("div");
+    track.className = "photo-track";
+    const makeCard = (photo, isClone) => {
+      const figure = document.createElement("figure");
+      figure.className = "photo-card";
+      if (isClone) figure.setAttribute("aria-hidden", "true");
+      const img = document.createElement("img");
+      img.src = photo.src; img.alt = isClone ? "" : (photo.alt || "Recuerdo para Valery");
+      img.loading = "lazy"; img.draggable = false;
+      figure.appendChild(img);
+      if (photo.caption) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = photo.caption;
+        figure.appendChild(cap);
+      }
+      return figure;
+    };
+    photos.forEach((p) => track.appendChild(makeCard(p, false)));
+    photos.forEach((p) => track.appendChild(makeCard(p, true)));
+    // ~8 segundos por foto: lento para poder leer cada texto con calma.
+    track.style.setProperty("--marquee-duration", `${photos.length * 8}s`);
+    marquee.appendChild(track);
+    const hint = document.createElement("p");
+    hint.className = "photo-marquee-hint";
+    hint.textContent = "Toca las fotos para pausar o seguir";
+    marquee.addEventListener("click", () => {
+      const paused = marquee.classList.toggle("is-paused");
+      hint.textContent = paused ? "En pausa · toca para seguir" : "Toca las fotos para pausar o seguir";
+    });
+    const box = document.createElement("div");
+    box.appendChild(marquee); box.appendChild(hint);
+    return box;
+  }
   function addMedia(content) {
     const wrap = document.createElement("div");
-    if (content.photos?.length || content.videos?.length) {
+    const photoList = content.photos || [];
+    const useMarquee = photoList.length >= 3;
+    if (useMarquee) wrap.appendChild(buildPhotoMarquee(photoList));
+    if ((!useMarquee && photoList.length) || content.videos?.length) {
       const mediaGrid = document.createElement("div");
       mediaGrid.className = "media-grid";
-      (content.photos || []).forEach((photo) => {
+      if (!useMarquee) photoList.forEach((photo) => {
         const figure = document.createElement("figure");
         figure.className = "media-card";
         const img = document.createElement("img");
@@ -673,43 +713,56 @@
   backdrop.addEventListener("click", (event) => { if (event.target === backdrop) closeModal(); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
   let youtubeStarted = false;
-  $("musicToggle").addEventListener("click", () => {
+  let musicAutoTried = false;
+  function youtubeIdFrom(url) {
+    if (!url) return "";
+    const m = String(url).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(url) ? url : "");
+  }
+  function startMusic(auto) {
     const dock = $("musicDock");
     const button = $("musicToggle");
-    if (!youtubeStarted) {
-      const configuredTrack = window.ADVENT_SETTINGS?.backgroundMusic || "";
-      if (configuredTrack) {
-        const player = document.createElement("audio");
-        player.id = "backgroundMusicPlayer";
-        player.src = configuredTrack;
-        player.loop = true;
-        player.controls = true;
-        player.autoplay = true;
-        $("youtubePlayerSlot").appendChild(player);
-        player.play().catch(() => showToast("Pulsa reproducir en el control musical."));
-        youtubeStarted = true;
-        dock.classList.add("is-visible");
-        button.classList.add("is-playing");
-        showToast("Música iniciada. Puedes seguir explorando las sorpresas.");
-        return;
-      }
+    const cfg = window.ADVENT_SETTINGS || {};
+    const configuredTrack = cfg.backgroundMusic || "";
+    if (configuredTrack) {
+      const player = document.createElement("audio");
+      player.id = "backgroundMusicPlayer";
+      player.src = configuredTrack;
+      player.loop = true;
+      player.controls = true;
+      player.volume = typeof cfg.musicVolume === "number" ? cfg.musicVolume : 0.35;
+      $("youtubePlayerSlot").appendChild(player);
+      player.play().catch(() => showToast("Pulsa reproducir en el control musical."));
+    } else {
+      const id = youtubeIdFrom(cfg.youtubeUrl) || "jdzevYkNZVY";
       const frame = document.createElement("iframe");
-      // Reproduce el video compartido y lo repite. El navegador exige este clic inicial del usuario.
-      frame.title = "Música navideña para Valery";
+      frame.title = "Música para Valery";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
       frame.referrerPolicy = "strict-origin-when-cross-origin";
       frame.allowFullscreen = true;
-      frame.src = "https://www.youtube.com/embed/jdzevYkNZVY?autoplay=1&controls=1&loop=1&playlist=jdzevYkNZVY&playsinline=1";
+      frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&controls=1&loop=1&playlist=${id}&playsinline=1&rel=0`;
       $("youtubePlayerSlot").appendChild(frame);
-      youtubeStarted = true;
-      dock.classList.add("is-visible");
-      button.classList.add("is-playing");
-      showToast("Reproductor iniciado. La música seguirá al abrir los regalos.");
-      return;
     }
-    // Ocultar el panel no desmonta el iframe: la reproducción continúa en segundo plano.
+    youtubeStarted = true;
+    dock.classList.add("is-visible");
+    button.classList.add("is-playing");
+    showToast(auto ? "Música suave activada. Puedes pausarla con el botón ♫." : "Música iniciada. Puedes seguir explorando las sorpresas.");
+  }
+  $("musicToggle").addEventListener("click", () => {
+    const dock = $("musicDock");
+    const button = $("musicToggle");
+    if (!youtubeStarted) { startMusic(false); return; }
+    // Ocultar el panel no desmonta el reproductor: la música continúa en segundo plano.
     dock.classList.toggle("is-visible");
     button.classList.toggle("is-playing", dock.classList.contains("is-visible"));
+  });
+  // Arranque automático al abrir la primera casilla (el navegador exige un toque previo de la persona).
+  document.addEventListener("click", (event) => {
+    if (musicAutoTried || youtubeStarted) return;
+    if (window.ADVENT_SETTINGS?.autoStartMusic === false) return;
+    if (!event.target.closest || !event.target.closest("#doorGrid")) return;
+    musicAutoTried = true;
+    startMusic(true);
   });
 
   // Nieve ambiental ligera.

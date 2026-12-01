@@ -757,3 +757,23 @@ h1 { text-shadow: 0 5px 28px rgba(210,156,105,.28); }
     left: 10px;
   }
 }
+
+
+/* Entrega 12: fotos en movimiento con texto debajo de cada una */
+.photo-marquee { position: relative; overflow: hidden; margin-top: 16px; cursor: pointer;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.photo-track { display: flex; gap: 14px; width: max-content; padding: 4px 0 6px;
+  animation: photo-scroll var(--marquee-duration, 48s) linear infinite; }
+.photo-marquee:hover .photo-track, .photo-marquee.is-paused .photo-track { animation-play-state: paused; }
+@keyframes photo-scroll { to { transform: translateX(calc(-50% - 7px)); } }
+.photo-card { flex: 0 0 auto; width: clamp(176px, 58vw, 232px); margin: 0; overflow: hidden; border-radius: 14px;
+  border: 1px solid rgba(228,192,127,.3); background: rgba(255,255,255,.05); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.photo-card img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.photo-card figcaption { padding: 10px 12px 12px; min-height: 4.4em; color: #f3e4cf; font: 500 1.02rem/1.35 "Cormorant Garamond", serif; text-align: center; }
+.photo-marquee-hint { margin: 6px 0 0; text-align: center; color: #bfae9d; font-size: .66rem; letter-spacing: .05em; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .photo-track { animation: none; }
+  .photo-card[aria-hidden="true"] { display: none; }
+}

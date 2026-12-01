@@ -20,11 +20,18 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "Un recuerdo enmarcado",
-    "message": "Hay fotografías que guardan mucho más que una imagen: conservan una fecha, una risa y la sensación de aquel instante. Este rincón está preparado para reunir recuerdos que quieras volver a mirar. Cuando añadas tus fotos, cada una tendrá su propio marco y pie de foto.",
+    "message": "Hay fotografías que guardan mucho más que una imagen: conservan una fecha, una risa y la sensación de aquel instante. Deja que pasen despacito y lee lo que escribí debajo de cada una. Si quieres detenerlas, toca o pasa el cursor por encima.",
     "type": "photos",
     "icon": "📷",
     "sound": "camera",
-    "photos": [],
+    "photos": [
+      {"src": "media/fotos/foto1.jpeg", "alt": "Recuerdo 1", "caption": "Este momento contigo se quedó guardado para siempre."},
+      {"src": "media/fotos/foto2.jpeg", "alt": "Recuerdo 2", "caption": "Tu sonrisa hace que cualquier día sea mejor."},
+      {"src": "media/fotos/foto3.jpeg", "alt": "Recuerdo 3", "caption": "Con vos hasta lo simple se vuelve especial."},
+      {"src": "media/fotos/foto4.jpeg", "alt": "Recuerdo 4", "caption": "Uno de esos días que quisiera repetir."},
+      {"src": "media/fotos/foto5.jpeg", "alt": "Recuerdo 5", "caption": "Gracias por tantos momentos bonitos."},
+      {"src": "media/fotos/foto6.jpeg", "alt": "Recuerdo 6", "caption": "Y los que faltan por vivir, mi niña hermosa."}
+    ],
     "videos": [],
     "audio": "",
     "secretMessage": "Día 2: Hay fotografías que guardan mucho más que una imagen: conservan una fecha, una risa y la sensación de aquel instante.",
