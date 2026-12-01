@@ -1,5 +1,0 @@
-Calendario de Valery — Entrega 11
-Fecha: 01-12-2026
-Incluye: todo lo de Entrega 10 y una carta completa especial en el primer recuadro, con ventana flotante animada, sello decorativo, lectura desplazable y cierre accesible.
-El mensaje del primer día se edita en content.js, propiedad fullLetter del primer elemento de ADVENT_CONTENT.
-Pendiente de personalizar: fotografías, videos, audios y voces propios.
