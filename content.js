@@ -53,7 +53,7 @@ window.ADVENT_CONTENT = [
       ],
       "jaxAudio": [],
       "jaxSpeech": [
-        "¡Holaaaaa, mi querida Valery! Hoy es dos de diciembre y ya solo faltan 23 días para que sea Navidad.",
+        "¡Hoooolaa, mi querida Valery! Hoy es dos de diciembre y ya solo faltan 23 días para que sea Navidad.",
         "Te deseo un hermoso día y que la pases muy bien. Diviértete, y mucho éxito en la exposición de hoy.",
         "Sé que lo harás muy bien, así como expusiste en el escenario de la facultad, frente a todos y, en especial, frente a mí.",
         "Me sentí muy orgulloso de ti cuando te vi subir. No sabes las ganas que tenía de gritar en ese momento… y lo hice.",
