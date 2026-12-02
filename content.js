@@ -52,14 +52,14 @@ window.ADVENT_CONTENT = [
         {"src": "media/fotos/foto6.jpeg", "caption": "Y lo mejor todavía está por venir."}
       ],
       "jaxAudio": [
-        "media/voces/jax1.m4a",
-        "media/voces/jax2.m4a",
-        "media/voces/jax3.m4a",
-        "media/voces/jax4.m4a",
-        "media/voces/jax5.m4a",
-        "media/voces/jax6.m4a",
-        "media/voces/jax7.m4a",
-        "media/voces/jax8.m4a"
+        "media/voces/jax1.m4a.mp4",
+        "media/voces/jax2.m4a.mp4",
+        "media/voces/jax3.m4a.mp4",
+        "media/voces/jax4.m4a.mp4",
+        "media/voces/jax5.m4a.mp4",
+        "media/voces/jax6.m4a.mp4",
+        "media/voces/jax7.m4a.mp4",
+        "media/voces/jax8.m4a.mp4"
       ],
       "jaxSpeech": [
         "¡Hoooolaa, mi querida Valery! Hoy es dos de diciembre y ya solo faltan 23 días para que sea Navidad.",
