@@ -37,11 +37,21 @@ window.ADVENT_CONTENT = [
     "sceneItems": ["❤️", "🌼", "🦋", "💫"],
     "propEffects": ["heart", "flower", "butterfly", "meteors"],
     "guestEffect": "jax",
+    "coreEffect": "camera",
     "effects": {
       "heartPhrase": "Eres la razón de muchas de mis sonrisas, Valery.",
       "butterflyPhrase": "Contigo, hasta los días más simples vuelan bonito.",
       "flowerLetter": "Mi querida Valery:\n\nComo esta flor que cuelga del árbol como una campana dorada, llegaste a mi vida con suavidad y la llenaste de luz. Gracias por tu ternura, por tu risa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz y muy querida. Que todo lo que te propongas te salga hermoso, porque lo mereces.\n\nCon todo mi cariño.",
       "meteorMessage": "Que todos tus sueños se cumplan.\nPásala muy bien el día de hoy, éxitos en tu exposición, sé que lo harás muy bien.\nBeshitos y abrazos.",
+      "cameraShots": [
+        {"src": "media/fotos/foto1.jpeg", "caption": "Hay miradas que se quedan guardadas para siempre."},
+        {"src": "media/fotos/foto2.jpeg", "caption": "Tu sonrisa es mi parte favorita de cualquier recuerdo."},
+        {"src": "media/fotos/foto3.jpeg", "caption": "Un instante pequeño que se volvió enorme."},
+        {"src": "media/fotos/foto4.jpeg", "caption": "Si pudiera, congelaría este momento."},
+        {"src": "media/fotos/foto5.jpeg", "caption": "Gracias por llenar mis días de color."},
+        {"src": "media/fotos/foto6.jpeg", "caption": "Y lo mejor todavía está por venir."}
+      ],
+      "jaxAudio": [],
       "jaxSpeech": [
         "¡Hola, Valery! Hoy es dos de diciembre y ya faltan 23 días para que sea Navidad.",
         "Te deseo un hermoso día y que la pases muy bien. Diviértete, y mucho éxito en la exposición de hoy.",

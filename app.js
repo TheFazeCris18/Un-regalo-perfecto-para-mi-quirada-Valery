@@ -340,6 +340,10 @@
     feedback.textContent = gift.sceneIntro || theme.line;
     core.addEventListener("click", () => {
       core.classList.remove("core-activated"); void core.offsetWidth; core.classList.add("core-activated");
+      if (gift.coreEffect && window.ValeryFX && typeof window.ValeryFX[gift.coreEffect] === "function") {
+        window.ValeryFX[gift.coreEffect](gift.effects || {}, core, gift);
+        return;
+      }
       feedback.textContent = gift.secretMessage || `¡Descubriste el detalle central del día ${day}!`;
       playOpeningSound(gift.sound || "sparkle");
     });
@@ -355,7 +359,7 @@
       guest.setAttribute("aria-label", `Escuchar a ${gift.guest.name || "tu personaje"}`);
       guest.addEventListener("click", () => {
         if (gift.guestEffect && window.ValeryFX && typeof window.ValeryFX[gift.guestEffect] === "function") {
-          window.ValeryFX[gift.guestEffect](gift.effects || {}, guest);
+          window.ValeryFX[gift.guestEffect](gift.effects || {}, guest, gift);
           return;
         }
         feedback.textContent = gift.guest.line || "¡Hola! Me alegra compartir esta sorpresa contigo.";
@@ -374,7 +378,7 @@
         prop.classList.remove("prop-tap"); void prop.offsetWidth; prop.classList.add("prop-tap");
         const effectName = gift.propEffects && gift.propEffects[index];
         if (effectName && window.ValeryFX && typeof window.ValeryFX[effectName] === "function") {
-          window.ValeryFX[effectName](gift.effects || {}, prop);
+          window.ValeryFX[effectName](gift.effects || {}, prop, gift);
           return;
         }
         const lines = gift.reactions || ["¡Qué buen descubrimiento!","Este detalle también forma parte de la sorpresa.","¡Mira cómo se ilumina!","Todavía quedan cosas por descubrir."];

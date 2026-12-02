@@ -702,11 +702,90 @@
   FX.rose = FX.flower;
   FX.jax = function (fx) {
     if (busy) return; busy = true;
-    load3d().then((m) => m.showJax({ lines: fx && fx.jaxSpeech, onClose: () => { busy = false; } }))
+    load3d().then((m) => m.showJax({ lines: fx && fx.jaxSpeech, audio: fx && fx.jaxAudio, onClose: () => { busy = false; } }))
       .catch((e) => { console.error(e); busy = false; });
   };
 
+  /* =========================================================
+   * 6) CÁMARA: visor, enfoque automático, flash y foto instantánea con frase
+   * ========================================================= */
+  let camEl = null, camIndex = 0;
+  function shutterSound() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.09].forEach((d, k) => {
+        const len = Math.floor(audioCtx.sampleRate * 0.05), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+        const src = audioCtx.createBufferSource(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+        src.buffer = buf; f.type = "highpass"; f.frequency.value = k ? 1200 : 2200; g.gain.value = 0.4;
+        src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start(audioCtx.currentTime + d);
+      });
+      tone(160, 0, 0.12, "square", 0.05, 70);
+    } catch (e) { /* sin audio */ }
+  }
+  function closeCamera() {
+    timers.forEach((id) => clearTimeout(id)); timers.clear();
+    if (camEl) { const el = camEl; camEl = null; el.classList.remove("is-in"); setTimeout(() => el.remove(), 350); }
+    busy = false;
+  }
+  FX.camera = function (fx, originEl, gift) {
+    if (busy) return;
+    const shots = ((fx && fx.cameraShots && fx.cameraShots.length ? fx.cameraShots : (gift && gift.photos)) || []).filter((s) => s && s.src);
+    if (!shots.length) return;
+    busy = true;
+    const el = document.createElement("div");
+    el.className = "fx-cam";
+    el.innerHTML = '<div class="cam-bokeh"></div>' +
+      '<div class="cam-polaroid"><div class="cam-imgwrap"><img class="cam-photo" alt="Recuerdo de Valery" draggable="false">' +
+      '<div class="cam-hud"><i class="cam-c tl"></i><i class="cam-c tr"></i><i class="cam-c bl"></i><i class="cam-c br"></i>' +
+      '<div class="cam-grid"></div><div class="cam-focus"></div><span class="cam-info">1/125 · F2.8 · ISO 100</span><span class="cam-af">AF</span></div></div>' +
+      '<p class="cam-caption"></p></div>' +
+      '<div class="cam-flash"></div>' +
+      '<div class="cam-actions"><button type="button" class="cam-again" hidden>📷 Otra foto</button><button type="button" class="cam-close">✕ Cerrar</button></div>';
+    document.body.appendChild(el);
+    camEl = el;
+    const poly = el.querySelector(".cam-polaroid"), img = el.querySelector(".cam-photo"), cap = el.querySelector(".cam-caption");
+    const again = el.querySelector(".cam-again"), flash = el.querySelector(".cam-flash");
+    el.querySelector(".cam-close").addEventListener("click", closeCamera);
+    let typer = 0;
+    function shoot() {
+      const shot = shots[camIndex % shots.length]; camIndex++;
+      timers.forEach((id) => clearTimeout(id)); timers.clear(); clearInterval(typer);
+      poly.className = "cam-polaroid phase-aim"; cap.textContent = ""; again.hidden = true; img.style.filter = "";
+      let started = false;
+      const go = () => {
+        if (started) return; started = true;
+        requestAnimationFrame(() => el.classList.add("is-in"));
+        later(() => tone(1300, 0, 0.09, "sine", 0.05), 350);
+        later(() => { poly.classList.remove("phase-aim"); poly.classList.add("phase-focus"); tone(1500, 0, 0.08, "sine", 0.05); tone(1500, 0.16, 0.08, "sine", 0.05); }, 1000);
+        later(() => {
+          shutterSound(); flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
+          poly.classList.add("phase-shot");
+        }, 2500);
+        later(() => {
+          poly.classList.remove("phase-focus"); poly.classList.add("is-card");
+          img.style.filter = "sepia(1) brightness(1.7) saturate(0) blur(5px)";
+          requestAnimationFrame(() => requestAnimationFrame(() => { img.style.transition = "filter 3.6s ease"; img.style.filter = "none"; }));
+          later(() => { img.style.transition = ""; }, 3800);
+        }, 2650);
+        later(() => {
+          const text = shot.caption || "";
+          let i = 0; cap.textContent = "";
+          typer = setInterval(() => { i++; cap.textContent = text.slice(0, i); if (i >= text.length) clearInterval(typer); }, 42);
+          tone(880, 0, 0.5, "sine", 0.03); tone(1320, 0.12, 0.6, "sine", 0.025);
+        }, 3600);
+        later(() => { again.hidden = shots.length < 2; }, 4600);
+      };
+      img.onload = go; img.onerror = go;
+      img.src = shot.src;
+      if (img.complete) go();
+    }
+    again.addEventListener("click", shoot);
+    shoot();
+  };
+
   FX.stopAll = function () {
+    if (camEl) closeCamera();
     actors.clear();
     timers.forEach((id) => clearTimeout(id)); timers.clear();
     phraseEls.forEach((el) => el.remove()); phraseEls.clear();

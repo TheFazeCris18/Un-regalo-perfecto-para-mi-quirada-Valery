@@ -175,7 +175,7 @@ function initJax(wrap) {
       jax.root.rotation.y = Math.sin(t * 0.7) * (sp ? 0.16 : 0.32);
       jax.head.rotation.x = sp ? Math.sin(t * 5.2) * 0.05 : Math.sin(t * 1.1) * 0.03;
       jax.head.rotation.z = Math.sin(t * 1.3) * 0.05;
-      const target = sp ? 0.3 + 0.7 * Math.abs(Math.sin(t * 12 + Math.sin(t * 3) * 2)) : 0;
+      const target = st.level != null ? clamp(st.level * 1.15, 0, 1) : (sp ? 0.3 + 0.7 * Math.abs(Math.sin(t * 12 + Math.sin(t * 3) * 2)) : 0);
       open += (target - open) * Math.min(1, dt * 18);
       jax.mouth.scale.y = 0.06 + open * 1.05; jax.mouth.position.y = -0.22 - open * 0.035;
       if (t > blinkAt && blinkT < 0) { blinkT = 0; blinkAt = t + rand(2.4, 4.6); }
@@ -197,26 +197,79 @@ function initJax(wrap) {
 }
 
 /* ---------- voz ---------- */
-function pickVoice() {
-  if (!synth) return null;
-  const vs = synth.getVoices() || [];
-  for (const p of ["es-pe", "es-mx", "es-us", "es-419", "es-es", "es"]) {
-    const v = vs.find((x) => (x.lang || "").replace("_", "-").toLowerCase().startsWith(p));
-    if (v) return v;
-  }
-  return null;
+const VOICE_KEY = "valery_jax_voice";
+function voiceScore(v) {
+  const n = (v.name || "").toLowerCase(), l = (v.lang || "").toLowerCase().replace("_", "-");
+  if (!l.startsWith("es")) return -100;
+  let s = 0;
+  if (/natural|neural|online/.test(n)) s += 50;
+  if (/google/.test(n)) s += 25;
+  if (/siri|premium|enhanced|mejorada|ampliada/.test(n)) s += 30;
+  if (/jorge|alvaro|álvaro|diego|pablo|raul|raúl|alonso|gonzalo|andres|andrés|juan|jaime|carlos|male|hombre|enrique|miguel/.test(n)) s += 20;
+  if (/sabina|helena|laura|paulina|monica|mónica|elvira|dalia|female|mujer|lucia|lucía|elena|paloma|marisol|camila/.test(n)) s -= 15;
+  if (/desktop/.test(n)) s -= 12;
+  if (l.startsWith("es-pe")) s += 6; else if (/^es-(mx|us|419|ar|co|cl)/.test(l)) s += 4; else if (l.startsWith("es-es")) s += 2;
+  return s;
 }
+function spanishVoices() {
+  if (!synth) return [];
+  return (synth.getVoices() || []).filter((v) => voiceScore(v) > -50).sort((a, b) => voiceScore(b) - voiceScore(a));
+}
+function chosenVoice() {
+  const list = spanishVoices();
+  let saved = null;
+  try { saved = localStorage.getItem(VOICE_KEY); } catch (e) { /* ignorar */ }
+  return list.find((v) => v.name === saved) || list[0] || null;
+}
+/* Cada frase se divide en oraciones con su propia entonación (más natural que un tono plano). */
 function speak(text) {
   return new Promise((resolve) => {
     let done = false, tm = 0;
     const words = text.split(/\s+/).length;
     const fin = () => { if (!done) { done = true; clearTimeout(tm); resolve(); } };
     if (!synth) { setTimeout(fin, words * 420 + 900); return; }
-    tm = setTimeout(fin, words * 600 + 6000);
-    const u = new SpeechSynthesisUtterance(text);
-    const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "es-PE";
-    u.rate = 0.98; u.pitch = 0.9; u.onend = fin; u.onerror = fin;
-    synth.speak(u);
+    tm = setTimeout(fin, words * 650 + 7000);
+    const chunks = (text.replace(/…/g, "...").match(/[^.!?]+(?:\.\.\.|[.!?])*/g) || [text]).map((c) => c.trim()).filter(Boolean);
+    const v = chosenVoice();
+    chunks.forEach((c, i) => {
+      const u = new SpeechSynthesisUtterance(c);
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "es-MX";
+      let rate = 1.04, pitch = 1.05;
+      if (/^¡|!$/.test(c)) { pitch += 0.1; rate += 0.04; }
+      if (/\?$/.test(c)) pitch += 0.06;
+      if (/\.\.\.$/.test(c)) rate -= 0.06;
+      if (i === chunks.length - 1) rate -= 0.04;
+      u.rate = clamp(rate + rand(-0.02, 0.02), 0.8, 1.3); u.pitch = clamp(pitch + rand(-0.025, 0.025), 0.6, 1.5); u.volume = 1;
+      if (i === chunks.length - 1) { u.onend = fin; u.onerror = fin; } else u.onerror = fin;
+      synth.speak(u);
+    });
+  });
+}
+/* Si existen grabaciones propias (mp3), Jax las reproduce moviendo la boca al ritmo del audio. */
+let audioCtx = null;
+function playFile(url, state, handle) {
+  return new Promise((resolve) => {
+    let done = false, iv = 0;
+    const a = new Audio(url); a.preload = "auto";
+    const fin = (ok) => { if (done) return; done = true; clearInterval(iv); state.level = null; resolve(ok); };
+    let analyser = null;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const src = audioCtx.createMediaElementSource(a);
+      analyser = audioCtx.createAnalyser(); analyser.fftSize = 256;
+      src.connect(analyser); analyser.connect(audioCtx.destination);
+    } catch (e) { analyser = null; }
+    const buf = new Uint8Array(128);
+    iv = setInterval(() => {
+      if (!analyser) { state.level = null; return; }
+      analyser.getByteTimeDomainData(buf);
+      let m = 0; for (let i = 0; i < buf.length; i++) m = Math.max(m, Math.abs(buf[i] - 128));
+      state.level = clamp(m / 55, 0, 1);
+    }, 40);
+    a.onended = () => fin(true); a.onerror = () => fin(false);
+    handle.tasks.push(() => { a.pause(); fin(true); });
+    a.play().catch(() => fin(false));
   });
 }
 
@@ -233,16 +286,19 @@ const DEFAULT_JAX = [
 
 export async function showJax(opts) {
   const lines = Array.isArray(opts && opts.lines) && opts.lines.length ? opts.lines : DEFAULT_JAX;
+  const audioList = Array.isArray(opts && opts.audio) ? opts.audio : [];
   const h = openOverlay("jax", `
     ${circusEnv()}
     <div class="fx3d-stage">
       <p class="fx3d-name">✦ JAX ✦</p>
       <div class="fx3d-canvas-wrap" data-wrap></div>
       <div class="fx3d-subtitle" aria-live="polite"><span>…</span></div>
+      <label class="fx3d-voice-row" hidden>🎙 Voz <select class="fx3d-voice"></select></label>
       <button class="fx3d-replay" type="button" hidden>🔁 Escuchar otra vez</button>
     </div>`, opts && opts.onClose);
   const wrap = h.el.querySelector("[data-wrap]"), sub = h.el.querySelector(".fx3d-subtitle span"), replay = h.el.querySelector(".fx3d-replay");
-  const state = { speaking: false };
+  const row = h.el.querySelector(".fx3d-voice-row"), sel = h.el.querySelector(".fx3d-voice");
+  const state = { speaking: false, level: null };
   const three = await getThree();
   let ok = false;
   if (three) {
@@ -252,11 +308,22 @@ export async function showJax(opts) {
     wrap.innerHTML = `<img class="fx3d-fallback-jax" src="media/personajes/cameos/jax.svg" alt="Jax">`;
     wrap.classList.add("fx3d-fallback");
   }
-  /* la música de fondo baja mientras Jax habla */
+  /* selector de voz: la mejor voz depende del navegador y del dispositivo */
+  const fillVoices = () => {
+    const list = spanishVoices();
+    if (audioList.some(Boolean) || list.length < 2) { row.hidden = true; return; }
+    const cur = chosenVoice();
+    sel.textContent = "";
+    list.forEach((v) => { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o); });
+    if (cur) sel.value = cur.name;
+    row.hidden = false;
+  };
+  sel.addEventListener("change", () => { try { localStorage.setItem(VOICE_KEY, sel.value); } catch (e) { /* ignorar */ } });
+  if (synth) { synth.onvoiceschanged = fillVoices; fillVoices(); }
   const bg = document.getElementById("backgroundMusicPlayer");
   let prevVol = null;
   if (bg) { prevVol = bg.volume; bg.volume = Math.min(prevVol, 0.1); h.tasks.push(() => { bg.volume = prevVol; }); }
-  h.tasks.push(() => { if (synth) synth.cancel(); });
+  h.tasks.push(() => { if (synth) { synth.cancel(); synth.onvoiceschanged = null; } });
 
   async function run() {
     replay.hidden = true;
@@ -265,10 +332,12 @@ export async function showJax(opts) {
       if (h.token.stop) return;
       sub.textContent = lines[i]; sub.classList.remove("swap"); void sub.offsetWidth; sub.classList.add("swap");
       state.speaking = true; wrap.classList.toggle("is-talking", true);
-      await speak(lines[i]);
+      let played = false;
+      if (audioList[i]) played = await playFile(audioList[i], state, h);
+      if (!played && !h.token.stop) await speak(lines[i]);
       state.speaking = false; wrap.classList.remove("is-talking");
       if (h.token.stop) return;
-      await sleep(380);
+      await sleep(320);
     }
     if (h.token.stop) return;
     sub.textContent = "♥";
