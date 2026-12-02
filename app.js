@@ -13,6 +13,7 @@
   let countdownInterval = null;
   const draftKey = `valery-advent-content-draft-${YEAR}`;
   const ADMIN_MODE = new URLSearchParams(window.location.search).get("admin") === "1";
+  let adminUnlocked = false; // true solo tras escribir la contraseña correcta del administrador
   let gifts = JSON.parse(JSON.stringify(window.ADVENT_CONTENT || []));
   try { const savedDraft = JSON.parse(localStorage.getItem(draftKey) || "null"); if (Array.isArray(savedDraft) && savedDraft.length === 24) gifts = savedDraft; } catch (_) {}
 
@@ -340,10 +341,6 @@
     feedback.textContent = gift.sceneIntro || theme.line;
     core.addEventListener("click", () => {
       core.classList.remove("core-activated"); void core.offsetWidth; core.classList.add("core-activated");
-      if (gift.coreEffect && window.ValeryFX && typeof window.ValeryFX[gift.coreEffect] === "function") {
-        window.ValeryFX[gift.coreEffect](gift.effects || {}, core, gift);
-        return;
-      }
       feedback.textContent = gift.secretMessage || `¡Descubriste el detalle central del día ${day}!`;
       playOpeningSound(gift.sound || "sparkle");
     });
@@ -359,7 +356,7 @@
       guest.setAttribute("aria-label", `Escuchar a ${gift.guest.name || "tu personaje"}`);
       guest.addEventListener("click", () => {
         if (gift.guestEffect && window.ValeryFX && typeof window.ValeryFX[gift.guestEffect] === "function") {
-          window.ValeryFX[gift.guestEffect](gift.effects || {}, guest, gift);
+          window.ValeryFX[gift.guestEffect](gift.effects || {}, guest);
           return;
         }
         feedback.textContent = gift.guest.line || "¡Hola! Me alegra compartir esta sorpresa contigo.";
@@ -378,7 +375,7 @@
         prop.classList.remove("prop-tap"); void prop.offsetWidth; prop.classList.add("prop-tap");
         const effectName = gift.propEffects && gift.propEffects[index];
         if (effectName && window.ValeryFX && typeof window.ValeryFX[effectName] === "function") {
-          window.ValeryFX[effectName](gift.effects || {}, prop, gift);
+          window.ValeryFX[effectName](gift.effects || {}, prop);
           return;
         }
         const lines = gift.reactions || ["¡Qué buen descubrimiento!","Este detalle también forma parte de la sorpresa.","¡Mira cómo se ilumina!","Todavía quedan cosas por descubrir."];
@@ -613,6 +610,8 @@
       const hash = await hashAdminPassword(attempt, new Uint8Array(saved.salt));
       if (hash !== saved.hash) { showToast("Contraseña incorrecta. El panel permanece bloqueado."); return; }
     }
+    adminUnlocked = true;
+    showToast("Modo administrador: todas las casillas están abiertas para ti.");
     renderAdminPanel();
   }
 
@@ -671,7 +670,7 @@
   function updateCountdown() {
     if (activeDay === null) return;
     const pendingDay = activeDay;
-    const isPending = !PREVIEW_MODE && pendingDay > availableDay();
+    const isPending = !PREVIEW_MODE && !adminUnlocked && pendingDay > availableDay();
     const target = isPending ? targetDayOpening(pendingDay) : (pendingDay === 24 ? new Date(Date.UTC(YEAR, 11, 25, 5, 0, 0)) : nextMidnightLima());
     const diff = Math.max(0, target.getTime() - Date.now());
     if (isPending && diff <= 0) {
@@ -695,7 +694,7 @@
   function openDay(day, button, forcePreview = false) {
     const maxDay = availableDay();
     activeDay = day;
-    if (!forcePreview && !PREVIEW_MODE && day > maxDay) {
+    if (!forcePreview && !PREVIEW_MODE && !adminUnlocked && day > maxDay) {
       const gift = gifts?.[day - 1] || {};
       $("giftNumber").textContent = `DÍA ${String(day).padStart(2, "0")}`;
       $("modalTitle").textContent = gift.title || `La sorpresa del día ${day}`;
@@ -711,7 +710,7 @@
     updateCountdown();
     clearInterval(countdownInterval);
     countdownInterval = setInterval(updateCountdown, 1000);
-    const soundKind = (day <= maxDay || PREVIEW_MODE || forcePreview) ? (gifts?.[day - 1]?.sound || "sparkle") : "sparkle";
+    const soundKind = (day <= maxDay || PREVIEW_MODE || forcePreview || adminUnlocked) ? (gifts?.[day - 1]?.sound || "sparkle") : "sparkle";
     playOpeningSound(soundKind); floatWords();
   }
   function closeModal() {
