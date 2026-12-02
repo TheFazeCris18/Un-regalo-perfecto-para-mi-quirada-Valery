@@ -34,13 +34,13 @@ window.ADVENT_CONTENT = [
     ],
     "videos": [],
     "audio": "",
-    "sceneItems": ["❤️", "🌹", "🦋", "💫"],
-    "propEffects": ["heart", "rose", "butterfly", "meteors"],
+    "sceneItems": ["❤️", "🌼", "🦋", "💫"],
+    "propEffects": ["heart", "flower", "butterfly", "meteors"],
     "guestEffect": "jax",
     "effects": {
       "heartPhrase": "Eres la razón de muchas de mis sonrisas, Valery.",
       "butterflyPhrase": "Contigo, hasta los días más simples vuelan bonito.",
-      "roseLetter": "Mi querida Valery:\n\nComo esta rosa, tú floreces despacito y haces que todo a tu alrededor se vuelva más bonito. Gracias por tu ternura, por tu risa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz y muy querida. Que todo lo que te propongas te salga hermoso, porque lo mereces.\n\nCon todo mi cariño.",
+      "flowerLetter": "Mi querida Valery:\n\nComo esta flor que cuelga del árbol como una campana dorada, llegaste a mi vida con suavidad y la llenaste de luz. Gracias por tu ternura, por tu risa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz y muy querida. Que todo lo que te propongas te salga hermoso, porque lo mereces.\n\nCon todo mi cariño.",
       "meteorMessage": "Que todos tus sueños se cumplan.\nPásala muy bien el día de hoy, éxitos en tu exposición, sé que lo harás muy bien.\nBeshitos y abrazos.",
       "jaxSpeech": [
         "¡Hola, Valery! Hoy es dos de diciembre y ya faltan 23 días para que sea Navidad.",

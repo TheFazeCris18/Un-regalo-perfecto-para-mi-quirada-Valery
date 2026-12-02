@@ -157,6 +157,11 @@ function initJax(wrap) {
   const rim = new T.DirectionalLight(0xb27bff, 2.2); rim.position.set(-3.5, 2.2, -2.5); scene.add(rim);
   const fill = new T.PointLight(0xff9ad0, 6, 12, 2); fill.position.set(-2, 0.4, 3); scene.add(fill);
   const jax = buildJax(); scene.add(jax.root);
+  const plat = new T.Mesh(new T.CylinderGeometry(1.35, 1.45, 0.14, 48), new T.MeshStandardMaterial({ color: 0xe8b64a, roughness: 0.35, metalness: 0.5, emissive: 0x3a2200, emissiveIntensity: 0.3 }));
+  plat.position.y = -1.6; scene.add(plat);
+  const ringM = new T.Mesh(new T.TorusGeometry(1.4, 0.03, 8, 64), mat(0xff4d6d, 0.4)); ringM.rotation.x = Math.PI / 2; ringM.position.y = -1.53; scene.add(ringM);
+  const shadow = new T.Mesh(new T.CircleGeometry(0.75, 32), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.525; scene.add(shadow);
   let blinkAt = 2.2, blinkT = -1, open = 0;
   const easeOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
   return {
@@ -229,6 +234,7 @@ const DEFAULT_JAX = [
 export async function showJax(opts) {
   const lines = Array.isArray(opts && opts.lines) && opts.lines.length ? opts.lines : DEFAULT_JAX;
   const h = openOverlay("jax", `
+    ${circusEnv()}
     <div class="fx3d-stage">
       <p class="fx3d-name">✦ JAX ✦</p>
       <div class="fx3d-canvas-wrap" data-wrap></div>
@@ -275,116 +281,233 @@ export async function showJax(opts) {
 }
 
 /* =========================================================
- * ROSA 3D
+ * AMBIENTES DE FONDO (HTML/CSS)
  * ========================================================= */
-function petalGeo(Wd, Ht, cup, curl, pal) {
-  const geo = new T.PlaneGeometry(1, 1, 10, 14);
-  const pos = geo.attributes.position, cols = [];
-  const c0 = new T.Color(pal[0]), c1 = new T.Color(pal[1]), c2 = new T.Color(pal[2]), tmp = new T.Color();
+function jungleEnv() {
+  let h = '<div class="fx3d-env fx3d-env-jungle"><div class="env-sun"></div><div class="env-rays"></div>';
+  for (let i = 0; i < 18; i++) {
+    const edge = Math.random() < 0.7, s = rand(180, 380);
+    const x = edge ? (Math.random() < 0.5 ? rand(-14, 22) : rand(72, 106)) : rand(10, 90), y = rand(-12, 100);
+    const hue = rand(92, 140), l = rand(22, 38);
+    h += `<i class="env-leaf" style="width:${s}px;height:${(s * rand(0.5, 0.8)).toFixed(0)}px;left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;` +
+      `background:radial-gradient(ellipse at 40% 40%,hsla(${hue.toFixed(0)},62%,${(l + 14).toFixed(0)}%,.92),hsla(${hue.toFixed(0)},55%,${l.toFixed(0)}%,.78) 60%,transparent 72%);` +
+      `animation-delay:${(-rand(0, 8)).toFixed(1)}s;animation-duration:${rand(7, 13).toFixed(1)}s"></i>`;
+  }
+  for (let i = 0; i < 24; i++) {
+    const s = rand(14, 60);
+    h += `<b class="env-bokeh" style="width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;left:${rand(0, 100).toFixed(1)}%;top:${rand(30, 105).toFixed(1)}%;` +
+      `animation-duration:${rand(10, 22).toFixed(1)}s;animation-delay:${(-rand(0, 20)).toFixed(1)}s"></b>`;
+  }
+  return h + "</div>";
+}
+function circusEnv() {
+  let h = '<div class="fx3d-env fx3d-env-circus"><div class="env-circus-bg"></div><div class="env-spot"></div><div class="env-floor"></div>' +
+    '<div class="env-curtain l"></div><div class="env-curtain r"></div><div class="env-valance"></div><div class="env-bulbs">';
+  const cols = ["#ff4d6d", "#ffd166", "#6ee7ff", "#a7f070", "#ff9ee0"];
+  for (let i = 0; i < 26; i++) {
+    const c = cols[i % cols.length], x = (i / 25) * 100, y = 14 * Math.sin((Math.PI * i) / 25);
+    h += `<i class="env-bulb" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}px;background:${c};box-shadow:0 0 12px 3px ${c};animation-delay:${(-rand(0, 1.6)).toFixed(2)}s"></i>`;
+  }
+  h += "</div>";
+  const cc = ["#ff4d6d", "#ffd166", "#6ee7ff", "#a7f070", "#ff9ee0", "#ffffff"];
+  for (let i = 0; i < 44; i++) {
+    h += `<i class="env-confetti" style="left:${rand(0, 100).toFixed(1)}%;background:${cc[i % cc.length]};animation-duration:${rand(5, 11).toFixed(1)}s;animation-delay:${(-rand(0, 11)).toFixed(1)}s;transform:rotate(${rand(0, 360).toFixed(0)}deg)"></i>`;
+  }
+  return h + "</div>";
+}
+
+/* =========================================================
+ * FLORIPONDIO (Brugmansia) 3D, florece colgando de una rama
+ * ========================================================= */
+const smooth = (x) => x * x * (3 - 2 * x);
+function makeTube(cols, rows) {
+  const n = (rows + 1) * (cols + 1), idx = [];
+  const geo = new T.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { const a = i * (cols + 1) + j, b = a + 1, c = a + cols + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  geo.setIndex(idx);
+  geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new T.BufferAttribute(col, 3));
+  return { geo, pos, col, cols, rows };
+}
+let PALE = null, GREEN = null;
+const tmpC = () => (tmpC.c = tmpC.c || new T.Color());
+function palette() {
+  if (PALE) return;
+  PALE = [0xcfd98a, 0xf1e6a0, 0xf7dc88, 0xfff1c6].map((h) => new T.Color(h));
+  GREEN = [0x6f9a45, 0xb4d07a].map((h) => new T.Color(h));
+}
+function updateTrumpet(tb, L, open) {
+  const { pos, col, cols, rows } = tb; let p = 0;
+  const c0 = tmpC();
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows;
+    for (let j = 0; j <= cols; j++) {
+      const th = (j / cols) * Math.PI * 2;
+      const lobe = Math.pow(0.5 + 0.5 * Math.cos(5 * th), 2.4);
+      const s = t * (1 + open * (0.07 * lobe - 0.12 * (1 - lobe)));
+      let r = 0.035 + 0.05 * s + (0.03 + 0.44 * open) * Math.pow(Math.min(s, 1.04), 3.2);
+      if (s > 0.88) { const f = Math.min(1, (s - 0.88) / 0.12); r += 0.14 * open * f * f * lobe; }
+      const thT = th + (1 - open) * 3.2 * s;
+      let y = -L * s;
+      if (s > 0.9) y += 0.16 * open * lobe * Math.pow((s - 0.9) / 0.1, 2);
+      pos[p] = r * Math.cos(thT); pos[p + 1] = y; pos[p + 2] = r * Math.sin(thT);
+      const k3 = clamp(s, 0, 1) * 3, ci = Math.min(2, Math.floor(k3));
+      c0.copy(PALE[ci]).lerp(PALE[ci + 1], k3 - ci);
+      const rib = Math.pow(0.5 + 0.5 * Math.cos(5 * th), 10), sh = 1 - 0.1 * rib - 0.06 * (1 - lobe) * s;
+      col[p] = c0.r * sh; col[p + 1] = c0.g * sh; col[p + 2] = c0.b * sh; p += 3;
+    }
+  }
+  tb.geo.attributes.position.needsUpdate = true; tb.geo.attributes.color.needsUpdate = true; tb.geo.computeVertexNormals();
+}
+function updateCalyx(tb, L, open) {
+  const { pos, col, cols, rows } = tb; let p = 0;
+  const c0 = tmpC();
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows;
+    for (let j = 0; j <= cols; j++) {
+      const th = (j / cols) * Math.PI * 2;
+      const lobe = Math.pow(0.5 + 0.5 * Math.cos(5 * th), 3);
+      const s = t * 0.34 * (1 - 0.3 * (1 - lobe));
+      const r = 0.035 + 0.05 * s + (0.03 + 0.44 * open) * Math.pow(s, 3.2) + 0.02;
+      const thT = th + (1 - open) * 3.2 * s;
+      pos[p] = r * Math.cos(thT); pos[p + 1] = -L * s + 0.01; pos[p + 2] = r * Math.sin(thT);
+      c0.copy(GREEN[0]).lerp(GREEN[1], t);
+      col[p] = c0.r; col[p + 1] = c0.g; col[p + 2] = c0.b; p += 3;
+    }
+  }
+  tb.geo.attributes.position.needsUpdate = true; tb.geo.attributes.color.needsUpdate = true; tb.geo.computeVertexNormals();
+}
+function makeFlower(scale) {
+  palette();
+  const group = new T.Group();
+  const tb = makeTube(56, 34), cb = makeTube(30, 8);
+  const mat1 = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.55, emissive: 0x3a2b00, emissiveIntensity: 0.25 });
+  const mat2 = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.7 });
+  const trumpet = new T.Mesh(tb.geo, mat1), calyx = new T.Mesh(cb.geo, mat2);
+  trumpet.frustumCulled = false; calyx.frustumCulled = false;
+  const ped = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0, 0.3, 0), new T.Vector3(0.025, 0.15, 0), new T.Vector3(0, 0, 0)]), 8, 0.026, 8),
+    new T.MeshStandardMaterial({ color: 0x6f9a45, roughness: 0.7 }));
+  group.add(trumpet, calyx, ped);
+  group.scale.setScalar(scale);
+  const f = { group, L: 1, p: -1,
+    set(p) {
+      if (Math.abs(p - f.p) < 0.0008) return;
+      f.p = p;
+      const L = 0.95 + 1.25 * smooth(clamp(p / 0.55, 0, 1)), open = smooth(clamp((p - 0.38) / 0.62, 0, 1));
+      f.L = L; updateTrumpet(tb, L, open); updateCalyx(cb, L, open);
+    } };
+  f.set(0);
+  return f;
+}
+function leafGeo(len, wid) {
+  const geo = new T.PlaneGeometry(1, 1, 6, 10), pos = geo.attributes.position, cols = [];
+  const a = new T.Color(0x2f6b2a), b = new T.Color(0x78b84c), c = new T.Color();
   for (let i = 0; i < pos.count; i++) {
     const u = pos.getY(i) + 0.5, v = pos.getX(i) * 2;
-    const prof = Math.pow(Math.sin(Math.PI * (0.05 + 0.9 * Math.pow(u, 1.4))), 0.55);
-    const x = v * prof * Wd * 0.5, y = u * Ht;
-    const z = -cup * v * v * prof + curl * Math.pow(u, 3);
-    pos.setXYZ(i, x, y, z);
-    if (u < 0.5) tmp.copy(c0).lerp(c1, u * 2); else tmp.copy(c1).lerp(c2, (u - 0.5) * 2);
-    cols.push(tmp.r, tmp.g, tmp.b);
+    const prof = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.8)), 0.7);
+    pos.setXYZ(i, v * prof * wid * 0.5, u * len, -Math.abs(v) * prof * 0.08 * wid - 0.18 * u * u * len);
+    c.copy(a).lerp(b, u * 0.8); if (Math.abs(v) < 0.07) c.offsetHSL(0, -0.1, 0.12);
+    cols.push(c.r, c.g, c.b);
   }
   geo.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
   geo.computeVertexNormals();
   return geo;
 }
 
-function buildRose() {
-  const root = new T.Group(), head = new T.Group(); root.add(head);
-  const red = [0x4a0714, 0xa80f2b, 0xe3274f], green = [0x123d1c, 0x2c7a3a, 0x58b05a];
-  const redMat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.42, metalness: 0.05, emissive: 0x2a0008, emissiveIntensity: 0.6 });
-  const greenMat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.55 });
-  const layers = [
-    { n: 3, R: 0.03, H: 0.75, W: 0.55, cup: 0.35, curl: 0.0, closed: 0.02, open: 0.35, delay: 0.0 },
-    { n: 5, R: 0.08, H: 0.95, W: 0.7, cup: 0.3, curl: 0.05, closed: 0.06, open: 0.65, delay: 0.08 },
-    { n: 7, R: 0.14, H: 1.1, W: 0.85, cup: 0.28, curl: 0.1, closed: 0.1, open: 0.95, delay: 0.16 },
-    { n: 9, R: 0.2, H: 1.2, W: 0.95, cup: 0.25, curl: 0.16, closed: 0.14, open: 1.25, delay: 0.26 },
-    { n: 11, R: 0.27, H: 1.25, W: 1.0, cup: 0.22, curl: 0.22, closed: 0.18, open: 1.55, delay: 0.38 }
-  ];
-  const petals = [];
-  layers.forEach((L, li) => {
-    const geo = petalGeo(L.W, L.H, L.cup, L.curl, red);
-    for (let k = 0; k < L.n; k++) {
-      const pivot = new T.Group(); pivot.rotation.y = (k / L.n) * Math.PI * 2 + li * 0.55 + rand(-0.08, 0.08);
-      const mesh = new T.Mesh(geo, redMat); mesh.position.z = L.R; pivot.add(mesh); head.add(pivot);
-      petals.push({ mesh, L, jit: rand(-0.12, 0.12) });
-    }
-  });
-  const bud = new T.Mesh(new T.SphereGeometry(0.1, 16, 12), mat(0x5a0a1a, 0.5)); bud.position.y = 0.3; head.add(bud);
-  const cup = new T.Mesh(new T.SphereGeometry(0.17, 18, 14), new T.MeshStandardMaterial({ color: 0x2c7a3a, roughness: 0.6 })); cup.scale.set(1, 0.8, 1); cup.position.y = -0.08; head.add(cup);
-  const sepalGeo = petalGeo(0.3, 0.6, 0.1, 0, green);
-  for (let i = 0; i < 5; i++) {
-    const pv = new T.Group(); pv.rotation.y = (i / 5) * Math.PI * 2; pv.position.y = -0.05;
-    const m = new T.Mesh(sepalGeo, greenMat); m.position.z = 0.08; m.rotation.x = 1.9; pv.add(m); head.add(pv);
-  }
-  const curve = new T.CatmullRomCurve3([new T.Vector3(0, -0.1, 0), new T.Vector3(0.05, -0.7, 0.05), new T.Vector3(-0.06, -1.4, -0.02), new T.Vector3(0.02, -2.1, 0.04)]);
-  const stem = new T.Mesh(new T.TubeGeometry(curve, 40, 0.045, 10, false), new T.MeshStandardMaterial({ color: 0x2a7a38, roughness: 0.55 }));
-  root.add(stem);
-  const leafGeo = petalGeo(0.55, 0.9, 0.12, 0.08, green);
-  [[-1.0, 0.5, 1.0], [-1.55, -2.3, -1.0]].forEach(([y, ry, s]) => {
-    const pv = new T.Group(); pv.position.set(0, y, 0); pv.rotation.y = ry;
-    const m = new T.Mesh(leafGeo, greenMat); m.position.z = 0.04; m.rotation.x = 1.15; m.scale.setScalar(0.85); pv.add(m); root.add(pv);
-  });
-  return { root, head, petals, layers };
-}
-
-function initRose(wrap, onBloomed) {
+function initFlower(wrap, onBloomed) {
   const { renderer, w, h } = makeRenderer(wrap);
   const scene = new T.Scene();
-  const cam = new T.PerspectiveCamera(35, w / h, 0.1, 50);
-  cam.position.set(0, 0.25, 6.8); cam.lookAt(0, -0.3, 0);
-  scene.add(new T.HemisphereLight(0xffeedd, 0x331122, 1.1));
-  const key = new T.DirectionalLight(0xfff0e0, 2.6); key.position.set(3, 5, 4); scene.add(key);
-  const rim = new T.DirectionalLight(0xff88aa, 1.8); rim.position.set(-4, 2, -3); scene.add(rim);
-  const glow = new T.PointLight(0xff5577, 6, 10, 2); glow.position.set(0, 0.7, 1.5); scene.add(glow);
-  const rose = buildRose(); scene.add(rose.root);
-  /* destellos que suben alrededor de la rosa */
-  const N = 90, arr = new Float32Array(N * 3), seeds = [];
-  for (let i = 0; i < N; i++) { seeds.push({ a: rand(0, 6.28), r: rand(0.6, 1.8), y: rand(-1.6, 1.6), s: rand(0.15, 0.5) }); }
-  const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.BufferAttribute(arr, 3));
-  const pm = new T.PointsMaterial({ color: 0xffd9b0, size: 0.07, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
-  const pts = new T.Points(pg, pm); scene.add(pts);
+  const cam = new T.PerspectiveCamera(35, w / h, 0.1, 60);
+  const place = () => { const asp = (wrap.clientWidth || w) / (wrap.clientHeight || h); cam.position.set(0, 0.8, 9.6 * Math.max(1, 0.95 / asp)); cam.lookAt(0, 0.65, 0); };
+  place();
+  scene.add(new T.HemisphereLight(0xd2ebff, 0x6c8f3c, 1.35));
+  const sun = new T.DirectionalLight(0xfff1d0, 3.2); sun.position.set(4, 6, 5); scene.add(sun);
+  const rim = new T.DirectionalLight(0xffe6a0, 2.4); rim.position.set(-3, 2, -4); scene.add(rim);
+  const warm = new T.PointLight(0xffd27a, 7, 11, 2); warm.position.set(0, 1, 2.2); scene.add(warm);
+  const root = new T.Group(); scene.add(root);
+  const curve = new T.CatmullRomCurve3([new T.Vector3(-4.2, 2.3, -0.2), new T.Vector3(-2, 2.62, 0), new T.Vector3(0, 2.42, 0.05), new T.Vector3(2, 2.68, 0), new T.Vector3(4.2, 2.4, -0.1)]);
+  const bark = new T.MeshStandardMaterial({ color: 0x5b4630, roughness: 0.95 });
+  root.add(new T.Mesh(new T.TubeGeometry(curve, 60, 0.12, 10, false), bark));
+  [[0.2, 0.6, 0.5], [0.58, 0.55, 0.4], [0.82, 0.6, 0.45]].forEach(([tt, dy, len]) => {
+    const p = curve.getPoint(tt), tw = new T.CatmullRomCurve3([p, new T.Vector3(p.x + len * 0.4, p.y + dy * len, p.z - 0.1), new T.Vector3(p.x + len, p.y + dy * len * 1.8, p.z - 0.2)]);
+    root.add(new T.Mesh(new T.TubeGeometry(tw, 10, 0.045, 8, false), bark));
+  });
+  const lg = leafGeo(1.5, 0.85), lg2 = leafGeo(1.1, 0.65);
+  const leafMat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.6 });
+  const leaves = [];
+  for (let i = 0; i < 14; i++) {
+    const tt = 0.04 + (i / 13) * 0.92, p = curve.getPoint(tt), pv = new T.Group();
+    pv.position.copy(p); pv.rotation.order = "YZX";
+    const base = Math.PI - rand(0.25, 1.05) * (i % 2 ? 1 : -1);
+    pv.rotation.y = rand(0, 6.28); pv.rotation.z = base;
+    const m = new T.Mesh(i % 3 ? lg : lg2, leafMat); m.scale.setScalar(rand(0.85, 1.2)); pv.add(m); root.add(pv);
+    leaves.push({ pv, base, ph: rand(0, 6.28), sp: rand(0.8, 1.6) });
+  }
+  const flowers = [
+    { f: makeFlower(1.0), tt: 0.5, delay: 0.9, ph: 0 }, { f: makeFlower(0.72), tt: 0.26, delay: 1.9, ph: 1.7 },
+    { f: makeFlower(0.66), tt: 0.76, delay: 2.7, ph: 3.1 }
+  ];
+  flowers.forEach((o) => { const p = curve.getPoint(o.tt); o.f.group.position.set(p.x, p.y - 0.22, p.z + 0.05); root.add(o.f.group); });
+  /* polen y luciérnagas */
+  const AN = 100, ap = new Float32Array(AN * 3), as = [];
+  for (let i = 0; i < AN; i++) as.push({ x: rand(-4, 4), y: rand(-2.4, 3.4), z: rand(-1.5, 2.5), vy: rand(0.05, 0.22), f: rand(0.3, 1), ph: rand(0, 6.28) });
+  const ag = new T.BufferGeometry(); ag.setAttribute("position", new T.BufferAttribute(ap, 3));
+  const am = new T.PointsMaterial({ color: 0xfff0b0, size: 0.09, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false });
+  scene.add(new T.Points(ag, am));
+  /* aroma dorado que cae de la flor principal al terminar de florecer */
+  const SN = 90, sp = new Float32Array(SN * 3), ss = [];
+  for (let i = 0; i < SN; i++) ss.push({ life: rand(0, 3), max: rand(2, 3.6), x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 });
+  const sg = new T.BufferGeometry(); sg.setAttribute("position", new T.BufferAttribute(sp, 3));
+  const sm = new T.PointsMaterial({ color: 0xffe08a, size: 0.085, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+  scene.add(new T.Points(sg, sm));
+  const mouth = new T.Vector3();
   let notified = false;
   return {
     renderer, scene, cam,
-    resize() { const ww = wrap.clientWidth || w, hh = wrap.clientHeight || h; renderer.setSize(ww, hh); cam.aspect = ww / hh; cam.updateProjectionMatrix(); },
+    resize() { const ww = wrap.clientWidth || w, hh = wrap.clientHeight || h; renderer.setSize(ww, hh); cam.aspect = ww / hh; place(); cam.updateProjectionMatrix(); },
     tick(t, dt) {
-      const p = clamp((t - 0.9) / 4.6, 0, 1);
-      rose.petals.forEach(({ mesh, L, jit }) => {
-        const lt = clamp((p - L.delay) / (1 - L.delay), 0, 1), e = lt * lt * (3 - 2 * lt);
-        mesh.rotation.x = L.closed + (L.open - L.closed) * e + jit * e;
-        mesh.position.z = L.R * (1 + 0.9 * e);
+      flowers.forEach((o) => {
+        const p = clamp((t - o.delay) / 5.4, 0, 1);
+        o.f.set(p);
+        o.f.group.rotation.z = Math.sin(t * 0.9 + o.ph) * 0.05; o.f.group.rotation.x = Math.sin(t * 0.7 + o.ph) * 0.03;
       });
-      const grow = 0.75 + 0.25 * Math.min(1, t / 1.2);
-      rose.root.scale.setScalar(grow);
-      rose.root.rotation.y = t * 0.35; rose.root.position.y = Math.sin(t * 1.5) * 0.05;
-      glow.intensity = 3 + p * 5 + Math.sin(t * 3) * 0.6;
-      pm.opacity = clamp(p * 1.2, 0, 0.9);
-      const pa = pg.attributes.position;
-      for (let i = 0; i < N; i++) {
-        const s = seeds[i]; s.y += dt * s.s; if (s.y > 1.9) s.y = -1.6;
-        pa.setXYZ(i, Math.cos(s.a + t * 0.4) * s.r, s.y, Math.sin(s.a + t * 0.4) * s.r);
+      leaves.forEach((l) => { l.pv.rotation.z = l.base + Math.sin(t * l.sp + l.ph) * 0.06; });
+      root.rotation.z = Math.sin(t * 0.5) * 0.006;
+      warm.intensity = 5 + 2 * Math.sin(t * 1.6);
+      for (let i = 0; i < AN; i++) {
+        const s = as[i]; s.y += dt * s.vy; if (s.y > 3.5) s.y = -2.5;
+        ap[i * 3] = s.x + Math.sin(t * s.f + s.ph) * 0.35; ap[i * 3 + 1] = s.y; ap[i * 3 + 2] = s.z + Math.cos(t * s.f + s.ph) * 0.25;
       }
-      pa.needsUpdate = true;
-      if (p >= 1 && !notified) { notified = true; onBloomed(); }
+      ag.attributes.position.needsUpdate = true;
+      const main = flowers[0].f, done = clamp((t - flowers[0].delay) / 5.4, 0, 1) >= 1;
+      sm.opacity += ((done ? 0.95 : 0) - sm.opacity) * Math.min(1, dt * 2);
+      if (done) {
+        main.group.updateMatrixWorld(true);
+        for (let i = 0; i < SN; i++) {
+          const s = ss[i]; s.life += dt;
+          if (s.life > s.max) {
+            mouth.set(rand(-0.25, 0.25), -main.L * 0.96, rand(-0.25, 0.25)); main.group.localToWorld(mouth);
+            s.x = mouth.x; s.y = mouth.y; s.z = mouth.z; s.vx = rand(-0.12, 0.12); s.vy = rand(-0.5, -0.2); s.vz = rand(-0.1, 0.1); s.life = 0;
+          }
+          s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt;
+          sp[i * 3] = s.x + Math.sin(t * 2 + i) * 0.03; sp[i * 3 + 1] = s.y; sp[i * 3 + 2] = s.z;
+        }
+        sg.attributes.position.needsUpdate = true;
+      }
+      if (done && !notified) { notified = true; onBloomed(); }
     },
     dispose() {}
   };
 }
 
-const DEFAULT_LETTER = "Mi querida Valery:\n\nComo esta rosa, tú floreces despacito y haces que todo a tu alrededor se vuelva más bonito. Gracias por tu ternura, por tu risa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz y muy querida. Que todo lo que te propongas te salga hermoso.\n\nCon todo mi cariño.";
+const DEFAULT_LETTER = "Mi querida Valery:\n\nComo esta flor que cuelga del árbol como una campana dorada, llegaste a mi vida con suavidad y la llenaste de luz. Gracias por tu ternura, por tu risa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz y muy querida. Que todo lo que te propongas te salga hermoso, porque lo mereces.\n\nCon todo mi cariño.";
 
-export async function showRose(opts) {
+export async function showFlower(opts) {
   const letter = (opts && opts.letter) || DEFAULT_LETTER;
-  const h = openOverlay("rose", `
-    <div class="fx3d-stage fx3d-rose-stage">
-      <div class="fx3d-canvas-wrap fx3d-rose-wrap" data-wrap></div>
+  const h = openOverlay("flower", `
+    ${jungleEnv()}
+    <div class="fx3d-stage fx3d-flower-stage">
+      <div class="fx3d-canvas-wrap fx3d-flower-wrap" data-wrap></div>
       <div class="fx3d-letter" hidden>
         <div class="fx3d-seal">♥</div>
         <div class="fx3d-letter-body"></div>
@@ -399,10 +522,11 @@ export async function showRose(opts) {
   const three = await getThree();
   let ok = false;
   if (three) {
-    try { const inst = initRose(wrap, reveal); startLoop(inst, {}, h); ok = true; } catch (e) { console.warn("WebGL no disponible", e); }
+    try { const inst = initFlower(wrap, reveal); startLoop(inst, {}, h); ok = true; } catch (e) { console.warn("WebGL no disponible", e); }
   }
   if (!ok) {
-    wrap.innerHTML = `<div class="fx3d-emoji-rose">🌹</div>`;
+    wrap.innerHTML = `<div class="fx3d-emoji-rose">🌼</div>`;
     setTimeout(reveal, 3600);
   }
 }
+export const showRose = showFlower;
