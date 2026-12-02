@@ -19,18 +19,18 @@ window.ADVENT_CONTENT = [
     }
   },
   {
-    "title": "Un recuerdo enmarcado",
-    "message": "Hay fotografías que guardan mucho más que una imagen: conservan una fecha, una risa y la sensación de aquel instante. Deja que pasen despacito y lee lo que escribí debajo de cada una. Si quieres detenerlas, toca o pasa el cursor por encima.",
+    "title": "Los recuerdos hermosos que nos fueron uniendo poco a poco",
+    "message": "Hay fotografías que guardan mucho más que una imagen: conservan una fecha muy especial, una de las sonrisas mas bellas que he visto y la sensación de aquel instante y poder guardarlo en una imagen es una de las cosas mas bellas que me enseñaste . Deja que pasen despacito mi bella niña y lee con alegria lo que escribí debajo de cada una de estas maravillosas fotos y aun hay mas pero las veras mas adelante y seran espectaculares. Si quieres detenerlas, toca o pasa el cursor por encima de cada imagen, y cada animacion tiene su tiempito, espero que disfrutes de este regalito porque se vienen aún más .",
     "type": "photos",
     "icon": "📷",
     "sound": "camera",
     "photos": [
-      {"src": "media/fotos/foto1.jpeg", "alt": "Recuerdo 1", "caption": "Este momento contigo se quedó guardado para siempre."},
-      {"src": "media/fotos/foto2.jpeg", "alt": "Recuerdo 2", "caption": "Tu sonrisa hace que cualquier día sea mejor."},
-      {"src": "media/fotos/foto3.jpeg", "alt": "Recuerdo 3", "caption": "Con vos hasta lo simple se vuelve especial."},
-      {"src": "media/fotos/foto4.jpeg", "alt": "Recuerdo 4", "caption": "Uno de esos días que quisiera repetir."},
-      {"src": "media/fotos/foto5.jpeg", "alt": "Recuerdo 5", "caption": "Gracias por tantos momentos bonitos."},
-      {"src": "media/fotos/foto6.jpeg", "alt": "Recuerdo 6", "caption": "Y los que faltan por vivir, mi niña hermosa."}
+      {"src": "media/fotos/foto1.jpeg", "alt": "Recuerdo 1", "caption": "Este momento contigo se quedó guardado en mi mente y corazón, fue uno de los inicios de nuestro tiempo juntos."},
+      {"src": "media/fotos/foto2.jpeg", "alt": "Recuerdo 2", "caption": "Este recuerdo en la playa fue un momento hermoso que algún dia me gustaría recrear."},
+      {"src": "media/fotos/foto3.jpeg", "alt": "Recuerdo 3", "caption": "Una de las fotos mas bonitas dentro de mi galería porque puedo apreciar tu hermosa mirada y aunque digas que no para mi si, es un hermoso recuerdo guardaro en mi mente con mucha alegría."},
+      {"src": "media/fotos/foto4.jpeg", "alt": "Recuerdo 4", "caption": "Uyyyyy esos dias cuando nos estabamos preparando para la exposición del debate, como no olvidar como sonreias con mucha alegria."},
+      {"src": "media/fotos/foto5.jpeg", "alt": "Recuerdo 5", "caption": "Gracias por tantos momentos bonitos, en especial este que pudimos hablar con total confianza los dos y pudimos superar aquellos pensamientos que nos tenían atrapados y nos hacián sentir tristes."},
+      {"src": "media/fotos/foto6.jpeg", "alt": "Recuerdo 6", "caption": "La felicidad de mis ojos es algo que no podras negar porque son sinceras y tu lo has estado viendo, me da mucha alegria que en tu foto anterior te veas tan bella y hermosa, tan alegre y feliz."}
     ],
     "videos": [],
     "audio": "",
@@ -39,16 +39,16 @@ window.ADVENT_CONTENT = [
     "guestEffect": "jax",
     "coreEffect": "camera",
     "effects": {
-      "heartPhrase": "Eres la razón de muchas de mis sonrisas, Valery.",
-      "butterflyPhrase": "Contigo, hasta los días más simples vuelan bonito.",
-      "flowerLetter": "Mi querida Valery:\n\nComo esta flor que cuelga del árbol como una campana dorada, llegaste a mi vida con suavidad y la llenaste de luz. Gracias por tu ternura, por tu risa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz y muy querida. Que todo lo que te propongas te salga hermoso, porque lo mereces.\n\nCon todo mi cariño.",
-      "meteorMessage": "Que todos tus sueños se cumplan.\nPásala muy bien el día de hoy, éxitos en tu exposición, sé que lo harás muy bien.\nBeshitos y abrazos.",
+      "heartPhrase": "Eres la razón de muchas de mis sonrisas diarias, y cuando no estoy a tu lado, pienso en ti y vuelve esa felicidad tan enorme que hacer que los latidos de mi corazón se aceleren, Te quiero muchísimo mi querida, bella, hermosa Valery.",
+      "butterflyPhrase": "Contigo a mi lado, hasta los días más simples se pueden volver inolvidables.",
+      "flowerLetter": "Mi querida Valery:\n\nComo esta flor que cuelga del árbol como una campana dorada, llegaste a mi vida con suavidad y la llenaste de luz aquella oscuridad que tenía en mi corazón. Gracias por tu ternura, por tu risa , por tu hermosa sonrisa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz, divertida, alegre, tienes un carisma que me da alegría, un voz que endulza mis dias. unos ojos que ilumina mi mente, y no paciencia conmigo que no lo tendría ninguna persona . Quiero decirte que todo lo que te propongas te salga muy hermoso, porque se que así sera, porque te lo mereces.\n\nCon todo mi cariño para mi bella y hermosísimaaaaaa niña.",
+      "meteorMessage": "Que todos tus sueños que te propongas se cumplan.\nPásala muy bien en este hermoso día de hoy, éxitos en tu exposición, sé que lo harás muy bien.\nBeshitos y abrazos.",
       "cameraShots": [
         {"src": "media/fotos/foto1.jpeg", "caption": "Hay miradas que se quedan guardadas para siempre."},
         {"src": "media/fotos/foto2.jpeg", "caption": "Tu sonrisa es mi parte favorita de cualquier recuerdo."},
         {"src": "media/fotos/foto3.jpeg", "caption": "Un instante pequeño que se volvió enorme."},
-        {"src": "media/fotos/foto4.jpeg", "caption": "Si pudiera, congelaría este momento."},
-        {"src": "media/fotos/foto5.jpeg", "caption": "Gracias por llenar mis días de color."},
+        {"src": "media/fotos/foto4.jpeg", "caption": "Si pudiera, congelaría estos momentos en los que sonries con una enorme felicidad."},
+        {"src": "media/fotos/foto5.jpeg", "caption": "Gracias por llenar mis días de color y hacerlos mucho mejor."},
         {"src": "media/fotos/foto6.jpeg", "caption": "Y lo mejor todavía está por venir."}
       ],
       "jaxAudio": [],
