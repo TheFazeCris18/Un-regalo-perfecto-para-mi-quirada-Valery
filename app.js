@@ -341,6 +341,11 @@
     feedback.textContent = gift.sceneIntro || theme.line;
     core.addEventListener("click", () => {
       core.classList.remove("core-activated"); void core.offsetWidth; core.classList.add("core-activated");
+      // Efecto propio del centro (por ejemplo la cámara del día 2), definido en content.js > coreEffect.
+      if (gift.coreEffect && window.ValeryFX && typeof window.ValeryFX[gift.coreEffect] === "function") {
+        window.ValeryFX[gift.coreEffect](gift.effects || {}, core, gift);
+        return;
+      }
       feedback.textContent = gift.secretMessage || `¡Descubriste el detalle central del día ${day}!`;
       playOpeningSound(gift.sound || "sparkle");
     });
