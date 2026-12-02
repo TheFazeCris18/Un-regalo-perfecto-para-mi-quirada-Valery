@@ -34,6 +34,25 @@ window.ADVENT_CONTENT = [
     ],
     "videos": [],
     "audio": "",
+    "sceneItems": ["❤️", "🌹", "🦋", "💫"],
+    "propEffects": ["heart", "rose", "butterfly", "meteors"],
+    "guestEffect": "jax",
+    "effects": {
+      "heartPhrase": "Eres la razón de muchas de mis sonrisas, Valery.",
+      "butterflyPhrase": "Contigo, hasta los días más simples vuelan bonito.",
+      "roseLetter": "Mi querida Valery:\n\nComo esta rosa, tú floreces despacito y haces que todo a tu alrededor se vuelva más bonito. Gracias por tu ternura, por tu risa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz y muy querida. Que todo lo que te propongas te salga hermoso, porque lo mereces.\n\nCon todo mi cariño.",
+      "meteorMessage": "Que todos tus sueños se cumplan.\nPásala muy bien el día de hoy, éxitos en tu exposición, sé que lo harás muy bien.\nBeshitos y abrazos.",
+      "jaxSpeech": [
+        "¡Hola, Valery! Hoy es dos de diciembre y ya faltan 23 días para que sea Navidad.",
+        "Te deseo un hermoso día y que la pases muy bien. Diviértete, y mucho éxito en la exposición de hoy.",
+        "Sé que lo harás muy bien, así como expusiste en el escenario de la facultad, frente a todos y, en especial, frente a mí.",
+        "Me sentí muy orgulloso de ti cuando te vi subir. No sabes las ganas que tenía de gritar en ese momento… y lo hice.",
+        "Pero no quería opacar los aplausos del público, que te animaban a darlo todo, y eso fue justo lo que hiciste.",
+        "Que tengas un bonito y maravilloso día.",
+        "Te quiero muchísimo, mi queridísima Valery.",
+        "Ya falta poco para la gran sorpresa. Solo ten paciencia, shi."
+      ]
+    },
     "secretMessage": "Día 2: Hay fotografías que guardan mucho más que una imagen: conservan una fecha, una risa y la sensación de aquel instante.",
     "guest": {
       "name": "Jax",

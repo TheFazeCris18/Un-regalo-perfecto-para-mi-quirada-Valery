@@ -354,6 +354,10 @@
       guest.querySelector(".scene-guest-name").textContent = gift.guest.name || "Invitado";
       guest.setAttribute("aria-label", `Escuchar a ${gift.guest.name || "tu personaje"}`);
       guest.addEventListener("click", () => {
+        if (gift.guestEffect && window.ValeryFX && typeof window.ValeryFX[gift.guestEffect] === "function") {
+          window.ValeryFX[gift.guestEffect](gift.effects || {}, guest);
+          return;
+        }
         feedback.textContent = gift.guest.line || "¡Hola! Me alegra compartir esta sorpresa contigo.";
         guest.classList.remove("guest-greet"); void guest.offsetWidth; guest.classList.add("guest-greet");
         if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(gift.guest.line || "¡Hola!"); utterance.lang = "es-PE"; utterance.rate = .96; window.speechSynthesis.speak(utterance); }
@@ -368,6 +372,11 @@
       prop.setAttribute("aria-label",`Descubrir detalle ${index+1}`);
       prop.addEventListener("click",()=>{
         prop.classList.remove("prop-tap"); void prop.offsetWidth; prop.classList.add("prop-tap");
+        const effectName = gift.propEffects && gift.propEffects[index];
+        if (effectName && window.ValeryFX && typeof window.ValeryFX[effectName] === "function") {
+          window.ValeryFX[effectName](gift.effects || {}, prop);
+          return;
+        }
         const lines = gift.reactions || ["¡Qué buen descubrimiento!","Este detalle también forma parte de la sorpresa.","¡Mira cómo se ilumina!","Todavía quedan cosas por descubrir."];
         feedback.textContent=lines[index % lines.length];
         playOpeningSound(gift.sound || "sparkle");
@@ -707,6 +716,7 @@
     document.body.style.overflow = "";
     clearInterval(countdownInterval);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (window.ValeryFX && window.ValeryFX.stopAll) window.ValeryFX.stopAll();
     activeDay = null;
   }
   $("closeModal").addEventListener("click", closeModal);
