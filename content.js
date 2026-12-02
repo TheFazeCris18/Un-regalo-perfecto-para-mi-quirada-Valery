@@ -53,14 +53,14 @@ window.ADVENT_CONTENT = [
       ],
       "jaxAudio": [],
       "jaxSpeech": [
-        "¡Hola, mi querida Valery! Hoy es dos de diciembre y ya faltan 23 días para que sea Navidad.",
+        "¡Holaaaaa, mi querida Valery! Hoy es dos de diciembre y ya solo faltan 23 días para que sea Navidad.",
         "Te deseo un hermoso día y que la pases muy bien. Diviértete, y mucho éxito en la exposición de hoy.",
         "Sé que lo harás muy bien, así como expusiste en el escenario de la facultad, frente a todos y, en especial, frente a mí.",
         "Me sentí muy orgulloso de ti cuando te vi subir. No sabes las ganas que tenía de gritar en ese momento… y lo hice.",
         "Pero no quería opacar los aplausos del público, que te animaban a darlo todo, y eso fue justo lo que hiciste.",
         "Que tengas un bonito y maravilloso día.",
         "Te quiero muchísimo, mi queridísima Valery.",
-        "Ya falta poco para la gran sorpresa. Solo ten paciencia, shi."
+        "Ya falta poco para la gran sorpresa. Solo ten un poco de paciencia, shi."
       ]
     },
     "secretMessage": "Día 2: Hay fotografías que guardan mucho más que una imagen: conservan una fecha, una risa y la sensación de aquel instante.",
