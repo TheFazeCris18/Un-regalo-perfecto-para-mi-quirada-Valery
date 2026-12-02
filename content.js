@@ -41,7 +41,7 @@ window.ADVENT_CONTENT = [
     "effects": {
       "heartPhrase": "Eres la razón de muchas de mis sonrisas diarias, y cuando no estoy a tu lado, pienso en ti y vuelve esa felicidad tan enorme que hacer que los latidos de mi corazón se aceleren, Te quiero muchísimo mi querida, bella, hermosa Valery.",
       "butterflyPhrase": "Contigo a mi lado, hasta los días más simples se pueden volver inolvidables.",
-      "flowerLetter": "Mi querida Valery:\n\nComo esta flor que cuelga del árbol como una campana dorada, llegaste a mi vida con suavidad y la llenaste de luz aquella oscuridad que tenía en mi corazón. Gracias por tu ternura, por tu risa , por tu hermosa sonrisa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz, divertida, alegre, tienes un carisma que me da alegría, un voz que endulza mis dias. unos ojos que ilumina mi mente, y no paciencia conmigo que no lo tendría ninguna persona . Quiero decirte que todo lo que te propongas te salga muy hermoso, porque se que así sera, porque te lo mereces.\n\nCon todo mi cariño para mi bella y hermosísimaaaaaa niña.",
+      "flowerLetter": "Mi querida Valery:\n\nComo esta flor que cuelga del árbol como una campana dorada, llegaste a mi vida con suavidad y la llenaste de luz aquella oscuridad que tenía en mi corazón. Gracias por tu ternura, por tu risa , por tu hermosa sonrisa y por dejarme ser parte de tus días.\n\nQuiero que recuerdes que eres valiente, capaz, divertida, alegre, tienes un carisma que me da mucha alegría, un voz que endulza mis dias, unos ojos que ilumina mi mente todos los días, y una paciencia conmigo que no lo tendría ninguna persona . Quiero decirte que todo lo que te propongas te salga muy hermoso, porque se que así sera, porque te lo mereces.\n\nCon todo mi cariño para mi bella y hermosísimaaaaaa niña.",
       "meteorMessage": "Que todos tus sueños que te propongas se cumplan.\nPásala muy bien en este hermoso día de hoy, éxitos en tu exposición, sé que lo harás muy bien.\nBeshitos y abrazos.",
       "cameraShots": [
         {"src": "media/fotos/foto1.jpeg", "caption": "Hay miradas que se quedan guardadas para siempre."},
@@ -53,7 +53,7 @@ window.ADVENT_CONTENT = [
       ],
       "jaxAudio": [],
       "jaxSpeech": [
-        "¡Hola, Valery! Hoy es dos de diciembre y ya faltan 23 días para que sea Navidad.",
+        "¡Hola, mi querida Valery! Hoy es dos de diciembre y ya faltan 23 días para que sea Navidad.",
         "Te deseo un hermoso día y que la pases muy bien. Diviértete, y mucho éxito en la exposición de hoy.",
         "Sé que lo harás muy bien, así como expusiste en el escenario de la facultad, frente a todos y, en especial, frente a mí.",
         "Me sentí muy orgulloso de ti cuando te vi subir. No sabes las ganas que tenía de gritar en ese momento… y lo hice.",
