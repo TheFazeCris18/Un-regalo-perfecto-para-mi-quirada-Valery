@@ -797,10 +797,13 @@
   let rhClose = null, pnClose = null;
 
   function musicAnalyser() {
-    const a = document.getElementById("backgroundMusicPlayer");
-    if (!a || a.paused) return null;
+    // Si suena el piano del día 3 (dia3-musica.js), el ritmo se toma de ese audio.
+    const d3 = window.ritmoDia3 && window.ritmoDia3.sonando ? window.ritmoDia3.audio : null;
+    const a = d3 || document.getElementById("backgroundMusicPlayer");
+    if (!a || a.paused || location.protocol === "file:") return null;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
       if (!a._an) { const s = audioCtx.createMediaElementSource(a), an = audioCtx.createAnalyser(); an.fftSize = 256; s.connect(an); an.connect(audioCtx.destination); a._an = an; }
       return a._an;
     } catch (e) { return null; }

@@ -1,0 +1,89 @@
+/*
+ * DÍA 3 · cuadritos animados y reproductor de piano.
+ *
+ * Los cuadritos (.scene-prop) ya están colocados en 3D con `transform` y flotan con
+ * `translate / rotate / scale`. Por eso estas animaciones usan SOLO las propiedades
+ * individuales (translate, rotate, scale) y box-shadow: así se suman a la posición 3D
+ * en vez de reemplazarla, y el hover y el toque de style.css siguen funcionando.
+ *
+ * Se activan con data-dia3-cuadrito="musica" | "estrella" (se asigna desde content.js,
+ * día 3, propiedad "cuadritos").
+ */
+
+/* 1) Cuadrito de música: balanceo rítmico y onda suave */
+@keyframes balanceoMusicaDia3 {
+  0%, 100% {
+    translate: 0 0; rotate: 0deg; scale: 1;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.18), 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+  25% {
+    translate: 0 -3px; rotate: -3.5deg; scale: 1.04;
+    box-shadow: 0 10px 24px rgba(167, 139, 250, 0.45), 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+  50% { translate: 0 -1px; rotate: 0deg; scale: 1.02; }
+  75% {
+    translate: 0 -3px; rotate: 3.5deg; scale: 1.04;
+    box-shadow: 0 10px 24px rgba(167, 139, 250, 0.45), 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* 2) Cuadrito de estrella: destello dorado y flotación suave */
+@keyframes destelloEstrellaDia3 {
+  0%, 100% {
+    translate: 0 0; rotate: 0deg; scale: 1;
+    box-shadow: 0 0 6px rgba(250, 204, 21, 0.25), 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+  30% {
+    translate: 0 -4px; rotate: 4deg; scale: 1.09;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.75), 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+  60% {
+    translate: 0 -1px; rotate: -2deg; scale: 1.03;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.45), 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.scene-day-3 .scene-prop[data-dia3-cuadrito="musica"] {
+  animation: balanceoMusicaDia3 2.4s ease-in-out infinite;
+}
+.scene-day-3 .scene-prop[data-dia3-cuadrito="estrella"] {
+  animation: destelloEstrellaDia3 2.8s ease-in-out infinite;
+}
+/* El toque sigue usando la animación de style.css */
+.scene-day-3 .scene-prop[data-dia3-cuadrito].prop-tap {
+  animation: prop-discover 0.55s ease;
+}
+
+/* Mientras suena el piano, los cuadritos brillan un poco más */
+.dia3-reproduciendo .scene-day-3 .scene-prop {
+  border-color: rgba(255, 214, 238, 0.55);
+}
+
+/* Reproductor del Día 3 */
+.mensaje-musical-dia3 {
+  flex-basis: 100%;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+}
+.titulo-audio-dia3 {
+  margin: 0;
+  color: #f6dba9;
+  font: 600 1.15rem "Cormorant Garamond", serif;
+}
+.btn-mensaje-musical.is-playing {
+  box-shadow: 0 0 22px rgba(197, 139, 255, 0.55);
+  border-color: rgba(220, 190, 255, 0.85);
+}
+.estado-audio-dia3 {
+  margin: 0;
+  min-height: 1.4em;
+  color: rgba(255, 239, 209, 0.82);
+  font-size: 0.85rem;
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .scene-day-3 .scene-prop[data-dia3-cuadrito] { animation: none; }
+}

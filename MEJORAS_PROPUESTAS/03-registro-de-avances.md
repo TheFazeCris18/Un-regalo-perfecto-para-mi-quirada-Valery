@@ -13,3 +13,9 @@ Añade una nueva fila cada vez que se incorpore una mejora. Conserva los ZIP ant
 | 01-12-2026 | Entrega 05: se reparó la función addCharacter ausente; se añadió personaje guía en las 24 casillas, zonas interactivas cabeza/mano/cuerpo/pies, diálogos, voz navegador/MP3 y 24 escenarios diferenciados con objetos flotantes y profundidad CSS 3D. | `app.js`, `style.css`, `VERSION.txt` |
 
 | 30-11-2026 | Entrega 06: se añadió un personaje guía arrastrable con mouse/táctil, saludo hablado en escena, cuatro zonas de interacción en el panel, objetos con respuestas contextuales, 24 ritmos de animación individuales, suelo y órbitas CSS 3D, efectos de nieve/baile y corrección del fallback de imagen. | `app.js`, `style.css`, `content.js`, `VERSION.txt`, `MEJORAS_PROPUESTAS/02-lista-de-mejoras.md` |
+
+## 03-12-2026 — Día 3: piano con latido
+- Nuevo `dia3-musica.js` (controlador de ritmo + reproductor) y `dia3.css` (cuadritos animados).
+- `content.js` (día 3): propiedades `musicPlayer` (audio, título, bpm) y `cuadritos`.
+- La música de fondo se pausa mientras suena el piano y se reanuda al pausar o cerrar.
+- El efecto "ritmo del corazón" usa el piano del día 3 para detectar el compás.

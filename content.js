@@ -82,13 +82,19 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "La melodía del día",
-    "message": "Que esta melodía acompañe un momento de calma. Puedes detenerte un ratito, respirar y dejar que la música convierta este pequeño espacio en una pausa agradable. El reproductor de este día está listo para recibir la canción que elijas.",
+    "message": "Que esta melodía acompañe un momento de calma. Puedes detenerte un ratito, respirar y dejar que la música convierta este pequeño espacio en una pausa agradable. Dale al play y deja que el piano marque el latido.",
     "type": "music",
     "icon": "🎼",
     "sound": "music",
     "photos": [],
     "videos": [],
     "audio": "",
+    "musicPlayer": {
+      "src": "media/musica/piano-dia3.webm",
+      "titulo": "Mi Corazón Encantado (Piano - Día 3)",
+      "bpm": 74
+    },
+    "cuadritos": ["musica", "", "", "estrella"],
     "secretMessage": "Día 3: Que esta melodía acompañe un momento de calma.",
     "propEffects": ["rhythm", "piano", "notes", "stars"],
     "effects": {

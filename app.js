@@ -200,7 +200,7 @@
       audio.className = "gift-audio"; audio.src = content.audio; audio.controls = true;
       wrap.appendChild(audio);
     }
-    if (!content.photos?.length && !content.videos?.length && !content.audio && !content.character && ["photos","gallery","video","music","finale"].includes(content.type)) {
+    if (!content.photos?.length && !content.videos?.length && !content.audio && !content.musicPlayer && !content.character && ["photos","gallery","video","music","finale"].includes(content.type)) {
       const empty = document.createElement("div");
       empty.className = "empty-media";
       const messages = {
@@ -288,7 +288,12 @@
     } else if (type === "photos" || type === "gallery") {
       if (!gift.photos?.length) addButton("Descubrir el recuerdo", "Pronto podrás añadir aquí fotografías especiales.", "📷");
     } else if (type === "music") {
-      if (!gift.audio) addButton("Mostrar mensaje musical", "Cuando añadas un archivo MP3, podrás escucharlo desde este regalo.", "🎵");
+      if (gift.musicPlayer && typeof window.activarReproductorDia3 === "function") {
+        // Reproductor del día 3 (dia3-musica.js): piano con latido sincronizado a la escena.
+        const box = document.createElement("div"); box.className = "mensaje-musical-dia3";
+        activity.appendChild(box);
+        window.activarReproductorDia3(box);
+      } else if (!gift.audio) addButton("Mostrar mensaje musical", "Cuando añadas un archivo MP3, podrás escucharlo desde este regalo.", "🎵");
     } else if (type === "video") {
       if (!gift.videos?.length) addButton("Ver sorpresa", "Añade un video MP4 a este día para mostrarlo aquí.", "🎬");
     }
@@ -376,6 +381,7 @@
       const prop=document.createElement("button"); prop.type="button";
       prop.className=`scene-prop scene-prop-${index+1}`; prop.textContent=symbol;
       prop.setAttribute("aria-label",`Descubrir detalle ${index+1}`);
+      if (gift.cuadritos && gift.cuadritos[index]) prop.dataset.dia3Cuadrito = gift.cuadritos[index];
       prop.addEventListener("click",()=>{
         prop.classList.remove("prop-tap"); void prop.offsetWidth; prop.classList.add("prop-tap");
         const effectName = gift.propEffects && gift.propEffects[index];
@@ -725,6 +731,7 @@
     clearInterval(countdownInterval);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     if (window.ValeryFX && window.ValeryFX.stopAll) window.ValeryFX.stopAll();
+    if (window.ritmoDia3 && window.ritmoDia3.sonando) window.ritmoDia3.pause();
     activeDay = null;
   }
   $("closeModal").addEventListener("click", closeModal);
@@ -758,7 +765,7 @@
       frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
       frame.referrerPolicy = "strict-origin-when-cross-origin";
       frame.allowFullscreen = true;
-      frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&controls=1&loop=1&playlist=${id}&playsinline=1&rel=0`;
+      frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&controls=1&loop=1&playlist=${id}&playsinline=1&rel=0&enablejsapi=1`;
       $("youtubePlayerSlot").appendChild(frame);
     }
     youtubeStarted = true;
