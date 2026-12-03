@@ -90,6 +90,14 @@ window.ADVENT_CONTENT = [
     "videos": [],
     "audio": "",
     "secretMessage": "Día 3: Que esta melodía acompañe un momento de calma.",
+    "propEffects": ["rhythm", "piano", "notes", "stars"],
+    "effects": {
+      "rhythmBpm": 72,
+      "rhythmPhrase": "Cada latido de esta canción lleva tu nombre, Valery.",
+      "pianoLine": "Toca las teclas: cada nota deja una pequeña sorpresa.",
+      "notesPhrase": "Si pudiera ponerle música a tus sonrisas, sonaría exactamente así.",
+      "starPhrase": "Pide un deseo, Valery: hoy las estrellas están de tu lado."
+    },
     "guest": {
       "name": "Ragatha",
       "icon": "🧸",

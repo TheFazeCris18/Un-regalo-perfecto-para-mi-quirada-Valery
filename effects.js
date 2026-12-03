@@ -784,7 +784,183 @@
     shoot();
   };
 
+  /* =========================================================
+   * DÍA 3 · EL RINCÓN MUSICAL
+   *   🎵 rhythm -> ritmo del corazón (toques al compás + fuegos artificiales)
+   *   🎹 piano  -> teclas que suenan y sueltan corazones
+   *   🎼 notes  -> lluvia de notas sobre un pentagrama
+   *   ⭐ stars  -> lluvia de estrellas con arpegio
+   * Los textos y el tempo se editan en content.js (día 3, "effects").
+   * ========================================================= */
+  const NOTE_HZ = [523.25, 587.33, 659.25, 783.99, 880, 987.77, 1046.5, 1174.66];
+  const PAL = ["#ff5fa2", "#ff9bd2", "#c58bff", "#ffd166", "#9fb8ff", "#fff1c9"];
+  let rhClose = null, pnClose = null;
+
+  function musicAnalyser() {
+    const a = document.getElementById("backgroundMusicPlayer");
+    if (!a || a.paused) return null;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (!a._an) { const s = audioCtx.createMediaElementSource(a), an = audioCtx.createAnalyser(); an.fftSize = 256; s.connect(an); an.connect(audioCtx.destination); a._an = an; }
+      return a._an;
+    } catch (e) { return null; }
+  }
+
+  FX.rhythm = function (fx) {
+    if (busy) return; busy = true; fx = fx || {};
+    const el = document.createElement("div"); el.className = "fx-rhythm";
+    el.innerHTML = '<canvas></canvas><div class="rh-combo"></div><p class="rh-hint">Toca la pantalla al ritmo de la música ♥</p><button type="button" class="rh-close">✕ Cerrar</button>';
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("is-in"));
+    const cv = el.querySelector("canvas"), g = cv.getContext("2d"), comboEl = el.querySelector(".rh-combo"), hint = el.querySelector(".rh-hint");
+    let w = 0, h = 0, raf2 = 0, prev = performance.now(), now = 0, lastBeat = 0, interval = 60 / (fx.rhythmBpm || 72), nextBeat = interval;
+    let pulse = 0, beats = 0, combo = 0, clicks = 0, avgE = 0, taps = [];
+    const parts = [], rockets = [], rings = [], labels = [], motes = [];
+    const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: rand(0.5, 1.8), p: rand(0, 6.3) }));
+    const size = () => { const d = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
+    size(); window.addEventListener("resize", size);
+    const cx = () => w / 2, cy = () => h * 0.44, S = () => Math.min(w, h);
+
+    function burst(x, y, k, q) {
+      const sc = S() / 640 * (1 + q * 0.25), col = () => pick(PAL), n = 46 + q * 14;
+      if (k === 0) { // corazón de luz
+        for (let i = 0; i < 70; i++) { const t = i / 70 * 6.283, s = 7 * sc; parts.push({ x, y, vx: 16 * Math.pow(Math.sin(t), 3) * s, vy: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s, life: 0, max: rand(1.4, 2), size: 3 * sc + 1, color: i % 2 ? "#ff5fa2" : "#ffd1e8", kind: "dot", g: 40 }); }
+      } else {
+        for (let i = 0; i < n; i++) {
+          const a = k === 3 ? i * 0.5 : Math.random() * 6.283, sp = (k === 3 ? 40 + i * 6 : rand(0.3, 1) * 360) * sc;
+          parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0, max: rand(1.3, 2.3), size: rand(7, 16) * sc + 5, color: col(), g: 90,
+            kind: k === 1 ? "note" : k === 2 ? (i % 2 ? "star" : "dot") : (i % 5 === 0 ? "heart" : "dot") });
+        }
+      }
+      rings.push({ x, y, r: 0, a: 0.8, max: 150 * sc + 60 });
+    }
+    function launch(x, y, k, q) { rockets.push({ x0: x + rand(-60, 60), x, y, t: 0, T: 0.38, k, q }); tone(300, 0, 0.35, "sine", 0.03, 900); }
+    function beat() {
+      lastBeat = now; pulse = 1; rings.push({ x: cx(), y: cy(), r: 40, a: 0.5, max: S() * 0.5 });
+      if (beats++ % 4 === 0) launch(rand(w * 0.2, w * 0.8), rand(h * 0.12, h * 0.3), 2, 0);
+    }
+    function tap(e) {
+      if (e.target.closest(".rh-close")) return;
+      try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (er) {}
+      const d = (now - lastBeat) % interval, err = Math.min(d, interval - d) / interval, q = err < 0.14 ? 2 : err < 0.28 ? 1 : 0;
+      combo = q ? combo + 1 : 0; const k = clicks++ % 5;
+      launch(e.clientX, e.clientY, k, q);
+      tone(NOTE_HZ[(combo + clicks) % 8], 0, 0.7, "triangle", 0.05); tone(NOTE_HZ[(combo + clicks) % 8] * 2, 0, 0.5, "sine", 0.02);
+      if (q === 2) tone(120, 0, 0.25, "sine", 0.06, 50);
+      labels.push({ x: e.clientX, y: e.clientY - 30, t: 0, txt: ["¡Bonito!", "¡Bien!", "¡Perfecto!"][q], c: ["#d9c2ff", "#ffd1e8", "#ffe08a"][q] });
+      hint.style.opacity = 0;
+      comboEl.textContent = combo >= 2 ? "Combo ×" + combo : "";
+      comboEl.classList.remove("pop"); void comboEl.offsetWidth; comboEl.classList.add("pop");
+      if (combo && combo % 8 === 0) { // gran final
+        for (let i = 0; i < 6; i++) setTimeout(() => launch(rand(w * 0.15, w * 0.85), rand(h * 0.15, h * 0.5), i % 5, 2), i * 170);
+        showPhrase(fx.rhythmPhrase || "Cada latido de esta canción lleva tu nombre, Valery.", { hold: 3600, fade: 2200, cls: "fx-message" });
+      }
+      // calibra el compás con tus toques si siguen un ritmo constante
+      if (!musicAnalyser()) {
+        taps.push(now); taps = taps.slice(-6);
+        if (taps.length >= 4) {
+          const iv = taps.slice(1).map((t, i) => t - taps[i]), med = iv.slice().sort()[iv.length >> 1];
+          if (med > 0.33 && med < 1.3 && iv.every((v) => Math.abs(v - med) < med * 0.2)) { interval = med; lastBeat = now; nextBeat = now + interval; }
+        }
+      }
+    }
+    el.addEventListener("pointerdown", tap);
+
+    function frame(ts) {
+      const dt = Math.min(0.05, (ts - prev) / 1000 || 0.016); prev = ts; now += dt;
+      const an = musicAnalyser();
+      if (an) {
+        const bins = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(bins);
+        let e = 0; for (let i = 1; i < 7; i++) e += bins[i]; e /= 6; avgE = avgE * 0.96 + e * 0.04;
+        if (e > avgE * 1.2 && e > 90 && now - lastBeat > 0.3) { interval = clamp(now - lastBeat, 0.3, 1.2); beat(); }
+      } else if (now >= nextBeat) { beat(); nextBeat += interval; }
+      pulse = Math.max(0, pulse - dt * 2.6);
+      if (Math.random() < dt * 3) motes.push({ x: rand(0, w), y: h + 20, v: rand(20, 50), s: rand(14, 30), p: rand(0, 6), ch: pick(["♪", "♫", "♬", "♩"]), c: pick(PAL) });
+      for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.t += dt; const u = Math.min(1, r.t / r.T);
+        r.cx = r.x0 + (r.x - r.x0) * u; r.cy = h + (r.y - h) * (1 - Math.pow(1 - u, 2));
+        parts.push({ x: r.cx, y: r.cy, vx: rand(-15, 15), vy: rand(10, 40), life: 0, max: 0.5, size: 2.4, color: "#ffe9b0", kind: "dot", g: 0 });
+        if (u >= 1) { burst(r.x, r.y, r.k, r.q); rockets.splice(i, 1); } }
+      for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life += dt; if (p.life > p.max) { parts.splice(i, 1); continue; }
+        p.vy += p.g * dt; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; }
+      // ---- dibujo
+      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "#0b0422"); bg.addColorStop(0.55, "#2a0f4a"); bg.addColorStop(1, "#4a1250");
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      stars.forEach((s) => { g.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(now * 1.3 + s.p)); g.fillStyle = "#fff"; g.beginPath(); g.arc(s.x * w, s.y * h, s.r, 0, 7); g.fill(); });
+      g.globalAlpha = 1;
+      glowDot(g, cx(), cy(), S() * (0.42 + pulse * 0.12), "255,80,160", 0.22 + pulse * 0.22);
+      const hs = S() / 38 * (1 + pulse * 0.07);
+      for (let i = 0; i < 150; i++) { const t = i / 150 * 6.283, x = 16 * Math.pow(Math.sin(t), 3), y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        g.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(now * 2 + i * 0.3)); g.fillStyle = i % 3 ? "#ff8cc4" : "#d9b3ff"; g.beginPath(); g.arc(cx() + x * hs, cy() + y * hs, 2.2 + pulse * 1.6, 0, 7); g.fill(); }
+      g.globalAlpha = 1;
+      const prog = clamp((now - lastBeat) / interval, 0, 1), hr = 34 * (1 + pulse * 0.25);
+      g.strokeStyle = "rgba(255,255,255," + (0.15 + prog * 0.5) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(cx(), cy(), hr + (1 - prog) * 90, 0, 7); g.stroke(); // aro guía
+      drawHeart(g, cx(), cy(), hr, "#ff4d8d"); drawHeart(g, cx() - hr * 0.28, cy() - hr * 0.32, hr * 0.3, "rgba(255,255,255,.55)");
+      g.textAlign = "center"; g.textBaseline = "middle";
+      for (let i = motes.length - 1; i >= 0; i--) { const m = motes[i]; m.y -= m.v * dt; if (m.y < -30) { motes.splice(i, 1); continue; }
+        g.globalAlpha = 0.35; g.fillStyle = m.c; g.font = m.s + "px serif"; g.fillText(m.ch, m.x + Math.sin(now + m.p) * 18, m.y); }
+      g.globalAlpha = 1; g.globalCompositeOperation = "lighter";
+      for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.r += (r.max - r.r) * dt * 2.6 + dt * 30; r.a -= dt * 0.9; if (r.a <= 0) { rings.splice(i, 1); continue; }
+        g.strokeStyle = "rgba(255,170,220," + r.a + ")"; g.lineWidth = 3; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.stroke(); }
+      parts.forEach((p) => { const a = 1 - p.life / p.max; g.globalAlpha = a;
+        if (p.kind === "heart") drawHeart(g, p.x, p.y, p.size, p.color);
+        else if (p.kind === "star") drawStar(g, p.x, p.y, p.size, p.color);
+        else if (p.kind === "note") { g.fillStyle = p.color; g.font = p.size * 2 + "px serif"; g.fillText("♪", p.x, p.y); }
+        else glowDot(g, p.x, p.y, p.size * 2.4, "255,215,235", a); });
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+      for (let i = labels.length - 1; i >= 0; i--) { const l = labels[i]; l.t += dt; if (l.t > 1) { labels.splice(i, 1); continue; }
+        g.globalAlpha = 1 - l.t; g.fillStyle = l.c; g.font = "700 22px system-ui, sans-serif"; g.fillText(l.txt, l.x, l.y - l.t * 40); }
+      g.globalAlpha = 1; raf2 = requestAnimationFrame(frame);
+    }
+    raf2 = requestAnimationFrame(frame);
+    rhClose = function () { cancelAnimationFrame(raf2); window.removeEventListener("resize", size); el.classList.remove("is-in"); setTimeout(() => el.remove(), 350); rhClose = null; busy = false; };
+    el.querySelector(".rh-close").addEventListener("click", rhClose);
+  };
+
+  FX.piano = function (fx) {
+    if (busy) return; busy = true; fx = fx || {};
+    const names = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do"], fly = ["♪", "💗", "♫", "✨", "🎵", "💜", "♬", "⭐"];
+    const el = document.createElement("div"); el.className = "fx-piano";
+    el.innerHTML = '<div class="pn-box"><p class="pn-title">El piano de las notas</p><div class="pn-keys"></div><p class="pn-line">' + (fx.pianoLine || "Toca las teclas: cada nota deja una pequeña sorpresa.") + '</p><div class="pn-actions"><button type="button" class="pn-play">▶ Escuchar una melodía</button><button type="button" class="pn-close">✕ Cerrar</button></div></div>';
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("is-in"));
+    const keys = el.querySelector(".pn-keys"), btns = [];
+    const press = (i) => {
+      const k = btns[i]; k.classList.add("on"); setTimeout(() => k.classList.remove("on"), 260);
+      tone(NOTE_HZ[i], 0, 1.1, "triangle", 0.07); tone(NOTE_HZ[i] * 2, 0, 0.7, "sine", 0.02);
+      const f = document.createElement("span"); f.className = "pn-fly"; f.textContent = fly[i]; f.style.left = (k.offsetLeft + k.offsetWidth / 2 + rand(-12, 12)) + "px";
+      keys.appendChild(f); setTimeout(() => f.remove(), 1500);
+    };
+    names.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "pn-key"; b.textContent = n; b.addEventListener("pointerdown", () => press(i)); keys.appendChild(b); btns.push(b); });
+    el.querySelector(".pn-play").addEventListener("click", () => { [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1].forEach((n, i) => later(() => press(n), i * 380)); });
+    pnClose = function () { el.classList.remove("is-in"); setTimeout(() => el.remove(), 350); pnClose = null; busy = false; };
+    el.querySelector(".pn-close").addEventListener("click", pnClose);
+  };
+
+  function shower(rise, fx, originEl, phrase, sounds) {
+    if (busy) return; begin();
+    const o = originOf(originEl), glyphs = rise ? ["♪", "♫", "♬", "♩"] : ["★", "✦", "✧"], list = [];
+    for (let i = 0; i < (rise ? 48 : 70); i++) list.push(rise
+      ? { x: o.x, y: o.y, d: i * 0.07, ax: rand(-1, 1), p: rand(0, 6), s: rand(24, 46), v: rand(90, 170), c: pick(PAL), ch: pick(glyphs) }
+      : { x: rand(0, W), y: -30, d: i * 0.06, ax: 0, p: rand(0, 6), s: rand(14, 34), v: rand(120, 230), c: pick(["#ffe08a", "#fff1c9", "#ffd166", "#ffffff"]), ch: pick(glyphs) });
+    sounds.forEach((f, i) => tone(f, i * 0.15, 1.1, "sine", 0.05));
+    later(() => showPhrase(phrase, { hold: 4200, fade: 2800, cls: "fx-message" }), 900);
+    let t = 0;
+    addActor({
+      update(dt) { t += dt; return t < 8; },
+      draw(c) {
+        c.textAlign = "center"; c.textBaseline = "middle";
+        if (rise) { c.strokeStyle = "rgba(220,200,255," + 0.35 * Math.min(1, t) * Math.min(1, (8 - t) / 2) + ")"; c.lineWidth = 1.5; for (let i = 0; i < 5; i++) { const y = H * 0.38 + i * 14; c.beginPath(); c.moveTo(W * 0.05, y); c.lineTo(W * 0.95, y); c.stroke(); } }
+        list.forEach((n) => { const a = t - n.d; if (a < 0) return;
+          const x = rise ? n.x + (n.ax * a * 90) + Math.sin(a * 2 + n.p) * 40 : n.x + Math.sin(a + n.p) * 24, y = rise ? n.y - a * n.v : n.y + a * n.v;
+          c.globalAlpha = clamp(1 - a / 5, 0, 1) * (rise ? 1 : 0.6 + 0.4 * Math.sin(a * 9 + n.p));
+          c.shadowColor = n.c; c.shadowBlur = 18; c.fillStyle = n.c; c.font = n.s + "px serif"; c.fillText(n.ch, x, y); });
+        c.globalAlpha = 1; c.shadowBlur = 0;
+      } });
+  }
+  FX.notes = (fx, el) => shower(true, fx, el, (fx && fx.notesPhrase) || "Si pudiera ponerle música a tus sonrisas, sonaría exactamente así.", [523, 659, 784, 1047]);
+  FX.stars = (fx, el) => shower(false, fx, el, (fx && fx.starPhrase) || "Pide un deseo, Valery: hoy las estrellas están de tu lado.", [1047, 1319, 1568, 2093]);
+
   FX.stopAll = function () {
+    if (rhClose) rhClose();
+    if (pnClose) pnClose();
     if (camEl) closeCamera();
     actors.clear();
     timers.forEach((id) => clearTimeout(id)); timers.clear();
