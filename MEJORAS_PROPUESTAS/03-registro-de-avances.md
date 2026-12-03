@@ -19,3 +19,7 @@ Añade una nueva fila cada vez que se incorpore una mejora. Conserva los ZIP ant
 - `content.js` (día 3): propiedades `musicPlayer` (audio, título, bpm) y `cuadritos`.
 - La música de fondo se pausa mientras suena el piano y se reanuda al pausar o cerrar.
 - El efecto "ritmo del corazón" usa el piano del día 3 para detectar el compás.
+
+## 03-12-2026 — Día 3: piano que toca solo y fondos propios
+- Piano: título nuevo, letras grandes, cielo nocturno con árboles y luces; el botón toca un fragmento real de `piano-dia3.webm` (se edita en content.js > día 3 > effects > pianoSegment) y al terminar las letras vuelan, explotan en fuegos artificiales y aparece la frase `pianoFinalPhrase`.
+- Fondos propios: ritmo (anochecer rosado con farolitos de corazón), notas (aurora boreal), estrellas (lago de los deseos con luna).

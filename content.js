@@ -102,7 +102,15 @@ window.ADVENT_CONTENT = [
       "rhythmPhrase": "Cada latido de esta canción lleva tu nombre, Valery.",
       "pianoLine": "Toca las teclas: cada nota deja una pequeña sorpresa.",
       "notesPhrase": "Si pudiera ponerle música a tus sonrisas, sonaría exactamente así.",
-      "starPhrase": "Pide un deseo, Valery: hoy las estrellas están de tu lado."
+      "starPhrase": "Pide un deseo, Valery: hoy las estrellas están de tu lado.",
+      "pianoTitle": "El piano que va al ritmo de las notas de tu corazón",
+      "pianoFinalPhrase": "Eres la melodía más hermosa que mi corazón aprendió a tocar, Valery.",
+      "pianoSegment": {
+        "src": "media/musica/piano-dia3.webm",
+        "start": 1.5,
+        "end": 23.5,
+        "notes": [[2.02,2],[3.11,2],[4.48,6],[4.83,6],[9.87,6],[10.4,4],[10.68,5],[10.91,5],[11.17,5],[11.42,4],[11.68,2],[12.0,6],[12.28,2],[12.61,2],[12.93,5],[13.31,2],[14.0,5],[14.63,0],[15.16,0],[15.65,5],[15.86,4],[16.14,5],[16.39,2],[16.67,2],[17.23,1],[17.76,1],[18.27,4],[18.51,4],[18.78,1],[19.3,4],[19.78,4],[20.27,2],[20.83,4],[21.76,2],[22.08,4],[22.96,2]]
+      }
     },
     "guest": {
       "name": "Ragatha",

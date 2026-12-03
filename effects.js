@@ -809,6 +809,154 @@
     } catch (e) { return null; }
   }
 
+  /* ---------- FONDOS DEL DÍA 3 (cada animación con su propio paisaje) ---------- */
+  function L3(w, h) {
+    const d = Math.min(window.devicePixelRatio || 1, 2), off = document.createElement("canvas");
+    off.width = Math.floor(w * d); off.height = Math.floor(h * d);
+    const c = off.getContext("2d"); c.scale(d, d); return { off, c };
+  }
+  function skyG(c, w, h, stops) {
+    const g = c.createLinearGradient(0, 0, 0, h); stops.forEach(([p, col]) => g.addColorStop(p, col));
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+  }
+  function dotStars(c, w, maxY, n) {
+    for (let i = 0; i < n; i++) { c.globalAlpha = rand(0.3, 1); c.fillStyle = Math.random() < 0.15 ? "#ffe9c8" : "#fff"; c.beginPath(); c.arc(rand(0, w), rand(0, maxY), rand(0.4, 1.5), 0, 7); c.fill(); }
+    c.globalAlpha = 1;
+  }
+  function hillsG(c, w, h, list, s) {
+    list.forEach(([col, yy, amp], i) => {
+      c.fillStyle = col; c.beginPath(); c.moveTo(0, h);
+      for (let x = 0; x <= w; x += 12) c.lineTo(x, h * yy - amp * s * (0.5 + 0.5 * Math.sin(x * (0.004 + i * 0.002) + i * 2)) - 12 * s * Math.sin(x * 0.015 + i));
+      c.lineTo(w, h); c.closePath(); c.fill();
+    });
+  }
+  function moonG(c, x, y, r, rgb) { glowDot(c, x, y, r * 5.5, rgb, 0.45); c.fillStyle = "#fff6e0"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = "rgba(255,225,170,.45)"; c.beginPath(); c.arc(x - r * 0.3, y - r * 0.15, r * 0.25, 0, 7); c.fill(); }
+  function shootStar(list, w, h) { list.push({ x: rand(w * 0.1, w * 0.9), y: rand(0, h * 0.35), vx: rand(380, 620), vy: rand(150, 260), life: 0, max: rand(0.7, 1.1) }); }
+  function drawShoot(c, list, dt, k) {
+    for (let i = list.length - 1; i >= 0; i--) {
+      const m = list[i]; m.life += dt; if (m.life > m.max) { list.splice(i, 1); continue; }
+      m.x += m.vx * dt; m.y += m.vy * dt;
+      const a = (1 - m.life / m.max) * k, g = c.createLinearGradient(m.x, m.y, m.x - m.vx * 0.14, m.y - m.vy * 0.14);
+      g.addColorStop(0, `rgba(255,250,230,${a})`); g.addColorStop(1, "rgba(255,250,230,0)");
+      c.strokeStyle = g; c.lineWidth = 2.2; c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(m.x - m.vx * 0.14, m.y - m.vy * 0.14); c.stroke();
+    }
+  }
+
+  /* 🎹 Cielo nocturno con árboles cubiertos de lucecitas */
+  function nightForest(w, h) {
+    const s = clamp(h / 700, 0.7, 1.6), { off, c } = L3(w, h), bulbs = [], bc = ["255,226,150", "255,170,200", "190,170,255", "160,225,255", "255,200,120"];
+    skyG(c, w, h, [[0, "#040214"], [0.42, "#130a38"], [0.74, "#3a1b66"], [1, "#8c3f78"]]);
+    dotStars(c, w, h * 0.62, 190);
+    moonG(c, w * 0.5, h * 0.19, 30 * s, "255,238,205");
+    hillsG(c, w, h, [["#1b1146", 0.66, 40], ["#120d34", 0.74, 34]], s);
+    const gg = c.createLinearGradient(0, h * 0.8, 0, h); gg.addColorStop(0, "#0d1b2e"); gg.addColorStop(1, "#04070f"); c.fillStyle = gg; c.fillRect(0, h * 0.8, w, h * 0.2);
+    function tree(x, base, ht, col) {
+      c.fillStyle = col; c.fillRect(x - ht * 0.025, base - ht * 0.5, ht * 0.05, ht * 0.5);
+      const cy = base - ht * 0.68, R = ht * 0.26;
+      for (let i = 0; i < 9; i++) { const a = (i / 9) * 6.283; c.beginPath(); c.arc(x + Math.cos(a) * R * 0.6, cy + Math.sin(a) * R * 0.5, R * rand(0.5, 0.68), 0, 7); c.fill(); }
+      c.beginPath(); c.arc(x, cy, R * 0.8, 0, 7); c.fill();
+      for (let i = 0; i < 24; i++) { const a = rand(0, 6.283), r = Math.sqrt(Math.random()) * R * 1.05; bulbs.push({ x: x + Math.cos(a) * r, y: cy + Math.sin(a) * r * 0.85, rgb: pick(bc), ph: rand(0, 6.28), r: rand(7, 12) * s }); }
+    }
+    [[-0.01, 1.0, "#06101c"], [0.1, 0.78, "#081624"], [0.2, 0.6, "#0a1a2a"]].forEach(([fx, k, col]) => { tree(w * fx, h * 0.97, h * 0.95 * k, col); tree(w * (1 - fx), h * 0.97, h * 0.95 * k, col); });
+    [[0.03, 0.1, 0.1], [0.14, 0.3, 0.07]].forEach(([x0, yy, sag]) => {
+      c.strokeStyle = "rgba(10,6,20,.8)"; c.lineWidth = 1.6; c.beginPath();
+      for (let x = w * x0; x <= w * (1 - x0); x += 8) { const t = (x - w * x0) / (w * (1 - 2 * x0)), y = h * yy + h * sag * Math.sin(Math.PI * t); x === w * x0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+      c.stroke();
+      for (let x = w * x0, i = 0; x <= w * (1 - x0); x += 34 * s, i++) { const t = (x - w * x0) / (w * (1 - 2 * x0)); bulbs.push({ x, y: h * yy + h * sag * Math.sin(Math.PI * t) + 5, rgb: bc[i % bc.length], ph: rand(0, 6.28), r: 12 * s }); }
+    });
+    const flies = Array.from({ length: 30 }, () => ({ x: rand(0, w), y: rand(h * 0.4, h * 0.95), ph: rand(0, 6.28), sp: rand(0.2, 0.7) })), shoots = [];
+    let t = 0, nxt = 2;
+    return {
+      update(dt) { t += dt; nxt -= dt; if (nxt < 0) { nxt = rand(3, 6); shootStar(shoots, w, h); } flies.forEach((f) => { f.x += Math.cos(t * f.sp + f.ph) * 16 * dt; f.y += Math.sin(t * f.sp * 1.3 + f.ph) * 12 * dt; }); },
+      draw(cx, k, pulse) {
+        cx.globalAlpha = k; cx.drawImage(off, 0, 0, w, h); cx.globalAlpha = 1;
+        cx.globalCompositeOperation = "lighter";
+        bulbs.forEach((b) => glowDot(cx, b.x, b.y, b.r * (1 + (pulse || 0) * 0.3), b.rgb, k * (0.4 + 0.5 * Math.sin(t * 2.4 + b.ph) * Math.sin(t * 2.4 + b.ph) + (pulse || 0) * 0.3)));
+        flies.forEach((f) => glowDot(cx, f.x, f.y, 9 * s, "230,255,160", k * (0.35 + 0.4 * Math.sin(t * 3 + f.ph))));
+        drawShoot(cx, shoots, 0.016, k);
+        cx.globalCompositeOperation = "source-over";
+      }
+    };
+  }
+
+  /* ❤️ Anochecer rosado con farolitos de corazón y globos de luz */
+  function heartDusk(w, h) {
+    const s = clamp(h / 700, 0.7, 1.6), { off, c } = L3(w, h);
+    skyG(c, w, h, [[0, "#0a0320"], [0.5, "#2a0e4c"], [0.8, "#8a2c6c"], [1, "#e0668a"]]);
+    dotStars(c, w, h * 0.55, 130);
+    glowDot(c, w * 0.78, h * 0.72, 260 * s, "255,150,190", 0.4);
+    hillsG(c, w, h, [["#3a1460", 0.68, 42], ["#2a0f4c", 0.76, 34], ["#1a0838", 0.84, 28]], s);
+    for (let i = 0; i < 9; i++) pineTree(c, rand(0, w), h + 6 * s, rand(110, 230) * s, i % 2 ? "#12062a" : "#0c041f", "#c9a2e8");
+    const hearts = [], lan = Array.from({ length: 14 }, () => ({ x: rand(0, w), y: rand(h * 0.3, h * 1.1), v: rand(14, 34), ph: rand(0, 6.28), sz: rand(10, 18) * s }));
+    [[0.02, 0.12, 0.08], [0.1, 0.27, 0.06]].forEach(([x0, yy, sag]) => {
+      for (let x = w * x0, i = 0; x <= w * (1 - x0); x += 50 * s, i++) { const t = (x - w * x0) / (w * (1 - 2 * x0)); hearts.push({ x, y: h * yy + h * sag * Math.sin(Math.PI * t), ph: rand(0, 6.28), i }); }
+    });
+    let t = 0;
+    return {
+      update(dt) { t += dt; lan.forEach((l) => { l.y -= l.v * dt; l.x += Math.sin(t * 0.6 + l.ph) * 10 * dt; if (l.y < -40) { l.y = h + 30; l.x = rand(0, w); } }); },
+      draw(cx, pulse) {
+        cx.drawImage(off, 0, 0, w, h);
+        cx.globalCompositeOperation = "lighter";
+        hearts.forEach((o) => { const a = 0.5 + 0.4 * Math.sin(t * 2.2 + o.ph) + (pulse || 0) * 0.3; glowDot(cx, o.x, o.y + 8 * s, 26 * s, "255,120,170", a * 0.6); cx.globalAlpha = Math.min(1, a); drawHeart(cx, o.x, o.y + 8 * s, 9 * s, o.i % 2 ? "#ff7fb0" : "#ffd27a"); cx.globalAlpha = 1; });
+        lan.forEach((l) => { glowDot(cx, l.x, l.y, l.sz * 3.2, "255,190,110", 0.5); cx.fillStyle = "rgba(255,225,170,.85)"; cx.beginPath(); cx.ellipse(l.x, l.y, l.sz * 0.42, l.sz * 0.58, 0, 0, 7); cx.fill(); });
+        cx.globalCompositeOperation = "source-over";
+      }
+    };
+  }
+
+  /* 🎼 Aurora boreal sobre un pinar */
+  function notesSky(w, h) {
+    const s = clamp(h / 700, 0.7, 1.6), { off, c } = L3(w, h);
+    skyG(c, w, h, [[0, "#03041a"], [0.5, "#0d1d48"], [1, "#2a1650"]]);
+    dotStars(c, w, h * 0.7, 160);
+    hillsG(c, w, h, [["#0d1a3c", 0.7, 36], ["#08122c", 0.8, 30]], s);
+    for (let i = 0; i < 14; i++) pineTree(c, rand(0, w), h + 6 * s, rand(120, 260) * s, i % 2 ? "#050c1e" : "#07122a", "#9fb8ff");
+    const rib = [["120,255,200", 0.14], ["170,130,255", 0.22], ["255,140,210", 0.3]], bok = Array.from({ length: 22 }, () => ({ x: rand(0, w), y: rand(0, h), r: rand(10, 34) * s, ph: rand(0, 6.28), v: rand(6, 16) }));
+    let t = 0;
+    return {
+      update(dt) { t += dt; bok.forEach((b) => { b.y -= b.v * dt; if (b.y < -40) { b.y = h + 30; b.x = rand(0, w); } }); },
+      draw(cx, k) {
+        cx.globalAlpha = k; cx.drawImage(off, 0, 0, w, h); cx.globalCompositeOperation = "lighter";
+        rib.forEach(([rgb, yy], i) => {
+          const g = cx.createLinearGradient(0, h * yy, 0, h * (yy + 0.42)); g.addColorStop(0, `rgba(${rgb},${0.34 * k})`); g.addColorStop(1, `rgba(${rgb},0)`);
+          cx.fillStyle = g; cx.beginPath(); const top = (x) => h * yy + Math.sin(x * 0.0045 + t * 0.55 + i * 2) * h * 0.07 + Math.sin(x * 0.011 - t * 0.8) * h * 0.02;
+          cx.moveTo(0, top(0)); for (let x = 0; x <= w; x += 14) cx.lineTo(x, top(x));
+          for (let x = w; x >= 0; x -= 14) cx.lineTo(x, top(x) + h * (0.26 + 0.05 * Math.sin(x * 0.01 + t + i)));
+          cx.closePath(); cx.fill();
+        });
+        bok.forEach((b) => glowDot(cx, b.x, b.y, b.r, "200,190,255", k * (0.14 + 0.1 * Math.sin(t + b.ph))));
+        cx.globalCompositeOperation = "source-over"; cx.globalAlpha = 1;
+      }
+    };
+  }
+
+  /* ⭐ Lago de los deseos: Vía Láctea, luna creciente y estrellas fugaces */
+  function starsSky(w, h) {
+    const s = clamp(h / 700, 0.7, 1.6), { off, c } = L3(w, h), hz = h * 0.72;
+    skyG(c, w, h, [[0, "#03051a"], [0.4, "#101650"], [0.62, "#4a2f78"], [0.72, "#f0a878"], [0.721, "#0d1330"], [1, "#04061a"]]);
+    dotStars(c, w, hz, 150);
+    glowDot(c, w * 0.5, hz * 0.45, Math.max(w, h) * 0.5, "150,140,255", 0.14);
+    for (let i = 0; i < 700; i++) { const u = rand(-1, 1), a = -0.45, px = w * (0.5 + u * 0.62), py = hz * (0.45 - u * 0.5 * Math.tan(-a)) + rand(-1, 1) * hz * 0.12 * Math.random(); c.globalAlpha = rand(0.2, 0.8); c.fillStyle = "#fff"; c.beginPath(); c.arc(px, py, rand(0.3, 1.1), 0, 7); c.fill(); }
+    c.globalAlpha = 1;
+    const mx = w * 0.82, my = h * 0.16, r = 28 * s; glowDot(c, mx, my, r * 5, "255,235,190", 0.4);
+    c.fillStyle = "#fff3d2"; c.beginPath(); c.arc(mx, my, r, 0, 7); c.fill(); c.fillStyle = "#080d34"; c.beginPath(); c.arc(mx + r * 0.42, my - r * 0.1, r * 0.95, 0, 7); c.fill();
+    c.fillStyle = "#12102e"; c.beginPath(); c.moveTo(0, hz);
+    for (let x = 0; x <= w; x += 10) c.lineTo(x, hz - 70 * s * (0.5 + 0.5 * Math.sin(x * 0.005 + 2)) - 26 * s * Math.sin(x * 0.016) - 10 * s);
+    c.lineTo(w, hz); c.closePath(); c.fill();
+    for (let i = 0; i < 12; i++) pineTree(c, rand(0, w), hz + 4, rand(70, 150) * s, "#07091c", "#7e86c9");
+    const refl = Array.from({ length: 90 }, () => ({ x: rand(0, w), y: rand(hz + 6, h), ph: rand(0, 6.28), r: rand(0.6, 1.8) })), shoots = [];
+    let t = 0, nxt = 0.8;
+    return {
+      update(dt) { t += dt; nxt -= dt; if (nxt < 0) { nxt = rand(0.8, 1.8); shootStar(shoots, w, hz); } },
+      draw(cx, k) {
+        cx.globalAlpha = k; cx.drawImage(off, 0, 0, w, h); cx.globalCompositeOperation = "lighter";
+        refl.forEach((p) => { cx.globalAlpha = k * (0.15 + 0.35 * Math.abs(Math.sin(t * 1.4 + p.ph))); cx.fillStyle = "#cfd6ff"; cx.fillRect(p.x, p.y, p.r * 6, 1.2); });
+        cx.globalAlpha = 1; drawShoot(cx, shoots, 0.016, k);
+        cx.globalCompositeOperation = "source-over";
+      }
+    };
+  }
+
   FX.rhythm = function (fx) {
     if (busy) return; busy = true; fx = fx || {};
     const el = document.createElement("div"); el.className = "fx-rhythm";
@@ -819,7 +967,8 @@
     let pulse = 0, beats = 0, combo = 0, clicks = 0, avgE = 0, taps = [];
     const parts = [], rockets = [], rings = [], labels = [], motes = [];
     const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: rand(0.5, 1.8), p: rand(0, 6.3) }));
-    const size = () => { const d = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
+    let bgR = null;
+    const size = () => { const d = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); bgR = heartDusk(w, h); };
     size(); window.addEventListener("resize", size);
     const cx = () => w / 2, cy = () => h * 0.44, S = () => Math.min(w, h);
 
@@ -885,10 +1034,7 @@
       for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life += dt; if (p.life > p.max) { parts.splice(i, 1); continue; }
         p.vy += p.g * dt; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; }
       // ---- dibujo
-      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "#0b0422"); bg.addColorStop(0.55, "#2a0f4a"); bg.addColorStop(1, "#4a1250");
-      g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      stars.forEach((s) => { g.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(now * 1.3 + s.p)); g.fillStyle = "#fff"; g.beginPath(); g.arc(s.x * w, s.y * h, s.r, 0, 7); g.fill(); });
-      g.globalAlpha = 1;
+      bgR.update(dt); bgR.draw(g, pulse); g.globalAlpha = 1;
       glowDot(g, cx(), cy(), S() * (0.42 + pulse * 0.12), "255,80,160", 0.22 + pulse * 0.22);
       const hs = S() / 38 * (1 + pulse * 0.07);
       for (let i = 0; i < 150; i++) { const t = i / 150 * 6.283, x = 16 * Math.pow(Math.sin(t), 3), y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
@@ -921,24 +1067,149 @@
   FX.piano = function (fx) {
     if (busy) return; busy = true; fx = fx || {};
     const names = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do"], fly = ["♪", "💗", "♫", "✨", "🎵", "💜", "♬", "⭐"];
+    const seg = fx.pianoSegment || null, finalPhrase = fx.pianoFinalPhrase || "Eres la melodía más hermosa que mi corazón aprendió a tocar, Valery.";
     const el = document.createElement("div"); el.className = "fx-piano";
-    el.innerHTML = '<div class="pn-box"><p class="pn-title">El piano de las notas</p><div class="pn-keys"></div><p class="pn-line">' + (fx.pianoLine || "Toca las teclas: cada nota deja una pequeña sorpresa.") + '</p><div class="pn-actions"><button type="button" class="pn-play">▶ Escuchar una melodía</button><button type="button" class="pn-close">✕ Cerrar</button></div></div>';
+    el.innerHTML = '<canvas class="pn-bg"></canvas><div class="pn-box"><p class="pn-title"></p><div class="pn-keys"></div><p class="pn-line"></p><div class="pn-actions"><button type="button" class="pn-play">▶ Escuchar una melodía</button><button type="button" class="pn-close">✕ Cerrar</button></div></div><p class="pn-finale"></p>';
+    el.querySelector(".pn-title").textContent = fx.pianoTitle || "El piano que va al ritmo de las notas de tu corazón";
+    el.querySelector(".pn-line").textContent = fx.pianoLine || "Toca las teclas: cada nota deja una pequeña sorpresa.";
     document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("is-in"));
-    const keys = el.querySelector(".pn-keys"), btns = [];
-    const press = (i) => {
-      const k = btns[i]; k.classList.add("on"); setTimeout(() => k.classList.remove("on"), 260);
-      tone(NOTE_HZ[i], 0, 1.1, "triangle", 0.07); tone(NOTE_HZ[i] * 2, 0, 0.7, "sine", 0.02);
+    const keys = el.querySelector(".pn-keys"), btns = [], playBtn = el.querySelector(".pn-play"), fin = el.querySelector(".pn-finale");
+    const cv = el.querySelector(".pn-bg"), g = cv.getContext("2d");
+
+    /* ---- lienzo: cielo nocturno + fuegos artificiales del final ---- */
+    let w = 0, h = 0, bd = null, raf3 = 0, prev = performance.now(), now = 0, phase = "idle", tFin = 0, pulse = 0;
+    const parts = [], rockets = [], rings = [], letters = [], timersP = [];
+    const size = () => { const d = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); bd = nightForest(w, h); };
+    size(); window.addEventListener("resize", size);
+    const after = (fn, ms) => { const id = setTimeout(fn, ms); timersP.push(id); return id; };
+
+    function burst(x, y, n, sp, big) {
+      const s = clamp(Math.min(w, h) / 640, 0.8, 1.6), cols = [pick(PAL), pick(PAL), "#ffd166"];
+      for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = rand(0.3, 1) * sp * s; parts.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rand(1.2, 2.2), size: rand(1.4, 3.2) * (big ? 1.3 : 1), color: pick(cols), g: 90 }); }
+      rings.push({ x, y, r: 0, a: 0.8, max: (big ? 230 : 150) * s });
+      tone(rand(500, 900), 0, 0.5, "sine", 0.03, 1400); tone(rand(900, 1500), 0.05, 0.4, "triangle", 0.02);
+    }
+    function launch(x, y) { rockets.push({ x0: x + rand(-80, 80), x, y, t: 0, T: rand(0.45, 0.7) }); tone(300, 0, 0.4, "sine", 0.025, 900); }
+
+    function startFinale() {
+      phase = "finale"; tFin = 0; pulse = 1; el.classList.add("is-finale");
+      const s = clamp(Math.min(w, h) / 640, 0.8, 1.7);
+      btns.forEach((b, i) => {
+        const r = b.getBoundingClientRect();
+        for (let rep = 0; rep < 2; rep++) {
+          const a = rand(0, 6.283), v = rand(150, 300) * s;
+          letters.push({ txt: names[i], x: r.left + r.width / 2 + rep * rand(-20, 20), y: r.top + r.height - 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, ph: rand(0, 6.28), rot: rand(-0.4, 0.4), vr: rand(-1.2, 1.2),
+            size: (rep ? 56 : 72) * s, color: PAL[(i + rep * 3) % PAL.length], boom: 3.4 + (i * 2 + rep) * 0.17 + rand(0, 0.25), t: 0 });
+        }
+        b.classList.add("pn-key-fly");
+      });
+      tone(220, 0, 1.4, "sawtooth", 0.02, 700);
+      after(() => { fin.textContent = finalPhrase; fin.classList.add("is-in"); }, 3300);
+      after(() => { fin.classList.remove("is-in"); }, 11800);
+    }
+    function endFinale() {
+      phase = "idle"; el.classList.remove("is-finale"); playBtn.disabled = false; playBtn.textContent = "↻ Escuchar de nuevo";
+      btns.forEach((b) => b.classList.remove("pn-key-fly"));
+    }
+
+    function frame(ts) {
+      const dt = Math.min(0.05, (ts - prev) / 1000 || 0.016); prev = ts; now += dt;
+      pulse = Math.max(0, pulse - dt * 2);
+      bd.update(dt); g.clearRect(0, 0, w, h); bd.draw(g, 1, pulse);
+      if (phase === "finale") {
+        tFin += dt;
+        if (tFin > 3.2 && tFin < 9.5 && Math.random() < dt * 2.2) launch(rand(w * 0.12, w * 0.88), rand(h * 0.12, h * 0.45));
+        if (tFin > 12.2) endFinale();
+      }
+      for (let i = letters.length - 1; i >= 0; i--) {
+        const L = letters[i]; L.t += dt; L.x += (L.vx + Math.sin(L.t * 3 + L.ph) * 70) * dt; L.y += (L.vy + Math.cos(L.t * 2.4 + L.ph) * 60) * dt; L.rot += L.vr * dt;
+        if (L.x < 30 || L.x > w - 30) L.vx *= -1; if (L.y < 30 || L.y > h - 30) L.vy *= -1;
+        L.x = clamp(L.x, 20, w - 20); L.y = clamp(L.y, 20, h - 20);
+        if (L.t >= L.boom) { burst(L.x, L.y, 64, 380, true); letters.splice(i, 1); }
+      }
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i]; r.t += dt; const u = Math.min(1, r.t / r.T);
+        r.cx = r.x0 + (r.x - r.x0) * u; r.cy = h + (r.y - h) * (1 - Math.pow(1 - u, 2));
+        parts.push({ x: r.cx, y: r.cy, px: r.cx, py: r.cy, vx: rand(-15, 15), vy: rand(10, 40), life: 0, max: 0.45, size: 2, color: "#ffe9b0", g: 0 });
+        if (u >= 1) { burst(r.x, r.y, 70, 340, false); rockets.splice(i, 1); }
+      }
+      g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i]; p.life += dt; if (p.life > p.max) { parts.splice(i, 1); continue; }
+        p.px = p.x; p.py = p.y; p.vy += p.g * dt; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt;
+        const a = 1 - p.life / p.max; g.globalAlpha = a; g.strokeStyle = p.color; g.lineWidth = p.size;
+        g.beginPath(); g.moveTo(p.px - p.vx * 0.02, p.py - p.vy * 0.02); g.lineTo(p.x, p.y); g.stroke();
+        glowDot(g, p.x, p.y, p.size * 4, "255,225,240", a * 0.5);
+      }
+      for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.r += (r.max - r.r) * dt * 3 + dt * 20; r.a -= dt * 1.1; if (r.a <= 0) { rings.splice(i, 1); continue; } g.globalAlpha = r.a; g.strokeStyle = "rgba(255,190,225,1)"; g.lineWidth = 2.5; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.stroke(); }
+      g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      letters.forEach((L) => {
+        g.save(); g.translate(L.x, L.y); g.rotate(L.rot); g.shadowColor = L.color; g.shadowBlur = 26; g.fillStyle = L.color;
+        g.font = "700 " + L.size + "px 'Cormorant Garamond', Georgia, serif"; g.globalAlpha = Math.min(1, L.t * 4); g.fillText(L.txt, 0, 0); g.restore();
+      });
+      g.globalAlpha = 1; g.shadowBlur = 0;
+      raf3 = requestAnimationFrame(frame);
+    }
+    raf3 = requestAnimationFrame(frame);
+
+    /* ---- teclado ---- */
+    const light = (i) => {
+      const k = btns[i]; k.classList.add("on"); setTimeout(() => k.classList.remove("on"), 260); pulse = Math.max(pulse, 0.5);
       const f = document.createElement("span"); f.className = "pn-fly"; f.textContent = fly[i]; f.style.left = (k.offsetLeft + k.offsetWidth / 2 + rand(-12, 12)) + "px";
       keys.appendChild(f); setTimeout(() => f.remove(), 1500);
     };
+    const press = (i) => { light(i); tone(NOTE_HZ[i], 0, 1.1, "triangle", 0.07); tone(NOTE_HZ[i] * 2, 0, 0.7, "sine", 0.02); };
     names.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "pn-key"; b.textContent = n; b.addEventListener("pointerdown", () => press(i)); keys.appendChild(b); btns.push(b); });
-    el.querySelector(".pn-play").addEventListener("click", () => { [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1].forEach((n, i) => later(() => press(n), i * 380)); });
-    pnClose = function () { el.classList.remove("is-in"); setTimeout(() => el.remove(), 350); pnClose = null; busy = false; };
+
+    /* ---- melodía real de la canción (un fragmento que se toca sola) ---- */
+    let au = null, playing = false, ni = 0, resumeBg = false;
+    const stopMelody = () => {
+      playing = false;
+      if (au) { au.pause(); au = null; }
+      const rd = window.ritmoDia3; if (resumeBg && rd) { rd.reanudarFondo(); resumeBg = false; }
+    };
+    const melodyDone = () => { stopMelody(); startFinale(); };
+    function fallbackMelody() { // si el audio no carga: melodía sintetizada
+      playing = true; const seq = [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1];
+      seq.forEach((n, i) => after(() => { if (playing) press(n); }, i * 380));
+      after(() => { if (playing) { playing = false; startFinale(); } }, seq.length * 380 + 400);
+    }
+    function startMelody() {
+      if (playing || phase === "finale") return;
+      playBtn.disabled = true; playBtn.textContent = "♫ Sonando…";
+      const rd = window.ritmoDia3;
+      if (rd) { if (rd.sonando) rd.pause(); rd.silenciarFondo(); resumeBg = !!rd.pausoFondo; }
+      if (!seg) { fallbackMelody(); return; }
+      au = new Audio(seg.src); au.volume = 0.9; playing = true;
+      const notes = seg.notes || [], start = seg.start || 0, end = seg.end || 20;
+      try { au.currentTime = start; } catch (e) { /* se ajusta al cargar */ }
+      au.play().then(() => {
+        ni = 0; while (ni < notes.length && notes[ni][0] < au.currentTime - 0.05) ni++;
+        const tick = () => {
+          if (!playing || !au) return;
+          const t = au.currentTime;
+          while (ni < notes.length && notes[ni][0] <= t) { light(notes[ni][1]); ni++; }
+          const left = end - t; au.volume = clamp(left / 1.8, 0, 1) * 0.9;
+          if (left <= 0 || au.ended) { melodyDone(); return; }
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }).catch(() => { stopMelody(); fallbackMelody(); });
+    }
+    playBtn.addEventListener("click", startMelody);
+
+    pnClose = function () {
+      cancelAnimationFrame(raf3); window.removeEventListener("resize", size); timersP.forEach(clearTimeout); stopMelody();
+      el.classList.remove("is-in"); setTimeout(() => el.remove(), 350); pnClose = null; busy = false;
+    };
     el.querySelector(".pn-close").addEventListener("click", pnClose);
   };
 
   function shower(rise, fx, originEl, phrase, sounds) {
     if (busy) return; begin();
+    const bd = rise ? notesSky(W, H) : starsSky(W, H); let tb = 0;
+    addActor({ update(dt) { tb += dt; bd.update(dt); return tb < 8.8; }, draw(c) { bd.draw(c, Math.min(1, tb / 0.8) * clamp((8.8 - tb) / 1.4, 0, 1)); } });
     const o = originOf(originEl), glyphs = rise ? ["♪", "♫", "♬", "♩"] : ["★", "✦", "✧"], list = [];
     for (let i = 0; i < (rise ? 48 : 70); i++) list.push(rise
       ? { x: o.x, y: o.y, d: i * 0.07, ax: rand(-1, 1), p: rand(0, 6), s: rand(24, 46), v: rand(90, 170), c: pick(PAL), ch: pick(glyphs) }
