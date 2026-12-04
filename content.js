@@ -146,6 +146,20 @@ window.ADVENT_CONTENT = [
     "secretMessage": "Día 4: ¡Hola, Valery! Hoy no tienes que buscar nada ni moverme por todo el escenario.",
     "sceneItems": ["🎈", "🎭", "🔔", "🌟"],
     "propEffects": ["balloons", "masks", "bell", "spotlight"],
+    "musicPlayer": {
+      "src": "media/musica/enamorado-dia4.mp3",
+      "titulo": "Until I Found You (Español) · Stephen Sanchez",
+      "_ayuda": "En frases, t = segundo de la canción; si es NEGATIVO cuenta desde el final (-20 = 20 s antes de terminar). tipo: s pequeña, g grande, fija:true = se queda hasta el final.",
+      "frases": [
+        {"t": 3, "tipo": "s", "texto": "Escucha con calma…"},
+        {"t": -62, "tipo": "s", "texto": "Ya casi termina la canción…"},
+        {"t": -46, "tipo": "g", "texto": "Antes de que se acabe, quiero preguntarte algo que llevo guardado en el corazón."},
+        {"t": -30, "tipo": "s", "texto": "Respira hondo, Valery…"},
+        {"t": -20, "tipo": "g", "fija": true, "texto": "¿Dejarías que entre a tu corazón siendo algo más que mejores amigos?"}
+      ],
+      "final": "¿Quisieras ser mi enamorada?",
+      "finalAntes": 3.5
+    },
     "coreEffect": "circus",
     "guestEffect": "gangle",
     "effects": {

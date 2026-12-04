@@ -11,3 +11,12 @@ Si pones una ruta en `audio` (por ejemplo `"media/voces/kinger-final.mp3"`), se 
 
 ## Controles
 🔊 silencia la voz · "Saltar ▸" pasa a la siguiente frase · ✕ Cerrar · Esc.
+
+## Canción del día 4 (cuadro de música al final de la casilla)
+- Archivo: `media/musica/enamorado-dia4.mp3`.
+- Cuadro con ▶/❚❚, barra para adelantar y tiempo (código en `dia4.js`, estilos en `dia4.css`).
+- Las frases y la pregunta final se editan en `content.js` → día 4 → `musicPlayer`:
+  - `frases`: cada una con `t` (segundo de la canción; **negativo = segundos antes del final**, por ejemplo `-20`), `tipo` (`s` pequeña, `g` grande) y `texto`. Con `"fija": true` se queda en pantalla hasta el final.
+  - `final`: la frase grande que aparece cuando la música termina (con corazones). `finalAntes`: cuántos segundos antes del final aparece (3.5).
+- Al terminar la canción NO vuelve la música de fondo: se queda en silencio con la pregunta final. Vuelve al cerrar la casilla.
+- Mientras suena, la música de fondo se pausa. Si se abre una escena con voz (carpa, Gangle), la canción se pausa sola.

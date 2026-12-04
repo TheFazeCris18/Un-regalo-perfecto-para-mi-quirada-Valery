@@ -297,6 +297,11 @@
     } else if (type === "video") {
       if (!gift.videos?.length) addButton("Ver sorpresa", "Añade un video MP4 a este día para mostrarlo aquí.", "🎬");
     }
+    if (gift.musicPlayer && type !== "music" && typeof window.activarReproductorCancion === "function") {
+      // Canción de la casilla (dia4.js): reproductor con play/pausa y barra, al final de la ventana.
+      const box = document.createElement("div"); box.className = "reproductor-cancion";
+      activity.appendChild(box); window.activarReproductorCancion(box, gift.musicPlayer);
+    }
     if (activity.childElementCount) { activity.appendChild(result); content.appendChild(activity); }
   }
   const SCENE_THEMES = [
@@ -734,6 +739,7 @@
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     if (window.ValeryFX && window.ValeryFX.stopAll) window.ValeryFX.stopAll();
     if (window.ritmoDia3 && window.ritmoDia3.sonando) window.ritmoDia3.pause();
+    if (window.cancionDia4) window.cancionDia4.cerrar();
     activeDay = null;
   }
   $("closeModal").addEventListener("click", closeModal);

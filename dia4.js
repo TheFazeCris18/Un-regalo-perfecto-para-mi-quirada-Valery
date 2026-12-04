@@ -179,6 +179,7 @@
     o = Object.assign({ duration: 9, phrase: "", phraseAt: 1.2, phraseHold: 4.6, phraseY: 0.4, label: "Escena del circo", cls: "", dom: null }, o || {});
     closeCurrent();
     if (prevStop) prevStop();                      // detiene efectos de otros días si siguen activos
+    if (window.cancionDia4 && window.cancionDia4.sonando) window.cancionDia4.pause();   // la canción no compite con las voces de la escena
 
     const opener = document.activeElement;
     const el = document.createElement("div");
@@ -825,6 +826,118 @@
         return () => { alive = false; token++; if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
       }
     });
+  };
+
+
+  /* ================================================================ 🎵 CANCIÓN DEL DÍA 4 (cuadro de música al final de la casilla) */
+  /* Datos en content.js > día 4 > musicPlayer { src, titulo, frases[], final, finalAntes }. app.js crea la caja y llama a esta función.
+   * Las frases aparecen según el segundo de la canción (t negativo = segundos antes del final); "final" es la frase grande de cierre. */
+  const CANCION_RESPALDO = { src: "media/musica/enamorado-dia4.mp3", titulo: "Until I Found You (Español) · Stephen Sanchez", frases: [], final: "", finalAntes: 3.5 };
+  const cancion = {
+    audio: null, cfg: null, ui: null, pausoFondo: "",
+    get sonando() { return !!this.audio && !this.audio.paused; },
+    silenciarFondo() {                                   // la música de fondo se pausa mientras suena la canción
+      const fondo = document.getElementById("backgroundMusicPlayer");
+      if (fondo && !fondo.paused) { fondo.pause(); this.pausoFondo = "audio"; return; }
+      const frame = document.querySelector("#youtubePlayerSlot iframe");
+      if (frame && frame.contentWindow) { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: "" }), "*"); this.pausoFondo = "youtube"; }
+    },
+    reanudarFondo() {
+      if (this.pausoFondo === "audio") { const f = document.getElementById("backgroundMusicPlayer"); if (f) f.play().catch(() => {}); }
+      else if (this.pausoFondo === "youtube") { const fr = document.querySelector("#youtubePlayerSlot iframe"); if (fr && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: "" }), "*"); }
+      this.pausoFondo = "";
+    },
+    obtener(cfg) {                                       // se crea al primer play: no descarga la canción al abrir la página
+      if (!this.audio || this.cfg.src !== cfg.src) {
+        if (this.audio) this.audio.pause();
+        this.cfg = cfg; this.audio = new Audio(cfg.src); this.audio.preload = "auto";
+        ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach((ev) => this.audio.addEventListener(ev, () => this.pintar()));
+        // Al terminar NO vuelve la música de fondo: se queda en silencio con la pregunta final en pantalla.
+        this.audio.addEventListener("ended", () => this.pintar("fin"));
+        this.audio.addEventListener("error", () => this.pintar("error"));
+      }
+      return this.audio;
+    },
+    async play(cfg) {
+      const a = this.obtener(cfg); this.pintar("carga");
+      if (a.ended || (isFinite(a.duration) && a.currentTime >= a.duration - 0.2)) a.currentTime = 0;
+      try { await a.play(); } catch (e) { this.pintar("error"); return; }
+      this.silenciarFondo(); this.pintar();
+    },
+    pause() { if (this.audio) this.audio.pause(); this.reanudarFondo(); this.pintar(); },
+    cerrar() { if (this.audio) this.audio.pause(); this.reanudarFondo(); },   // al cerrar la casilla
+    pintar(modo) { if (this.ui) this.ui(modo); }
+  };
+  window.cancionDia4 = cancion;
+
+  window.activarReproductorCancion = function (box, datos) {
+    if (!box) return;
+    const cfg = Object.assign({}, CANCION_RESPALDO, datos || {});
+    if (cancion.audio) { cancion.audio.pause(); cancion.audio.currentTime = 0; }   // al reabrir la casilla empieza de cero
+    box.innerHTML = `
+      <div class="d4m-escenario" aria-live="polite"><span class="d4m-nota" aria-hidden="true">♪</span><p class="d4m-frase"></p><div class="d4m-corazones" aria-hidden="true"></div></div>
+      <p class="d4m-label">♫ MÚSICA PARA ESTE DÍA ♫</p>
+      <p class="d4m-title"></p>
+      <div class="d4m-row">
+        <button type="button" class="d4m-btn" aria-pressed="false" aria-label="Reproducir la canción">▶</button>
+        <input type="range" class="d4m-seek" min="0" max="1000" value="0" step="1" aria-label="Posición de la canción" disabled>
+        <span class="d4m-time">0:00 / 0:00</span>
+      </div>
+      <p class="d4m-status" role="status" aria-live="polite">Pulsa ▶ para escuchar la canción.</p>`;
+    const $ = (q) => box.querySelector(q);
+    const btn = $(".d4m-btn"), seek = $(".d4m-seek"), time = $(".d4m-time"), status = $(".d4m-status");
+    const escenario = $(".d4m-escenario"), fraseEl = $(".d4m-frase"), corazones = $(".d4m-corazones");
+    $(".d4m-title").textContent = cfg.titulo;
+    for (let i = 0; i < 14; i++) {                          // corazones que suben detrás de la pregunta final
+      const h = document.createElement("i"); h.textContent = i % 3 ? "♥" : "♡";
+      h.style.cssText = `left:${6 + Math.random() * 88}%;font-size:${14 + Math.random() * 20}px;animation-delay:${(Math.random() * 5).toFixed(2)}s;animation-duration:${(4.5 + Math.random() * 3.5).toFixed(2)}s`;
+      corazones.appendChild(h);
+    }
+    const fmt = (v) => { v = isFinite(v) ? Math.max(0, Math.floor(v)) : 0; return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); };
+
+    /* Qué frase toca según el segundo actual (se calcula siempre desde el tiempo, así también funciona al adelantar o retroceder). */
+    let clave = "";
+    const mostrar = (k, texto, tipo) => {
+      if (k === clave) return; clave = k;
+      if (!texto) { escenario.classList.remove("is-in"); box.classList.remove("is-final"); return; }
+      escenario.dataset.tipo = tipo; box.classList.toggle("is-final", tipo === "final");
+      fraseEl.textContent = "";
+      texto.split(" ").forEach((p, i) => {
+        const w = document.createElement("span"); w.className = "d4m-w"; w.textContent = p; w.style.transitionDelay = (i * (tipo === "s" ? 0.2 : 0.14)) + "s";
+        fraseEl.append(w, document.createTextNode(" "));
+      });
+      escenario.classList.remove("is-in"); void escenario.offsetWidth; escenario.classList.add("is-in");
+    };
+    const elegirFrase = (cur, dur) => {
+      if (dur && cfg.final && cur >= dur - (cfg.finalAntes == null ? 3.5 : cfg.finalAntes)) return mostrar("final", cfg.final, "final");
+      const lista = cfg.frases || []; let idx = -1;
+      lista.forEach((f, i) => { const at = f.t < 0 ? dur + f.t : f.t; if ((f.t >= 0 || dur) && at <= cur && (idx < 0 || at >= (lista[idx].t < 0 ? dur + lista[idx].t : lista[idx].t))) idx = i; });
+      if (idx >= 0) {
+        const f = lista[idx], at = f.t < 0 ? dur + f.t : f.t;
+        if (f.fija || cur - at < (f.tipo === "g" ? 6.5 : 3.6)) return mostrar("f" + idx, f.texto, f.tipo === "g" ? "g" : "s");
+      }
+      mostrar("", "");
+    };
+
+    let dragging = false;
+    cancion.ui = (modo) => {
+      const a = cancion.audio, mine = a && cancion.cfg && cancion.cfg.src === cfg.src;
+      const dur = mine && isFinite(a.duration) ? a.duration : 0, cur = mine ? a.currentTime : 0, on = !!mine && !a.paused;
+      btn.textContent = on ? "❚❚" : "▶"; btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Pausar la canción" : "Reproducir la canción");
+      box.classList.toggle("is-playing", on);
+      seek.disabled = !dur; if (!dragging) seek.value = dur ? String(Math.round((cur / dur) * 1000)) : "0";
+      time.textContent = fmt(cur) + " / " + fmt(dur);
+      if (mine && (on || cur > 0)) elegirFrase(modo === "fin" && dur ? dur : cur, dur); else mostrar("", "");
+      status.textContent = modo === "error" ? "No se pudo reproducir el audio. Revisa que exista " + cfg.src + "."
+        : modo === "carga" ? "Cargando la canción…"
+        : modo === "fin" || (dur && cur >= dur - 0.2) ? "Terminó. Pulsa ▶ para volver a escucharla."
+        : on ? "Sonando… disfrútala con calma." : cur > 0 ? "En pausa. Pulsa ▶ para continuar." : "Pulsa ▶ para escuchar la canción.";
+    };
+    btn.addEventListener("click", () => { if (cancion.sonando && cancion.cfg.src === cfg.src) cancion.pause(); else cancion.play(cfg); });
+    seek.addEventListener("pointerdown", () => { dragging = true; });
+    seek.addEventListener("input", () => { const a = cancion.audio; if (a && isFinite(a.duration)) { a.currentTime = (Number(seek.value) / 1000) * a.duration; time.textContent = fmt(a.currentTime) + " / " + fmt(a.duration); } });
+    seek.addEventListener("change", () => { dragging = false; });
+    cancion.ui();
   };
 
   /* ================================================================ escena de la casilla (animaciones en reposo) */

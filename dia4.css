@@ -206,3 +206,43 @@
   .d4c-char, .d4c-panel { transition-duration: .01s !important; }
   .d4c-char img { animation: none !important; }
 }
+
+/* ---------- 5) Canción del día 4 (reproductor al final de la casilla) ---------- */
+.reproductor-cancion { flex-basis: 100%; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.d4m-label { margin: 0; color: #f6dba9; font: 700 .74rem "DM Sans", sans-serif; letter-spacing: .24em; }
+.d4m-title { margin: 0; color: #fff4dd; font: 600 1.2rem "Cormorant Garamond", Georgia, serif; }
+.d4m-row { width: min(100%, 460px); display: flex; align-items: center; gap: 12px; }
+.d4m-btn {
+  flex: none; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: #fff0d1;
+  border: 1px solid rgba(239,211,167,.6); background: linear-gradient(145deg, rgba(255,240,209,.2), rgba(150,90,140,.45));
+  transition: transform .18s ease, box-shadow .25s ease;
+}
+.d4m-btn:hover { transform: scale(1.06); }
+.d4m-btn:focus-visible, .d4m-seek:focus-visible { outline: 2px solid #ffd98a; outline-offset: 3px; }
+.reproductor-cancion.is-playing .d4m-btn { box-shadow: 0 0 22px rgba(255,160,200,.6); border-color: #ffd98a; }
+.d4m-seek { flex: 1; min-width: 0; accent-color: #ffb3d1; cursor: pointer; }
+.d4m-seek:disabled { cursor: default; opacity: .55; }
+.d4m-time { flex: none; min-width: 5.6em; text-align: right; color: rgba(255,239,209,.9); font: 500 .82rem "DM Sans", sans-serif; font-variant-numeric: tabular-nums; }
+.d4m-status { margin: 0; min-height: 1.4em; color: rgba(255,239,209,.85); font-size: .85rem; }
+
+/* ---- Frases que acompañan la canción y pregunta final ---- */
+.d4m-escenario {
+  position: relative; width: min(100%, 560px); min-height: 7.4em; display: grid; place-items: center; align-content: center;
+  padding: 8px 14px; text-align: center; opacity: 0; transition: opacity .8s ease; overflow: hidden;
+}
+.d4m-escenario.is-in { opacity: 1; }
+.d4m-nota { font-size: 1.2rem; color: #e7c9ff; margin-bottom: 4px; }
+.d4m-frase { position: relative; z-index: 1; margin: 0; color: #fff4dd; font: 600 1.3rem/1.4 "Cormorant Garamond", Georgia, serif; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.d4m-escenario[data-tipo="g"] .d4m-frase { font-size: clamp(1.4rem, 4.6vw, 1.85rem); }
+.d4m-escenario[data-tipo="final"] .d4m-frase {
+  font: italic 700 clamp(2.1rem, 8.4vw, 3.3rem)/1.18 "Cormorant Garamond", Georgia, serif; color: #fff1d8;
+  text-shadow: 0 0 18px #ff8fd0, 0 0 44px #c84a9a, 0 2px 14px rgba(0,0,0,.85);
+}
+.d4m-escenario[data-tipo="final"] .d4m-nota { opacity: 0; }
+.d4m-w { display: inline-block; opacity: 0; transform: translateY(8px); transition: opacity .9s ease, transform .9s ease; }
+.d4m-escenario.is-in .d4m-w { opacity: 1; transform: none; }
+.d4m-corazones { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.is-final .d4m-corazones { opacity: 1; }
+.d4m-corazones i { position: absolute; bottom: -24px; font-style: normal; color: #ff8fb8; text-shadow: 0 0 12px rgba(255,120,170,.7); animation: d4mSube 6s linear infinite; }
+@keyframes d4mSube { 0% { transform: translateY(0) scale(.8); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-9em) scale(1.15) rotate(12deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .d4m-corazones i { animation: none; opacity: .5; bottom: 20%; } .d4m-w { transition-duration: .01s; } }
