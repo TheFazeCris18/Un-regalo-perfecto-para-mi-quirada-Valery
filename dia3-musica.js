@@ -191,6 +191,54 @@
     });
   });
 
+
+  /* Frases que aparecen justo cuando suena una nota del piano (content.js > musicPlayer.frases).
+   * Cada frase tiene un segundo "t" del audio y un tamaño: "s" (pequeña) o "g" (grande). */
+  const Frases = {
+    raf: 0, ultimo: -1, tPrev: 0, timers: [],
+    caja() { return document.querySelector(".frases-dia3"); },
+    limpiarTimers() { this.timers.forEach(clearTimeout); this.timers = []; },
+    mostrar(f) {
+      const caja = this.caja(); if (!caja) return;
+      const txt = caja.querySelector(".frase-texto"), nota = caja.querySelector(".frase-nota");
+      this.limpiarTimers();
+      caja.classList.remove("is-out"); caja.dataset.tipo = f.tipo === "g" ? "g" : "s";
+      txt.innerHTML = "";
+      f.texto.split(" ").forEach((p, i) => {
+        const w = document.createElement("span"); w.className = "fw"; w.textContent = p;
+        w.style.transitionDelay = (i * (f.tipo === "g" ? 0.16 : 0.22)) + "s";
+        txt.appendChild(w); txt.appendChild(document.createTextNode(" "));
+      });
+      nota.classList.remove("pop"); void nota.offsetWidth; nota.classList.add("pop");
+      caja.classList.remove("is-in"); void caja.offsetWidth; caja.classList.add("is-in");
+      const dur = f.tipo === "g" ? 5200 : 2800;
+      this.timers.push(setTimeout(() => caja.classList.add("is-out"), dur));
+    },
+    tick() {
+      const rd = window.ritmoDia3, fr = leerConfig().frases || [];
+      if (!rd || !rd.sonando || !fr.length) return;
+      const t = rd._audio.currentTime;
+      if (t < this.tPrev - 1) this.ultimo = -1; // la canción volvió a empezar
+      this.tPrev = t;
+      let idx = -1;
+      for (let i = 0; i < fr.length; i++) if (fr[i].t <= t) idx = i; else break;
+      if (idx !== this.ultimo) {
+        this.ultimo = idx;
+        if (idx >= 0 && t - fr[idx].t < 1.0) this.mostrar(fr[idx]);
+      }
+      this.raf = requestAnimationFrame(() => this.tick());
+    },
+    iniciar() { cancelAnimationFrame(this.raf); this.tPrev = 0; this.ultimo = -1; this.tick(); },
+    detener() {
+      cancelAnimationFrame(this.raf); this.limpiarTimers();
+      const c = this.caja(); if (c) { c.classList.remove("is-in"); c.classList.add("is-out"); }
+    }
+  };
+  document.addEventListener("dia3:estado", (e) => {
+    const d = e.detail || {};
+    if (d.sonando && !d.cargando) Frases.iniciar(); else if (!d.sonando) Frases.detener();
+  });
+
   /* Reproductor del Día 3: botón + estado, dentro del contenedor que se le indique. */
   window.activarReproductorDia3 = function activarReproductorDia3(contenedor = ".mensaje-musical-dia3") {
     const box = typeof contenedor === "string" ? document.querySelector(contenedor) : contenedor;
@@ -198,6 +246,7 @@
     const cfg = leerConfig();
 
     box.innerHTML = `
+      <div class="frases-dia3" aria-live="polite"><span class="frase-nota" aria-hidden="true">♪</span><p class="frase-texto"></p></div>
       <p class="titulo-audio-dia3"></p>
       <button type="button" data-toggle-musica-dia3 class="btn-mensaje-musical activity-button" aria-pressed="false">
         🎵 Reproducir / Pausar melodía del Día 3
