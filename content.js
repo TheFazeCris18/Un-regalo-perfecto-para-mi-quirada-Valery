@@ -150,6 +150,93 @@ window.ADVENT_CONTENT = [
     "guestEffect": "gangle",
     "effects": {
       "circusPhrase": "¡Bienvenida al circo, Valery! Esta función es solo para ti.",
+      "circusCast": [
+        {
+          "name": "Caine",
+          "image": "media/personajes/cameos/caine.svg",
+          "pitch": 1.1,
+          "rate": 1.08,
+          "audio": "",
+          "lines": [
+            "¡Bienvenida al circo, Valery! Esta función es solo para ti, porque hoy la gran estrella del espectáculo eres tú.",
+            "¡Pasen, pasen, querido elenco! Vengan a conocer a quien ilumina más que todos mis reflectores juntos."
+          ]
+        },
+        {
+          "name": "Pomni",
+          "image": "media/personajes/cameos/pomni.svg",
+          "pitch": 1.55,
+          "rate": 1.1,
+          "audio": "",
+          "lines": [
+            "Valery… ¡hola! Tienes una mirada tan encantadora que hasta mis nervios se calman cuando me miras. ¡Eres preciosa!"
+          ]
+        },
+        {
+          "name": "Ragatha",
+          "image": "media/personajes/cameos/ragatha.svg",
+          "pitch": 1.3,
+          "rate": 1,
+          "audio": "",
+          "lines": [
+            "Ay, cariño, qué sonrisa tienes. Es de las que alumbran los días de quien tiene la suerte de verla. Eres un sol, Valery."
+          ]
+        },
+        {
+          "name": "Jax",
+          "image": "media/personajes/cameos/jax.svg",
+          "pitch": 0.85,
+          "rate": 1.05,
+          "audio": "",
+          "lines": [
+            "Ejem… normalmente no hago esto. Pero eres tan hermosa que se me olvidó burlarme de alguien. Anota la fecha, y no se lo cuentes a nadie."
+          ]
+        },
+        {
+          "name": "Gangle",
+          "image": "media/personajes/cameos/gangle.svg",
+          "pitch": 1.4,
+          "rate": 1,
+          "audio": "",
+          "lines": [
+            "Valery, contigo mi máscara de tristeza se cambia sola por la de alegría. Tienes un corazón tan lindo que todo a tu lado se ve mejor."
+          ]
+        },
+        {
+          "name": "Zooble",
+          "image": "media/personajes/cameos/zooble.svg",
+          "pitch": 0.95,
+          "rate": 1,
+          "audio": "",
+          "lines": [
+            "No soy de decir cosas lindas, pero contigo me salen solas: eres preciosa por fuera y todavía más por dentro. Y sí, lo digo en serio."
+          ]
+        },
+        {
+          "name": "Bubble",
+          "image": "media/personajes/cameos/bubble.svg",
+          "pitch": 1.75,
+          "rate": 1.15,
+          "audio": "",
+          "lines": [
+            "¡Valery, Valery! Eres más brillante que todas mis burbujas juntas. ¡Pop! Cada vez que sonríes, todo el circo se llena de luz."
+          ]
+        },
+        {
+          "name": "Kinger",
+          "image": "media/personajes/cameos/kinger.svg",
+          "pitch": 0.7,
+          "rate": 0.9,
+          "audio": "",
+          "lines": [
+            "Valery… mi niña. Todos te dijeron cuánto brillas, pero yo me quedé esperando al final para decirte lo más importante.",
+            "Tu mirada es el rincón más encantador de este circo, y tu sonrisa es la luz que alumbra todos mis días…",
+            "…por eso, mi hermosa y bella niña, te quiero muchísimo, mi queridísima Valery.",
+            "Vas a tener que tener un poco de paciencia, porque vas a esperar hasta más tarde para recibir la sorpresa mayor que te podré dar.",
+            "Una que vengo soñando cada día… y que hoy por fin podrás escuchar."
+          ]
+        }
+      ],
       "balloonsStart": "Toca los globos para reventarlos.",
       "balloonsPhrase": "Cada globo guardaba un abrazo para ti, Valery.",
       "masksPhrase": "Hoy el escenario se viste de gala para ti.",

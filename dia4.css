@@ -154,3 +154,55 @@
   .d4-g-avatar, .d4-gangle.is-talking .d4-g-avatar, .d4-g-opt, .d4-g-next { animation: none !important; }
   .d4-fx, .d4-phrase { transition-duration: .01s; }
 }
+
+/* ---------- 4) Carpa de circo: desfile del elenco ---------- */
+[hidden] { display: none !important; }
+.d4-cast { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.d4c-char {
+  position: absolute; transform: translateX(-50%); aspect-ratio: 1;
+  transition: left 1.1s cubic-bezier(.25,.9,.3,1), bottom 1.1s cubic-bezier(.25,.9,.3,1), width 1.1s cubic-bezier(.25,.9,.3,1);
+}
+.d4c-char img, .d4c-fallback {
+  display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 22%;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.5)); animation: d4cBob 2.8s ease-in-out infinite; animation-delay: var(--bd, 0s);
+  box-shadow: 0 0 0 2px rgba(255,224,160,.28);
+}
+.d4c-fallback { display: grid; place-items: center; font-size: 2.4rem; background: rgba(60,34,80,.8); }
+.d4c-char.is-walking img { animation: d4cHop .42s ease-in-out infinite; }
+.d4c-char.is-speaking img { box-shadow: 0 0 0 3px rgba(255,224,160,.85), 0 0 28px rgba(255,209,102,.55); }
+.d4c-char.is-talking img { animation: hablaDia4 .42s ease-in-out infinite; }
+.d4c-char.is-joy img { animation: d4cJoy .9s ease-in-out infinite; animation-delay: var(--jd, 0s); }
+@keyframes d4cBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes d4cHop { 0%, 100% { transform: translateY(0) scale(1.05, .94); } 50% { transform: translateY(-16px) scale(.96, 1.05) rotate(-4deg); } }
+@keyframes d4cJoy { 0%, 100% { transform: translateY(0) scale(1, 1); } 35% { transform: translateY(-14px) scale(.95, 1.06) rotate(-6deg); } 65% { transform: translateY(0) scale(1.05, .95) rotate(4deg); } }
+
+.d4c-panel {
+  position: absolute; z-index: 4; left: 50%; top: 10.5%; width: min(92vw, 560px); transform: translate(-50%, -10px);
+  opacity: 0; pointer-events: none; transition: opacity .45s ease, transform .6s ease;
+}
+.d4c-panel.is-on { opacity: 1; transform: translate(-50%, 0); }
+.d4c-bubble {
+  position: relative; padding: 14px 20px 16px; border-radius: 20px; text-align: center;
+  background: rgba(24,12,40,.88); border: 1px solid rgba(239,211,167,.45); box-shadow: 0 16px 40px rgba(0,0,0,.5); backdrop-filter: blur(8px);
+}
+.d4c-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px; background: rgba(24,12,40,.95);
+  border-right: 1px solid rgba(239,211,167,.45); border-bottom: 1px solid rgba(239,211,167,.45); transform: translateX(-50%) rotate(45deg);
+}
+.d4c-who { margin: 0 0 6px; color: #ffd98a; font: 700 .76rem "DM Sans", sans-serif; letter-spacing: .26em; text-transform: uppercase; }
+.d4c-text { margin: 0; min-height: 3.2em; color: #fff4dd; font: 600 clamp(1.08rem, 3.5vw, 1.42rem)/1.45 "Cormorant Garamond", Georgia, serif; }
+.d4c-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; pointer-events: auto; }
+.d4c-actions:empty { display: none; }
+.d4c-skip {
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; color: #f6dba9; background: transparent;
+  border: 1px solid rgba(239,211,167,.35); font: 600 .78rem "DM Sans", sans-serif;
+}
+.d4c-skip:hover, .d4c-skip:focus-visible { background: rgba(255,240,209,.14); outline: 2px solid #ffd98a; outline-offset: 2px; }
+.d4c-end { min-width: 190px; animation: entraDia4 .6s ease both; }
+.d4c-voice { position: fixed; top: 10px; left: 14px; z-index: 6; }
+
+@media (max-height: 640px) { .d4c-panel { top: 9%; } .d4c-text { min-height: 2.6em; } }
+@media (prefers-reduced-motion: reduce) {
+  .d4c-char, .d4c-panel { transition-duration: .01s !important; }
+  .d4c-char img { animation: none !important; }
+}

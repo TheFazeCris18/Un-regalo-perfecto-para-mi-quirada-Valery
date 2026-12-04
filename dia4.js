@@ -2,7 +2,7 @@
  * DÍA 4 · Una visita del circo  (versión base: solo animaciones, el contraste se afina después)
  *
  * Se añade a window.ValeryFX (creado por effects.js), igual que los efectos de los días 2 y 3:
- *   coreEffect  "circus"     → 🎪 carpa de circo que se levanta, cañones de confeti y reflectores
+ *   coreEffect  "circus"     → 🎪 carpa de circo que se levanta + desfile del elenco que elogia a Valery (final de Kinger)
  *   propEffects "balloons"   → 🎈 globos que suben y se revientan al tocarlos
  *               "masks"      → 🎭 telón que se abre y máscaras que se balancean
  *               "bell"       → 🔔 campana que repica con ondas de luz y notas
@@ -371,8 +371,167 @@
       tap(x, y) { popSound(); S.burst(x, y, 36, "confetti", { lift: 160 }); }
     };
   }
+  /* ---- Desfile del elenco: todos entran, elogian a Valery y Kinger cierra la escena ----
+   * Los textos viven en content.js > día 4 > effects.circusCast (el ÚLTIMO elemento es el final, el de Kinger).
+   * Cada personaje: name, image, pitch, rate, lines[] y, opcional, audio (ruta a un mp3/m4a propio). */
+  const CAST_BASE = "media/personajes/cameos/";
+  const CAST_FALLBACK = [
+    { name: "Caine", image: CAST_BASE + "caine.svg", pitch: 1.1, rate: 1.08, audio: "", lines: ["¡Bienvenida al circo, Valery! Esta función es solo para ti."] },
+    { name: "Kinger", image: CAST_BASE + "kinger.svg", pitch: 0.7, rate: 0.9, audio: "", lines: ["Mi hermosa y bella niña, te quiero muchísimo, mi queridísima Valery."] }
+  ];
+  const HEARTS = ["#ff5d8f", "#ff8fb3", "#ffd1e1", "#ffe08a"];
+
   FX.circus = function (fx) {
-    launch((S) => sceneCircus(S), { duration: 10.5, label: "La carpa del circo", phrase: (fx && fx.circusPhrase) || "¡Bienvenida al circo, Valery! Esta función es solo para ti.", phraseAt: 2.2, phraseHold: 5, phraseY: 0.9 });
+    const cast = Array.isArray(fx && fx.circusCast) && fx.circusCast.length ? fx.circusCast : CAST_FALLBACK;
+    launch((S) => sceneCircus(S), {
+      duration: 0, cls: "d4-circus", label: "La carpa del circo: el elenco te saluda",
+      dom(root, S, api) {
+        let alive = true, token = 0, speakOn = true, skipFn = null, curMsg = "", curAudio = null;
+        const hasSpeech = "speechSynthesis" in window;
+        const wait = (ms) => new Promise((r) => api.later(r, ms));
+
+        const layer = document.createElement("div"); layer.className = "d4-cast"; layer.setAttribute("aria-hidden", "true");
+        const panel = document.createElement("div"); panel.className = "d4c-panel";
+        panel.innerHTML = `<div class="d4c-bubble"><p class="d4c-who"></p><p class="d4c-text" aria-live="polite"></p><div class="d4c-actions"></div></div>`;
+        const voiceBtn = document.createElement("button"); voiceBtn.type = "button"; voiceBtn.className = "d4-g-voice d4c-voice"; voiceBtn.textContent = "🔊";
+        voiceBtn.setAttribute("aria-pressed", "true"); voiceBtn.setAttribute("aria-label", "Voz activada. Pulsa para silenciar");
+        root.append(layer, panel, voiceBtn);
+        const whoEl = panel.querySelector(".d4c-who"), textEl = panel.querySelector(".d4c-text"), actions = panel.querySelector(".d4c-actions");
+        const skipBtn = document.createElement("button"); skipBtn.type = "button"; skipBtn.className = "d4c-skip"; skipBtn.textContent = "Saltar ▸";
+        actions.appendChild(skipBtn);
+
+        /* ---------- voz: archivo propio si lo hay; si no, la voz del navegador ---------- */
+        function stopVoice() {
+          if (hasSpeech) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+          if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+        }
+        function pickVoice() {
+          if (!hasSpeech) return null;
+          const vs = window.speechSynthesis.getVoices() || [];
+          return vs.find((v) => /^es[-_]PE/i.test(v.lang)) || vs.find((v) => /^es[-_](MX|US|419)/i.test(v.lang)) || vs.find((v) => /^es/i.test(v.lang)) || null;
+        }
+        function speakLine(msg, m) {
+          return new Promise((res) => {
+            if (!speakOn) { res(); return; }
+            const synth = () => {
+              if (!hasSpeech) { res(); return; }
+              try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(msg); u.lang = "es-PE"; u.rate = m.rate || 1; u.pitch = m.pitch || 1;
+                const v = pickVoice(); if (v) u.voice = v;
+                u.onend = () => res(); u.onerror = () => res();
+                api.later(res, msg.length * 95 + 2500);              // por si el navegador nunca avisa del final
+                window.speechSynthesis.speak(u);
+              } catch (e) { res(); }
+            };
+            if (m.audio) {
+              try {
+                const a = new Audio(m.audio); curAudio = a; a.onended = () => res();
+                a.onerror = () => { curAudio = null; synth(); };
+                const p = a.play(); if (p && p.catch) p.catch(() => { curAudio = null; synth(); });
+                return;
+              } catch (e) { /* cae a la voz del navegador */ }
+            }
+            synth();
+          });
+        }
+        voiceBtn.addEventListener("click", () => {
+          speakOn = !speakOn; voiceBtn.textContent = speakOn ? "🔊" : "🔇"; voiceBtn.setAttribute("aria-pressed", String(speakOn));
+          voiceBtn.setAttribute("aria-label", speakOn ? "Voz activada. Pulsa para silenciar" : "Voz silenciada. Pulsa para activar");
+          if (!speakOn) stopVoice();
+        });
+
+        /* ---------- texto que se escribe solo ---------- */
+        function type(msg, my) {
+          return new Promise((res) => {
+            textEl.textContent = "";
+            if (REDUCED) { textEl.textContent = msg; res(true); return; }
+            const per = speakOn && hasSpeech ? 55 : 32; let i = 0;
+            (function step() {
+              if (!alive || my !== token) { res(false); return; }
+              i += 1; textEl.textContent = msg.slice(0, i);
+              if (i < msg.length) api.later(step, per); else res(true);
+            })();
+          });
+        }
+        function say(msg, m) {
+          const my = ++token; curMsg = msg;
+          const done = Promise.all([type(msg, my), speakLine(msg, m)]);
+          return Promise.race([done, new Promise((r) => { skipFn = r; })]).then(() => { skipFn = null; });
+        }
+        skipBtn.addEventListener("click", () => {
+          if (!skipFn) return;
+          token++; textEl.textContent = curMsg; stopVoice();
+          const f = skipFn; skipFn = null; f();
+        });
+
+        /* ---------- posiciones ---------- */
+        const chars = [];
+        function dims() {
+          const W = S.W, H = S.H;
+          return { stageW: clamp(Math.min(W * 0.34, H * 0.26), 96, 200), slotW: clamp(W * 0.095, 38, 76), stageB: H * 0.2 };
+        }
+        function place(ch, mode) {
+          ch.mode = mode; const d = dims(), others = cast.length - 1, st = Math.min(0.13, 0.88 / Math.max(1, others));
+          let x, b, w;
+          if (mode === "stage") { x = S.W / 2; b = d.stageB; w = d.stageW; }
+          else if (mode === "slot") { x = S.W * (0.5 + (ch.i - (others - 1) / 2) * st); w = d.slotW; b = S.H * 0.025 + (ch.i % 2 ? w * 0.42 : 0); }
+          else { x = ch.side === "l" ? -S.W * 0.2 : S.W * 1.2; b = d.stageB; w = d.stageW; }
+          ch.el.style.left = x + "px"; ch.el.style.bottom = b + "px"; ch.el.style.width = w + "px";
+        }
+        const onResize = () => chars.forEach((ch) => { const keep = ch.el.style.transitionDuration; ch.el.style.transitionDuration = "0s"; place(ch, ch.mode); void ch.el.offsetWidth; ch.el.style.transitionDuration = keep; });
+        window.addEventListener("resize", onResize);
+
+        function makeChar(m, i, side) {
+          const el = document.createElement("div"); el.className = "d4c-char";
+          const img = document.createElement("img"); img.alt = ""; img.src = m.image || CAST_BASE + "circus-guest.svg"; img.draggable = false;
+          img.onerror = () => { const f = document.createElement("span"); f.className = "d4c-fallback"; f.textContent = "🎪"; img.replaceWith(f); };
+          el.style.setProperty("--bd", (i * -0.37).toFixed(2) + "s"); el.appendChild(img);
+          const ch = { el, i, side, mode: "off" }; chars.push(ch); layer.appendChild(el); place(ch, "off"); void el.offsetWidth; return ch;
+        }
+        function entranceFX(side) {
+          const x = side === "l" ? S.W * 0.06 : S.W * 0.94, ang = side === "l" ? -1.15 : -Math.PI + 1.15;
+          [523, 659, 784, 1047].forEach((f, k) => tone(f, k * 0.08, 0.28, "triangle", 0.05));
+          S.shoot(x, S.H * 0.95, ang, 26, 0.4, 640);
+        }
+        function hearts(n) { S.burst(S.W / 2, S.H * 0.5, n, "heart", { min: 90, max: 460, g: 140, lift: 180, colors: HEARTS, sMin: 9, sMax: 20 }); }
+        function heartLoop() {
+          if (!alive) return;
+          S.rise(5, "heart", { colors: HEARTS, sMin: 10, sMax: 22 }); api.later(heartLoop, 1100);
+        }
+
+        /* ---------- guion ---------- */
+        async function run() {
+          await wait(2000); if (!alive) return;
+          for (let k = 0; k < cast.length; k++) {
+            const m = cast[k], last = k === cast.length - 1, side = k % 2 ? "r" : "l", ch = makeChar(m, k, side);
+            if (last) { ch.side = "r"; ch.el.style.transitionDuration = "2.6s"; }   // Kinger camina despacio hacia el centro
+            panel.classList.remove("is-on"); whoEl.textContent = ""; textEl.textContent = "";
+            ch.el.classList.add("is-walking"); place(ch, "stage"); entranceFX(last ? "r" : side);
+            await wait(last ? 2700 : 1150); if (!alive) return;
+            ch.el.classList.remove("is-walking"); ch.el.style.transitionDuration = "";
+            whoEl.textContent = m.name || ""; panel.classList.add("is-on"); ch.el.classList.add("is-speaking");
+            const lines = m.lines && m.lines.length ? m.lines : [""];
+            for (let j = 0; j < lines.length; j++) {
+              const msg = lines[j]; if (!msg) continue;
+              ch.el.classList.add("is-talking"); skipBtn.hidden = last && j === lines.length - 1;
+              if (last) { if (/quiero/i.test(msg)) { chime(880); hearts(70); heartLoop(); } else hearts(18); }
+              await say(msg, m); if (!alive) return;
+              ch.el.classList.remove("is-talking");
+              await wait(last ? 1400 : 700); if (!alive) return;
+            }
+            if (!last) { ch.el.classList.remove("is-speaking"); place(ch, "slot"); await wait(950); if (!alive) return; }
+          }
+          /* final: todos celebran alrededor de Kinger */
+          chars.forEach((ch, i) => { if (ch.i !== cast.length - 1) ch.el.style.setProperty("--jd", (i * 0.12).toFixed(2) + "s"), ch.el.classList.add("is-joy"); });
+          cannonSound(); S.shoot(S.W * 0.5, S.H * 0.9, -Math.PI / 2, 90, 0.9, 860);
+          const end = document.createElement("button"); end.type = "button"; end.className = "d4-g-next d4c-end"; end.textContent = "Hasta más tarde ♥";
+          end.addEventListener("click", () => api.finish()); skipBtn.hidden = true; actions.appendChild(end); end.focus({ preventScroll: true });
+        }
+        run();
+        return () => { alive = false; token++; window.removeEventListener("resize", onResize); stopVoice(); };
+      }
+    });
   };
 
   /* ================================================================ 🎈 GLOBOS */

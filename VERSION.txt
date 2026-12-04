@@ -6,3 +6,5 @@ Pendiente de personalizar: fotografías, videos, audios y voces propios.
 
 Entrega 12 — 03-12-2026: día 4 (base de animaciones). Pendiente: pasada de contraste.
 Entrega 12 incluye además la nota saltarina del día 3 (FX.notaSalto en effects.js; textos en content.js > día 3 > effects.notaSalto*).
+
+Entrega 13 — 03-12-2026: carpa del centro del día 4 con desfile del elenco y mensaje final de Kinger (dia4.js > FX.circus; textos en content.js > día 4 > effects.circusCast).
