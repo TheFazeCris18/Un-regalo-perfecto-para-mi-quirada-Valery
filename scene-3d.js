@@ -196,8 +196,155 @@ function initJax(wrap) {
   };
 }
 
+/* =========================================================
+ * RAGATHA 3D (muñeca de trapo con pelo de lana roja)
+ * ========================================================= */
+function buildRagatha() {
+  const skin = mat(0xf0c2ab, 0.75), skinDark = mat(0xd9998a, 0.8), blush = mat(0xf59aa8, 0.85);
+  const yarn = new T.MeshStandardMaterial({ color: 0xc4414f, roughness: 0.95, side: T.DoubleSide }), yarnLight = mat(0xdd6874, 0.95), yarnDark = mat(0x9c2f3d, 0.95);
+  const dress = mat(0xd23a4b, 0.7), dressDark = mat(0xa82838, 0.75), white = mat(0xffffff, 0.4), cream = mat(0xfff0d8, 0.6);
+  const black = mat(0x1d1420, 0.3), thread = mat(0x2a1d22, 0.6), buttonM = mat(0x6b4630, 0.4), bowPink = mat(0xff9ec4, 0.55), shoeM = mat(0x7a2f3a, 0.5), patchM = mat(0xf6c9a8, 0.8);
+  const root = new T.Group(), body = new T.Group(); root.add(body);
+
+  /* vestido */
+  const torso = new T.Mesh(new T.CapsuleGeometry(0.36, 0.4, 10, 24), dress); torso.position.set(0, -0.34, 0); torso.scale.set(1, 1, 0.85); body.add(torso);
+  const skirt = new T.Mesh(new T.CylinderGeometry(0.34, 0.66, 0.55, 36), dress); skirt.position.set(0, -0.78, 0); body.add(skirt);
+  const hem = new T.Mesh(new T.TorusGeometry(0.655, 0.03, 8, 48), cream); hem.rotation.x = Math.PI / 2; hem.position.set(0, -1.05, 0); body.add(hem);
+  for (let i = 0; i < 16; i++) {
+    const a = i * 2.4, y = -0.6 - ((i % 5) / 4) * 0.38, r = 0.34 + ((-0.505 - y) / 0.55) * 0.32 + 0.012;
+    const dot = new T.Mesh(new T.SphereGeometry(0.04, 10, 8), white); dot.scale.set(1, 1, 0.5); dot.position.set(Math.sin(a) * r, y, Math.cos(a) * r); dot.lookAt(Math.sin(a) * 3, y, Math.cos(a) * 3); body.add(dot);
+  }
+  const collar = new T.Mesh(new T.TorusGeometry(0.25, 0.06, 10, 32), cream); collar.rotation.x = Math.PI / 2; collar.position.set(0, 0.14, 0.02); collar.scale.set(1, 0.85, 1); body.add(collar);
+  for (const s of [-1, 1]) { /* lacito del pecho */
+    const wing = new T.Mesh(new T.ConeGeometry(0.1, 0.2, 14), bowPink); wing.rotation.z = s * Math.PI / 2; wing.position.set(s * 0.1, 0.0, 0.33); body.add(wing);
+  }
+  const knot = new T.Mesh(new T.SphereGeometry(0.05, 12, 10), bowPink); knot.position.set(0, 0.0, 0.34); body.add(knot);
+
+  /* cabeza */
+  const head = new T.Group(); head.position.set(0, 0.55, 0); body.add(head);
+  const skull = new T.Mesh(new T.SphereGeometry(0.6, 40, 30), skin); skull.scale.set(1.06, 0.98, 1); head.add(skull);
+  const nose = new T.Mesh(new T.SphereGeometry(0.045, 12, 10), skinDark); nose.position.set(0, -0.07, 0.585); head.add(nose);
+  for (const s of [-1, 1]) {
+    const cheek = new T.Mesh(new T.SphereGeometry(0.1, 16, 12), blush); cheek.scale.set(1.3, 0.8, 0.4); cheek.position.set(s * 0.34, -0.14, 0.46); cheek.lookAt(s * 1.5, -0.14, 1.6); head.add(cheek);
+  }
+  const mouth = new T.Mesh(new T.SphereGeometry(0.12, 20, 14), mat(0x6a2430, 0.4)); mouth.scale.set(1.3, 0.06, 0.4); mouth.position.set(0, -0.26, 0.54); head.add(mouth);
+  for (const s of [-1, 1]) { /* puntadas de la sonrisa */
+    const st = new T.Mesh(new T.BoxGeometry(0.1, 0.018, 0.018), thread); st.position.set(s * 0.18, -0.23, 0.53); st.rotation.z = -s * 0.5; head.add(st);
+  }
+  /* remiendo con puntadas en la mejilla */
+  const patch = new T.Mesh(new T.BoxGeometry(0.17, 0.17, 0.02), patchM); patch.position.set(0.42, -0.02, 0.4); patch.rotation.set(0, 0.8, 0.25); head.add(patch);
+  for (const r of [0.785, -0.785]) { const x = new T.Mesh(new T.BoxGeometry(0.2, 0.014, 0.014), thread); x.position.set(0.425, -0.02, 0.405); x.rotation.set(0, 0.8, 0.25 + r); head.add(x); }
+
+  /* ojos: uno normal y uno de botón */
+  const eyes = [], pupils = [];
+  for (const s of [-1, 1]) {
+    const eg = new T.Group(); eg.position.set(s * 0.24, 0.1, 0.5);
+    if (s === -1) {
+      const bt = new T.Mesh(new T.CylinderGeometry(0.15, 0.15, 0.05, 28), buttonM); bt.rotation.x = Math.PI / 2; bt.position.z = 0.03; eg.add(bt);
+      const rim = new T.Mesh(new T.TorusGeometry(0.15, 0.02, 8, 28), mat(0x8a5a3c, 0.4)); rim.position.z = 0.058; eg.add(rim);
+      for (const r of [0.785, -0.785]) { const c = new T.Mesh(new T.BoxGeometry(0.2, 0.018, 0.018), black); c.position.z = 0.06; c.rotation.z = r; eg.add(c); }
+    } else {
+      const ball = new T.Mesh(new T.SphereGeometry(0.17, 24, 18), white); ball.scale.set(1, 1.15, 0.5); eg.add(ball);
+      const pupil = new T.Mesh(new T.SphereGeometry(0.075, 16, 12), black); pupil.position.set(0, -0.005, 0.07); pupil.scale.set(1, 1.1, 0.6); eg.add(pupil);
+      const glint = new T.Mesh(new T.SphereGeometry(0.022, 10, 8), white); glint.position.set(0.03, 0.04, 0.11); eg.add(glint);
+      pupils.push(pupil);
+    }
+    head.add(eg); eyes.push(eg);
+    const brow = new T.Mesh(new T.CapsuleGeometry(0.025, 0.12, 6, 10), yarnDark); brow.rotation.z = Math.PI / 2 - s * 0.22; brow.position.set(s * 0.25, 0.33, 0.5); head.add(brow);
+  }
+
+  /* pelo de lana: casquete + nuca + flequillo + dos coletas */
+  const cap = new T.Mesh(new T.SphereGeometry(0.64, 36, 22, 0, Math.PI * 2, 0, 1.15), yarn); cap.scale.set(1.1, 1, 1.05); cap.position.set(0, 0.2, -0.1); head.add(cap);
+  const nape = new T.Mesh(new T.SphereGeometry(0.58, 28, 20), yarn); nape.position.set(0, 0.1, -0.2); head.add(nape);
+  for (let i = 0; i < 26; i++) { /* grumitos de lana */
+    const th = 0.1 + (i / 26) * 1.0, ph = i * 2.4, b = new T.Mesh(new T.SphereGeometry(0.075, 10, 8), i % 3 ? yarnLight : yarnDark);
+    b.position.set(Math.sin(th) * Math.cos(ph) * 0.66 * 1.1, 0.2 + Math.cos(th) * 0.66, -0.1 + Math.sin(th) * Math.sin(ph) * 0.66 * 1.05); head.add(b);
+  }
+  for (let i = 0; i < 7; i++) { /* flequillo */
+    const x = -0.45 + i * 0.15, b = new T.Mesh(new T.SphereGeometry(0.11, 12, 10), i % 2 ? yarn : yarnLight);
+    b.position.set(x, 0.5 - Math.abs(x) * 0.28, 0.46 - Math.abs(x) * 0.25); b.scale.set(1, 1.15, 0.9); head.add(b);
+  }
+  const mkPig = (s) => {
+    const g = new T.Group(); g.position.set(s * 0.6, 0.5, -0.05); g.rotation.z = -s * 0.5; head.add(g);
+    const top = new T.Mesh(new T.SphereGeometry(0.2, 18, 14), yarn); g.add(top);
+    const tie = new T.Mesh(new T.TorusGeometry(0.17, 0.035, 8, 24), bowPink); tie.rotation.x = Math.PI / 2; tie.position.y = -0.12; g.add(tie);
+    [[0.2, 0.2, 0], [0.18, 0.12, 0.2], [0.15, 0.12, 0.4], [0.12, 0.1, 0.58]].forEach(([r, dx, dy], i) => {
+      const b = new T.Mesh(new T.SphereGeometry(r, 14, 12), i % 2 ? yarnLight : yarn); b.position.set(s * dx * (i ? 0.4 : 0), -0.2 - i * 0.2, 0); g.add(b);
+    });
+    return g;
+  };
+  const pigL = mkPig(-1), pigR = mkPig(1);
+
+  /* brazos con mangas rojas y manitas de trapo */
+  const mkArm = (s) => {
+    const sh = new T.Group(); sh.position.set(s * 0.46, -0.06, 0);
+    const up = new T.Mesh(new T.CapsuleGeometry(0.085, 0.4, 8, 14), dressDark); up.position.y = -0.3; sh.add(up);
+    const cuff = new T.Mesh(new T.TorusGeometry(0.1, 0.03, 8, 18), cream); cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.56; sh.add(cuff);
+    const hand = new T.Mesh(new T.SphereGeometry(0.14, 20, 16), skin); hand.position.y = -0.67; sh.add(hand);
+    const thumb = new T.Mesh(new T.SphereGeometry(0.055, 12, 10), skin); thumb.position.set(-s * 0.11, -0.63, 0.05); sh.add(thumb);
+    body.add(sh); return sh;
+  };
+  const shoulderL = mkArm(-1), shoulderR = mkArm(1);
+
+  /* piernas con medias a rayas y zapatitos */
+  for (const s of [-1, 1]) {
+    const leg = new T.Mesh(new T.CapsuleGeometry(0.09, 0.22, 8, 14), white); leg.position.set(s * 0.2, -1.2, 0); body.add(leg);
+    for (const y of [-1.14, -1.27]) { const st = new T.Mesh(new T.TorusGeometry(0.092, 0.02, 8, 18), dress); st.rotation.x = Math.PI / 2; st.position.set(s * 0.2, y, 0); body.add(st); }
+    const shoe = new T.Mesh(new T.SphereGeometry(0.17, 18, 14), shoeM); shoe.scale.set(1, 0.6, 1.45); shoe.position.set(s * 0.2, -1.42, 0.09); body.add(shoe);
+  }
+  return { root, head, mouth, eyes, pupils, earL: pigL, earR: pigR, shoulderL, shoulderR };
+}
+
+function initRagatha(wrap) {
+  const { renderer, w, h } = makeRenderer(wrap);
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(32, w / h, 0.1, 50);
+  cam.position.set(0, 0.5, 8.6); cam.lookAt(0, 0.32, 0);
+  scene.add(new T.HemisphereLight(0xfff2e6, 0x7a3a66, 1.3));
+  const key = new T.DirectionalLight(0xfff0dd, 2.4); key.position.set(2.5, 3.5, 5); scene.add(key);
+  const rim = new T.DirectionalLight(0xff8fb8, 2.2); rim.position.set(-3.5, 2.2, -2.5); scene.add(rim);
+  const fill = new T.PointLight(0xffc27a, 6, 12, 2); fill.position.set(-2, 0.4, 3); scene.add(fill);
+  const rag = buildRagatha(); scene.add(rag.root);
+  const plat = new T.Mesh(new T.CylinderGeometry(1.35, 1.45, 0.14, 48), new T.MeshStandardMaterial({ color: 0xf0a6c0, roughness: 0.35, metalness: 0.4, emissive: 0x3a0f22, emissiveIntensity: 0.3 }));
+  plat.position.y = -1.6; scene.add(plat);
+  const ringM = new T.Mesh(new T.TorusGeometry(1.4, 0.03, 8, 64), mat(0xffd166, 0.4)); ringM.rotation.x = Math.PI / 2; ringM.position.y = -1.53; scene.add(ringM);
+  const shadow = new T.Mesh(new T.CircleGeometry(0.8, 32), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.525; scene.add(shadow);
+  let blinkAt = 2.6, blinkT = -1, open = 0;
+  const easeOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  return {
+    renderer, scene, cam,
+    resize() { const ww = wrap.clientWidth || w, hh = wrap.clientHeight || h; renderer.setSize(ww, hh); cam.aspect = ww / hh; cam.updateProjectionMatrix(); },
+    tick(t, dt, st) {
+      const sp = st.speaking;
+      const pop = easeOutBack(clamp(t / 0.85, 0, 1));
+      rag.root.scale.setScalar(Math.max(0.001, pop));
+      rag.root.position.y = Math.sin(t * 1.8) * 0.045 - (1 - pop) * 0.6;
+      rag.root.rotation.y = Math.sin(t * 0.6) * (sp ? 0.14 : 0.28);
+      rag.head.rotation.x = sp ? Math.sin(t * 4.6) * 0.045 : Math.sin(t * 1.1) * 0.03;
+      rag.head.rotation.z = Math.sin(t * 1.2) * (sp ? 0.09 : 0.06);
+      const target = st.level != null ? clamp(st.level * 1.15, 0, 1) : (sp ? 0.3 + 0.7 * Math.abs(Math.sin(t * 11 + Math.sin(t * 3) * 2)) : 0);
+      open += (target - open) * Math.min(1, dt * 18);
+      rag.mouth.scale.y = 0.06 + open * 1.0; rag.mouth.position.y = -0.26 - open * 0.03;
+      if (t > blinkAt && blinkT < 0) { blinkT = 0; blinkAt = t + rand(2.4, 4.6); }
+      let by = 1;
+      if (blinkT >= 0) { blinkT += dt; by = 1 - Math.sin(clamp(blinkT / 0.16, 0, 1) * Math.PI) * 0.9; if (blinkT > 0.16) blinkT = -1; }
+      rag.eyes.forEach((e) => { e.scale.y = by; });
+      rag.pupils.forEach((p) => { p.position.x = Math.sin(t * 0.9) * 0.015; });
+      rag.earL.rotation.z = 0.5 + Math.sin(t * 2.3) * 0.08; /* las coletas se balancean */
+      rag.earR.rotation.z = -0.5 + Math.sin(t * 2.1 + 1) * 0.08;
+      const wave = t < 2.4;
+      rag.shoulderR.rotation.z += ((wave ? 2.5 + Math.sin(t * 10) * 0.35 : 0.26 + Math.sin(t * 1.5) * 0.04) - rag.shoulderR.rotation.z) * Math.min(1, dt * 8);
+      const gl = -(0.3 + (sp ? (0.5 + 0.5 * Math.sin(t * 2.8)) * 0.7 : 0));
+      rag.shoulderL.rotation.z += (gl - rag.shoulderL.rotation.z) * Math.min(1, dt * 6);
+      rag.shoulderL.rotation.x = sp ? Math.sin(t * 2.0) * 0.3 : 0;
+    },
+    dispose() { /* la limpieza común la hace startLoop */ }
+  };
+}
+
 /* ---------- voz ---------- */
-const VOICE_KEY = "valery_jax_voice";
+let VOICE_KEY = "valery_jax_voice", VOICE_KIND = "male", VOICE_PITCH = 0;
 function voiceScore(v) {
   const n = (v.name || "").toLowerCase(), l = (v.lang || "").toLowerCase().replace("_", "-");
   if (!l.startsWith("es")) return -100;
@@ -205,8 +352,9 @@ function voiceScore(v) {
   if (/natural|neural|online/.test(n)) s += 50;
   if (/google/.test(n)) s += 25;
   if (/siri|premium|enhanced|mejorada|ampliada/.test(n)) s += 30;
-  if (/jorge|alvaro|álvaro|diego|pablo|raul|raúl|alonso|gonzalo|andres|andrés|juan|jaime|carlos|male|hombre|enrique|miguel/.test(n)) s += 20;
-  if (/sabina|helena|laura|paulina|monica|mónica|elvira|dalia|female|mujer|lucia|lucía|elena|paloma|marisol|camila/.test(n)) s -= 15;
+  const isM = /jorge|alvaro|álvaro|diego|pablo|raul|raúl|alonso|gonzalo|andres|andrés|juan|jaime|carlos|male|hombre|enrique|miguel/.test(n);
+  const isF = /sabina|helena|laura|paulina|monica|mónica|elvira|dalia|female|mujer|lucia|lucía|elena|paloma|marisol|camila|salome|salomé|valentina|catalina|renata|ximena/.test(n);
+  if (VOICE_KIND === "female") { if (isF) s += 20; if (isM) s -= 15; } else { if (isM) s += 20; if (isF) s -= 15; }
   if (/desktop/.test(n)) s -= 12;
   if (l.startsWith("es-pe")) s += 6; else if (/^es-(mx|us|419|ar|co|cl)/.test(l)) s += 4; else if (l.startsWith("es-es")) s += 2;
   return s;
@@ -234,7 +382,7 @@ function speak(text) {
     chunks.forEach((c, i) => {
       const u = new SpeechSynthesisUtterance(c);
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "es-MX";
-      let rate = 1.04, pitch = 1.05;
+      let rate = 1.04, pitch = 1.05 + VOICE_PITCH;
       if (/^¡|!$/.test(c)) { pitch += 0.1; rate += 0.04; }
       if (/\?$/.test(c)) pitch += 0.06;
       if (/\.\.\.$/.test(c)) rate -= 0.06;
@@ -284,13 +432,28 @@ const DEFAULT_JAX = [
   "Ya falta poco para la gran sorpresa. Solo ten paciencia, shi."
 ];
 
-export async function showJax(opts) {
-  const lines = Array.isArray(opts && opts.lines) && opts.lines.length ? opts.lines : DEFAULT_JAX;
+const DEFAULT_RAGATHA = [
+  "¡Hola, Valery! Soy Ragatha, y hoy me tocó acompañarte en un día lleno de música.",
+  "Hoy es tres de diciembre y solo faltan 22 días para Navidad. ¡Cómo vuela el tiempo!",
+  "Dicen que cada nota guarda un sentimiento, y las que verás caer en el piano llevan mucho cariño para ti.",
+  "Toca las teclas con calma, escucha cada una y deja que la melodía te abrace.",
+  "Ojalá esta canción te regale una sonrisa, de esas que iluminan todo el cuarto.",
+  "Mereces días suaves, bonitos y llenos de cosas que te hagan muy feliz.",
+  "Gracias por ser quien eres, Valery. ¡Anda, ve a tocar ese piano, que las estrellas ya te esperan!"
+];
+const JAX_CFG = { kind: "jax", name: "JAX", init: () => initJax, lines: DEFAULT_JAX, img: "media/personajes/cameos/jax.svg", voice: "male", pitch: 0 };
+const RAGATHA_CFG = { kind: "ragatha", name: "RAGATHA", init: () => initRagatha, lines: DEFAULT_RAGATHA, img: "media/personajes/cameos/ragatha.svg", voice: "female", pitch: 0.1 };
+export const showJax = (opts) => showTalker(opts, JAX_CFG);
+export const showRagatha = (opts) => showTalker(opts, RAGATHA_CFG);
+
+async function showTalker(opts, cfg) {
+  const lines = Array.isArray(opts && opts.lines) && opts.lines.length ? opts.lines : cfg.lines;
   const audioList = Array.isArray(opts && opts.audio) ? opts.audio : [];
-  const h = openOverlay("jax", `
+  VOICE_KEY = `valery_${cfg.kind}_voice`; VOICE_KIND = cfg.voice; VOICE_PITCH = cfg.pitch;
+  const h = openOverlay(cfg.kind, `
     ${circusEnv()}
     <div class="fx3d-stage">
-      <p class="fx3d-name">✦ JAX ✦</p>
+      <p class="fx3d-name">✦ ${cfg.name} ✦</p>
       <div class="fx3d-canvas-wrap" data-wrap></div>
       <div class="fx3d-subtitle" aria-live="polite"><span>…</span></div>
       <label class="fx3d-voice-row" hidden>🎙 Voz <select class="fx3d-voice"></select></label>
@@ -302,10 +465,10 @@ export async function showJax(opts) {
   const three = await getThree();
   let ok = false;
   if (three) {
-    try { const inst = initJax(wrap); startLoop(inst, state, h); ok = true; } catch (e) { console.warn("WebGL no disponible", e); }
+    try { const inst = cfg.init()(wrap); startLoop(inst, state, h); ok = true; } catch (e) { console.warn("WebGL no disponible", e); }
   }
   if (!ok) {
-    wrap.innerHTML = `<img class="fx3d-fallback-jax" src="media/personajes/cameos/jax.svg" alt="Jax">`;
+    wrap.innerHTML = `<img class="fx3d-fallback-jax" src="${cfg.img}" alt="${cfg.name}">`;
     wrap.classList.add("fx3d-fallback");
   }
   /* selector de voz: la mejor voz depende del navegador y del dispositivo */

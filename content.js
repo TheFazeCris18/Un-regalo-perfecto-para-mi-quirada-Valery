@@ -97,12 +97,23 @@ window.ADVENT_CONTENT = [
     "cuadritos": ["musica", "", "", "estrella"],
     "secretMessage": "Día 3: Que esta melodía acompañe un momento de calma.",
     "propEffects": ["rhythm", "piano", "notes", "stars"],
+    "guestEffect": "ragatha",
     "effects": {
       "rhythmBpm": 72,
       "rhythmPhrase": "Cada latido de esta canción lleva tu nombre, Valery.",
       "pianoLine": "Toca las teclas: cada nota deja una pequeña sorpresa.",
       "notesPhrase": "Si pudiera ponerle música a tus sonrisas, sonaría exactamente así.",
       "starPhrase": "Pide un deseo, Valery: hoy las estrellas están de tu lado.",
+      "ragathaAudio": [],
+      "ragathaSpeech": [
+        "¡Hola, Valery! Soy Ragatha, y hoy me tocó acompañarte en un día lleno de música.",
+        "Hoy es tres de diciembre y solo faltan 22 días para Navidad. ¡Cómo vuela el tiempo!",
+        "Dicen que cada nota guarda un sentimiento, y las que verás caer en el piano llevan mucho cariño para ti.",
+        "Toca las teclas con calma, escucha cada una y deja que la melodía te abrace.",
+        "Ojalá esta canción te regale una sonrisa, de esas que iluminan todo el cuarto.",
+        "Mereces días suaves, bonitos y llenos de cosas que te hagan muy feliz.",
+        "Gracias por ser quien eres, Valery. ¡Anda, ve a tocar ese piano, que las estrellas ya te esperan!"
+      ],
       "pianoTitle": "El piano que va al ritmo de las notas de tu corazón",
       "pianoFinalPhrase": "Eres la melodía más hermosa que mi corazón aprendió a tocar, Valery.",
       "pianoSegment": {

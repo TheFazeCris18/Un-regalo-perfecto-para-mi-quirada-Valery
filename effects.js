@@ -700,6 +700,11 @@
       .catch((e) => { console.error(e); busy = false; });
   };
   FX.rose = FX.flower;
+  FX.ragatha = function (fx) {
+    if (busy) return; busy = true;
+    load3d().then((m) => m.showRagatha({ lines: fx && fx.ragathaSpeech, audio: fx && fx.ragathaAudio, onClose: () => { busy = false; } }))
+      .catch((e) => { console.error(e); busy = false; });
+  };
   FX.jax = function (fx) {
     if (busy) return; busy = true;
     load3d().then((m) => m.showJax({ lines: fx && fx.jaxSpeech, audio: fx && fx.jaxAudio, onClose: () => { busy = false; } }))

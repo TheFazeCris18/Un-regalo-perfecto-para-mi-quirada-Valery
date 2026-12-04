@@ -948,3 +948,7 @@ h1 { text-shadow: 0 5px 28px rgba(210,156,105,.28); }
 .pn-line { margin: 18px 0; opacity: .85; }
 .pn-actions { position: static; display: flex; gap: 10px; justify-content: center; }
 .pn-actions .pn-close, .pn-actions .pn-play { position: static; }
+
+/* Ragatha 3D (día 3): mismo escenario que Jax con tonos cálidos */
+.fx3d-ragatha { background: #1b0716; }
+.fx3d-ragatha .env-spot { filter: hue-rotate(-25deg) saturate(1.1); }
