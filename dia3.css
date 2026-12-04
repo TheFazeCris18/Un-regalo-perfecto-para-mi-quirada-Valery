@@ -121,3 +121,11 @@
 /* Durante el final solo quedan el cielo, las letras, los fuegos y la frase */
 .fx-piano .pn-box { transition: opacity 1s ease; }
 .fx-piano.is-finale .pn-box { opacity: 0; pointer-events: none; }
+
+/* ===== Piano grande con notas que caen ===== */
+.fx-piano .pn-bg { touch-action: manipulation; }
+.fx-piano .pn-box { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); width: min(94vw, 860px); transition: opacity .8s ease; }
+.fx-piano .pn-title { margin-bottom: 14px; }
+.fx-piano .pn-actions { justify-content: center; }
+.fx-piano .pn-close { position: fixed; top: 12px; right: 14px; z-index: 4; }
+.fx-piano.is-playing .pn-box { opacity: 0; pointer-events: none; }

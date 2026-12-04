@@ -1066,23 +1066,77 @@
 
   FX.piano = function (fx) {
     if (busy) return; busy = true; fx = fx || {};
-    const names = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do"], fly = ["♪", "💗", "♫", "✨", "🎵", "💜", "♬", "⭐"];
-    const seg = fx.pianoSegment || null, finalPhrase = fx.pianoFinalPhrase || "Eres la melodía más hermosa que mi corazón aprendió a tocar, Valery.";
+    const seg = fx.pianoSegment || null;
+    const finalPhrase = fx.pianoFinalPhrase || "Eres la melodía más hermosa que mi corazón aprendió a tocar, Valery.";
+    const NAMES = fx.pianoNotation === "solfeo" ? ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"] : ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const WHITE_PC = [0, 2, 4, 5, 7, 9, 11], isW = (m) => WHITE_PC.indexOf(((m % 12) + 12) % 12) >= 0, hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    const LEAD = (seg && seg.lead) || 2.6, start = (seg && seg.start) || 0, end = (seg && seg.end) || 20;
+    // notas: [inicio_s, duración_s, midi]
+    const notes = ((seg && seg.notes) || []).map((n) => ({ t: n[0], d: Math.max(0.12, n[1]), m: n[2], k: n[2] })).sort((a, b) => a.t - b.t);
+
     const el = document.createElement("div"); el.className = "fx-piano";
-    el.innerHTML = '<canvas class="pn-bg"></canvas><div class="pn-box"><p class="pn-title"></p><div class="pn-keys"></div><p class="pn-line"></p><div class="pn-actions"><button type="button" class="pn-play">▶ Escuchar una melodía</button><button type="button" class="pn-close">✕ Cerrar</button></div></div><p class="pn-finale"></p>';
+    el.innerHTML = '<canvas class="pn-bg"></canvas><div class="pn-box"><p class="pn-title"></p><p class="pn-line"></p><div class="pn-actions"><button type="button" class="pn-play">▶ Escuchar una melodía</button></div></div><button type="button" class="pn-close">✕ Cerrar</button><p class="pn-finale"></p>';
     el.querySelector(".pn-title").textContent = fx.pianoTitle || "El piano que va al ritmo de las notas de tu corazón";
     el.querySelector(".pn-line").textContent = fx.pianoLine || "Toca las teclas: cada nota deja una pequeña sorpresa.";
     document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("is-in"));
-    const keys = el.querySelector(".pn-keys"), btns = [], playBtn = el.querySelector(".pn-play"), fin = el.querySelector(".pn-finale");
-    const cv = el.querySelector(".pn-bg"), g = cv.getContext("2d");
+    const playBtn = el.querySelector(".pn-play"), fin = el.querySelector(".pn-finale"), cv = el.querySelector(".pn-bg"), g = cv.getContext("2d");
 
-    /* ---- lienzo: cielo nocturno + fuegos artificiales del final ---- */
-    let w = 0, h = 0, bd = null, raf3 = 0, prev = performance.now(), now = 0, phase = "idle", tFin = 0, pulse = 0;
-    const parts = [], rockets = [], rings = [], letters = [], timersP = [];
-    const size = () => { const d = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); bd = nightForest(w, h); };
-    size(); window.addEventListener("resize", size);
+    /* ---- estado ---- */
+    let w = 0, h = 0, bd = null, raf3 = 0, prev = performance.now(), now = 0, pulse = 0, tFin = 0;
+    let phase = "idle", T = 0, ni = 0, au = null, auReady = false, unlocked = false, synth = false, waited = 0, resumeBg = false;
+    let kh = 0, landY = 0, speed = 300, whites = [], blacks = [], keyOf = {}, bh = 0;
+    const lvl = {}, held = {}, tapUntil = {}, sparks = [], parts = [], rockets = [], rings = [], letters = [], timersP = [];
     const after = (fn, ms) => { const id = setTimeout(fn, ms); timersP.push(id); return id; };
 
+    function rr(c, x, y, ww, hh, r) {
+      c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + ww - r, y); c.arcTo(x + ww, y, x + ww, y + r, r); c.lineTo(x + ww, y + hh - r); c.arcTo(x + ww, y + hh, x + ww - r, y + hh, r);
+      c.lineTo(x + r, y + hh); c.arcTo(x, y + hh, x, y + hh - r, r); c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r); c.closePath();
+    }
+
+    /* ---- teclado grande: se adapta al ancho de la pantalla ---- */
+    function layout() {
+      const d = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+      cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); bd = nightForest(w, h);
+      const nW = clamp(Math.round(w / 64), 9, 28), ww = w / nW;
+      kh = clamp(h * 0.27, 150, 270); landY = h - kh; bh = kh * 0.62; speed = (landY + 30) / LEAD;
+      const first = Math.round((72 - (nW * 12 / 7) / 2) / 12) * 12;
+      whites = []; blacks = []; keyOf = {};
+      let m = first;
+      for (let i = 0; i < nW; i++) { while (!isW(m)) m++; const k = { m, x: i * ww, w: ww, black: false }; whites.push(k); keyOf[m] = k; m++; }
+      const bw = ww * 0.58;
+      for (let i = 0; i < nW - 1; i++) if (whites[i + 1].m - whites[i].m === 2) { const k = { m: whites[i].m + 1, x: (i + 1) * ww - bw / 2, w: bw, black: true }; blacks.push(k); keyOf[k.m] = k; }
+      notes.forEach((n) => { // las notas fuera del teclado se pliegan por octavas
+        for (const dlt of [0, -12, 12, -24, 24, -36, 36]) { const c = n.m + dlt; if (keyOf[c]) { n.k = c; break; } }
+      });
+    }
+    layout();
+    const onResize = () => layout(); window.addEventListener("resize", onResize);
+    const colorOf = (k) => (k < 66 ? ["#d9ccff", "#8d70ff"] : ["#ffc2de", "#ff4f9a"]);
+
+    /* ---- sorpresas: chispitas, corazones y la letra de la nota ---- */
+    function sparkle(k, big) {
+      const kk = keyOf[k]; if (!kk) return; const cx = kk.x + kk.w / 2, c = colorOf(k)[1];
+      for (let i = 0; i < (big ? 6 : 4); i++) sparks.push({ x: cx + rand(-kk.w * 0.3, kk.w * 0.3), y: landY - 6, vx: rand(-34, 34), vy: rand(-150, -70), life: 0, max: rand(0.9, 1.7), ch: pick(["♪", "♡", "✦", "♫", "♥"]), c: pick([c, "#fff1c9", "#ffffff"]), s: rand(16, 26) });
+      if (big) sparks.push({ x: cx, y: landY - 30, vx: 0, vy: -90, life: 0, max: 1.4, ch: NAMES[k % 12], c: "#ffffff", s: 34, name: true });
+      pulse = Math.max(pulse, big ? 0.55 : 0.3);
+    }
+    function press(k) { // tecla tocada con el dedo
+      const kk = keyOf[k]; if (!kk) return;
+      tapUntil[k] = now + 0.28; sparkle(k, true);
+      tone(hz(k), 0, 1.3, "triangle", 0.07); tone(hz(k) * 2, 0, 0.8, "sine", 0.02);
+    }
+    function keyAt(x, y) {
+      if (y < landY) return null;
+      if (y < landY + bh) for (const b of blacks) if (x >= b.x && x <= b.x + b.w) return b.m;
+      for (const k of whites) if (x >= k.x && x < k.x + k.w) return k.m;
+      return null;
+    }
+    let down = false, lastKey = null;
+    cv.addEventListener("pointerdown", (e) => { down = true; lastKey = keyAt(e.clientX, e.clientY); if (lastKey != null) press(lastKey); try { cv.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } });
+    cv.addEventListener("pointermove", (e) => { if (!down) return; const k = keyAt(e.clientX, e.clientY); if (k != null && k !== lastKey) { lastKey = k; press(k); } });
+    const up = () => { down = false; lastKey = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+
+    /* ---- fuegos artificiales del final ---- */
     function burst(x, y, n, sp, big) {
       const s = clamp(Math.min(w, h) / 640, 0.8, 1.6), cols = [pick(PAL), pick(PAL), "#ffd166"];
       for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = rand(0.3, 1) * sp * s; parts.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rand(1.2, 2.2), size: rand(1.4, 3.2) * (big ? 1.3 : 1), color: pick(cols), g: 90 }); }
@@ -1090,46 +1144,137 @@
       tone(rand(500, 900), 0, 0.5, "sine", 0.03, 1400); tone(rand(900, 1500), 0.05, 0.4, "triangle", 0.02);
     }
     function launch(x, y) { rockets.push({ x0: x + rand(-80, 80), x, y, t: 0, T: rand(0.45, 0.7) }); tone(300, 0, 0.4, "sine", 0.025, 900); }
-
     function startFinale() {
       phase = "finale"; tFin = 0; pulse = 1; el.classList.add("is-finale");
-      const s = clamp(Math.min(w, h) / 640, 0.8, 1.7);
-      btns.forEach((b, i) => {
-        const r = b.getBoundingClientRect();
-        for (let rep = 0; rep < 2; rep++) {
-          const a = rand(0, 6.283), v = rand(150, 300) * s;
-          letters.push({ txt: names[i], x: r.left + r.width / 2 + rep * rand(-20, 20), y: r.top + r.height - 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, ph: rand(0, 6.28), rot: rand(-0.4, 0.4), vr: rand(-1.2, 1.2),
-            size: (rep ? 56 : 72) * s, color: PAL[(i + rep * 3) % PAL.length], boom: 3.4 + (i * 2 + rep) * 0.17 + rand(0, 0.25), t: 0 });
-        }
-        b.classList.add("pn-key-fly");
-      });
+      const s = clamp(Math.min(w, h) / 640, 0.8, 1.7), pool = ["C", "D", "E", "F", "G", "A", "B"];
+      for (let i = 0; i < 14; i++) {
+        const k = whites[(i * 3 + 1) % whites.length], a = rand(-2.6, -0.5), v = rand(170, 330) * s;
+        letters.push({ txt: NAMES[k.m % 12].length < 3 ? NAMES[k.m % 12] : pool[i % 7], x: k.x + k.w / 2, y: landY + 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v, ph: rand(0, 6.28), rot: rand(-0.4, 0.4), vr: rand(-1.2, 1.2),
+          size: (i % 2 ? 56 : 72) * s, color: PAL[i % PAL.length], boom: 3.2 + i * 0.2 + rand(0, 0.25), t: 0 });
+      }
       tone(220, 0, 1.4, "sawtooth", 0.02, 700);
       after(() => { fin.textContent = finalPhrase; fin.classList.add("is-in"); }, 3300);
       after(() => { fin.classList.remove("is-in"); }, 11800);
     }
     function endFinale() {
-      phase = "idle"; el.classList.remove("is-finale"); playBtn.disabled = false; playBtn.textContent = "↻ Escuchar de nuevo";
-      btns.forEach((b) => b.classList.remove("pn-key-fly"));
+      phase = "idle"; el.classList.remove("is-finale", "is-playing"); playBtn.disabled = false; playBtn.textContent = "↻ Escuchar de nuevo";
+      T = 0; ni = 0; synth = false;
+    }
+
+    /* ---- audio de la canción ---- */
+    function stopMelody() {
+      if (au) { try { au.pause(); } catch (e) { /* ok */ } au = null; }
+      const rd = window.ritmoDia3; if (resumeBg && rd) { rd.reanudarFondo(); resumeBg = false; }
+    }
+    function startMelody() {
+      if (phase !== "idle") return;
+      playBtn.disabled = true; playBtn.textContent = "♫ Sonando…"; el.classList.add("is-playing");
+      const rd = window.ritmoDia3;
+      if (rd) { if (rd.sonando) rd.pause(); rd.silenciarFondo(); resumeBg = !!rd.pausoFondo; }
+      notes.forEach((n) => { n.fired = false; });
+      ni = 0; waited = 0; synth = !(seg && seg.src); auReady = false; unlocked = false;
+      T = start - LEAD; phase = "pre";
+      if (!synth) { // se "desbloquea" el audio con el toque y se arranca cuando terminan de caer las primeras notas
+        au = new Audio(seg.src); au.preload = "auto"; au.volume = 0.9;
+        au.addEventListener("canplaythrough", () => { auReady = true; });
+        au.addEventListener("error", () => { synth = true; });
+        const p = au.play();
+        if (p && p.then) p.then(() => { if (au && phase === "pre") { au.pause(); try { au.currentTime = start; } catch (e) { /* se ajusta al cargar */ } } unlocked = true; }).catch(() => { synth = true; });
+        else unlocked = true;
+      }
+    }
+    playBtn.addEventListener("click", startMelody);
+
+    function onNote(n) {
+      if (synth) { tone(hz(n.m), 0, Math.min(1.4, n.d + 0.4), "triangle", 0.07); tone(hz(n.m) * 2, 0, 0.6, "sine", 0.02); }
+      sparkle(n.k, false);
     }
 
     function frame(ts) {
-      const dt = Math.min(0.05, (ts - prev) / 1000 || 0.016); prev = ts; now += dt;
-      pulse = Math.max(0, pulse - dt * 2);
+      const dt = Math.min(0.05, (ts - prev) / 1000 || 0.016); prev = ts; now += dt; pulse = Math.max(0, pulse - dt * 2);
+
+      /* reloj de la melodía */
+      if (phase === "pre") {
+        T += dt;
+        if (T >= start) {
+          if (synth || !au) { phase = "song"; synth = true; au = null; }
+          else if (unlocked && auReady) { phase = "song"; au.play().catch(() => { synth = true; if (au) { au.pause(); au = null; } }); }
+          else { T = start - 0.001; waited += dt; if (waited > 5) { synth = true; stopMelody(); phase = "song"; } }
+        }
+      } else if (phase === "song") {
+        if (au && !synth) T = au.currentTime; else T += dt;
+        while (ni < notes.length && notes[ni].t <= T) { onNote(notes[ni]); ni++; }
+        const left = end - T; if (au) au.volume = clamp(left / 1.8, 0, 1) * 0.9;
+        if (left <= 0 || (au && au.ended)) { stopMelody(); startFinale(); }
+      }
+      Object.keys(held).forEach((k) => { held[k] = 0; });
+      if (phase === "song" || phase === "pre") notes.forEach((n) => { if (T >= n.t && T <= n.t + Math.min(n.d, 0.9)) held[n.k] = 1; });
+      for (const k in keyOf) { const tg = (held[k] || tapUntil[k] > now) ? 1 : 0; lvl[k] = (lvl[k] || 0) + (tg - (lvl[k] || 0)) * Math.min(1, dt * (tg ? 22 : 7)); }
+
+      /* fondo */
       bd.update(dt); g.clearRect(0, 0, w, h); bd.draw(g, 1, pulse);
+
+      /* notas que caen */
+      g.textAlign = "center"; g.textBaseline = "middle";
+      if (phase === "pre" || phase === "song") {
+        for (let i = 0; i < notes.length; i++) {
+          const n = notes[i], kk = keyOf[n.k]; if (!kk) continue;
+          const yb = landY - (n.t - T) * speed - 2, len = Math.max(n.d * speed * 0.92, 32), yt = yb - len;
+          if (yt >= landY - 2 || yb < -4) continue;
+          const bot = Math.min(yb, landY - 2), top = Math.max(yt, -10), hh = bot - top; if (hh < 6) continue;
+          const pad = kk.black ? 2 : 4, bx = kk.x + pad, bwid = kk.w - pad * 2, col = colorOf(n.k), gr = g.createLinearGradient(0, top, 0, bot);
+          gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]);
+          g.save(); g.shadowColor = col[1]; g.shadowBlur = 16; g.fillStyle = gr; rr(g, bx, top, bwid, hh, Math.min(8, bwid / 2.2, hh / 2)); g.fill(); g.restore();
+          if (yb - yt >= 28 && bot - top >= 26) { g.fillStyle = "#fff"; g.font = "700 " + clamp(bwid * 0.5, 13, 24) + "px system-ui, sans-serif"; g.fillText(NAMES[n.m % 12], bx + bwid / 2, bot - 15); }
+        }
+      }
+
+      /* haces de luz sobre las teclas que suenan */
+      g.globalCompositeOperation = "lighter";
+      for (const k in keyOf) { const L = lvl[k] || 0; if (L < 0.03) continue; const kk = keyOf[k], bg = g.createLinearGradient(0, landY - 220, 0, landY);
+        const c = colorOf(+k)[1]; bg.addColorStop(0, "rgba(255,255,255,0)"); bg.addColorStop(1, c + "55"); g.globalAlpha = L; g.fillStyle = bg; g.fillRect(kk.x + 2, landY - 220, kk.w - 4, 220);
+        glowDot(g, kk.x + kk.w / 2, landY, kk.w * 1.6, "255,150,210", L * 0.8); }
+      g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+
+      /* teclado */
+      const wg = g.createLinearGradient(0, landY, 0, h); wg.addColorStop(0, "#ffffff"); wg.addColorStop(1, "#e4d7ff");
+      whites.forEach((k) => {
+        const L = lvl[k.m] || 0, y = landY + 2 + L * 4;
+        g.fillStyle = wg; rr(g, k.x + 1, y, k.w - 2, kh + 14, 9); g.fill();
+        if (L > 0.02) { g.fillStyle = "rgba(255,110,190," + (0.6 * L) + ")"; rr(g, k.x + 1, y, k.w - 2, kh + 14, 9); g.fill(); }
+      });
+      const bgd = g.createLinearGradient(0, landY, 0, landY + bh); bgd.addColorStop(0, "#2b1a52"); bgd.addColorStop(1, "#0b0620");
+      blacks.forEach((k) => {
+        const L = lvl[k.m] || 0, y = landY + 2 + L * 3;
+        g.fillStyle = bgd; rr(g, k.x, y - 8, k.w, bh + 8, 6); g.fill();
+        if (L > 0.02) { g.fillStyle = "rgba(255,95,175," + (0.75 * L) + ")"; rr(g, k.x, y - 8, k.w, bh + 8, 6); g.fill(); }
+      });
+      g.save(); g.shadowColor = "#ff8fd8"; g.shadowBlur = 14; g.fillStyle = "rgba(255,160,235,.9)"; g.fillRect(0, landY - 1, w, 3); g.restore();
+
+      /* chispitas, corazones y letras que suben */
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]; s.life += dt; if (s.life > s.max) { sparks.splice(i, 1); continue; }
+        s.x += s.vx * dt; s.y += s.vy * dt; s.vy *= 0.985;
+        g.globalAlpha = Math.max(0, 1 - s.life / s.max); g.shadowColor = s.c; g.shadowBlur = 12; g.fillStyle = s.c;
+        g.font = (s.name ? "700 " : "") + s.s + (s.name ? "px system-ui, sans-serif" : "px serif"); g.fillText(s.ch, s.x, s.y);
+      }
+      g.globalAlpha = 1; g.shadowBlur = 0;
+
+      /* final: letras que vuelan y estallan en fuegos artificiales */
       if (phase === "finale") {
         tFin += dt;
-        if (tFin > 3.2 && tFin < 9.5 && Math.random() < dt * 2.2) launch(rand(w * 0.12, w * 0.88), rand(h * 0.12, h * 0.45));
+        if (tFin > 3.2 && tFin < 9.5 && Math.random() < dt * 2.2) launch(rand(w * 0.12, w * 0.88), rand(h * 0.12, h * 0.42));
         if (tFin > 12.2) endFinale();
       }
       for (let i = letters.length - 1; i >= 0; i--) {
         const L = letters[i]; L.t += dt; L.x += (L.vx + Math.sin(L.t * 3 + L.ph) * 70) * dt; L.y += (L.vy + Math.cos(L.t * 2.4 + L.ph) * 60) * dt; L.rot += L.vr * dt;
-        if (L.x < 30 || L.x > w - 30) L.vx *= -1; if (L.y < 30 || L.y > h - 30) L.vy *= -1;
-        L.x = clamp(L.x, 20, w - 20); L.y = clamp(L.y, 20, h - 20);
+        if (L.x < 30 || L.x > w - 30) L.vx *= -1; if (L.y < 30 || L.y > landY - 20) L.vy *= -1;
+        L.x = clamp(L.x, 20, w - 20); L.y = clamp(L.y, 20, landY);
         if (L.t >= L.boom) { burst(L.x, L.y, 64, 380, true); letters.splice(i, 1); }
       }
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i]; r.t += dt; const u = Math.min(1, r.t / r.T);
-        r.cx = r.x0 + (r.x - r.x0) * u; r.cy = h + (r.y - h) * (1 - Math.pow(1 - u, 2));
+        r.cx = r.x0 + (r.x - r.x0) * u; r.cy = landY + (r.y - landY) * (1 - Math.pow(1 - u, 2));
         parts.push({ x: r.cx, y: r.cy, px: r.cx, py: r.cy, vx: rand(-15, 15), vy: rand(10, 40), life: 0, max: 0.45, size: 2, color: "#ffe9b0", g: 0 });
         if (u >= 1) { burst(r.x, r.y, 70, 340, false); rockets.splice(i, 1); }
       }
@@ -1142,8 +1287,7 @@
         glowDot(g, p.x, p.y, p.size * 4, "255,225,240", a * 0.5);
       }
       for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.r += (r.max - r.r) * dt * 3 + dt * 20; r.a -= dt * 1.1; if (r.a <= 0) { rings.splice(i, 1); continue; } g.globalAlpha = r.a; g.strokeStyle = "rgba(255,190,225,1)"; g.lineWidth = 2.5; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.stroke(); }
-      g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
-      g.textAlign = "center"; g.textBaseline = "middle";
+      g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.textAlign = "center"; g.textBaseline = "middle";
       letters.forEach((L) => {
         g.save(); g.translate(L.x, L.y); g.rotate(L.rot); g.shadowColor = L.color; g.shadowBlur = 26; g.fillStyle = L.color;
         g.font = "700 " + L.size + "px 'Cormorant Garamond', Georgia, serif"; g.globalAlpha = Math.min(1, L.t * 4); g.fillText(L.txt, 0, 0); g.restore();
@@ -1153,54 +1297,8 @@
     }
     raf3 = requestAnimationFrame(frame);
 
-    /* ---- teclado ---- */
-    const light = (i) => {
-      const k = btns[i]; k.classList.add("on"); setTimeout(() => k.classList.remove("on"), 260); pulse = Math.max(pulse, 0.5);
-      const f = document.createElement("span"); f.className = "pn-fly"; f.textContent = fly[i]; f.style.left = (k.offsetLeft + k.offsetWidth / 2 + rand(-12, 12)) + "px";
-      keys.appendChild(f); setTimeout(() => f.remove(), 1500);
-    };
-    const press = (i) => { light(i); tone(NOTE_HZ[i], 0, 1.1, "triangle", 0.07); tone(NOTE_HZ[i] * 2, 0, 0.7, "sine", 0.02); };
-    names.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "pn-key"; b.textContent = n; b.addEventListener("pointerdown", () => press(i)); keys.appendChild(b); btns.push(b); });
-
-    /* ---- melodía real de la canción (un fragmento que se toca sola) ---- */
-    let au = null, playing = false, ni = 0, resumeBg = false;
-    const stopMelody = () => {
-      playing = false;
-      if (au) { au.pause(); au = null; }
-      const rd = window.ritmoDia3; if (resumeBg && rd) { rd.reanudarFondo(); resumeBg = false; }
-    };
-    const melodyDone = () => { stopMelody(); startFinale(); };
-    function fallbackMelody() { // si el audio no carga: melodía sintetizada
-      playing = true; const seq = [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1];
-      seq.forEach((n, i) => after(() => { if (playing) press(n); }, i * 380));
-      after(() => { if (playing) { playing = false; startFinale(); } }, seq.length * 380 + 400);
-    }
-    function startMelody() {
-      if (playing || phase === "finale") return;
-      playBtn.disabled = true; playBtn.textContent = "♫ Sonando…";
-      const rd = window.ritmoDia3;
-      if (rd) { if (rd.sonando) rd.pause(); rd.silenciarFondo(); resumeBg = !!rd.pausoFondo; }
-      if (!seg) { fallbackMelody(); return; }
-      au = new Audio(seg.src); au.volume = 0.9; playing = true;
-      const notes = seg.notes || [], start = seg.start || 0, end = seg.end || 20;
-      try { au.currentTime = start; } catch (e) { /* se ajusta al cargar */ }
-      au.play().then(() => {
-        ni = 0; while (ni < notes.length && notes[ni][0] < au.currentTime - 0.05) ni++;
-        const tick = () => {
-          if (!playing || !au) return;
-          const t = au.currentTime;
-          while (ni < notes.length && notes[ni][0] <= t) { light(notes[ni][1]); ni++; }
-          const left = end - t; au.volume = clamp(left / 1.8, 0, 1) * 0.9;
-          if (left <= 0 || au.ended) { melodyDone(); return; }
-          requestAnimationFrame(tick);
-        };
-        tick();
-      }).catch(() => { stopMelody(); fallbackMelody(); });
-    }
-    playBtn.addEventListener("click", startMelody);
-
     pnClose = function () {
-      cancelAnimationFrame(raf3); window.removeEventListener("resize", size); timersP.forEach(clearTimeout); stopMelody();
+      cancelAnimationFrame(raf3); window.removeEventListener("resize", onResize); timersP.forEach(clearTimeout); stopMelody();
       el.classList.remove("is-in"); setTimeout(() => el.remove(), 350); pnClose = null; busy = false;
     };
     el.querySelector(".pn-close").addEventListener("click", pnClose);
