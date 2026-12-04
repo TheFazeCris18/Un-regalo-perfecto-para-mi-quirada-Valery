@@ -208,7 +208,7 @@
 }
 
 /* ---------- 5) Canción del día 4 (reproductor al final de la casilla) ---------- */
-.reproductor-cancion { flex-basis: 100%; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.reproductor-cancion { position: relative; flex-basis: 100%; display: grid; gap: 8px; justify-items: center; text-align: center; }
 .d4m-label { margin: 0; color: #f6dba9; font: 700 .74rem "DM Sans", sans-serif; letter-spacing: .24em; }
 .d4m-title { margin: 0; color: #fff4dd; font: 600 1.2rem "Cormorant Garamond", Georgia, serif; }
 .d4m-row { width: min(100%, 460px); display: flex; align-items: center; gap: 12px; }
@@ -227,13 +227,14 @@
 
 /* ---- Frases que acompañan la canción y pregunta final ---- */
 .d4m-escenario {
-  position: relative; width: min(100%, 560px); min-height: 7.4em; display: grid; place-items: center; align-content: center;
+  position: relative; width: min(100%, 560px); min-height: 12em; display: grid; place-items: center; align-content: center;
   padding: 8px 14px; text-align: center; opacity: 0; transition: opacity .8s ease; overflow: hidden;
 }
 .d4m-escenario.is-in { opacity: 1; }
 .d4m-nota { font-size: 1.2rem; color: #e7c9ff; margin-bottom: 4px; }
 .d4m-frase { position: relative; z-index: 1; margin: 0; color: #fff4dd; font: 600 1.3rem/1.4 "Cormorant Garamond", Georgia, serif; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
 .d4m-escenario[data-tipo="g"] .d4m-frase { font-size: clamp(1.4rem, 4.6vw, 1.85rem); }
+.d4m-escenario[data-tipo="c"] .d4m-frase { font-size: clamp(1.05rem, 4vw, 1.25rem); line-height: 1.5; font-weight: 600; }
 .d4m-escenario[data-tipo="final"] .d4m-frase {
   font: italic 700 clamp(2.1rem, 8.4vw, 3.3rem)/1.18 "Cormorant Garamond", Georgia, serif; color: #fff1d8;
   text-shadow: 0 0 18px #ff8fd0, 0 0 44px #c84a9a, 0 2px 14px rgba(0,0,0,.85);
@@ -246,3 +247,13 @@
 .d4m-corazones i { position: absolute; bottom: -24px; font-style: normal; color: #ff8fb8; text-shadow: 0 0 12px rgba(255,120,170,.7); animation: d4mSube 6s linear infinite; }
 @keyframes d4mSube { 0% { transform: translateY(0) scale(.8); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-9em) scale(1.15) rotate(12deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .d4m-corazones i { animation: none; opacity: .5; bottom: 20%; } .d4m-w { transition-duration: .01s; } }
+
+/* Foto de fondo que aparece durante la carta (content.js > día 4 > musicPlayer.foto) */
+.d4m-foto {
+  position: absolute; top: 0; left: 50%; width: min(100%, 560px); height: 12em; transform: translateX(-50%);
+  background: center / cover no-repeat; border-radius: 16px; opacity: 0; transition: opacity 2.5s ease; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+}
+.reproductor-cancion.has-foto .d4m-foto { opacity: .42; }
+.reproductor-cancion.is-final .d4m-foto { opacity: .6; }
+.d4m-escenario { z-index: 1; }

@@ -834,7 +834,8 @@
    * Las frases aparecen según el segundo de la canción (t negativo = segundos antes del final); "final" es la frase grande de cierre. */
   const CANCION_RESPALDO = { src: "media/musica/enamorado-dia4.mp3", titulo: "Until I Found You (Español) · Stephen Sanchez", frases: [], final: "", finalAntes: 3.5 };
   const cancion = {
-    audio: null, cfg: null, ui: null, pausoFondo: "",
+    audio: null, cfg: null, ui: null, pausoFondo: "", vuelta: 0,
+    get reps() { return Math.max(1, (this.cfg && this.cfg.repeticiones) | 0 || 1); },
     get sonando() { return !!this.audio && !this.audio.paused; },
     silenciarFondo() {                                   // la música de fondo se pausa mientras suena la canción
       const fondo = document.getElementById("backgroundMusicPlayer");
@@ -853,14 +854,18 @@
         this.cfg = cfg; this.audio = new Audio(cfg.src); this.audio.preload = "auto";
         ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach((ev) => this.audio.addEventListener(ev, () => this.pintar()));
         // Al terminar NO vuelve la música de fondo: se queda en silencio con la pregunta final en pantalla.
-        this.audio.addEventListener("ended", () => this.pintar("fin"));
+        // Si la carta necesita más tiempo, la canción se repite (cfg.repeticiones) y las frases siguen una sola línea de tiempo.
+        this.audio.addEventListener("ended", () => {
+          if (this.vuelta < this.reps - 1) { this.vuelta++; this.audio.currentTime = 0; this.audio.play().catch(() => this.pintar("error")); this.pintar(); }
+          else this.pintar("fin");
+        });
         this.audio.addEventListener("error", () => this.pintar("error"));
       }
       return this.audio;
     },
     async play(cfg) {
       const a = this.obtener(cfg); this.pintar("carga");
-      if (a.ended || (isFinite(a.duration) && a.currentTime >= a.duration - 0.2)) a.currentTime = 0;
+      if (this.vuelta >= this.reps - 1 && (a.ended || (isFinite(a.duration) && a.currentTime >= a.duration - 0.2))) { a.currentTime = 0; this.vuelta = 0; }
       try { await a.play(); } catch (e) { this.pintar("error"); return; }
       this.silenciarFondo(); this.pintar();
     },
@@ -873,8 +878,10 @@
   window.activarReproductorCancion = function (box, datos) {
     if (!box) return;
     const cfg = Object.assign({}, CANCION_RESPALDO, datos || {});
+    cancion.vuelta = 0; cfg.repeticiones = Math.max(1, Number(cfg.repeticiones) || 1);
     if (cancion.audio) { cancion.audio.pause(); cancion.audio.currentTime = 0; }   // al reabrir la casilla empieza de cero
     box.innerHTML = `
+      <div class="d4m-foto" aria-hidden="true"></div>
       <div class="d4m-escenario" aria-live="polite"><span class="d4m-nota" aria-hidden="true">♪</span><p class="d4m-frase"></p><div class="d4m-corazones" aria-hidden="true"></div></div>
       <p class="d4m-label">♫ MÚSICA PARA ESTE DÍA ♫</p>
       <p class="d4m-title"></p>
@@ -888,6 +895,7 @@
     const btn = $(".d4m-btn"), seek = $(".d4m-seek"), time = $(".d4m-time"), status = $(".d4m-status");
     const escenario = $(".d4m-escenario"), fraseEl = $(".d4m-frase"), corazones = $(".d4m-corazones");
     $(".d4m-title").textContent = cfg.titulo;
+    const fotoEl = $(".d4m-foto"); if (cfg.foto && cfg.foto.src) fotoEl.style.backgroundImage = `url("${cfg.foto.src}")`;   // foto que aparece suavemente desde cfg.foto.desde (segundo de la línea de tiempo)
     for (let i = 0; i < 14; i++) {                          // corazones que suben detrás de la pregunta final
       const h = document.createElement("i"); h.textContent = i % 3 ? "♥" : "♡";
       h.style.cssText = `left:${6 + Math.random() * 88}%;font-size:${14 + Math.random() * 20}px;animation-delay:${(Math.random() * 5).toFixed(2)}s;animation-duration:${(4.5 + Math.random() * 3.5).toFixed(2)}s`;
@@ -903,7 +911,7 @@
       escenario.dataset.tipo = tipo; box.classList.toggle("is-final", tipo === "final");
       fraseEl.textContent = "";
       texto.split(" ").forEach((p, i) => {
-        const w = document.createElement("span"); w.className = "d4m-w"; w.textContent = p; w.style.transitionDelay = (i * (tipo === "s" ? 0.2 : 0.14)) + "s";
+        const w = document.createElement("span"); w.className = "d4m-w"; w.textContent = p; w.style.transitionDelay = (i * (tipo === "s" ? 0.2 : tipo === "c" ? 0.07 : 0.14)) + "s";
         fraseEl.append(w, document.createTextNode(" "));
       });
       escenario.classList.remove("is-in"); void escenario.offsetWidth; escenario.classList.add("is-in");
@@ -914,7 +922,7 @@
       lista.forEach((f, i) => { const at = f.t < 0 ? dur + f.t : f.t; if ((f.t >= 0 || dur) && at <= cur && (idx < 0 || at >= (lista[idx].t < 0 ? dur + lista[idx].t : lista[idx].t))) idx = i; });
       if (idx >= 0) {
         const f = lista[idx], at = f.t < 0 ? dur + f.t : f.t;
-        if (f.fija || cur - at < (f.tipo === "g" ? 6.5 : 3.6)) return mostrar("f" + idx, f.texto, f.tipo === "g" ? "g" : "s");
+        if (f.fija || cur - at < (f.dur || (f.tipo === "g" ? 6.5 : 3.6))) return mostrar("f" + idx, f.texto, f.tipo === "g" ? "g" : f.tipo === "c" ? "c" : "s");
       }
       mostrar("", "");
     };
@@ -922,9 +930,11 @@
     let dragging = false;
     cancion.ui = (modo) => {
       const a = cancion.audio, mine = a && cancion.cfg && cancion.cfg.src === cfg.src;
-      const dur = mine && isFinite(a.duration) ? a.duration : 0, cur = mine ? a.currentTime : 0, on = !!mine && !a.paused;
+      const una = mine && isFinite(a.duration) ? a.duration : 0, reps = cancion.reps;
+      const dur = una * reps, cur = mine ? Math.min(dur, cancion.vuelta * una + a.currentTime) : 0, on = !!mine && !a.paused;
       btn.textContent = on ? "❚❚" : "▶"; btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Pausar la canción" : "Reproducir la canción");
       box.classList.toggle("is-playing", on);
+      box.classList.toggle("has-foto", !!(cfg.foto && cfg.foto.src) && mine && (on || cur > 0) && cur >= (cfg.foto.desde || 0));
       seek.disabled = !dur; if (!dragging) seek.value = dur ? String(Math.round((cur / dur) * 1000)) : "0";
       time.textContent = fmt(cur) + " / " + fmt(dur);
       if (mine && (on || cur > 0)) elegirFrase(modo === "fin" && dur ? dur : cur, dur); else mostrar("", "");
@@ -935,7 +945,12 @@
     };
     btn.addEventListener("click", () => { if (cancion.sonando && cancion.cfg.src === cfg.src) cancion.pause(); else cancion.play(cfg); });
     seek.addEventListener("pointerdown", () => { dragging = true; });
-    seek.addEventListener("input", () => { const a = cancion.audio; if (a && isFinite(a.duration)) { a.currentTime = (Number(seek.value) / 1000) * a.duration; time.textContent = fmt(a.currentTime) + " / " + fmt(a.duration); } });
+    seek.addEventListener("input", () => {
+      const a = cancion.audio; if (!a || !isFinite(a.duration)) return;
+      const total = a.duration * cancion.reps, t = (Number(seek.value) / 1000) * total;
+      cancion.vuelta = Math.min(cancion.reps - 1, Math.floor(t / a.duration)); a.currentTime = Math.min(a.duration, t - cancion.vuelta * a.duration);
+      time.textContent = fmt(t) + " / " + fmt(total);
+    });
     seek.addEventListener("change", () => { dragging = false; });
     cancion.ui();
   };
