@@ -9,6 +9,4 @@ Entrega 12 incluye además la nota saltarina del día 3 (FX.notaSalto en effects
 
 Entrega 13 — 03-12-2026: carpa del centro del día 4 con desfile del elenco y mensaje final de Kinger (dia4.js > FX.circus; textos en content.js > día 4 > effects.circusCast).
 
-Entrega 15 — 04-12-2026: en la canción del día 4 salen tu mensaje (tipo "m"), frases flotantes (musicPlayer.flotantes) y la pregunta dice "salientes".
-
 Entrega 14 — 04-12-2026: cuadro de música del día 4 (media/musica/enamorado-dia4.mp3) con frases que anuncian el final y pregunta final; content.js > día 4 > musicPlayer.

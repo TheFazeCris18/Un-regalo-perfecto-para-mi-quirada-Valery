@@ -875,7 +875,6 @@
     const cfg = Object.assign({}, CANCION_RESPALDO, datos || {});
     if (cancion.audio) { cancion.audio.pause(); cancion.audio.currentTime = 0; }   // al reabrir la casilla empieza de cero
     box.innerHTML = `
-      <div class="d4m-flotantes" aria-hidden="true"></div>
       <div class="d4m-escenario" aria-live="polite"><span class="d4m-nota" aria-hidden="true">♪</span><p class="d4m-frase"></p><div class="d4m-corazones" aria-hidden="true"></div></div>
       <p class="d4m-label">♫ MÚSICA PARA ESTE DÍA ♫</p>
       <p class="d4m-title"></p>
@@ -904,7 +903,7 @@
       escenario.dataset.tipo = tipo; box.classList.toggle("is-final", tipo === "final");
       fraseEl.textContent = "";
       texto.split(" ").forEach((p, i) => {
-        const w = document.createElement("span"); w.className = "d4m-w"; w.textContent = p; w.style.transitionDelay = (i * (tipo === "m" ? 0.07 : tipo === "s" ? 0.2 : 0.14)) + "s";
+        const w = document.createElement("span"); w.className = "d4m-w"; w.textContent = p; w.style.transitionDelay = (i * (tipo === "s" ? 0.2 : 0.14)) + "s";
         fraseEl.append(w, document.createTextNode(" "));
       });
       escenario.classList.remove("is-in"); void escenario.offsetWidth; escenario.classList.add("is-in");
@@ -915,22 +914,9 @@
       lista.forEach((f, i) => { const at = f.t < 0 ? dur + f.t : f.t; if ((f.t >= 0 || dur) && at <= cur && (idx < 0 || at >= (lista[idx].t < 0 ? dur + lista[idx].t : lista[idx].t))) idx = i; });
       if (idx >= 0) {
         const f = lista[idx], at = f.t < 0 ? dur + f.t : f.t;
-        if (f.fija || cur - at < (f.tipo === "g" ? 6.5 : 3.6)) return mostrar("f" + idx, f.texto, f.tipo === "g" ? "g" : f.tipo === "m" ? "m" : "s");
+        if (f.fija || cur - at < (f.tipo === "g" ? 6.5 : 3.6)) return mostrar("f" + idx, f.texto, f.tipo === "g" ? "g" : "s");
       }
       mostrar("", "");
-    };
-
-    /* Frases bonitas que flotan mientras suena la canción (content.js > musicPlayer.flotantes: { t, texto }) */
-    const capa = $(".d4m-flotantes"); let ultimo = 0, lado = 0;
-    const flotar = (texto) => {
-      if (!capa || REDUCED) return;
-      const el = document.createElement("span"); el.className = "d4m-flota"; el.textContent = texto;
-      lado = (lado + 1) % 2; el.style.left = (lado ? 52 + Math.random() * 14 : 4 + Math.random() * 14).toFixed(1) + "%";
-      el.addEventListener("animationend", () => el.remove()); capa.appendChild(el);
-    };
-    const revisarFlotantes = (cur, on) => {
-      if (on && cur >= ultimo && cur - ultimo < 1.6) (cfg.flotantes || []).forEach((f) => { if (f.t > ultimo && f.t <= cur) flotar(f.texto); });
-      ultimo = cur;
     };
 
     let dragging = false;
@@ -941,7 +927,6 @@
       box.classList.toggle("is-playing", on);
       seek.disabled = !dur; if (!dragging) seek.value = dur ? String(Math.round((cur / dur) * 1000)) : "0";
       time.textContent = fmt(cur) + " / " + fmt(dur);
-      revisarFlotantes(cur, on);
       if (mine && (on || cur > 0)) elegirFrase(modo === "fin" && dur ? dur : cur, dur); else mostrar("", "");
       status.textContent = modo === "error" ? "No se pudo reproducir el audio. Revisa que exista " + cfg.src + "."
         : modo === "carga" ? "Cargando la canción…"
