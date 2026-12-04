@@ -136,7 +136,7 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "Una visita del circo",
-    "message": "¡Hola, Valery! Hoy no tienes que buscar nada ni moverme por todo el escenario. Preparé una pequeña escena para saludarte, hacerte una pregunta y reaccionar cuando elijas una respuesta. ¡Me alegra que hayas llegado hasta aquí!",
+    "message": "Buenas noches mi querida Valery, que tal como te encuentras, espero que muy bien, aunque algo con sueño porque recién te estarás levantando ya que mas tarde tienes dos exámenes importantes, déjame decirte que el día de hoy, yo me voy a quedar a tu lado para que estudies de la mejor manera shi, nos divertiremos y reiremos mientras estudiamos, porque hoy quiero que seas la persona mas feliz del mundo, quiero que tengas una muy bonita mañana, tarde y noche, como todos los demás días, hoy tendrás una sorpresa que he venido planeando por un tiempo pero no sabia como decírtelo o como darte ese mensaje, así que encontré la manera de hacerla y es dándote un sorpresa, tal vez no ahora pero si mas tarde, vas a tener que ser un poquito mas paciente shi, que esta sorpresa es algo que verdaderamente me gustaria darte, hasta mas tarde mi queridísima y hermosísimaaaaaa Valery",
     "type": "character",
     "icon": "🎪",
     "sound": "pop",
