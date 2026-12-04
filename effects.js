@@ -1080,6 +1080,8 @@
     el.querySelector(".pn-line").textContent = fx.pianoLine || "Toca las teclas: cada nota deja una pequeña sorpresa.";
     document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("is-in"));
     const playBtn = el.querySelector(".pn-play"), fin = el.querySelector(".pn-finale"), cv = el.querySelector(".pn-bg"), g = cv.getContext("2d");
+    // la frase final se escribe palabra por palabra mientras suenan las últimas notas
+    const REVEAL = (seg && seg.reveal) || 11, wspans = finalPhrase.split(" ").map((t) => { const s = document.createElement("span"); s.className = "pn-w"; s.textContent = t; fin.appendChild(s); fin.appendChild(document.createTextNode(" ")); return s; });
 
     /* ---- estado ---- */
     let w = 0, h = 0, bd = null, raf3 = 0, prev = performance.now(), now = 0, pulse = 0, tFin = 0;
@@ -1150,10 +1152,10 @@
       for (let i = 0; i < 14; i++) {
         const k = whites[(i * 3 + 1) % whites.length], a = rand(-2.6, -0.5), v = rand(170, 330) * s;
         letters.push({ txt: NAMES[k.m % 12].length < 3 ? NAMES[k.m % 12] : pool[i % 7], x: k.x + k.w / 2, y: landY + 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v, ph: rand(0, 6.28), rot: rand(-0.4, 0.4), vr: rand(-1.2, 1.2),
-          size: (i % 2 ? 56 : 72) * s, color: PAL[i % PAL.length], boom: 3.2 + i * 0.2 + rand(0, 0.25), t: 0 });
+          size: (i % 2 ? 56 : 72) * s, color: PAL[i % PAL.length], boom: 1.4 + i * 0.22 + rand(0, 0.25), t: 0 });
       }
       tone(220, 0, 1.4, "sawtooth", 0.02, 700);
-      after(() => { fin.textContent = finalPhrase; fin.classList.add("is-in"); }, 3300);
+      wspans.forEach((x) => x.classList.add("on")); fin.classList.add("is-in");
       after(() => { fin.classList.remove("is-in"); }, 11800);
     }
     function endFinale() {
@@ -1171,7 +1173,7 @@
       playBtn.disabled = true; playBtn.textContent = "♫ Sonando…"; el.classList.add("is-playing");
       const rd = window.ritmoDia3;
       if (rd) { if (rd.sonando) rd.pause(); rd.silenciarFondo(); resumeBg = !!rd.pausoFondo; }
-      notes.forEach((n) => { n.fired = false; });
+      wspans.forEach((x) => x.classList.remove("on")); fin.classList.remove("is-in");
       ni = 0; waited = 0; synth = !(seg && seg.src); auReady = false; unlocked = false;
       T = start - LEAD; phase = "pre";
       if (!synth) { // se "desbloquea" el audio con el toque y se arranca cuando terminan de caer las primeras notas
@@ -1204,6 +1206,8 @@
       } else if (phase === "song") {
         if (au && !synth) T = au.currentTime; else T += dt;
         while (ni < notes.length && notes[ni].t <= T) { onNote(notes[ni]); ni++; }
+        const rv = T - (end - REVEAL);
+        if (rv >= 0) { fin.classList.add("is-in"); const nshow = Math.min(wspans.length, Math.floor(rv / (REVEAL - 2.5) * wspans.length) + 1); wspans.forEach((x, i) => { if (i < nshow) x.classList.add("on"); }); }
         const left = end - T; if (au) au.volume = clamp(left / 1.8, 0, 1) * 0.9;
         if (left <= 0 || (au && au.ended)) { stopMelody(); startFinale(); }
       }
@@ -1263,7 +1267,7 @@
       /* final: letras que vuelan y estallan en fuegos artificiales */
       if (phase === "finale") {
         tFin += dt;
-        if (tFin > 3.2 && tFin < 9.5 && Math.random() < dt * 2.2) launch(rand(w * 0.12, w * 0.88), rand(h * 0.12, h * 0.42));
+        if (tFin > 1.0 && tFin < 9.5 && Math.random() < dt * 2.2) launch(rand(w * 0.12, w * 0.88), rand(h * 0.12, h * 0.42));
         if (tFin > 12.2) endFinale();
       }
       for (let i = letters.length - 1; i >= 0; i--) {
