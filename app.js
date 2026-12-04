@@ -342,6 +342,7 @@
     const platform = document.createElement("div"); platform.className = "diorama-platform";
     const core = document.createElement("button"); core.type="button"; core.className=`diorama-core core-${gift.sound || "sparkle"}`;
     core.setAttribute("aria-label", "Activar la sorpresa central"); core.textContent = gift.icon || "✦";
+    if (day === 3 && typeof window.decorarNucleoDia3 === "function") window.decorarNucleoDia3(core);
     const feedback = document.createElement("p"); feedback.className = "scene-feedback";
     feedback.textContent = gift.sceneIntro || theme.line;
     core.addEventListener("click", () => {

@@ -239,6 +239,36 @@
     if (d.sonando && !d.cargando) Frases.iniciar(); else if (!d.sonando) Frases.detener();
   });
 
+
+  /* Nota central del Día 3: órbitas de notas, aura y ondas (la animación está en dia3.css). */
+  window.decorarNucleoDia3 = function decorarNucleoDia3(core) {
+    if (!core || core.querySelector(".orbita")) return;
+    [["o1", "♪"], ["o2", "♫"], ["o3", "✦"]].forEach(([cls, ch]) => {
+      const o = document.createElement("span"); o.className = "orbita " + cls; o.setAttribute("aria-hidden", "true");
+      o.innerHTML = "<i>" + ch + "</i>"; core.appendChild(o);
+    });
+  };
+  // Cada latido lanza una notita que sube desde la nota central y se desvanece.
+  const NOTITAS = ["♪", "♫", "♬", "♩"];
+  let nNota = 0;
+  document.addEventListener("dia3:pulso", () => {
+    if (reducirMovimiento()) return;
+    const core = document.querySelector(".scene-day-3 .diorama-core");
+    const stage = core && core.parentElement;
+    if (!stage || !stage.animate) return;
+    const n = document.createElement("span"); n.className = "nota-vuela"; n.setAttribute("aria-hidden", "true");
+    n.textContent = NOTITAS[nNota++ % NOTITAS.length];
+    n.style.color = ["#e9d5ff", "#ffd6ee", "#fde68a", "#bae6fd"][nNota % 4];
+    stage.appendChild(n);
+    const dx = (Math.random() - 0.5) * 190, dy = -(70 + Math.random() * 70), giro = (Math.random() - 0.5) * 70;
+    n.animate(
+      [{ opacity: 0, transform: "translate(-50%,-50%) scale(.4)" },
+       { opacity: 1, transform: `translate(calc(-50% + ${dx * 0.35}px), calc(-50% + ${dy * 0.4}px)) rotate(${giro * 0.4}deg) scale(1.1)`, offset: 0.25 },
+       { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${giro}deg) scale(.8)` }],
+      { duration: 1700, easing: "ease-out" }
+    ).onfinish = () => n.remove();
+  });
+
   /* Reproductor del Día 3: botón + estado, dentro del contenedor que se le indique. */
   window.activarReproductorDia3 = function activarReproductorDia3(contenedor = ".mensaje-musical-dia3") {
     const box = typeof contenedor === "string" ? document.querySelector(contenedor) : contenedor;
