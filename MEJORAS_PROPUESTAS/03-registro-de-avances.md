@@ -23,3 +23,6 @@ Añade una nueva fila cada vez que se incorpore una mejora. Conserva los ZIP ant
 ## 03-12-2026 — Día 3: piano que toca solo y fondos propios
 - Piano: título nuevo, letras grandes, cielo nocturno con árboles y luces; el botón toca un fragmento real de `piano-dia3.webm` (se edita en content.js > día 3 > effects > pianoSegment) y al terminar las letras vuelan, explotan en fuegos artificiales y aparece la frase `pianoFinalPhrase`.
 - Fondos propios: ritmo (anochecer rosado con farolitos de corazón), notas (aurora boreal), estrellas (lago de los deseos con luna).
+
+| 03-12-2026 | Día 4 (base): carpa, globos, máscaras, campana, reflectores y conversación con Gangle (3 preguntas con reacción). Archivos nuevos dia4.js y dia4.css. | `dia4.js`, `dia4.css`, `content.js`, `app.js`, `index.html`, `MEJORAS_PROPUESTAS/12-dia4-circo.md` |
+| 03-12-2026 | Día 3: se integra la "nota saltarina" (al tocar la nota central, salta sobre el pentagrama al ritmo del piano y estalla en fuegos artificiales con una frase). | `effects.js`, `dia3.css`, `content.js` |

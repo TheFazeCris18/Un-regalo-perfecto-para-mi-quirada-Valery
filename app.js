@@ -402,6 +402,7 @@
       stage.style.setProperty("--tilt-x",`${-y*4}deg`); stage.style.setProperty("--tilt-y",`${x*6}deg`);
     });
     stage.addEventListener("pointerleave",()=>{stage.style.setProperty("--tilt-x","0deg");stage.style.setProperty("--tilt-y","0deg");});
+    if (day === 4 && typeof window.decorarEscenaDia4 === "function") window.decorarEscenaDia4(stage);
     scene.append(title,stage,feedback);
     return scene;
   }

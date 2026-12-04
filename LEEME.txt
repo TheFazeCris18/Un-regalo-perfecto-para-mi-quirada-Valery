@@ -29,3 +29,5 @@ El proyecto requiere conexión a Internet para cargar fuentes, Firebase y Three.
 
 
 ENTREGA 11: En el día 1, pulsa la carta o el botón “Abrir mi carta” para ver el mensaje completo en una ventana flotante. Puedes editar el texto en content.js, propiedad fullLetter del primer día.
+
+ENTREGA 12 (03-12-2026): día 4 con animaciones base (dia4.js, dia4.css). Detalle en MEJORAS_PROPUESTAS/12-dia4-circo.md.

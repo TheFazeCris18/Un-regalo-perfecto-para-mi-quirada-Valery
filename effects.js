@@ -1339,7 +1339,142 @@
   FX.notes = (fx, el) => shower(true, fx, el, (fx && fx.notesPhrase) || "Si pudiera ponerle música a tus sonrisas, sonaría exactamente así.", [523, 659, 784, 1047]);
   FX.stars = (fx, el) => shower(false, fx, el, (fx && fx.starPhrase) || "Pide un deseo, Valery: hoy las estrellas están de tu lado.", [1047, 1319, 1568, 2093]);
 
+
+  /* =========================================================
+   * DÍA 3 · LA NOTA SALTARINA (al tocar la nota musical grande del centro)
+   * La nota viaja de un extremo al otro dando saltitos sobre el pentagrama, justo en cada nota
+   * del piano de la pista; al terminar la parte elegida explota en fuegos artificiales y
+   * aparece una frase en el centro. Ajustes en content.js > día 3 > effects.notaSalto*.
+   * ========================================================= */
+  let nsClose = null;
+  FX.notaSalto = function (fx) {
+    if (busy) return; busy = true; fx = fx || {};
+    const seg = fx.pianoSegment || {}, cfg = fx.notaSalto || {};
+    const A = cfg.start != null ? cfg.start : 1.5, B = cfg.end != null ? cfg.end : 27.5;
+    const frase = fx.notaSaltoFrase || "Si mi vida fuera una canción, tú serías la melodía que no quiero que termine nunca, Valery.";
+    // notas de la melodía (las más agudas), sin repetir golpes casi simultáneos
+    const raw = (seg.notes || []).filter((n) => n[0] >= A && n[0] <= B && n[2] >= 62).sort((a, b) => a[0] - b[0] || b[2] - a[2]);
+    const hops = []; raw.forEach((n) => { const l = hops[hops.length - 1]; if (!l || n[0] - l.t > 0.2) hops.push({ t: n[0], m: n[2] }); });
+    const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+    const el = document.createElement("div"); el.className = "fx-nota";
+    el.innerHTML = '<canvas class="nb-cv"></canvas><p class="nb-frase"></p><div class="nb-actions"><button type="button" class="nb-again" hidden>↻ Otra vez</button><button type="button" class="nb-close">✕ Cerrar</button></div>';
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("is-in"));
+    const cv = el.querySelector(".nb-cv"), g = cv.getContext("2d"), fr = el.querySelector(".nb-frase"), again = el.querySelector(".nb-again");
+    const wsp = frase.split(" ").map((t) => { const s = document.createElement("span"); s.className = "nb-w"; s.textContent = t; fr.appendChild(s); fr.appendChild(document.createTextNode(" ")); return s; });
+
+    let w = 0, h = 0, s = 1, raf4 = 0, prev = performance.now(), T = A - 1.2, phase = "play", tF = 0, au = null, audioOn = false, synth = false, resumeBg = false, ni = -1;
+    const stars = [], rockets = [], sparks = [], glyphs = [], heads = [], rings = [], keyLit = {}, afters = [];
+    const after = (fn, ms) => { const id = setTimeout(fn, ms); afters.push(id); };
+    function size() {
+      const d = Math.min(window.devicePixelRatio || 1, 2); w = window.innerWidth; h = window.innerHeight; s = clamp(Math.min(w, h * 1.2) / 700, 0.6, 1.4);
+      cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
+      if (!stars.length) for (let i = 0; i < 90; i++) stars.push({ x: Math.random(), y: Math.random() * 0.8, r: rand(0.5, 1.8), p: rand(0, 6) });
+    }
+    size(); window.addEventListener("resize", size);
+    const sp = () => clamp(h / 24, 14, 24), stTop = () => h * 0.36, stBot = () => stTop() + 4 * sp();
+    const yOf = (m) => clamp(stBot() + sp() * 2.5 - (m - 62) * sp() * 0.28, stTop() - sp() * 4, stBot() + sp() * 3);
+    const xOf = (t) => w * 0.09 + (w * 0.82) * clamp((t - A) / (B - A), 0, 1);
+    hops.forEach((p) => { p.x = xOf(p.t); p.y = yOf(p.m); });
+    const first = hops[0] || { t: A + 1, x: w * 0.1, y: h * 0.4 };
+    const pos = () => { // posición de la nota saltarina en el tiempo T
+      if (!hops.length) return { x: w / 2, y: h * 0.4, sq: 0 };
+      if (T < first.t) { const u = clamp((T - (first.t - 1.2)) / 1.2, 0, 1); return { x: -60 + (first.x + 60) * u, y: first.y - Math.sin(u * Math.PI) * 70 * s - (1 - u) * 50, sq: 0 }; }
+      let i = 0; while (i + 1 < hops.length && hops[i + 1].t <= T) i++;
+      const a = hops[i], b = hops[i + 1] || a, dt = Math.max(0.12, b.t - a.t), u = b === a ? 0 : clamp((T - a.t) / dt, 0, 1);
+      return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u - Math.sin(u * Math.PI) * Math.min(95, 20 + dt * 120) * s, sq: Math.exp(-(T - a.t) * 10) };
+    };
+    function burst(x, y, n, sp0, col) { for (let i = 0; i < n; i++) { const a = rand(0, 6.283), v = rand(0.25, 1) * sp0; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 0, m: rand(0.9, 1.7), c: col || PAL[(Math.random() * PAL.length) | 0] }); } }
+    function launch() { rockets.push({ x: rand(w * 0.12, w * 0.88), y: h + 10, ty: rand(h * 0.12, h * 0.5), v: rand(520, 760) }); tone(300, 0, 0.35, "sine", 0.025, 900); }
+    function landed(i) {
+      const p = hops[i]; heads.push({ x: p.x, y: p.y, t: 0, c: PAL[i % PAL.length] }); rings.push({ x: p.x, y: p.y, t: 0 });
+      keyLit[clamp(Math.round((p.m - 62) * 14 / 26), 0, 14)] = 1;
+      if (synth) { tone(hz(p.m), 0, 0.9, "triangle", 0.07); tone(hz(p.m) * 2, 0, 0.5, "sine", 0.02); } else tone(hz(p.m) * 2, 0, 0.4, "sine", 0.012);
+    }
+    function boom() {
+      phase = "boom"; tF = 0; const p = pos();
+      burst(p.x, p.y, 120, 420 * s, "#fff1c9"); burst(p.x, p.y, 90, 260 * s);
+      for (let i = 0; i < 16; i++) glyphs.push({ x: p.x, y: p.y, vx: rand(-260, 260), vy: rand(-380, -60), l: 0, ch: ["♪", "♫", "♬", "♩"][i % 4], c: PAL[i % PAL.length], r: rand(-3, 3) });
+      tone(120, 0, 1.2, "sawtooth", 0.03, 40); tone(880, 0.05, 1.2, "sine", 0.03, 220);
+      if (au) { const a0 = au, v0 = a0.volume; let k = 0; const f = setInterval(() => { k++; a0.volume = Math.max(0, v0 * (1 - k / 14)); if (k >= 14) { clearInterval(f); a0.pause(); } }, 100); }
+      after(() => { phase = "finale"; wsp.forEach((x, i) => after(() => x.classList.add("on"), i * 380)); fr.classList.add("is-in"); }, 900);
+      after(() => { again.hidden = false; }, 900 + wsp.length * 380 + 1500);
+    }
+    function start() {
+      const rd = window.ritmoDia3; if (rd) { if (rd.sonando) rd.pause(); rd.silenciarFondo(); resumeBg = !!rd.pausoFondo; }
+      if (!seg.src) { synth = true; return; }
+      au = new Audio(seg.src); au.volume = 0.95; au.preload = "auto";
+      au.addEventListener("error", () => { synth = true; au = null; });
+      au.addEventListener("playing", () => { audioOn = true; });
+      const go = () => { try { au.currentTime = A - 1.2 < 0 ? 0 : A - 1.2; } catch (e) { /* se ajusta al cargar */ } const p = au.play(); if (p && p.catch) p.catch(() => { synth = true; au = null; }); };
+      go();
+    }
+    function frame(ts) {
+      raf4 = requestAnimationFrame(frame); const dt = Math.min(0.05, (ts - prev) / 1000); prev = ts;
+      if (phase === "play") {
+        if (au && audioOn && !au.paused) T = au.currentTime; else T += dt;
+        while (ni + 1 < hops.length && hops[ni + 1].t <= T) { ni++; landed(ni); }
+        if (T >= B) boom();
+      } else tF += dt;
+      // fondo
+      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "#0a0622"); bg.addColorStop(0.6, "#241347"); bg.addColorStop(1, "#3b1a52");
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      stars.forEach((q) => { g.globalAlpha = 0.35 + 0.35 * Math.sin(ts / 700 + q.p); g.fillStyle = "#fff"; g.beginPath(); g.arc(q.x * w, q.y * h, q.r, 0, 7); g.fill(); }); g.globalAlpha = 1;
+      const fin = phase !== "play", fade = fin ? clamp(1 - tF / 1.2, 0, 1) : 1;
+      // pentagrama
+      g.strokeStyle = "rgba(220,200,255," + 0.4 * fade + ")"; g.lineWidth = 1.5;
+      for (let i = 0; i < 5; i++) { const y = stTop() + i * sp(); g.beginPath(); g.moveTo(w * 0.04, y); g.lineTo(w * 0.96, y); g.stroke(); }
+      g.fillStyle = "rgba(240,225,255," + 0.7 * fade + ")"; g.font = sp() * 5.2 + "px serif"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("𝄞", w * 0.04, stTop() + sp() * 2.3);
+      // piano de abajo
+      const kw = (w * 0.9) / 15, ky = h - clamp(h * 0.16, 70, 120), kh = h - ky;
+      for (let i = 0; i < 15; i++) {
+        keyLit[i] = (keyLit[i] || 0) * Math.pow(0.04, dt); const l = keyLit[i], x = w * 0.05 + i * kw;
+        g.globalAlpha = fade; g.fillStyle = l > 0.05 ? "rgba(255," + (240 - 100 * l | 0) + "," + (255 - 40 * l | 0) + ",1)" : "#f4eefc"; g.fillRect(x + 1.5, ky, kw - 3, kh - 6);
+        if (l > 0.05) { g.shadowColor = "#ff5fa2"; g.shadowBlur = 24 * l; g.fillStyle = "rgba(255,95,162," + 0.55 * l + ")"; g.fillRect(x + 1.5, ky, kw - 3, kh - 6); g.shadowBlur = 0; }
+      }
+      [1, 2, 4, 5, 6, 8, 9, 11, 12, 13].forEach((i) => { g.fillStyle = "#1b0f33"; g.fillRect(w * 0.05 + i * kw - kw * 0.28, ky, kw * 0.56, kh * 0.58); }); g.globalAlpha = 1;
+      // cabezas de nota que quedan en el pentagrama
+      heads.forEach((n) => { n.t += dt; const a = clamp(n.t * 3, 0, 1) * fade * (phase === "play" ? 0.9 : 1);
+        g.globalAlpha = a; g.shadowColor = n.c; g.shadowBlur = 14; g.fillStyle = n.c; g.beginPath(); g.ellipse(n.x, n.y, sp() * 0.62, sp() * 0.46, -0.35, 0, 7); g.fill();
+        g.strokeStyle = n.c; g.lineWidth = 2; g.beginPath(); g.moveTo(n.x + sp() * 0.55, n.y - 2); g.lineTo(n.x + sp() * 0.55, n.y - sp() * 2.4); g.stroke(); g.shadowBlur = 0; }); g.globalAlpha = 1;
+      for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.t += dt; if (r.t > 0.7) { rings.splice(i, 1); continue; } g.strokeStyle = "rgba(255,225,245," + (1 - r.t / 0.7) * 0.8 + ")"; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, 8 + r.t * 70 * s, 0, 7); g.stroke(); }
+      // la nota saltarina
+      if (phase === "play" && hops.length) {
+        const p = pos(), sy = 1 - 0.3 * p.sq, sx = 1 + 0.22 * p.sq;
+        g.save(); g.translate(p.x, p.y); g.scale(sx, sy); g.rotate(Math.sin(T * 9) * 0.12);
+        g.shadowColor = "#ff8fd0"; g.shadowBlur = 36; g.fillStyle = "#ffffff"; g.font = "bold " + 120 * s + "px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("♪", 0, 0); g.shadowColor = "#8b5cf6"; g.shadowBlur = 50; g.fillText("♪", 0, 0); g.restore();
+        g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(p.x, p.y + sp() * 2.2 + 8, 26 * s * (1 - p.sq * 0.2), 6 * s, 0, 0, 7); g.fill();
+      }
+      // fuegos artificiales
+      if (fin && phase === "finale" && Math.random() < dt * 3.2) launch();
+      g.globalCompositeOperation = "lighter";
+      for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.y -= r.v * dt; g.fillStyle = "#ffe9b0"; g.fillRect(r.x - 1.5, r.y, 3, 14);
+        if (r.y <= r.ty) { burst(r.x, r.y, 70, rand(170, 280) * s); tone(rand(180, 260), 0, 0.5, "triangle", 0.03, 60); rockets.splice(i, 1); } }
+      for (let i = sparks.length - 1; i >= 0; i--) { const k = sparks[i]; k.l += dt; if (k.l > k.m) { sparks.splice(i, 1); continue; }
+        k.vy += 150 * dt; k.vx *= 0.985; k.vy *= 0.985; k.x += k.vx * dt; k.y += k.vy * dt;
+        g.globalAlpha = 1 - k.l / k.m; g.fillStyle = k.c; g.beginPath(); g.arc(k.x, k.y, 2.4, 0, 7); g.fill(); }
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+      for (let i = glyphs.length - 1; i >= 0; i--) { const k = glyphs[i]; k.l += dt; if (k.l > 2.4) { glyphs.splice(i, 1); continue; } k.vy += 220 * dt; k.x += k.vx * dt; k.y += k.vy * dt;
+        g.globalAlpha = 1 - k.l / 2.4; g.save(); g.translate(k.x, k.y); g.rotate(k.l * k.r); g.shadowColor = k.c; g.shadowBlur = 14; g.fillStyle = k.c; g.font = 38 * s + "px serif"; g.textAlign = "center"; g.fillText(k.ch, 0, 0); g.restore(); }
+      g.globalAlpha = 1; g.shadowBlur = 0;
+    }
+    function reiniciar() {
+      afters.forEach(clearTimeout); afters.length = 0; wsp.forEach((x) => x.classList.remove("on")); fr.classList.remove("is-in"); again.hidden = true;
+      heads.length = 0; sparks.length = 0; rockets.length = 0; glyphs.length = 0; ni = -1; T = A - 1.2; phase = "play"; audioOn = false; synth = false;
+      if (au) { au.pause(); au = null; } start();
+    }
+    nsClose = function () {
+      cancelAnimationFrame(raf4); window.removeEventListener("resize", size); afters.forEach(clearTimeout); if (au) { try { au.pause(); } catch (e) { /* ok */ } au = null; }
+      const rd = window.ritmoDia3; if (resumeBg && rd) { rd.reanudarFondo(); resumeBg = false; }
+      el.classList.remove("is-in"); setTimeout(() => el.remove(), 350); nsClose = null; busy = false;
+    };
+    el.querySelector(".nb-close").addEventListener("click", nsClose);
+    again.addEventListener("click", reiniciar);
+    start(); raf4 = requestAnimationFrame(frame);
+  };
+
   FX.stopAll = function () {
+    if (nsClose) nsClose();
     if (rhClose) rhClose();
     if (pnClose) pnClose();
     if (camEl) closeCamera();

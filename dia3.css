@@ -218,3 +218,20 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-day-3 .diorama-core, .scene-day-3 .diorama-core::before, .scene-day-3 .diorama-core::after, .scene-day-3 .orbita { animation: none !important; }
 }
+
+/* ===== La nota saltarina (al tocar la nota central) ===== */
+.fx-nota { position: fixed; inset: 0; z-index: 10002; opacity: 0; transition: opacity .35s ease; background: #0a0622; }
+.fx-nota.is-in { opacity: 1; }
+.fx-nota .nb-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nb-actions { position: fixed; top: 12px; right: 14px; z-index: 4; display: flex; gap: 8px; }
+.nb-actions button { font: 600 1rem "Cormorant Garamond", Georgia, serif; color: #fff1d8; padding: 9px 16px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(255, 225, 190, .5); background: rgba(30, 14, 54, .7); backdrop-filter: blur(6px); }
+.nb-frase {
+  position: fixed; z-index: 3; left: 50%; top: 46%; width: min(92vw, 780px); margin: 0; padding: 26px 30px; text-align: center; pointer-events: none;
+  font: italic 700 clamp(1.8rem, 6.4vw, 3.4rem)/1.25 "Cormorant Garamond", Georgia, serif; color: #fff1d8;
+  text-shadow: 0 0 18px #ff8fd0, 0 0 46px #c84a9a, 0 2px 16px rgba(0, 0, 0, .9);
+  background: radial-gradient(closest-side, rgba(6, 3, 24, .62), rgba(6, 3, 24, 0));
+  opacity: 0; transform: translate(-50%, -46%) scale(.94); transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.nb-frase.is-in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.nb-w { display: inline-block; opacity: 0; transform: translateY(12px); filter: blur(4px); transition: opacity 1s ease, transform 1s ease, filter 1s ease; }
+.nb-w.on { opacity: 1; transform: none; filter: none; }

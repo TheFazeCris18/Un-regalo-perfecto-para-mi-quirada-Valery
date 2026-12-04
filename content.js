@@ -99,7 +99,10 @@ window.ADVENT_CONTENT = [
     "secretMessage": "Día 3: Que esta melodía acompañe un momento de calma.",
     "propEffects": ["rhythm", "piano", "notes", "stars"],
     "guestEffect": "ragatha",
+    "coreEffect": "notaSalto",
     "effects": {
+      "notaSalto": {"start": 1.5, "end": 27.5},
+      "notaSaltoFrase": "Si mi vida fuera una canción, tú serías la melodía que no quiero que termine nunca, Valery.",
       "rhythmBpm": 72,
       "rhythmPhrase": "Cada latido de esta canción lleva tu nombre, Valery.",
       "pianoLine": "Toca las teclas: cada nota deja una pequeña sorpresa.",
@@ -141,6 +144,39 @@ window.ADVENT_CONTENT = [
     "videos": [],
     "audio": "",
     "secretMessage": "Día 4: ¡Hola, Valery! Hoy no tienes que buscar nada ni moverme por todo el escenario.",
+    "sceneItems": ["🎈", "🎭", "🔔", "🌟"],
+    "propEffects": ["balloons", "masks", "bell", "spotlight"],
+    "coreEffect": "circus",
+    "guestEffect": "gangle",
+    "effects": {
+      "circusPhrase": "¡Bienvenida al circo, Valery! Esta función es solo para ti.",
+      "balloonsStart": "Toca los globos para reventarlos.",
+      "balloonsPhrase": "Cada globo guardaba un abrazo para ti, Valery.",
+      "masksPhrase": "Hoy el escenario se viste de gala para ti.",
+      "bellPhrase": "Que cada campanada te traiga algo bonito, Valery.",
+      "spotlightPhrase": "En este escenario, la estrella eres tú, Valery.",
+      "gangle": {
+        "greeting": "¡Hola, Valery! Soy Gangle. Hoy el circo trae una función chiquita solo para ti. ¿Me dejas hacerte tres preguntas?",
+        "questions": [
+          {"ask": "Primera pregunta: ¿cómo te sientes hoy?", "options": [
+            {"label": "¡Con muchas ganas!", "mood": "happy", "reply": "¡Esa energía se contagia! Ojalá te dure todo el día, Valery."},
+            {"label": "Tranquila, con calma", "mood": "calm", "reply": "Qué bonito. Los días suaves también son un regalo. Respira hondo y disfrútalo."},
+            {"label": "Con un poquito de sueño", "mood": "silly", "reply": "Entonces te mereces un descanso… y algo dulce. ¡Cuídate mucho, shi!"}
+          ]},
+          {"ask": "Segunda: ¿qué te gustaría ver aparecer en el escenario?", "options": [
+            {"label": "Corazones", "mood": "love", "reply": "¡Aquí van! Corazones para quien más sonrisas se merece."},
+            {"label": "Estrellas", "mood": "calm", "reply": "Las estrellas siempre aparecen cuando alguien brillante entra al escenario."},
+            {"label": "Confeti y globos", "mood": "silly", "reply": "¡Fiesta! Ningún día es pequeño si trae confeti."}
+          ]},
+          {"ask": "Última: ¿qué le diría el circo a tu día de hoy?", "options": [
+            {"label": "¡Bravo!", "mood": "happy", "reply": "¡Bravo, bravísimo! Aplausos de pie para ti."},
+            {"label": "Gracias por venir", "mood": "love", "reply": "Gracias a ti, Valery, por abrir esta casillita y regalarnos un ratito de tu día."},
+            {"label": "Hasta mañana", "mood": "calm", "reply": "¡Hasta mañana! El circo seguirá preparando sorpresas para ti."}
+          ]}
+        ],
+        "farewell": "Fue un placer, Valery. Vuelve cuando quieras: el telón siempre queda entreabierto para ti. ¡Un abrazo enorme de parte de todo el circo!"
+      }
+    },
     "character": {
       "name": "Pomni",
       "image": "media/personajes/pomni-placeholder.svg",

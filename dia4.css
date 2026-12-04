@@ -1,0 +1,156 @@
+/*
+ * DÍA 4 · Una visita del circo — estilos (versión base de animaciones; el contraste se afina después).
+ *
+ * Igual que en el día 3, los cuadritos (.scene-prop) y el centro conservan su posición 3D, así que
+ * las animaciones en reposo usan SOLO las propiedades individuales translate / rotate / scale.
+ * Se activan con data-dia4="carpa | globo | mascaras | campana | estrella | gangle"
+ * (los asigna window.decorarEscenaDia4, definido en dia4.js).
+ */
+
+/* ---------- 1) Animaciones en reposo de la escena ---------- */
+@keyframes carpaDia4 {
+  0%, 100% { rotate: 0deg; scale: 1; box-shadow: 0 18px 35px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.25), 0 0 28px rgba(255,93,143,.25); }
+  30% { rotate: -2.5deg; scale: 1.05; }
+  50% { box-shadow: 0 18px 35px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.25), 0 0 54px rgba(255,209,102,.55); }
+  70% { rotate: 2.5deg; scale: 1.05; }
+}
+@keyframes globoDia4 {
+  0%, 100% { translate: 0 2px; rotate: -4deg; scale: 1; }
+  50% { translate: 2px -9px; rotate: 5deg; scale: 1.06; }
+}
+@keyframes mascarasDia4 {
+  0%, 38%, 100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  10% { translate: 0 -3px; rotate: -9deg; scale: 1.08; }
+  20% { translate: 0 -3px; rotate: 9deg; scale: 1.08; }
+  30% { translate: 0 0; rotate: -4deg; scale: 1.03; }
+}
+@keyframes campanaDia4 {
+  0%, 52%, 100% { rotate: 0deg; }
+  6% { rotate: 16deg; } 14% { rotate: -13deg; } 22% { rotate: 9deg; } 30% { rotate: -6deg; } 38% { rotate: 3deg; } 45% { rotate: -1deg; }
+}
+@keyframes estrellaDia4 {
+  0%, 100% { translate: 0 0; rotate: 0deg; scale: 1; box-shadow: 0 0 8px rgba(250,204,21,.3), 0 10px 24px rgba(0,0,0,.2); }
+  50% { translate: 0 -5px; rotate: 18deg; scale: 1.14; box-shadow: 0 0 26px rgba(250,204,21,.8), 0 10px 24px rgba(0,0,0,.2); }
+}
+@keyframes gangleDia4 {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -4px; rotate: -2deg; }
+  75% { translate: 0 -2px; rotate: 2deg; }
+}
+
+.scene-day-4 .diorama-core[data-dia4="carpa"] { animation: core-float 4.2s ease-in-out infinite, carpaDia4 3.6s ease-in-out infinite; }
+.scene-day-4 .diorama-core[data-dia4="carpa"].core-activated { animation: core-open .65s cubic-bezier(.2,.8,.2,1); }
+.scene-day-4 .scene-prop[data-dia4="globo"]    { animation: globoDia4 3.4s ease-in-out infinite; }
+.scene-day-4 .scene-prop[data-dia4="mascaras"] { animation: mascarasDia4 4.6s ease-in-out infinite; }
+.scene-day-4 .scene-prop[data-dia4="campana"]  { animation: campanaDia4 3.8s ease-in-out infinite; transform-origin: 50% 8%; }
+.scene-day-4 .scene-prop[data-dia4="estrella"] { animation: estrellaDia4 2.6s ease-in-out infinite; }
+.scene-day-4 .scene-prop[data-dia4].prop-tap   { animation: prop-discover .55s ease; }
+.scene-day-4 .scene-guest[data-dia4="gangle"]  { animation: gangleDia4 3.2s ease-in-out infinite; }
+
+/* confeti ambiental que sube despacito dentro del escenario */
+.d4-ambient { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.d4-ambient i {
+  position: absolute; bottom: -12px; width: var(--sz); height: calc(var(--sz) * .55); border-radius: 1.5px;
+  background: var(--c); opacity: 0; animation: ambienteDia4 var(--d) linear var(--w) infinite;
+}
+@keyframes ambienteDia4 {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: .85; }
+  85% { opacity: .6; }
+  100% { transform: translate(var(--dx), -260px) rotate(540deg); opacity: 0; }
+}
+
+/* ---------- 2) Capa a pantalla completa de los efectos ---------- */
+.d4-fx {
+  position: fixed; inset: 0; z-index: 10004; overflow: hidden; background: #0c0716; opacity: 0;
+  transition: opacity .6s ease; touch-action: manipulation;
+}
+.d4-fx.is-in { opacity: 1; }
+.d4-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.d4-close {
+  position: fixed; top: 12px; right: 14px; z-index: 6; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(239,211,167,.45); color: #fff0d1; background: rgba(20,12,34,.7); backdrop-filter: blur(6px);
+  font: 600 .86rem "DM Sans", sans-serif;
+}
+.d4-close:hover, .d4-close:focus-visible { background: rgba(60,34,80,.85); outline: 2px solid #ffd98a; outline-offset: 2px; }
+
+.d4-phrase {
+  position: absolute; z-index: 3; left: 50%; top: 40%; width: min(90vw, 660px); margin: 0; text-align: center; pointer-events: none;
+  font: 600 clamp(1.5rem, 5.2vw, 2.6rem)/1.28 "Cormorant Garamond", Georgia, serif; color: #fff4dd;
+  text-shadow: 0 0 14px rgba(255,214,150,.75), 0 0 36px rgba(255,160,120,.5), 0 2px 14px rgba(0,0,0,.85);
+  opacity: 0; transform: translate(-50%, -46%) scale(.96); transition: opacity 1s ease, transform 1.2s ease;
+}
+.d4-phrase.is-in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* ---------- 3) Gangle: saludo, pregunta y reacción ---------- */
+.d4-gangle {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 58px 16px 22px; overflow-y: auto;
+}
+.d4-g-top { width: min(100%, 520px); display: flex; align-items: center; justify-content: space-between; }
+.d4-g-dots { display: flex; gap: 7px; }
+.d4-g-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,240,209,.25); transition: background .4s, transform .4s; }
+.d4-g-dots i.on { background: #ffd166; transform: scale(1.25); box-shadow: 0 0 10px rgba(255,209,102,.7); }
+.d4-g-voice {
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: #fff0d1;
+  border: 1px solid rgba(239,211,167,.4); background: rgba(20,12,34,.6);
+}
+.d4-g-stage { position: relative; width: clamp(120px, 28vw, 168px); aspect-ratio: 1; }
+.d4-g-avatar { width: 100%; height: 100%; object-fit: contain; border-radius: 28px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); animation: respiraDia4 3.4s ease-in-out infinite; }
+.d4-g-fallback { display: grid; place-items: center; font-size: 4rem; }
+.d4-g-mask { position: absolute; right: -14px; top: -10px; font-size: 2rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+.d4-g-mask.pop { animation: mascaraPopDia4 .7s cubic-bezier(.2,.9,.3,1.4); }
+.d4-g-name { margin: 0; color: #f6dba9; font: 700 .78rem "DM Sans", sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+.d4-gangle.is-talking .d4-g-avatar { animation: hablaDia4 .42s ease-in-out infinite; }
+
+.d4-g-bubble {
+  position: relative; width: min(100%, 520px); min-height: 104px; padding: 18px 22px; border-radius: 20px;
+  background: rgba(30,18,48,.82); border: 1px solid rgba(239,211,167,.35); box-shadow: 0 16px 40px rgba(0,0,0,.4); backdrop-filter: blur(8px);
+}
+.d4-g-bubble::before {
+  content: ""; position: absolute; left: 50%; top: -9px; width: 16px; height: 16px; background: inherit; border-left: 1px solid rgba(239,211,167,.35);
+  border-top: 1px solid rgba(239,211,167,.35); transform: translateX(-50%) rotate(45deg);
+}
+.d4-g-text { margin: 0; color: #fff4dd; text-align: center; font: 600 clamp(1.15rem, 3.6vw, 1.45rem)/1.5 "Cormorant Garamond", Georgia, serif; }
+
+.d4-g-options { width: min(100%, 520px); display: flex; flex-direction: column; gap: 9px; min-height: 172px; }
+.d4-g-opt, .d4-g-next {
+  padding: 13px 18px; border-radius: 14px; cursor: pointer; text-align: center; color: #fff0d1;
+  border: 1px solid rgba(239,211,167,.5); background: linear-gradient(145deg, rgba(255,240,209,.16), rgba(120,79,121,.28));
+  font: 600 1rem "DM Sans", sans-serif; transition: transform .18s ease, background .2s, border-color .2s, opacity .3s;
+  animation: entraDia4 .45s ease both;
+}
+.d4-g-opt:nth-child(2) { animation-delay: .08s; } .d4-g-opt:nth-child(3) { animation-delay: .16s; }
+.d4-g-opt:hover:not(:disabled), .d4-g-next:hover { transform: translateY(-2px) scale(1.015); border-color: #ffd98a; background: linear-gradient(145deg, rgba(255,240,209,.26), rgba(150,90,140,.4)); }
+.d4-g-opt:focus-visible, .d4-g-next:focus-visible, .d4-g-voice:focus-visible { outline: 2px solid #ffd98a; outline-offset: 2px; }
+.d4-g-opt:disabled { cursor: default; opacity: .38; }
+.d4-g-opt.is-chosen:disabled { opacity: 1; border-color: #ffd166; background: linear-gradient(145deg, rgba(255,209,102,.35), rgba(255,93,143,.3)); }
+.d4-g-next { align-self: center; min-width: 200px; }
+
+@keyframes entraDia4 { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes respiraDia4 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+@keyframes hablaDia4 { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.035); } }
+@keyframes mascaraPopDia4 { 0% { transform: scale(0) rotate(-40deg); } 60% { transform: scale(1.5) rotate(12deg); } 100% { transform: scale(1) rotate(0); } }
+.d4-g-avatar.d4-jump { animation: saltoDia4 .9s cubic-bezier(.3,.8,.4,1) 1; }
+.d4-g-avatar.d4-sway { animation: mecerDia4 1.6s ease-in-out 1; }
+.d4-g-avatar.d4-pulse { animation: latidoDia4 1s ease-in-out 2; }
+.d4-g-avatar.d4-spin { animation: giroDia4b 1s cubic-bezier(.3,.8,.4,1) 1; }
+@keyframes saltoDia4 { 0%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(0) scale(1.08, .9); } 50% { transform: translateY(-34px) scale(.96, 1.06) rotate(-6deg); } 80% { transform: translateY(0) scale(1.06, .94); } }
+@keyframes mecerDia4 { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg) translateX(-6px); } 75% { transform: rotate(8deg) translateX(6px); } }
+@keyframes latidoDia4 { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.14); } 55% { transform: scale(.97); } 75% { transform: scale(1.08); } }
+@keyframes giroDia4b { from { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.15); } to { transform: rotate(360deg) scale(1); } }
+
+@media (max-width: 520px) {
+  .d4-gangle { justify-content: flex-start; padding-top: 54px; }
+  .d4-g-bubble { min-height: 96px; padding: 14px 16px; }
+}
+@media (max-height: 640px) {
+  .d4-g-stage { width: 96px; } .d4-g-bubble { min-height: 84px; padding: 12px 16px; }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .scene-day-4 .diorama-core[data-dia4], .scene-day-4 .scene-prop[data-dia4], .scene-day-4 .scene-guest[data-dia4], .d4-ambient i,
+  .d4-g-avatar, .d4-gangle.is-talking .d4-g-avatar, .d4-g-opt, .d4-g-next { animation: none !important; }
+  .d4-fx, .d4-phrase { transition-duration: .01s; }
+}
