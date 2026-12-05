@@ -297,6 +297,7 @@ window.ADVENT_CONTENT = [
     "type": "video",
     "icon": "🎬",
     "propEffects": ["pelicula", "palomitas", "cinta", "lluviaDeseos"],
+    "coreEffect": "claqueta",
     "sound": "cinema",
     "photos": [],
     "videos": [{"src": "media/videos/dia5-funcion.mp4", "poster": "media/videos/dia5-poster.jpg", "caption": "Nuestra función privada ♥"}],

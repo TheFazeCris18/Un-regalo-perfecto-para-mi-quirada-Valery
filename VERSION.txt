@@ -1,3 +1,5 @@
+Entrega 22 — 05-12-2026: día 5, el cuadrito del CENTRO (la claqueta 🎬) es ahora el espectáculo principal: brilla con aro de luz, bombillitas y destellos, y al tocarlo se abre el telón, baja una claqueta gigante, LUCES… CÁMARA… ¡ACCIÓN! ¡CLAP! y estalla el título VALERY con rayos, fuegos artificiales, confeti y corazones (dia5-claqueta.js / dia5-claqueta.css; edita TABLERO, TITULO y LINEAS).
+
 Entrega 21 — 05-12-2026: día 5, la foto ya está en el marco de la cinta (media/fotos/cinta-final.jpg, marco horizontal) y al tocar el cuadrito ✨ aparece una noche estrellada con lluvia de estrellas: cada toque hace explotar una estrella en fuegos artificiales con una frase romántica (dia5-estrellas.js / dia5-estrellas.css; edita FRASES).
 
 Entrega 20 — 05-12-2026: día 5, al tocar el cuadrito 🎞️ (parte inferior izquierda) aparece una cinta de película con fotogramas verde azulados que se mueve al ritmo de amor-dia5.mp3 (cinta-ritmo.js = canción ya analizada), se va quemando poco a poco y, de entre las cenizas, sale una foto enmarcada. Tu foto va en media/fotos/cinta-final.jpg (ajustes y frases en dia5-cinta.js).

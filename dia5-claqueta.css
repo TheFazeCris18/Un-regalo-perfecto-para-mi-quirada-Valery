@@ -1,0 +1,172 @@
+/* DÍA 5 · EL GRAN ESTRENO (la claqueta del centro) — ver dia5-claqueta.js */
+
+/* =====================================================================
+   1. EL CUADRITO CENTRAL VIVO (siempre visible en “La sala de cine”)
+   ===================================================================== */
+.scene-day-5 .diorama-core[data-claq] { overflow: visible; border-color: rgba(255,226,160,.85); isolation: isolate;
+  background: linear-gradient(145deg, rgba(255,240,200,.3), rgba(130,70,140,.3)); animation: core-float 4.2s ease-in-out infinite, claqAura 2.6s ease-in-out infinite; }
+.scene-day-5 .diorama-core[data-claq].core-activated { animation: core-open .65s cubic-bezier(.2,.8,.2,1); }
+@keyframes claqAura { 0%,100% { box-shadow: 0 18px 35px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.3), 0 0 34px rgba(255,200,120,.35), 0 0 80px rgba(255,120,180,.18); }
+  50% { box-shadow: 0 18px 35px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.3), 0 0 56px rgba(255,214,140,.7), 0 0 120px rgba(255,120,190,.38); } }
+
+/* aro de luz que gira (borde arcoíris dorado) */
+@property --claq-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.claq-aro { position: absolute; inset: -5px; border-radius: 33px; padding: 3px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--claq-a), #ffd98a, #ff7ab8, #8f7bff, #35e0c0, #ffd98a); animation: claqGira 4s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: .95; }
+@keyframes claqGira { to { --claq-a: 360deg; } }
+/* bombillitas de marquesina que parpadean alrededor */
+.claq-bombillas { position: absolute; inset: -13px; border-radius: 40px; pointer-events: none; z-index: 1; border: 4px dotted #ffe6a6; filter: drop-shadow(0 0 4px #ffc766); animation: claqBomb 1s steps(1) infinite; }
+.claq-bombillas.b2 { inset: -13px; border-color: #ffb0d2; filter: drop-shadow(0 0 4px #ff7ab8); animation-delay: .5s; border-spacing: 2px; transform: rotate(.6deg); }
+@keyframes claqBomb { 0% { opacity: 1; } 50% { opacity: .18; } }
+/* barrido de brillo diagonal */
+.claq-brillo { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }
+.claq-brillo::before { content: ""; position: absolute; top: -20%; bottom: -20%; width: 38%; left: -60%; transform: skewX(-22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); animation: claqBrillo 3.4s ease-in-out infinite; }
+@keyframes claqBrillo { 0% { left: -60%; } 45%,100% { left: 130%; } }
+/* la claqueta “golpea” sola de vez en cuando */
+.claq-emoji { position: relative; z-index: 2; display: inline-block; transform-origin: 20% 85%; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); animation: claqEmoji 3.4s ease-in-out infinite; }
+@keyframes claqEmoji { 0%,58%,100% { transform: rotate(0) scale(1); } 64% { transform: rotate(-14deg) scale(1.08); } 70% { transform: rotate(3deg) scale(.96); } 74% { transform: rotate(0) scale(1.14); } 82% { transform: rotate(0) scale(1); } }
+.claq-chispa { position: absolute; z-index: 4; pointer-events: none; color: #fff3c4; text-shadow: 0 0 8px #ffd27a, 0 0 18px #ff9fcb; font-size: var(--s, 14px); left: var(--x); top: var(--y); animation: claqChispa var(--d, 2.4s) ease-in-out infinite var(--r, 0s); opacity: 0; }
+@keyframes claqChispa { 0%,100% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(90deg); } }
+.claq-play { position: absolute; right: -9px; bottom: -9px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; z-index: 5; pointer-events: none; background: linear-gradient(135deg, #ffd98a, #ff8fc7); color: #2a1020; font-size: .72rem; line-height: 1; box-shadow: 0 2px 10px rgba(0,0,0,.45); animation: claqPulso 1.8s ease-out infinite; }
+@keyframes claqPulso { 0% { box-shadow: 0 2px 10px rgba(0,0,0,.45), 0 0 0 0 rgba(255,200,150,.8); } 80%,100% { box-shadow: 0 2px 10px rgba(0,0,0,.45), 0 0 0 18px rgba(255,200,150,0); } }
+/* haz de luz que sube desde la plataforma */
+.scene-day-5 .diorama-stage[data-claq-haz]::after { content: ""; position: absolute; left: 50%; bottom: 8%; width: 46%; height: 62%; transform: translateX(-50%); pointer-events: none; z-index: 1;
+  background: conic-gradient(from 180deg at 50% 100%, transparent 160deg, rgba(255,224,160,.2) 180deg, transparent 200deg); filter: blur(5px); animation: claqHaz 5s ease-in-out infinite alternate; }
+@keyframes claqHaz { from { opacity: .35; transform: translateX(-50%) rotate(-5deg); } to { opacity: 1; transform: translateX(-50%) rotate(5deg); } }
+
+/* =====================================================================
+   2. LA FUNCIÓN DE ESTRENO A PANTALLA COMPLETA
+   ===================================================================== */
+html.claq-activo, html.claq-activo body { overflow: hidden; }
+.claq-ov { position: fixed; inset: 0; z-index: 100000; overflow: hidden; color: #fff4dd; background: #020106; opacity: 0; transition: opacity .6s ease; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  font-family: "Cormorant Garamond", Georgia, serif; --u: min(1vw, 1.6vh); }
+.claq-ov.in { opacity: 1; } .claq-ov.sale { opacity: 0; }
+.claq-ov > * { position: absolute; }
+
+/* escenario: suelo brillante y fondo */
+.claq-fondo { inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 55% at 50% 52%, #2a1034 0%, #12081f 45%, #05030c 80%); transition: background 1.2s; }
+.claq-ov.fin .claq-fondo { background: radial-gradient(ellipse 85% 60% at 50% 50%, #4b1a52 0%, #25103a 42%, #080414 82%); }
+.claq-suelo { left: -10%; right: -10%; bottom: 0; height: 30%; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(255,190,110,.1) 60%, rgba(255,150,170,.18)); transform: perspective(500px) rotateX(55deg); transform-origin: bottom; border-top: 1px solid rgba(255,220,160,.18);
+  background-image: repeating-linear-gradient(90deg, rgba(255,220,170,.08) 0 2px, transparent 2px 70px), linear-gradient(180deg, transparent, rgba(255,190,110,.12)); }
+
+/* rayos de luz giratorios (aparecen con el título) */
+.claq-rayos { left: 50%; top: 46%; width: 190vmax; height: 190vmax; margin: -95vmax 0 0 -95vmax; pointer-events: none; opacity: 0; transition: opacity 1.6s; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg, rgba(255,214,150,.2) 0 4deg, transparent 4deg 15deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 46%); mask: radial-gradient(circle, #000 0, transparent 46%); animation: claqRayos 60s linear infinite; }
+.claq-ov.fin .claq-rayos { opacity: 1; }
+@keyframes claqRayos { to { transform: rotate(360deg); } }
+
+/* reflectores buscando en la oscuridad */
+.claq-haz { bottom: -6%; width: 20vmax; height: 120vh; transform-origin: 50% 100%; pointer-events: none; mix-blend-mode: screen; opacity: .9;
+  background: linear-gradient(0deg, rgba(255,240,200,.5), rgba(255,240,200,.14) 40%, transparent 85%); clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0); filter: blur(7px); }
+.claq-haz.h1 { left: 8%; animation: claqBarrer1 5.4s ease-in-out infinite alternate; }
+.claq-haz.h2 { right: 8%; animation: claqBarrer2 6.2s ease-in-out infinite alternate; background: linear-gradient(0deg, rgba(255,170,215,.5), rgba(255,170,215,.14) 40%, transparent 85%); }
+.claq-haz.h3 { left: 50%; margin-left: -10vmax; animation: claqBarrer3 7s ease-in-out infinite alternate; background: linear-gradient(0deg, rgba(160,190,255,.46), rgba(160,190,255,.12) 40%, transparent 85%); }
+@keyframes claqBarrer1 { from { transform: rotate(-34deg); } to { transform: rotate(24deg); } }
+@keyframes claqBarrer2 { from { transform: rotate(32deg); } to { transform: rotate(-22deg); } }
+@keyframes claqBarrer3 { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+.claq-ov.fin .claq-haz { opacity: .32; }
+
+/* marquesina superior */
+.claq-marq { left: 50%; top: calc(env(safe-area-inset-top, 0px) + 4.2vh); transform: translateX(-50%); z-index: 12; padding: .55em 1.6em; font: 700 clamp(.72rem, 2.6vw, 1rem)/1 "DM Sans", sans-serif; letter-spacing: .42em; white-space: nowrap; color: #2a1020; border-radius: 6px;
+  background: linear-gradient(180deg, #ffe9b0, #ffbf6b); box-shadow: 0 0 22px rgba(255,200,120,.65), 0 6px 18px rgba(0,0,0,.5); opacity: 0; transition: opacity .9s; }
+.claq-marq::before, .claq-marq::after { content: "● ● ●"; position: absolute; top: 50%; transform: translateY(-50%); font-size: .5em; letter-spacing: .5em; color: #fff; text-shadow: 0 0 6px #fff, 0 0 12px #ff9a3c; animation: claqBomb .8s steps(1) infinite; }
+.claq-marq::before { left: .7em; } .claq-marq::after { right: .1em; animation-delay: .4s; }
+.claq-marq.on { opacity: 1; }
+
+/* ---- telón ---- */
+.claq-telon { inset: 0; z-index: 10; pointer-events: none; }
+.claq-tela { position: absolute; top: 0; bottom: 0; width: 51%; background:
+  repeating-linear-gradient(90deg, rgba(0,0,0,.34) 0 2.2%, rgba(255,120,120,.12) 4.4%, rgba(0,0,0,.34) 6.6%),
+  linear-gradient(180deg, #6e0f22 0%, #a5192f 40%, #7a1124 100%); box-shadow: inset 0 0 90px rgba(0,0,0,.7); transition: transform 2.8s cubic-bezier(.62,.04,.2,1); }
+.claq-tela.i { left: 0; border-right: 6px solid #e8b95a; transform-origin: left; }
+.claq-tela.d { right: 0; border-left: 6px solid #e8b95a; transform-origin: right; }
+.claq-tela::after { content: ""; position: absolute; inset: auto 0 0 0; height: 14px; background: repeating-linear-gradient(90deg, #e8b95a 0 6px, #8a5f17 6px 9px); }
+.claq-telon.abre .claq-tela.i { transform: translateX(-102%) skewX(6deg); }
+.claq-telon.abre .claq-tela.d { transform: translateX(102%) skewX(-6deg); }
+.claq-cenefa { left: 0; right: 0; top: 0; height: 9vh; z-index: 11; background:
+  radial-gradient(ellipse 12% 100% at 12.5% 100%, #5c0b1b 55%, transparent 56%), radial-gradient(ellipse 12% 100% at 37.5% 100%, #5c0b1b 55%, transparent 56%), radial-gradient(ellipse 12% 100% at 62.5% 100%, #5c0b1b 55%, transparent 56%), radial-gradient(ellipse 12% 100% at 87.5% 100%, #5c0b1b 55%, transparent 56%),
+  linear-gradient(180deg, #8d1429, #5c0b1b); border-bottom: 5px solid #e8b95a; box-shadow: 0 10px 30px rgba(0,0,0,.65); pointer-events: none; }
+
+/* ---- el escenario con la claqueta y el título ---- */
+.claq-esc { left: 0; right: 0; top: 0; bottom: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; padding-top: 11vh; box-sizing: border-box; }
+.claq-esc > * { grid-area: 1 / 1; }
+.claq-esc.sacude { animation: claqSacude .55s cubic-bezier(.36,.07,.19,.97); }
+.claq-esc.sacude2 { animation: claqSacude2 .9s cubic-bezier(.36,.07,.19,.97); }
+@keyframes claqSacude { 10%,90% { transform: translate(-2px, 1px); } 20%,80% { transform: translate(5px, -3px); } 30%,50%,70% { transform: translate(-8px, 4px); } 40%,60% { transform: translate(8px, -4px); } }
+@keyframes claqSacude2 { 10%,90% { transform: translate(-3px, 2px) rotate(-.2deg); } 20%,80% { transform: translate(8px, -5px) rotate(.3deg); } 30%,50%,70% { transform: translate(-13px, 7px) rotate(-.4deg); } 40%,60% { transform: translate(13px, -7px) rotate(.4deg); } }
+
+/* la claqueta (todo en em para que escale) */
+.claq-tablero { position: relative; font-size: clamp(8px, min(2.5vw, 2.5vh), 22px); width: 36em; height: 27em; transform: scale(.2) translateY(18em) rotateX(40deg); opacity: 0; filter: drop-shadow(0 2.5em 3em rgba(0,0,0,.7)); }
+.claq-tablero.entra { animation: claqEntra 1.6s cubic-bezier(.2,.9,.25,1.05) forwards; }
+@keyframes claqEntra { 0% { transform: scale(.2) translateY(18em) rotateX(40deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) translateY(0) rotateX(0); opacity: 1; } }
+.claq-tablero.flota { opacity: 1; transform: scale(1); animation: claqFlota 4s ease-in-out infinite; }
+@keyframes claqFlota { 50% { transform: translateY(-.9em) rotate(-.6deg); } }
+.claq-tablero.boom { animation: claqBoom .7s cubic-bezier(.5,0,.3,1) forwards; }
+@keyframes claqBoom { 0% { transform: scale(1); opacity: 1; filter: brightness(1) drop-shadow(0 2.5em 3em rgba(0,0,0,.7)); } 25% { transform: scale(1.14) rotate(-2deg); opacity: 1; filter: brightness(3) drop-shadow(0 0 5em #ffd98a); } 100% { transform: scale(.05) rotate(14deg); opacity: 0; filter: brightness(4); } }
+.claq-palo, .claq-fijo { position: absolute; left: 0; width: 100%; height: 4.4em; border: .24em solid #f6efde; border-radius: .6em .6em .2em .2em; background: repeating-linear-gradient(-58deg, #101018 0 2.6em, #f6efde 2.6em 5.2em); box-shadow: inset 0 -.5em 0 rgba(0,0,0,.25); }
+.claq-fijo { top: 4.4em; border-radius: .2em; background: repeating-linear-gradient(58deg, #101018 0 2.6em, #f6efde 2.6em 5.2em); }
+.claq-palo { top: 0; transform-origin: 1.3em 100%; transform: rotate(-30deg); transition: transform .12s cubic-bezier(.6,0,1,.5); z-index: 3; }
+.claq-palo.alta { transition: transform .9s cubic-bezier(.2,.8,.3,1); transform: rotate(-30deg); }
+.claq-palo.baja { transform: rotate(0deg); }
+.claq-palo::before { content: ""; position: absolute; left: .5em; bottom: -.9em; width: 1.2em; height: 1.2em; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe9b0, #9a6a1c); border: .12em solid #3a2408; z-index: 4; }
+.claq-cuerpo { position: absolute; left: 0; right: 0; top: 8.8em; bottom: 0; background: linear-gradient(180deg, #1c1c27, #0c0c14); border: .24em solid #f6efde; border-top: none; border-radius: 0 0 .7em .7em; padding: 1.2em 1.6em 1.2em; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: .7em;
+  box-shadow: inset 0 0 3em rgba(255,220,160,.07); }
+.claq-fila { display: grid; grid-template-columns: 7.6em 1fr; align-items: center; gap: 1em; border-bottom: .12em solid rgba(246,239,222,.55); padding-bottom: .3em; }
+.claq-fila.dos { grid-template-columns: 1fr 1fr 1fr; text-align: center; } .claq-fila:last-child { border-bottom: none; }
+.claq-fila small { font: 700 .78em "DM Sans", sans-serif; letter-spacing: .24em; color: #cfc6b2; }
+.claq-fila b { font: italic 700 1.9em/1 "Cormorant Garamond", serif; color: #ffe2a0; text-shadow: 0 0 .5em rgba(255,200,110,.5); white-space: nowrap; }
+.claq-fila.dos small { display: block; margin-bottom: .2em; font-size: .66em; } .claq-fila.dos b { font-size: 1.55em; }
+/* onda de choque */
+.claq-onda { z-index: 6; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; pointer-events: none; border: 3px solid rgba(255,235,190,.95); box-shadow: 0 0 30px rgba(255,200,120,.8), inset 0 0 20px rgba(255,200,120,.6); animation: claqOnda 1.1s cubic-bezier(.1,.7,.3,1) forwards; }
+@keyframes claqOnda { to { transform: scale(160); opacity: 0; border-width: 1px; } }
+
+/* subtítulos: LUCES · CÁMARA · ¡ACCIÓN! */
+.claq-cap { left: 0; right: 0; top: 50%; z-index: 9; transform: translateY(-50%); text-align: center; pointer-events: none; font: 700 clamp(3rem, 17vw, 9rem)/1 "Cormorant Garamond", serif; letter-spacing: .04em; color: #fff7de; opacity: 0;
+  text-shadow: 0 0 24px #ffb35c, 0 0 70px #ff6aa8, 0 6px 30px #000; }
+.claq-cap.pop { animation: claqCap 1.25s cubic-bezier(.2,.9,.2,1) forwards; }
+.claq-cap.accion { color: #fff; text-shadow: 0 0 30px #ff4d4d, 0 0 90px #ff2a6e, 0 0 140px #ffb35c, 0 6px 30px #000; }
+@keyframes claqCap { 0% { opacity: 0; transform: translateY(-50%) scale(2.6); filter: blur(14px); } 18% { opacity: 1; transform: translateY(-50%) scale(1); filter: blur(0); } 70% { opacity: 1; transform: translateY(-50%) scale(1.04); } 100% { opacity: 0; transform: translateY(-50%) scale(1.22); filter: blur(5px); } }
+
+.claq-flash { inset: 0; z-index: 30; background: #fff; opacity: 0; pointer-events: none; }
+.claq-flash.go { animation: claqFlash .9s ease-out forwards; } .claq-flash.go2 { animation: claqFlash2 .5s ease-out forwards; }
+@keyframes claqFlash { 0% { opacity: 1; } 100% { opacity: 0; } } @keyframes claqFlash2 { 0% { opacity: .85; } 100% { opacity: 0; } }
+
+/* título final: VALERY */
+.claq-titulo { text-align: center; opacity: 0; pointer-events: none; display: grid; justify-items: center; gap: .5em; max-width: 94vw; z-index: 7; }
+.claq-titulo.on { opacity: 1; }
+.claq-kick { font: 700 clamp(.72rem, 2.7vw, 1.05rem)/1 "DM Sans", sans-serif; letter-spacing: .55em; padding-left: .55em; color: #ffd9a0; opacity: 0; text-shadow: 0 0 14px rgba(255,170,90,.8); }
+.claq-titulo.on .claq-kick { animation: claqSube 1.2s .9s ease-out forwards; }
+.claq-nombre { display: flex; justify-content: center; font: 700 clamp(3.2rem, 16vw, 9rem)/.95 "Cormorant Garamond", serif; letter-spacing: .02em; }
+.claq-nombre span { display: inline-block; opacity: 0; transform: translateY(.5em) scale(2.2) rotateX(70deg); filter: blur(10px);
+  background: linear-gradient(180deg, #fffbe8 0%, #ffe08a 38%, #ffb347 62%, #ff8fc7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 0 .18em rgba(255,190,100,.85)); }
+.claq-titulo.on .claq-nombre span { animation: claqLetra 1.1s cubic-bezier(.2,.9,.2,1) forwards; animation-delay: calc(var(--i) * .13s); }
+@keyframes claqLetra { 0% { opacity: 0; transform: translateY(.5em) scale(2.4) rotateX(80deg); } 60% { opacity: 1; transform: translateY(-.04em) scale(.96); } 100% { opacity: 1; transform: none; } }
+.claq-nombre.brilla { animation: claqBrilla 3.2s 2s ease-in-out infinite; }
+@keyframes claqBrilla { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.28) saturate(1.15); } }
+.claq-sub { font: italic 600 clamp(1.15rem, 4.8vw, 2rem)/1.2 "Cormorant Garamond", serif; color: #ffe9cc; opacity: 0; text-shadow: 0 0 20px rgba(255,140,190,.75), 0 2px 10px #000; }
+.claq-titulo.on .claq-sub { animation: claqSube 1.4s 1.5s ease-out forwards; }
+.claq-linea { opacity: 0; max-width: min(88vw, 640px); min-height: 3.6em; font: italic 600 clamp(1.1rem, 4.4vw, 1.7rem)/1.35 "Cormorant Garamond", serif; color: #fff1dc; text-shadow: 0 2px 12px #000, 0 0 22px rgba(255,150,190,.6); }
+.claq-linea.on { animation: claqLinea 5.2s ease-in-out forwards; }
+@keyframes claqSube { from { opacity: 0; transform: translateY(.8em); } to { opacity: 1; transform: none; } }
+@keyframes claqLinea { 0% { opacity: 0; transform: translateY(.6em); filter: blur(5px); } 12%,86% { opacity: 1; transform: none; filter: blur(0); } 100% { opacity: 0; transform: translateY(-.4em); } }
+
+/* lienzo de partículas y botones */
+.claq-fx { inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
+.claq-botones { left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 5vh); z-index: 25; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 1s, transform 1s; }
+.claq-botones.on { opacity: 1; transform: none; pointer-events: auto; }
+.claq-btn { cursor: pointer; border: 1px solid rgba(255,225,180,.75); background: linear-gradient(135deg, #8a2f5d, #4d1b46); color: #fff4dd; padding: .75em 1.4em; border-radius: 999px; font: 600 1rem "DM Sans", sans-serif; box-shadow: 0 0 20px rgba(255,140,190,.35); }
+.claq-btn.dos { background: rgba(0,0,0,.5); box-shadow: none; }
+.claq-pista { left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 14vh); transform: translateX(-50%); z-index: 24; width: max-content; max-width: 88vw; text-align: center; pointer-events: none; font: italic 600 1.15rem "Cormorant Garamond", serif; color: #ffe2b0; text-shadow: 0 2px 10px #000; opacity: 0; transition: opacity 1s; }
+.claq-pista.on { opacity: .9; animation: claqPista 2.4s ease-in-out infinite; } @keyframes claqPista { 50% { opacity: .45; } }
+.claq-x, .claq-voz, .claq-salta { z-index: 40; top: calc(env(safe-area-inset-top, 0px) + 10px); width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,235,200,.5); background: rgba(0,0,0,.5); color: #fff4dd; font-size: 1.1rem; cursor: pointer; backdrop-filter: blur(4px); }
+.claq-x { right: 12px; } .claq-voz { right: 62px; }
+.claq-salta { left: 12px; width: auto; padding: 0 1em; border-radius: 999px; font: 600 .85rem "DM Sans", sans-serif; letter-spacing: .08em; transition: opacity .6s; }
+.claq-salta.off { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .claq-aro, .claq-bombillas, .claq-brillo::before, .claq-emoji, .claq-chispa, .claq-play, .claq-haz, .claq-rayos, .claq-tablero.flota, .claq-esc, .scene-day-5 .diorama-stage[data-claq-haz]::after { animation: none !important; }
+  .claq-chispa { opacity: .8; } .claq-tela { transition-duration: .8s; }
+  .scene-day-5 .diorama-core[data-claq] { animation: none; }
+}
+@media (max-width: 600px) { .claq-marq { top: calc(env(safe-area-inset-top, 0px) + 58px); font-size: .62rem; letter-spacing: .26em; padding: .5em 1.3em; } .claq-flash.go2 { animation-duration: .35s; } .claq-play { width: 22px; height: 22px; font-size: .6rem; } }
