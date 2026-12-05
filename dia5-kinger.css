@@ -1,0 +1,44 @@
+/* KINGER EN 3D — ver dia5-kinger.js (se aplica a todo invitado cuyo personaje sea Kinger) */
+.scene-guest.k3d { width: 112px; height: 76px; padding: 0; gap: 0; display: block; bottom: 20px; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; perspective: 520px; transform-style: preserve-3d; }
+.scene-guest.k3d:hover { filter: none; box-shadow: none; }
+.scene-guest.k3d:focus-visible { outline: 2px solid #ffd98a; outline-offset: 4px; border-radius: 16px; }
+.k3d-tilt, .k3d-fig { position: absolute; inset: 0; transform-style: preserve-3d; }
+.k3d-tilt { transform: rotateX(var(--ky, 0deg)) rotateY(var(--kx, 0deg)); transition: transform .18s ease-out; }
+.k3d-fig { animation: k3dSway 5.2s ease-in-out infinite; }
+@keyframes k3dSway { 0%,100% { transform: translateY(0) rotateY(-17deg); } 50% { transform: translateY(-7px) rotateY(17deg); } }
+.k3d-fig.giro { animation: k3dGiro 1s cubic-bezier(.3,.9,.3,1); }
+@keyframes k3dGiro { 0% { transform: translateY(0) rotateY(0) scale(1); } 35% { transform: translateY(-26px) rotateY(380deg) scale(1.22); } 100% { transform: translateY(0) rotateY(720deg) scale(1); } }
+
+/* sombra y destello del suelo */
+.k3d-sombra { position: absolute; left: 50%; bottom: -6px; width: 92px; height: 18px; margin-left: -46px; border-radius: 50%; pointer-events: none; transform: rotateX(70deg) translateZ(-30px);
+  background: radial-gradient(ellipse, rgba(255,214,140,.55), rgba(255,214,140,.16) 45%, rgba(0,0,0,.35) 75%, transparent 78%); animation: k3dSombra 5.2s ease-in-out infinite; }
+@keyframes k3dSombra { 0%,100% { opacity: .95; transform: rotateX(70deg) translateZ(-30px) scale(1); } 50% { opacity: .55; transform: rotateX(70deg) translateZ(-30px) scale(.8); } }
+
+/* placa con el nombre (atrás) */
+.k3d-placa { position: absolute; left: 50%; bottom: 0; margin-left: -44px; width: 88px; height: 28px; display: grid; place-items: center; border-radius: 999px; transform: translateZ(0);
+  border: 1px solid rgba(255,231,190,.6); background: linear-gradient(180deg, rgba(60,40,78,.95), rgba(22,17,36,.95)); box-shadow: 0 10px 22px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.22), 0 0 18px rgba(255,200,120,.2); }
+.k3d-placa .scene-guest-name { font-size: .66rem; font-weight: 700; letter-spacing: .2em; padding-left: .2em; color: #ffe9bd; text-shadow: 0 0 8px rgba(255,200,120,.6); }
+
+/* anillo de estrellitas que orbita en 3D */
+.k3d-orbita { position: absolute; left: 50%; top: 8px; width: 80px; height: 80px; margin-left: -40px; transform-style: preserve-3d; transform: rotateX(74deg) translateZ(8px); pointer-events: none; }
+.k3d-orbita i { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(255,226,170,.55); box-shadow: 0 0 14px rgba(255,200,120,.3), inset 0 0 14px rgba(255,200,120,.2); animation: k3dGira 7s linear infinite; }
+.k3d-orbita i::before, .k3d-orbita i::after { content: "✦"; position: absolute; left: 50%; top: -9px; margin-left: -7px; font-size: 14px; color: #fff3c4; text-shadow: 0 0 8px #ffd27a, 0 0 16px #ff9fcb; }
+.k3d-orbita i::after { top: auto; bottom: -9px; content: "★"; font-size: 11px; color: #ffb0d2; }
+.k3d-orbita i.b { inset: 10px; animation-duration: 4.6s; animation-direction: reverse; border-color: rgba(255,176,210,.5); }
+.k3d-orbita i.b::before { content: "✧"; } .k3d-orbita i.b::after { content: "✦"; color: #9fe9ff; }
+@keyframes k3dGira { to { transform: rotate(360deg); } }
+.scene-guest.k3d:hover .k3d-orbita i { animation-duration: 2.6s; } .scene-guest.k3d:hover .k3d-orbita i.b { animation-duration: 1.8s; }
+
+/* el avatar “sale” de la placa */
+.k3d-av { position: absolute; left: 50%; top: -10px; width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; border-radius: 50%; transform: translateZ(30px); transform-style: flat;
+  background: radial-gradient(circle at 35% 28%, rgba(255,240,205,.55), rgba(152,112,173,.5) 70%); border: 2px solid rgba(255,231,190,.85);
+  box-shadow: 0 12px 24px rgba(0,0,0,.45), 0 0 26px rgba(255,214,140,.45), inset 0 -8px 14px rgba(60,30,80,.45), inset 0 3px 6px rgba(255,255,255,.4); }
+.k3d-av::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,.5), transparent 38%); }
+.k3d-av .scene-guest-avatar { width: 78%; height: 78%; border-radius: 0; background: none; object-fit: contain; filter: drop-shadow(0 4px 5px rgba(0,0,0,.5)); }
+
+/* chispas al tocar */
+.k3d-chispa { position: absolute; left: 50%; top: 24px; z-index: 6; pointer-events: none; font-size: 14px; color: #fff3c4; text-shadow: 0 0 8px #ffd27a; animation: k3dChispa .9s ease-out forwards; }
+@keyframes k3dChispa { from { opacity: 1; transform: translate(-50%,-50%) scale(.6); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.5) rotate(180deg); } }
+
+@media (prefers-reduced-motion: reduce) { .k3d-fig, .k3d-orbita i, .k3d-sombra, .k3d-chispa { animation: none !important; } .k3d-tilt { transition: none; } }
+@media (max-width: 600px) { .scene-guest.k3d { bottom: 12px; transform: translateX(-50%) translateZ(90px) scale(.85); } }
