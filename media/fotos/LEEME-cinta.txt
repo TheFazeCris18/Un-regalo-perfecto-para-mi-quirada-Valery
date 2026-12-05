@@ -1,0 +1,2 @@
+Foto final de la cinta (día 5, cuadrito 🎞️): guarda aquí la foto como  cinta-final.jpg
+(mejor vertical, proporción 4:5). Si usas otro nombre o formato, cambia FOTO_FINAL en dia5-cinta.js.

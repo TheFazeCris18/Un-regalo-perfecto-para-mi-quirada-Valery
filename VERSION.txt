@@ -1,3 +1,5 @@
+Entrega 20 — 05-12-2026: día 5, al tocar el cuadrito 🎞️ (parte inferior izquierda) aparece una cinta de película con fotogramas verde azulados que se mueve al ritmo de amor-dia5.mp3 (cinta-ritmo.js = canción ya analizada), se va quemando poco a poco y, de entre las cenizas, sale una foto enmarcada. Tu foto va en media/fotos/cinta-final.jpg (ajustes y frases en dia5-cinta.js).
+
 Entrega 19 — 05-12-2026: día 5: mensaje personal pegado en la casilla; al tocar el cuadrito 🍿 aparece la máquina de palomitas (dia5-palomitas.js / dia5-palomitas.css), con una frase bonita por cada palomita que revienta. Edita FRASES en dia5-palomitas.js.
 
 Entrega 18 — 05-12-2026: día 5, al tocar el cuadrito 🎬 de la esquina superior izquierda se abre la película (dia5-cine.js / dia5-cine.css): cuenta regresiva, título, 8 escenas narradas, fuegos artificiales, efectos de cine antiguo y créditos. Edita ESCENAS y CREDITOS en dia5-cine.js para cambiar la historia.
