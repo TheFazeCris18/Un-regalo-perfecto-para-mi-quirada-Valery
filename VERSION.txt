@@ -1,3 +1,7 @@
+Entrega 17 — 05-12-2026: día 5 (Una función privada): video dia5-funcion.mp4 con póster, canción amor-dia5.mp3 con 18 frases y 16 frases flotantes; el video y la canción no suenan a la vez. Se restauró content.js (la entrega 15 había borrado parte del día 3 y el inicio del día 4).
+
+Entrega 16 — 04-12-2026: base de animaciones (animaciones.js / animaciones.css): entrada escalonada de portada, casillas y ventanas, ondas al tocar y data-anim para los próximos días.
+
 Calendario de Valery — Entrega 11
 Fecha: 01-12-2026
 Incluye: todo lo de Entrega 10 y una carta completa especial en el primer recuadro, con ventana flotante animada, sello decorativo, lectura desplazable y cierre accesible.
@@ -8,5 +12,7 @@ Entrega 12 — 03-12-2026: día 4 (base de animaciones). Pendiente: pasada de co
 Entrega 12 incluye además la nota saltarina del día 3 (FX.notaSalto en effects.js; textos en content.js > día 3 > effects.notaSalto*).
 
 Entrega 13 — 03-12-2026: carpa del centro del día 4 con desfile del elenco y mensaje final de Kinger (dia4.js > FX.circus; textos en content.js > día 4 > effects.circusCast).
+
+Entrega 15 — 04-12-2026: en la canción del día 4 salen tu mensaje (tipo "m"), frases flotantes (musicPlayer.flotantes) y la pregunta dice "salientes".
 
 Entrega 14 — 04-12-2026: cuadro de música del día 4 (media/musica/enamorado-dia4.mp3) con frases que anuncian el final y pregunta final; content.js > día 4 > musicPlayer.

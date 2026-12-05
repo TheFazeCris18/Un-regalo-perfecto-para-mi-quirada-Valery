@@ -188,7 +188,12 @@
         const figure = document.createElement("figure");
         figure.className = "media-card";
         const player = document.createElement("video");
-        player.src = video.src; player.controls = true; player.playsInline = true;
+        player.src = video.src; player.controls = true; player.playsInline = true; player.preload = "metadata";
+        if (video.poster) player.poster = video.poster;
+        // Si hay una canción en la misma casilla, no suenan a la vez: al dar play al video se pausa la canción y la música de fondo.
+        player.addEventListener("play", () => { const c = window.cancionDia4; if (c) { if (c.sonando) c.pause(); c.silenciarFondo(); } });
+        player.addEventListener("pause", () => { if (window.cancionDia4) window.cancionDia4.reanudarFondo(); });
+        player.addEventListener("ended", () => { if (window.cancionDia4) window.cancionDia4.reanudarFondo(); });
         figure.appendChild(player);
         if (video.caption) { const cap = document.createElement("figcaption"); cap.textContent = video.caption; figure.appendChild(cap); }
         mediaGrid.appendChild(figure);
