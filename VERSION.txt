@@ -1,3 +1,7 @@
+Entrega 27 — 06-12-2026: día 6, música suave de fondo (media/musica/musica-suave.mp3, volumen bajo, se silencia con 🔊/🔇) y, al abrir todas las luces de la caja, botón «📷 Ver nuestro recuerdo» con la foto de ustedes (media/fotos/dia6-nosotros.jpg) y una frase final. Se edita en dia6-extra.js > RECUERDO.
+
+Entrega 26 — 05-12-2026: día 6, fondos de pantalla para cada cuadradito (aurora dorada en la caja, salita con ventana y luces en las velas, salón vino y oro en las tarjetas, bosque nocturno en las luciérnagas, cueva de cristal en el prisma) y efectos nuevos (ondas, confeti, corazones, pétalos, brasas, humo, estrellas fugaces, estelas) en dia6-extra.js / dia6-extra.css. Las frases que terminaban en «Valery» ahora terminan en «mi querida Valery» o «mi bella niña».
+
 Entrega 25 — 05-12-2026: día 6, pasada de contraste y forma: paneles oscuros tras todos los textos, orbes definidos, caja con aristas y lazo con colas, velas con plato y llama con núcleo, tarjetas con marco, luciérnagas con alitas, prisma con facetas y bandas de color nítidas.
 
 Entrega 24 — 05-12-2026: día 6 (La caja que guarda luz), versión base: caja 3D que se abre con orbes de luz y frases, velitas, lazo con tarjetas, luciérnagas, prisma de colores y Zooble con piropos (dia6.js / dia6.css; frases en content.js > día 6 > effects). Detalle en MEJORAS_PROPUESTAS/14-dia6-caja-de-luz.md.

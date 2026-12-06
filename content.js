@@ -313,7 +313,7 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "La caja que guarda luz",
-    "message": "Hoy no es un regalo cualquiera: es una caja que guarda luz. La preparé pensando en ti, mi bella niña, porque desde que llegaste mis días se sienten más claros.\n\nToca la caja del centro para abrirla, enciende las velitas 🕯️, desata el lazo 🎀, atrapa a las luciérnagas 🪄 y mira cómo la luz se parte en colores 💎. Cada detalle guarda una frase que escribí con mucho cariño para ti, Valery.\n\nGracias por ser mi enamorada, shi. Ojalá estas luces te recuerden lo mucho que te quiero.",
+    "message": "Hoy no es un regalo cualquiera: es una caja que guarda luz. La preparé pensando en ti, mi bella niña, porque desde que llegaste mis días se sienten más claros.\n\nToca la caja del centro para abrirla, enciende las velitas 🕯️, desata el lazo 🎀, atrapa a las luciérnagas 🪄 y mira cómo la luz se parte en colores 💎. Cada detalle guarda una frase que escribí con mucho cariño para ti, mi bella niña.\n\nGracias por ser mi enamorada, shi. Ojalá estas luces te recuerden lo mucho que te quiero.",
     "type": "gift",
     "icon": "🎁",
     "sound": "wood",
@@ -341,7 +341,7 @@ window.ADVENT_CONTENT = [
       "orbes": [
         "Esta caja no guardaba un objeto: guardaba lo que siento cuando te veo sonreír.",
         "Hay personas que iluminan una habitación; tú iluminas hasta los días más cansados.",
-        "Si la luz tuviera un nombre, sería el tuyo, Valery.",
+        "Si la luz tuviera un nombre, sería el tuyo, mi querida Valery.",
         "Contigo aprendí que lo sencillo también puede ser lo más bonito.",
         "Tu voz es mi calma, y tu risa, mi parte favorita del día.",
         "Gracias por quedarte, por confiar en mí y por dejarme quererte.",
@@ -355,7 +355,7 @@ window.ADVENT_CONTENT = [
         "Una por los días de estudio que a tu lado se vuelven más ligeros.",
         "Y una más por ti, simplemente por ser tú."
       ],
-      "velasFinal": "Cinco velitas encendidas y mil razones más para quererte. Pide un deseo, Valery; yo ya pedí el mío: seguir a tu lado.",
+      "velasFinal": "Cinco velitas encendidas y mil razones más para quererte. Pide un deseo, mi querida Valery; yo ya pedí el mío: seguir a tu lado.",
       "tarjetas": [
         "Eres la persona con la que mi corazón se siente en casa.",
         "Hay promesas pequeñas que quiero cumplirte cada día: abrazarte fuerte, escucharte con calma y cuidarte siempre.",
@@ -371,7 +371,7 @@ window.ADVENT_CONTENT = [
         "Contigo hasta la noche más oscura tiene estrellas.",
         "Mi corazón también se enciende cuando apareces.",
         "Aquí dentro cabe todo lo que siento por ti, y todavía sobra.",
-        "Que cada luz te recuerde cuánto te quiero, Valery."
+        "Que cada luz te recuerde cuánto te quiero, mi bella niña."
       ],
       "luciernagasFinal": "Mil luces, un solo corazón, y todo por ti.",
       "prisma": [

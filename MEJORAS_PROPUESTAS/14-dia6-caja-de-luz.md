@@ -27,3 +27,8 @@ En `content.js`, día 6, `effects`: `orbes`, `cajaFinal`, `velas`, `velasFinal`,
 - [ ] Revisar y personalizar las frases con recuerdos propios de ustedes.
 - [ ] Voz propia para Zooble (hoy usa la del navegador).
 - [ ] Probar en un móvil real.
+
+## Entrega 26 · fondos y efectos
+- `dia6-extra.js` / `dia6-extra.css`: fondo propio por animación + partículas extra (se cargan después de dia6.js; no cambian su lógica).
+- Fondos: caja = aurora dorada; velas = salita con ventana, cortinas y luces (se ilumina con cada vela); tarjetas = salón vino y oro; luciérnagas = bosque-nocturno.jpg con luna, niebla y pasto; prisma = cueva de cristal.
+- Frases: lo que terminaba en «Valery» ahora dice «mi querida Valery» o «mi bella niña» (content.js, día 6, y textos por defecto de dia6.js).
