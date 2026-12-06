@@ -369,6 +369,9 @@
   if (window.MutationObserver) new MutationObserver(vigilar).observe(document.body, { childList: true, subtree: true });
   vigilar();
 
+  /* utilidades compartidas con los días siguientes (dia7.js las reutiliza; no cambia nada del día 6) */
+  FX._d6 = { el, rnd, pick, clamp, TAU, COLS, tono, ruido, campanita, arpegio, whoosh, abrirCapa, cerrarCapa, narrador, lienzo, esperar, alCerrar, audio, silencio: () => mute };
+
   const prev = FX.stopAll;
   FX.stopAll = function () { cerrarCapa(true); if (zoo) { zoo.remove(); zoo = null; } if (typeof prev === "function") return prev.apply(this, arguments); };
 })();

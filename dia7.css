@@ -1,0 +1,121 @@
+/* DÍA 7 · UNA COMPAÑERA DE AVENTURAS (versión base: animaciones y dedicatorias) — ver dia7.js.
+   Reutiliza la capa .d6-ov de dia6.css (cerrar, sonido, frase, pista, botones); aquí van los fondos y las piezas propias. */
+
+/* ---------- escena en reposo ---------- */
+.scene-day-7 .diorama-core[data-d7] { overflow: visible; isolation: isolate; border-color: rgba(190,255,225,.85); top: 40%;
+  background: linear-gradient(145deg, rgba(255,236,190,.34), rgba(90,200,170,.3)); animation: core-float 4.2s ease-in-out infinite, d7Aura 2.8s ease-in-out infinite; }
+.scene-day-7 .diorama-core[data-d7].core-activated { animation: core-open .65s cubic-bezier(.2,.8,.2,1); }
+@keyframes d7Aura { 0%,100% { box-shadow: 0 18px 35px rgba(0,0,0,.3), 0 0 34px rgba(255,226,150,.4), 0 0 80px rgba(120,230,190,.2); } 50% { box-shadow: 0 18px 35px rgba(0,0,0,.3), 0 0 58px rgba(255,232,170,.8), 0 0 130px rgba(120,230,190,.4); } }
+.scene-day-7 .scene-prop::after { content: "▶"; position: absolute; right: -8px; bottom: -8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; pointer-events: none; z-index: 5; font-size: .66rem; line-height: 1; color: #1d2a2a; background: var(--pc, #ffd98a); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.scene-day-7 .scene-prop-1 { --pc: #7ae7c7; } .scene-day-7 .scene-prop-2 { --pc: #ff8fc7; } .scene-day-7 .scene-prop-3 { --pc: #ffd36b; } .scene-day-7 .scene-prop-4 { --pc: #b9a2ff; }
+.scene-day-7 .scene-prop { filter: drop-shadow(0 0 10px rgba(200,255,230,.35)); }
+
+/* ---------- piezas comunes ---------- */
+.d6-ov[class*="d7-"] .d6-fx { z-index: 12; }
+.d6-ov[class*="d7-"] .d6-pista { top: calc(env(safe-area-inset-top, 0px) + 66px); }
+.d7-bg, .d7-bg i { position: absolute; pointer-events: none; }
+.d7-bg { inset: 0; z-index: 1; overflow: hidden; }
+.d7-flota { position: absolute; z-index: 30; pointer-events: none; font-size: 22px; font-style: normal; color: #fff4dd; text-shadow: 0 2px 8px #000; animation: d7Flota 1.6s ease-out forwards; }
+@keyframes d7Flota { from { opacity: 1; transform: translate(0,0) scale(.7); } to { opacity: 0; transform: translate(var(--dx), -110px) scale(1.3); } }
+.d7-esc, .d7-esc2 { position: absolute; left: 50%; z-index: 6; transform: translateX(-50%); }
+
+/* ---------- 1. CHISPA: atardecer con colinas y carpa ---------- */
+.d6-ov.d7-mascota { background: linear-gradient(180deg, #2a1b4f 0%, #7a3b78 38%, #f08f6e 66%, #ffd9a0 80%); }
+.d7-mascota .sol { left: 20%; top: 9%; width: 104px; height: 104px; margin-left: -52px; opacity: .9; border-radius: 50%; background: radial-gradient(circle, #fff6d0 0 38%, #ffd27a 62%, transparent 72%); box-shadow: 0 0 90px 40px rgba(255,190,120,.55); }
+.d7-mascota .col { left: -10%; right: -10%; bottom: -14%; height: 40%; border-radius: 50% 50% 0 0; background: #2c6b5a; box-shadow: inset 0 14px 40px rgba(255,220,150,.25); }
+.d7-mascota .col.b { left: 30%; right: -40%; bottom: -18%; height: 36%; background: #1f5547; }
+.d7-mascota .carp { right: 2%; bottom: 28%; width: 44px; height: 36px; background: linear-gradient(90deg, #ff6f9f 0 33%, #fff4dd 33% 66%, #ff6f9f 66%); clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%); opacity: .9; }
+.d7-mascota .suelo { left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(180deg, transparent, rgba(10,30,26,.65)); }
+.d7-esc { top: 34%; width: 0; height: 0; }
+.d7-sombra { position: absolute; left: -70px; top: 92px; width: 140px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.35); filter: blur(5px); animation: d7Somb 2.4s ease-in-out infinite; }
+@keyframes d7Somb { 50% { transform: scale(.85); opacity: .6; } }
+
+.d7-bicho { --ox: 0px; --oy: 0px; position: absolute; left: -80px; top: -90px; width: 160px; height: 180px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; animation: d7Resp 2.4s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+@keyframes d7Resp { 50% { transform: scale(1.03, .97); } }
+.d7-bicho .cuerpo { position: absolute; left: 10px; top: 28px; width: 140px; height: 130px; border-radius: 48% 48% 44% 44%; background: radial-gradient(circle at 38% 28%, #fff2a8, #ffd24d 55%, #f0a21e); box-shadow: inset -10px -12px 22px rgba(190,100,0,.35), 0 8px 22px rgba(0,0,0,.35); border: 2px solid rgba(120,60,0,.35); }
+.d7-bicho .ant { position: absolute; left: 76px; top: 2px; width: 4px; height: 34px; background: #b87410; border-radius: 4px; transform: rotate(8deg); }
+.d7-bicho .ant::after { content: "★"; position: absolute; left: -10px; top: -18px; font-size: 24px; font-style: normal; color: #fff4a8; text-shadow: 0 0 10px #ffc94d, 0 0 20px #ff9fcb; animation: d7Estrella 1.8s ease-in-out infinite; }
+@keyframes d7Estrella { 50% { transform: scale(1.25) rotate(20deg); } }
+.d7-bicho .oreja { position: absolute; top: 22px; width: 36px; height: 40px; background: #f0a21e; border: 2px solid rgba(120,60,0,.35); border-radius: 50% 50% 20% 20%; }
+.d7-bicho .oreja.i { left: 16px; transform: rotate(-24deg); } .d7-bicho .oreja.d { right: 16px; transform: rotate(24deg); }
+.d7-bicho .ojo { position: absolute; top: 40px; width: 30px; height: 36px; border-radius: 50%; background: #fff; border: 2px solid #5a3200; overflow: hidden; }
+.d7-bicho .ojo.i { left: 28px; } .d7-bicho .ojo.d { right: 28px; }
+.d7-bicho .ojo b { position: absolute; left: 7px; top: 9px; width: 16px; height: 20px; border-radius: 50%; background: #2a1600; transform: translate(var(--ox), var(--oy)); }
+.d7-bicho .ojo b::after { content: ""; position: absolute; left: 3px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+.d7-bicho .ojo { animation: d7Parp 4.4s infinite; } @keyframes d7Parp { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.d7-bicho .mej { position: absolute; top: 78px; width: 20px; height: 12px; border-radius: 50%; background: rgba(255,111,159,.65); } .d7-bicho .mej.i { left: 14px; } .d7-bicho .mej.d { right: 14px; }
+.d7-bicho .boca { position: absolute; left: 56px; top: 82px; width: 28px; height: 14px; border-bottom: 4px solid #5a3200; border-radius: 0 0 28px 28px; }
+.d7-bicho .barriga { position: absolute; left: 36px; bottom: 6px; width: 68px; height: 50px; border-radius: 50%; background: rgba(255,248,210,.55); }
+.d7-bicho .pie { position: absolute; bottom: 4px; width: 38px; height: 20px; border-radius: 50%; background: #e08c12; border: 2px solid rgba(120,60,0,.35); } .d7-bicho .pie.i { left: 24px; } .d7-bicho .pie.d { right: 24px; }
+.d7-bicho .zz { position: absolute; right: -26px; top: 10px; font: italic 700 1.3rem "Cormorant Garamond", serif; color: #fff; opacity: 0; text-shadow: 0 2px 6px #000; }
+.d7-bicho.boing { animation: d7Boing .6s ease-out; } @keyframes d7Boing { 30% { transform: scale(.9,1.14) translateY(-18px); } 60% { transform: scale(1.1,.9); } }
+.d7-bicho.m-comer .boca { height: 22px; border: 4px solid #5a3200; background: #8a2b2b; border-radius: 50%; animation: d7Mastica .3s infinite; } @keyframes d7Mastica { 50% { height: 8px; } }
+.d7-bicho.m-bailar { animation: d7Baila .6s ease-in-out infinite; } @keyframes d7Baila { 0%,100% { transform: rotate(-9deg) translateY(0); } 25% { transform: rotate(0) translateY(-22px); } 50% { transform: rotate(9deg) translateY(0); } 75% { transform: rotate(0) translateY(-22px); } }
+.d7-bicho.m-abrazo { animation: d7Apreta .8s ease-in-out infinite; } @keyframes d7Apreta { 50% { transform: scale(1.14,.9); } }
+.d7-bicho.m-abrazo .mej { background: rgba(255,60,120,.85); box-shadow: 0 0 14px #ff5e97; }
+.d7-bicho.m-dormir { animation: d7Duerme 2.6s ease-in-out infinite; } @keyframes d7Duerme { 50% { transform: rotate(-6deg) scale(1.02,.98); } }
+.d7-bicho.m-dormir .ojo { animation: none; transform: scaleY(.08); } .d7-bicho.m-dormir .zz { opacity: 1; animation: d7Zz 1.8s ease-in-out infinite; } @keyframes d7Zz { 50% { transform: translateY(-14px); opacity: .5; } }
+.d7-acciones { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 12vh + 180px); z-index: 25; display: flex; justify-content: center; gap: 14px; }
+.d7-acciones button { width: 58px; height: 58px; border-radius: 50%; font-size: 1.7rem; cursor: pointer; border: 2px solid rgba(255,236,200,.85); background: rgba(24,10,36,.78); box-shadow: 0 6px 18px rgba(0,0,0,.45); transition: transform .15s; }
+.d7-acciones button:active { transform: scale(.9); }
+
+/* ---------- 2. MAPA ---------- */
+.d6-ov.d7-mapa { background: radial-gradient(ellipse at 50% 40%, #1f5a66 0%, #0d2a3a 70%, #06141f 100%); }
+.d7-hoja { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 64px); transform: translateX(-50%); width: min(88vw, 480px); height: min(52vh, 430px); z-index: 6; border-radius: 18px; border: 3px solid #8a5a2b;
+  background: radial-gradient(circle at 30% 25%, #fbe8bb, #ecc98a 70%, #d9a95f); box-shadow: 0 20px 50px rgba(0,0,0,.55), inset 0 0 50px rgba(120,70,20,.4); }
+.d7-hoja svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.d7-hoja .isla { fill: #b9d88a; stroke: #7a9c4a; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.d7-hoja .ruta { fill: none; stroke: #a8472b; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; vector-effect: non-scaling-stroke; animation: d7Ruta 14s linear infinite; } @keyframes d7Ruta { to { stroke-dashoffset: -110; } }
+.d7-hoja .rosa { position: absolute; right: 10px; bottom: 8px; font-size: 2rem; font-style: normal; opacity: .85; animation: d6Gira 18s linear infinite; }
+.d7-pin { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; font-size: 1.7rem; cursor: pointer; border: 3px solid #8a2b3a; background: #fff4dd; box-shadow: 0 4px 12px rgba(0,0,0,.45); animation: d7Pin 2.2s ease-in-out var(--r) infinite; }
+@keyframes d7Pin { 50% { transform: translateY(-6px) scale(1.06); } }
+.d7-pin.v { border-color: #d49a1a; background: #ffe9a0; box-shadow: 0 0 0 5px rgba(255,200,80,.5), 0 0 22px #ffc94d; animation: none; }
+.d7-ch { position: absolute; font-size: 2rem; font-style: normal; transform: translate(-50%, -50%); transition: left 1s ease-in-out, top 1s ease-in-out; z-index: 3; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4)); }
+.d7-ch.salta { animation: d7Salta 1s ease-in-out; } @keyframes d7Salta { 50% { transform: translate(-50%, -90%) scale(1.15); } }
+
+/* ---------- 3. GLOBOS ---------- */
+.d6-ov.d7-globos { background: linear-gradient(180deg, #6fb7ee 0%, #f6b6d3 62%, #ffe6c8 100%); }
+.d7-globos .nu { top: 12%; left: 8%; width: 130px; height: 40px; border-radius: 40px; background: rgba(255,255,255,.85); box-shadow: 40px -18px 0 8px rgba(255,255,255,.85), 80px 4px 0 0 rgba(255,255,255,.85); animation: d7Nube 40s linear infinite; }
+.d7-globos .nu.b { top: 34%; left: 60%; transform: scale(.7); animation-duration: 55s; } .d7-globos .nu.c { top: 58%; left: 30%; transform: scale(.5); opacity: .7; animation-duration: 70s; }
+@keyframes d7Nube { to { margin-left: 40vw; } }
+.d7-cielo { position: absolute; inset: 0; z-index: 8; overflow: hidden; pointer-events: none; }
+.d7-globo { position: absolute; bottom: -150px; width: 70px; height: 86px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; touch-action: manipulation; animation: d7Sube var(--t) linear forwards; }
+.d7-globo i { position: absolute; inset: 0; border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 32% 28%, #fff9, transparent 32%), var(--c); box-shadow: inset -8px -10px 16px rgba(0,0,0,.22), 0 6px 14px rgba(0,0,0,.25); transform: scale(var(--s)); }
+.d7-globo i::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 2px; height: 34px; background: rgba(60,40,70,.6); }
+@keyframes d7Sube { 0% { transform: translate(0, 0); } 25% { transform: translate(var(--m), -30vh) rotate(4deg); } 50% { transform: translate(calc(var(--m) * -1), -62vh) rotate(-4deg); } 100% { transform: translate(var(--m), -135vh); } }
+
+/* ---------- 4. GALLETA ---------- */
+.d6-ov.d7-galleta { background: radial-gradient(ellipse at 50% 35%, #6b1f3d 0%, #3a1030 60%, #1c0820 100%); }
+.d7-galleta .bk { left: 12%; top: 18%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,140,.7), transparent 70%); animation: d7Bk 5s ease-in-out infinite; }
+.d7-galleta .bk.b { left: 74%; top: 30%; width: 120px; height: 120px; animation-delay: -2s; } .d7-galleta .bk.c { left: 55%; top: 10%; width: 60px; height: 60px; animation-delay: -3.5s; }
+@keyframes d7Bk { 50% { transform: scale(1.3); opacity: .5; } }
+.d7-galleta .mesa { left: -5%; right: -5%; bottom: 0; height: 36%; background: linear-gradient(180deg, #7a4a2a, #4a2814); border-top: 3px solid #a8703f; }
+.d7-esc2 { top: 28%; width: min(90vw, 460px); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.d7-gal { font-size: 150px; line-height: 1; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); animation: d7Mece 3s ease-in-out infinite; }
+@keyframes d7Mece { 50% { transform: rotate(6deg) translateY(-8px); } }
+.d7-gal.rompe { animation: d7Rompe .7s ease-out forwards; } @keyframes d7Rompe { 25% { transform: rotate(-12deg) scale(1.15); } 100% { transform: scale(.6) translateY(20px); opacity: .35; } }
+.d7-gal.nueva { animation: d7Nueva .6s ease-out; } @keyframes d7Nueva { from { transform: scale(.2); opacity: 0; } }
+.d7-papel { width: min(86vw, 420px); padding: 18px 22px; border-radius: 6px; background: #fff6df; color: #4a2a14; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,.5); border: 1px solid #d8b878; transform: scaleY(0); transform-origin: top; opacity: 0; transition: transform .7s cubic-bezier(.2,.9,.2,1), opacity .4s; }
+.d7-papel.on { transform: scaleY(1); opacity: 1; } .d7-papel p { margin: 0; font: italic 700 clamp(1.2rem, 4.6vw, 1.55rem)/1.35 "Cormorant Garamond", Georgia, serif; }
+
+/* ---------- 5. ABRAZO ---------- */
+.d6-ov.d7-abrazo { background: linear-gradient(180deg, #0f1c3c 0%, #243a6b 60%, #5a4a6e 100%); }
+.d7-abrazo .vent { left: 50%; top: 8%; width: min(78vw, 420px); height: 46%; transform: translateX(-50%); border: 10px solid #5b3a22; border-radius: 120px 120px 10px 10px; background: linear-gradient(180deg, rgba(20,36,80,.55), rgba(255,200,130,.25)); box-shadow: inset 0 0 60px rgba(255,200,130,.35), 0 0 60px rgba(255,170,100,.25); }
+.d7-abrazo .luz { left: 0; right: 0; bottom: 0; height: 40%; background: radial-gradient(ellipse at 50% 100%, rgba(255,170,100,.55), transparent 70%); }
+.d7-abrazo .d7-esc2 { top: 34%; width: 0; display: block; }
+.d7-anillo { --p: 0deg; position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; pointer-events: none; background: conic-gradient(#ff8fc7 var(--p), rgba(255,255,255,.18) 0); -webkit-mask: radial-gradient(circle, transparent 0 88px, #000 89px); mask: radial-gradient(circle, transparent 0 88px, #000 89px); }
+.d7-cor { position: absolute; left: -75px; top: -75px; width: 150px; height: 150px; border-radius: 50%; font-size: 100px; line-height: 1; padding: 0; cursor: pointer; border: 0; background: radial-gradient(circle, rgba(255,150,190,.4), transparent 70%); touch-action: none; -webkit-user-select: none; user-select: none; }
+.d7-cor.apreta { animation: d7Abrazo .9s ease-out; } @keyframes d7Abrazo { 30% { filter: drop-shadow(0 0 30px #ff5e97) brightness(1.3); } }
+
+/* ---------- invitado ---------- */
+.d7-caine .d6-zoo-av { background: radial-gradient(circle at 35% 28%, rgba(255,240,205,.5), rgba(214,70,110,.55) 70%); }
+
+@media (max-width: 600px) { .scene-day-7 .scene-prop::after { width: 22px; height: 22px; font-size: .6rem; } .d7-acciones button { width: 52px; height: 52px; font-size: 1.5rem; } .d7-gal { font-size: 120px; } }
+@media (prefers-reduced-motion: reduce) { .d7-bicho, .d7-bicho .ant::after, .d7-sombra, .d7-pin, .d7-hoja .ruta, .d7-hoja .rosa, .d7-globos .nu, .d7-gal, .d7-galleta .bk { animation: none !important; } }
+
+/* marcadores de lo personal: borde punteado ámbar para no olvidarlos */
+.d7-pers { outline: 3px dashed #ffb02e; outline-offset: 4px; color: #ffd36b !important; }
+.d7-papel.d7-pers p { color: #8a4b00; }
+.d7-sinfoto { padding: 40px 18px; text-align: center; font: 700 1rem/1.4 "DM Sans", sans-serif; color: #8a4b00; background: #fff2d0; border: 3px dashed #ffb02e; border-radius: 4px; }
+.d7-mascota .d6-frase { font-size: clamp(1.1rem, 4.2vw, 1.5rem); }
+.d6x-pol p.d7-pers { color: #8a4b00 !important; }

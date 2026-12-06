@@ -51,3 +51,6 @@ Cada vez que terminemos una mejora, marca su casilla en `02-lista-de-mejoras.md`
 - [x] Controles de movimiento libre con flechas y teclado.
 - [x] Memoria conversacional local para adaptar respuestas según elecciones anteriores.
 - Consulta `09-entrega-09.md` para las pruebas.
+
+## Entrega 28 — día 7
+- [x] Día 7 (base): Chispa, mapa, globos, galleta, abrazo y Caine. Ver `15-dia7-compañera.md`.

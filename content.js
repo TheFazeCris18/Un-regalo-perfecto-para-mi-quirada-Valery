@@ -403,29 +403,105 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "Una compañera de aventuras",
-    "message": "Hoy te espera una pequeña criatura del mundo del circo. Salúdala y descubre cómo cambia de ánimo con tus elecciones. No hay respuestas incorrectas: la idea es jugar un momento y encontrar una sorpresa distinta.",
-    "type": "pet",
-    "icon": "🐾",
+    "message": "Hoy te espera una pequeña criatura del mundo del circo: se llama Chispa y quiere ser tu compañera de aventuras por un rato. Cuídala, dale cariño y descubre lo que guardan el mapa 🧭, los globos 🎈, la galletita 🥠 y el abrazo 🧸.\n\nAunque, si soy sincero, la mejor compañera de aventuras que conozco eres tú, mi bella niña: contigo hasta el plan más sencillo se vuelve especial.",
+    "type": "gift",
+    "icon": "🐥",
     "sound": "pop",
+    "sceneName": "El rincón de Chispa",
+    "sceneIntro": "Toca a Chispa: quiere ser tu compañera de aventuras.",
+    "sceneItems": [
+      "🧭",
+      "🎈",
+      "🥠",
+      "🧸"
+    ],
+    "propEffects": [
+      "mapa",
+      "globos",
+      "galleta",
+      "abrazo"
+    ],
+    "coreEffect": "mascota",
+    "guestEffect": "caine",
     "photos": [],
     "videos": [],
     "audio": "",
-    "secretMessage": "Día 7: Hoy te espera una pequeña criatura del mundo del circo.",
-    "character": {
-      "name": "Compañera de aventuras",
-      "image": "",
-      "greeting": "¡Hola! Elige cómo quieres saludarme y cambiaré de ánimo.",
-      "interactions": {
-        "head": "¡Qué saludo tan amable!",
-        "hand": "¡Patita arriba!",
-        "body": "¡Eso me hizo reír!",
-        "feet": "¡Vamos a dar un saltito!"
-      }
+    "secretMessage": "Día 7: La mejor compañera de aventuras eres tú.",
+    "effects": {
+      "mascota": {
+        "saludo": "¡Hola, mi querida Valery! Soy Chispa, tu compañera de aventuras por hoy. Cuídame un ratito, ¿sí?",
+        "comer": [
+          "¡Qué rico! Dicen que lo dulce sabe mejor cuando lo comparte alguien como tú.",
+          "Mmm… hasta el postre más sencillo se disfruta más a tu lado."
+        ],
+        "bailar": [
+          "¡Ritmo! Si bailaras tú, yo solo seguiría tus pasos, mi bella niña.",
+          "Bailar contigo sería el mejor plan, aunque nos saliera todo chueco."
+        ],
+        "abrazo": [
+          "Un abrazo de Chispa… y otro mucho más grande de parte de él, que te lo debe.",
+          "Qué calentito. Así se siente estar cerca de ti."
+        ],
+        "dormir": [
+          "Shhh… que descanse mi compañera de aventuras. Mañana habrá más sorpresas.",
+          "Dulces sueños, mi bella niña. Yo cuido tu sonrisa mientras duermes."
+        ],
+        "final": "Chispa ya está feliz y dormidita, y yo también lo estoy de tenerte como compañera de aventuras. Gracias por cada día a tu lado, mi querida Valery. ♥"
+      },
+      "mapa": [
+        "[PERSONAL: cambia este plan por uno real de ustedes] Un mirador al atardecer: quiero ver cómo cambia el cielo mientras me cuentas tu día.",
+        "[PERSONAL: cambia este plan por uno real de ustedes] Una heladería cualquiera: no importa el sabor, importa que sea contigo.",
+        "[PERSONAL: cambia este plan por uno real de ustedes] Caminar por la orilla del mar, sin prisa, con el viento despeinándonos.",
+        "[PERSONAL: cambia este plan por uno real de ustedes] Una feria, para reírnos de todo y ganarte un peluche, aunque no me salga a la primera.",
+        "[PERSONAL: cambia este plan por uno real de ustedes] Una noche de estrellas, solo para quedarnos callados un rato y sentir que estamos bien."
+      ],
+      "mapaFinal": "Todos estos lugares son planes que guardo para ti, mi bella niña. Se irán cumpliendo uno por uno, a nuestro ritmo.",
+      "globos": [
+        "Cada globo lleva un “gracias”: gracias por tu paciencia conmigo.",
+        "Este se escapó con una verdad: me haces muy feliz.",
+        "Si pudiera atar tus mejores momentos a un globo, no alcanzaría el cielo.",
+        "Contigo hasta los días normales parecen cumpleaños.",
+        "Que nada te baje el ánimo: vuela alto, mi bella niña.",
+        "[PERSONAL: escribe aquí un recuerdo real de ustedes que quieras que salga en un globo, por ejemplo la primera vez que...]",
+        "Y este último va cargado de besitos, shi. Atrápalo si puedes."
+      ],
+      "globosFinal": "Se fueron todos los globos, pero lo que siento por ti se queda aquí, bien amarrado. Te quiero mucho, mi querida Valery.",
+      "galleta": [
+        "Hoy recibirás un mensaje de alguien que piensa mucho en ti.",
+        "Tu sonrisa es la mejor señal de que vas por buen camino.",
+        "Lo mejor de tu semana todavía no llega… pero ya está en camino.",
+        "Eres más fuerte y capaz de lo que crees; yo lo vi en tu exposición.",
+        "Quien te quiere de verdad te elegiría una y mil veces.",
+        "[PERSONAL: escribe aquí un papelito con un recuerdo o una promesa solo de ustedes]",
+        "Un abrazo te espera. No sé cuándo, pero te espera."
+      ],
+      "galletaFinal": "Se acabaron las galletitas, pero no mis ganas de sorprenderte, mi bella niña.",
+      "abrazo": [
+        "Un abrazo vale más que mil palabras, y este va con todo mi cariño.",
+        "Sigue sintiéndolo: así de fuerte es lo que siento cuando pienso en ti.",
+        "Y este es el que se queda contigo para siempre, mi querida Valery."
+      ],
+      "abrazoFinal": "Abrazo guardado. Cuando nos veamos te lo entrego en persona, con intereses. ♥",
+      "recuerdo": {
+        "foto": "media/fotos/dia7-nosotros.jpg",
+        "frase": "[PERSONAL: escribe aquí la frase de tu recuerdo con Valery y pon la foto en media/fotos/dia7-nosotros.jpg]"
+      },
+      "caineAudio": [],
+      "caine": [
+        "¡Damas y caballeros, y mi querida Valery! ¡Bienvenida al día siete del espectáculo más importante de diciembre!",
+        "Y ahora, con ustedes, la gran protagonista: ¡tú! Sí, tú. ¡Un aplauso para ella!",
+        "Según mis cálculos, que jamás fallan, hoy sonreíste al menos tres veces. Y yo sé quién tuvo la culpa.",
+        "Me pidieron anunciar algo importante: eres la compañera de aventuras favorita de cierta persona.",
+        "¡Qué espectáculo! Y eso que todavía faltan diecisiete sorpresas más.",
+        "Tras bambalinas me lo confesaron: te quieren muchísimo. ¡Fin del anuncio!",
+        "[PERSONAL: escribe aquí un mensaje tuyo para que Caine se lo diga a Valery]",
+        "Y recuerda, mi bella niña: este circo no tiene gracia si tú no estás."
+      ]
     },
     "guest": {
       "name": "Caine",
       "icon": "🎩",
-      "line": "¡Salúdame! Hoy tengo más de una reacción preparada.",
+      "line": "¡Salúdame! Hoy tengo el espectáculo preparado para ti.",
       "image": "media/personajes/cameos/caine.svg"
     }
   },
