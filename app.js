@@ -344,7 +344,7 @@
     scene.style.setProperty("--day-index", String(day));
     scene.style.setProperty("--scene-hue", `${(day * 17) % 360}deg`);
     scene.setAttribute("aria-label", theme.name);
-    const title = document.createElement("p"); title.className = "scene-title"; title.textContent = theme.name;
+    const title = document.createElement("p"); title.className = "scene-title"; title.textContent = gift.sceneName || theme.name;
     const stage = document.createElement("div"); stage.className = "scene-stage diorama-stage";
     stage.setAttribute("aria-label", `Escena interactiva del día ${day}`);
     const backdrop = document.createElement("div"); backdrop.className = "diorama-backdrop";

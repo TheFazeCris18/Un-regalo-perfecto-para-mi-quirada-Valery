@@ -313,14 +313,87 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "La caja que guarda luz",
-    "message": "No todos los regalos necesitan ser grandes. Algunos sorprenden por el detalle que esconden. Toca la caja para abrirla y descubrir el mensaje que guardé dentro. Que esta pequeña sorpresa te recuerde que los gestos sencillos también cuentan.",
+    "message": "Hoy no es un regalo cualquiera: es una caja que guarda luz. La preparé pensando en ti, mi bella niña, porque desde que llegaste mis días se sienten más claros.\n\nToca la caja del centro para abrirla, enciende las velitas 🕯️, desata el lazo 🎀, atrapa a las luciérnagas 🪄 y mira cómo la luz se parte en colores 💎. Cada detalle guarda una frase que escribí con mucho cariño para ti, Valery.\n\nGracias por ser mi enamorada, shi. Ojalá estas luces te recuerden lo mucho que te quiero.",
     "type": "gift",
     "icon": "🎁",
     "sound": "wood",
+    "sceneName": "La caja de luz",
+    "sceneIntro": "Gira la caja del centro y tócala: guarda luz para ti.",
+    "sceneItems": [
+      "🕯️",
+      "🎀",
+      "🪄",
+      "💎"
+    ],
+    "propEffects": [
+      "velas",
+      "tarjetas",
+      "luciernagas",
+      "prisma"
+    ],
+    "coreEffect": "cajaLuz",
+    "guestEffect": "zooble",
     "photos": [],
     "videos": [],
     "audio": "",
-    "secretMessage": "Día 6: No todos los regalos necesitan ser grandes.",
+    "secretMessage": "Día 6: La luz más bonita que conozco eres tú.",
+    "effects": {
+      "orbes": [
+        "Esta caja no guardaba un objeto: guardaba lo que siento cuando te veo sonreír.",
+        "Hay personas que iluminan una habitación; tú iluminas hasta los días más cansados.",
+        "Si la luz tuviera un nombre, sería el tuyo, Valery.",
+        "Contigo aprendí que lo sencillo también puede ser lo más bonito.",
+        "Tu voz es mi calma, y tu risa, mi parte favorita del día.",
+        "Gracias por quedarte, por confiar en mí y por dejarme quererte.",
+        "Cada vez que pienso en ti, algo dentro de mí se enciende."
+      ],
+      "cajaFinal": "Esta caja guardaba luz, y esa luz eres tú. Feliz día 6, mi enamorada. ♥",
+      "velas": [
+        "Una vela por tu sonrisa, que me cambia el día.",
+        "Una por tu mirada, donde me encantaría perderme.",
+        "Una por tu ternura, que se siente aunque no la digas.",
+        "Una por los días de estudio que a tu lado se vuelven más ligeros.",
+        "Y una más por ti, simplemente por ser tú."
+      ],
+      "velasFinal": "Cinco velitas encendidas y mil razones más para quererte. Pide un deseo, Valery; yo ya pedí el mío: seguir a tu lado.",
+      "tarjetas": [
+        "Eres la persona con la que mi corazón se siente en casa.",
+        "Hay promesas pequeñas que quiero cumplirte cada día: abrazarte fuerte, escucharte con calma y cuidarte siempre.",
+        "Gracias por tu cariño, por tus detalles y por tu forma de ser.",
+        "Si pudiera elegir de nuevo, te elegiría otra vez, y otra vez más.",
+        "Que nunca te falten abrazos, risas ni motivos para sonreír.",
+        "Te quiero hoy, te querré mañana y pasado también."
+      ],
+      "tarjetasFinal": "El lazo vuelve a su lugar: todo esto va envuelto en mi cariño para ti.",
+      "luciernagas": [
+        "Cada luz es un pensamiento que vuela hacia ti.",
+        "Estas lucecitas me recuerdan a ti: pequeñas, brillantes e imposibles de ignorar.",
+        "Contigo hasta la noche más oscura tiene estrellas.",
+        "Mi corazón también se enciende cuando apareces.",
+        "Aquí dentro cabe todo lo que siento por ti, y todavía sobra.",
+        "Que cada luz te recuerde cuánto te quiero, Valery."
+      ],
+      "luciernagasFinal": "Mil luces, un solo corazón, y todo por ti.",
+      "prisma": [
+        "La luz blanca esconde todos los colores, igual que tú escondes mil cosas bonitas.",
+        "Tú eres mi arcoíris después de los días grises.",
+        "Hay colores que solo existen cuando tú sonríes.",
+        "Contigo todo tiene más brillo, hasta lo cotidiano.",
+        "Un cristal, siete colores y una sola razón: tú."
+      ],
+      "prismaFinal": "Si el amor tuviera color, tendría todos los que acabas de ver. Y todos llevan tu nombre.",
+      "zooble": [
+        "Mira, no soy de decir cosas bonitas. Pero eres de las pocas personas que me hacen querer intentarlo.",
+        "Sí, te estoy mirando. Es que sonríes y se me descoloca algo… no me preguntes qué.",
+        "Técnicamente soy un montón de piezas que no encajan. Contigo, todas encajan raro, pero bien.",
+        "Él me pidió que te dijera algo lindo. Le dije que no… y aquí estoy, diciéndolo.",
+        "Eres preciosa. No lo voy a repetir una tercera vez. Bueno, quizá sí.",
+        "Si la caja guarda luz, tú eres quien la enciende.",
+        "Dicen que soy gruñón. Contigo se me olvida.",
+        "Cuídate mucho, ¿sí? Y sonríe más, que te queda increíble.",
+        "Última frase: te quiere muchísimo. Yo solo soy el mensajero, con las piezas muy confundidas."
+      ]
+    },
     "guest": {
       "name": "Zooble",
       "icon": "🧩",
