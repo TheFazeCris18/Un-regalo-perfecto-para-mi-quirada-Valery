@@ -98,7 +98,7 @@
      2. 🧭 MAPA DE AVENTURAS
      ===================================================================== */
   FX.mapa = function (fx) {
-    const L = G(fx, "mapa"), fin = G(fx, "mapaFinal"), PIN = [["🌄", 18, 72], ["🍦", 36, 40], ["🌊", 62, 66], ["🎡", 80, 32], ["⭐", 52, 14]];
+    const L = G(fx, "mapa"), fin = G(fx, "mapaFinal"), PIN = [["🏖️", 18, 72], ["🌅", 36, 40], ["💬", 62, 66], ["🌇", 80, 32], ["💗", 52, 14]];
     const ov = abrirCapa("d7-mapa", "Mapa de aventuras"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
     ov.appendChild(el("p", "d6-pista", "Toca cada lugar del mapa… 🧭"));
     ov.appendChild(el("div", "d7-bg", '<i class="est"></i><i class="olas"></i><i class="olas b"></i><b class="barco">⛵</b><b class="barco b">🐋</b>'));

@@ -449,20 +449,20 @@ window.ADVENT_CONTENT = [
         "final": "Chispa ya está feliz y dormidita, y yo también lo estoy de tenerte como compañera de aventuras. Gracias por cada día a tu lado, mi querida Valery. ♥"
       },
       "mapa": [
-        "[PERSONAL: cambia este plan por uno real de ustedes] Un mirador al atardecer: quiero ver cómo cambia el cielo mientras me cuentas tu día.",
-        "[PERSONAL: cambia este plan por uno real de ustedes] Una heladería cualquiera: no importa el sabor, importa que sea contigo.",
-        "[PERSONAL: cambia este plan por uno real de ustedes] Caminar por la orilla del mar, sin prisa, con el viento despeinándonos.",
-        "[PERSONAL: cambia este plan por uno real de ustedes] Una feria, para reírnos de todo y ganarte un peluche, aunque no me salga a la primera.",
-        "[PERSONAL: cambia este plan por uno real de ustedes] Una noche de estrellas, solo para quedarnos callados un rato y sentir que estamos bien."
+        "Caminar a tu lado por la playa donde nos divertimos junto a Ronal y Toñito: ese día se quedó guardado en mi corazón.",
+        "Me gustaría volver a sentir esa sensación de verte bajo un atardecer, con el cielo pintándose solo para nosotros.",
+        "Y poder decirte, sin prisa, lo mucho que te quiero.",
+        "Mientras el sol se va alejando de nuestra vista poco a poco, y nosotros nos quedamos ahí, juntos.",
+        "Ese atardecer es mi plan favorito contigo, mi bella niña: que el tiempo pase despacio y yo pueda quedarme mirándote."
       ],
-      "mapaFinal": "Todos estos lugares son planes que guardo para ti, mi bella niña. Se irán cumpliendo uno por uno, a nuestro ritmo.",
+      "mapaFinal": "Aquella playa, aquel atardecer y tú: ese es el recuerdo que quiero volver a vivir. Todo lo bonito empieza ahí, mi bella niña.",
       "globos": [
         "Cada globo lleva un “gracias”: gracias por tu paciencia conmigo.",
         "Este se escapó con una verdad: me haces muy feliz.",
         "Si pudiera atar tus mejores momentos a un globo, no alcanzaría el cielo.",
         "Contigo hasta los días normales parecen cumpleaños.",
         "Que nada te baje el ánimo: vuela alto, mi bella niña.",
-        "[PERSONAL: escribe aquí un recuerdo real de ustedes que quieras que salga en un globo, por ejemplo la primera vez que...]",
+        "Aquellos días que pudieron ser un día cualquiera, pero de un momento a otro yo hacía una tontería, o tú me decías algo que yo no entendía, y comenzábamos a reírnos de la nada. Son esos recuerdos los que se guardan en la mente y en el corazón, mi hermosa niña.",
         "Y este último va cargado de besitos, shi. Atrápalo si puedes."
       ],
       "globosFinal": "Se fueron todos los globos, pero lo que siento por ti se queda aquí, bien amarrado. Te quiero mucho, mi querida Valery.",
@@ -484,7 +484,7 @@ window.ADVENT_CONTENT = [
       "abrazoFinal": "Abrazo guardado. Cuando nos veamos te lo entrego en persona, con intereses. ♥",
       "recuerdo": {
         "foto": "media/fotos/dia7-nosotros.jpg",
-        "frase": "[PERSONAL: escribe aquí la frase de tu recuerdo con Valery y pon la foto en media/fotos/dia7-nosotros.jpg]"
+        "frase": "Este día no sabía que podría apreciarte tanto en un solo momento, y quedó capturado de la mejor manera: contigo sonriendo. Me alegra muchísimo verte feliz; es lo que me da un motivo más para estar muy bien todos los días y ser quien soy en realidad."
       },
       "caineAudio": [],
       "caine": [
@@ -494,7 +494,7 @@ window.ADVENT_CONTENT = [
         "Me pidieron anunciar algo importante: eres la compañera de aventuras favorita de cierta persona.",
         "¡Qué espectáculo! Y eso que todavía faltan diecisiete sorpresas más.",
         "Tras bambalinas me lo confesaron: te quieren muchísimo. ¡Fin del anuncio!",
-        "[PERSONAL: escribe aquí un mensaje tuyo para que Caine se lo diga a Valery]",
+        "Hay una persona muy especial para ti, que te quiere muchísimo y te ama con todo su corazón. Quiere que sepas que eres el motivo más fuerte por el que sigue en pie día tras día, y que haces que esos días sean inolvidables.",
         "Y recuerda, mi bella niña: este circo no tiene gracia si tú no estás."
       ]
     },
@@ -506,7 +506,7 @@ window.ADVENT_CONTENT = [
     },
     "musicPlayer": {
       "src": "media/musica/nuestra-cancion-dia7.mp3",
-      "titulo": "Nuestra canción · Día 7 [PERSONAL: pon aquí el nombre de la canción y el artista]",
+      "titulo": "Nuestra canción de amor · Monsieur Periné",
       "_ayuda": "En frases, t = segundo de la canción; si es NEGATIVO cuenta desde el final (-20 = 20 s antes de terminar). tipo: s pequeña, g grande, m mensaje largo, fija:true = se queda hasta el final. La canción dura 4:16 (256 s).",
       "frases": [
         {
@@ -515,49 +515,130 @@ window.ADVENT_CONTENT = [
           "texto": "Escucha…"
         },
         {
-          "t": 12.0,
+          "t": 10.0,
           "tipo": "g",
-          "texto": "Esta canción es nuestra, y hoy quise que sonara solo para ti, mi querida Valery."
+          "texto": "Esta canción es nuestra, y hoy sonó solo para ti, mi querida Valery.",
+          "fija": true
+        },
+        {
+          "t": 21.0,
+          "tipo": "g",
+          "texto": "Hay canciones que no se escuchan, se sienten, y esta me sabe a ti.",
+          "fija": true
         },
         {
           "t": 32.0,
           "tipo": "g",
-          "texto": "[PERSONAL: escribe aquí cuándo o dónde la escucharon juntos, o qué recuerdo te trae esta canción]"
+          "texto": "Esta canción fue la que pusiste en mi carro, cuando dijiste: «mira, nuestra canción». Yo me quedé sorprendido, anonadado.",
+          "fija": true
         },
         {
-          "t": 58.0,
+          "t": 44.0,
           "tipo": "g",
-          "texto": "Hay canciones que se vuelven casa. Esta es la mía contigo."
+          "texto": "Y en verdad ese día fue uno de los más felices que recuerdo.",
+          "fija": true
         },
         {
-          "t": 88.0,
-          "tipo": "g",
-          "texto": "[PERSONAL: una frase de la letra, dicha con tus palabras, que sientas que le habla a ustedes]"
+          "t": 54.0,
+          "tipo": "m",
+          "texto": "Porque luego de ese día fui planeando poco a poco cómo podría dedicarte una canción: lo que dijiste se me quedó en la mente y no se me podía ir. Eso es lo que lo hace tan especial.",
+          "fija": true
         },
         {
-          "t": 118.0,
+          "t": 69.0,
+          "tipo": "m",
+          "texto": "Aunque haya pasado ya un tiempito de ese día, aún recuerdo muy bien ciertas partes que me hacen ser muy feliz a tu lado.",
+          "fija": true
+        },
+        {
+          "t": 82.0,
           "tipo": "g",
-          "texto": "Si tuviera que ponerle banda sonora a lo que siento por ti, sería esta."
+          "texto": "Si el tiempo pudiera detenerse, me quedaría en cualquier instante a tu lado.",
+          "fija": true
+        },
+        {
+          "t": 93.0,
+          "tipo": "g",
+          "texto": "[PERSONAL: una frase de la letra, dicha con tus palabras, que sientas que le habla a ustedes]",
+          "fija": true
+        },
+        {
+          "t": 104.0,
+          "tipo": "g",
+          "texto": "A veces no encuentro las palabras, pero esta música sí sabe decir lo que siento.",
+          "fija": true
+        },
+        {
+          "t": 115.0,
+          "tipo": "g",
+          "texto": "Eres de esas personas que dejan huellas bonitas por donde pasan.",
+          "fija": true
+        },
+        {
+          "t": 126.0,
+          "tipo": "g",
+          "texto": "Cada vez que sonríes, mi día encuentra un motivo para ser mejor.",
+          "fija": true
+        },
+        {
+          "t": 137.0,
+          "tipo": "g",
+          "texto": "Contigo hasta una tarde cualquiera se convierte en un recuerdo para guardar.",
+          "fija": true
         },
         {
           "t": 148.0,
           "tipo": "g",
-          "texto": "Gracias por convertir los días normales en recuerdos que valen la pena."
+          "texto": "No hace falta mucho para ser feliz: basta con que estés tú.",
+          "fija": true
         },
         {
-          "t": 178.0,
+          "t": 159.0,
           "tipo": "g",
-          "texto": "[PERSONAL: una promesa o un deseo para ustedes, en una sola frase]"
+          "texto": "Gracias por tu paciencia y por el cariño con el que te quedas a mi lado.",
+          "fija": true
         },
         {
-          "t": 208.0,
+          "t": 170.0,
           "tipo": "g",
-          "texto": "Que nunca nos falte una canción para recordar lo bonito, mi bella niña."
+          "texto": "Eres mi compañera de aventuras, mi calma y mi alegría, todo en una sola persona.",
+          "fija": true
         },
         {
-          "t": -22.0,
+          "t": 181.0,
           "tipo": "g",
-          "texto": "Gracias por ser mi compañera de aventuras. Esto apenas comienza."
+          "texto": "[PERSONAL: una promesa o un deseo para ustedes, en una sola frase]",
+          "fija": true
+        },
+        {
+          "t": 192.0,
+          "tipo": "g",
+          "texto": "Que la vida nos regale muchas más canciones, muchos más atardeceres y muchas más risas.",
+          "fija": true
+        },
+        {
+          "t": 203.0,
+          "tipo": "g",
+          "texto": "Estoy aprendiendo a quererte un día a la vez, y cada día me gusta más.",
+          "fija": true
+        },
+        {
+          "t": 214.0,
+          "tipo": "g",
+          "texto": "Ojalá esta melodía te acompañe cuando necesites recordar lo mucho que te quiero.",
+          "fija": true
+        },
+        {
+          "t": 225.0,
+          "tipo": "g",
+          "texto": "Qué afortunado soy de haberte encontrado en este camino.",
+          "fija": true
+        },
+        {
+          "t": 236.0,
+          "tipo": "g",
+          "texto": "Gracias por ser mi compañera de aventuras. Esto apenas comienza, mi bella niña.",
+          "fija": true
         }
       ],
       "flotantes": [
@@ -566,44 +647,92 @@ window.ADVENT_CONTENT = [
           "texto": "Esta canción suena a ti."
         },
         {
-          "t": 22,
+          "t": 19,
           "texto": "Contigo hasta lo simple se vuelve especial."
         },
         {
-          "t": 44,
+          "t": 30,
           "texto": "Eres mi compañera de aventuras favorita."
         },
         {
-          "t": 72,
+          "t": 41,
           "texto": "Tu sonrisa es mi mejor melodía."
         },
         {
-          "t": 102,
+          "t": 52,
           "texto": "Qué suerte tenerte cerca."
         },
         {
-          "t": 132,
+          "t": 63,
           "texto": "Cada día contigo suma."
         },
         {
-          "t": 162,
-          "texto": "Gracias por quedarte."
-        },
-        {
-          "t": 192,
+          "t": 74,
           "texto": "Eres mi calma favorita."
         },
         {
-          "t": 222,
+          "t": 85,
+          "texto": "Gracias por quedarte."
+        },
+        {
+          "t": 96,
+          "texto": "Contigo el tiempo pasa volando."
+        },
+        {
+          "t": 107,
+          "texto": "Me haces querer ser mejor."
+        },
+        {
+          "t": 118,
+          "texto": "Tu risa es mi sonido favorito."
+        },
+        {
+          "t": 129,
+          "texto": "Los mejores planes son los que hago pensando en ti."
+        },
+        {
+          "t": 140,
+          "texto": "Eres un regalo que no esperaba."
+        },
+        {
+          "t": 151,
+          "texto": "Qué bonito es quererte."
+        },
+        {
+          "t": 162,
+          "texto": "Mi corazón sonríe contigo."
+        },
+        {
+          "t": 173,
+          "texto": "Eres mi mejor casualidad."
+        },
+        {
+          "t": 184,
+          "texto": "Contigo todo tiene más color."
+        },
+        {
+          "t": 195,
+          "texto": "Un atardecer a tu lado, y ya."
+        },
+        {
+          "t": 206,
+          "texto": "Eres mi persona favorita."
+        },
+        {
+          "t": 217,
+          "texto": "Gracias por existir, Valery."
+        },
+        {
+          "t": 228,
           "texto": "Siempre tendrás mi cariño."
         },
         {
-          "t": 246,
+          "t": 239,
           "texto": "Esto es solo el comienzo."
         }
       ],
       "final": "Te quiero muchísimo, mi bella niña.",
-      "finalAntes": 12
+      "finalAntes": 9
     }
   },
   {
