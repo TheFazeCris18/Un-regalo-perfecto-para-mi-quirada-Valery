@@ -119,3 +119,90 @@
 .d7-sinfoto { padding: 40px 18px; text-align: center; font: 700 1rem/1.4 "DM Sans", sans-serif; color: #8a4b00; background: #fff2d0; border: 3px dashed #ffb02e; border-radius: 4px; }
 .d7-mascota .d6-frase { font-size: clamp(1.1rem, 4.2vw, 1.5rem); }
 .d6x-pol p.d7-pers { color: #8a4b00 !important; }
+
+/* =====================================================================
+   ENTREGA 30 · fondos con más capas, contraste reforzado y efectos grandes
+   ===================================================================== */
+.d7-bg b { position: absolute; font-style: normal; pointer-events: none; }
+
+/* ---------- efectos grandes comunes ---------- */
+.d7-onda { position: absolute; z-index: 13; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none; border: 4px solid var(--c); box-shadow: 0 0 22px var(--c), inset 0 0 14px var(--c); animation: d7Onda 1.2s ease-out forwards; }
+@keyframes d7Onda { to { transform: scale(16); opacity: 0; border-width: 1px; } }
+.d7-flash { position: absolute; inset: 0; z-index: 11; pointer-events: none; background: rgba(255,255,255,.4); animation: d7Flash .8s ease-out forwards; }
+@keyframes d7Flash { from { opacity: 1; } to { opacity: 0; } }
+.d7-cae { position: absolute; top: -50px; z-index: 14; pointer-events: none; font-style: normal; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); animation: d7Cae var(--t) linear forwards; }
+@keyframes d7Cae { from { transform: translateY(0) rotate(0); } to { transform: translateY(112vh) rotate(var(--r)); } }
+
+/* ---------- contraste: viñeta y paneles de texto más sólidos ---------- */
+.d6-ov[class*="d7-"]::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(6,2,14,.5) 100%), linear-gradient(180deg, transparent 58%, rgba(6,2,14,.55)); }
+.d6-ov[class*="d7-"] .d6-frase { background: rgba(10,5,20,.93); border: 1.5px solid rgba(255,225,170,.8); color: #fff; font-weight: 700; text-shadow: 0 1px 2px #000; box-shadow: 0 10px 34px rgba(0,0,0,.6); }
+.d6-ov[class*="d7-"] .d6-pista { background: rgba(10,5,20,.9); color: #fff4dd; border: 1px solid rgba(255,225,170,.7); padding: .45em 1.1em; border-radius: 999px; font-weight: 700; text-shadow: none; }
+.d7-acciones button { background: rgba(10,5,20,.9); border-color: #ffe9b8; }
+.d7-pin { border-width: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.6), 0 0 0 3px rgba(255,255,255,.55); }
+
+/* ---------- 1. CHISPA: más cielo, nubes, banderines, árboles, disco y noche ---------- */
+.d7-mascota .est { inset: 0 0 45% 0; background: radial-gradient(2px 2px at 12% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 30% 8%, #fff, transparent), radial-gradient(2px 2px at 55% 16%, #fff, transparent), radial-gradient(1.5px 1.5px at 72% 6%, #fff, transparent), radial-gradient(2px 2px at 88% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 28%, #fff, transparent); animation: d7Tw 3s ease-in-out infinite; }
+@keyframes d7Tw { 50% { opacity: .35; } }
+.d7-mascota .nub { top: 18%; left: -25%; width: 120px; height: 34px; border-radius: 30px; background: rgba(255,205,190,.6); box-shadow: 34px -14px 0 6px rgba(255,205,190,.6), 70px 2px 0 0 rgba(255,205,190,.6); animation: d7Nube2 70s linear infinite; }
+.d7-mascota .nub.b { top: 34%; transform: scale(.7); opacity: .7; animation-duration: 95s; animation-delay: -40s; }
+@keyframes d7Nube2 { to { margin-left: 140vw; } }
+.d7-mascota .ban { left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 60px); height: 40px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); transform-origin: 50% 0; animation: d7Ban 3.5s ease-in-out infinite;
+  background: conic-gradient(from 340.7deg at 14px 100%, #ff6f9f 0 38.6deg, transparent 0) 0 0/112px 40px repeat-x, conic-gradient(from 340.7deg at 42px 100%, #ffd36b 0 38.6deg, transparent 0) 0 0/112px 40px repeat-x, conic-gradient(from 340.7deg at 70px 100%, #7ad7ff 0 38.6deg, transparent 0) 0 0/112px 40px repeat-x, conic-gradient(from 340.7deg at 98px 100%, #b9a2ff 0 38.6deg, transparent 0) 0 0/112px 40px repeat-x; }
+.d7-mascota .ban::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: #5b3a22; }
+@keyframes d7Ban { 50% { transform: skewX(2.5deg) translateY(2px); } }
+.d7-mascota .arb { left: 6%; bottom: 27%; width: 36px; height: 58px; background: #12392b; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.d7-mascota .arb.b { left: 15%; bottom: 26%; width: 28px; height: 44px; background: #17463a; }
+.d7-mascota .dsc { inset: -60%; opacity: 0; transition: opacity .5s; mix-blend-mode: screen; z-index: 2;
+  background: conic-gradient(from 0deg at 50% 62%, rgba(255,80,160,.55) 0 16deg, transparent 16deg 60deg, rgba(80,200,255,.55) 60deg 76deg, transparent 76deg 120deg, rgba(255,230,80,.55) 120deg 136deg, transparent 136deg 180deg, rgba(160,120,255,.55) 180deg 196deg, transparent 196deg 240deg, rgba(90,255,170,.55) 240deg 256deg, transparent 256deg 300deg, rgba(255,140,60,.55) 300deg 316deg, transparent 316deg); animation: d6Gira 5s linear infinite; }
+.d7-mascota.es-disco .dsc { opacity: 1; }
+.d7-mascota .cielo-n { inset: 0; opacity: 0; transition: opacity 1.2s; background: radial-gradient(2px 2px at 20% 14%, #fff, transparent), radial-gradient(2px 2px at 64% 10%, #fff, transparent), radial-gradient(1.5px 1.5px at 82% 26%, #fff, transparent), radial-gradient(1.5px 1.5px at 38% 30%, #fff, transparent), linear-gradient(180deg, #050a24, #10204a 55%, #1b3a5a 80%); }
+.d7-mascota .cielo-n b { right: 14%; top: 12%; font-size: 54px; filter: drop-shadow(0 0 22px #fff4b0); }
+.d7-mascota.es-noche .cielo-n { opacity: .93; }
+
+/* ---------- 2. MAPA: mar con olas, estrellas, barco y ballena ---------- */
+.d7-mapa .est { inset: 0 0 50% 0; background: radial-gradient(2px 2px at 10% 20%, #fff, transparent), radial-gradient(2px 2px at 85% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 92% 40%, #fff, transparent), radial-gradient(1.5px 1.5px at 6% 52%, #fff, transparent); animation: d7Tw 3.4s ease-in-out infinite; }
+.d7-mapa .olas { left: 0; right: 0; bottom: 0; height: 36%; background: repeating-linear-gradient(180deg, transparent 0 16px, rgba(160,230,255,.3) 16px 19px); animation: d7Olas 5s linear infinite; }
+.d7-mapa .olas.b { height: 24%; opacity: .6; animation-duration: 8s; animation-direction: reverse; }
+@keyframes d7Olas { to { background-position: 0 38px; } }
+.d7-mapa .barco { left: -12%; bottom: 22%; font-size: 36px; animation: d7Barco 24s linear infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.d7-mapa .barco.b { bottom: 9%; font-size: 44px; animation-duration: 36s; animation-delay: -14s; }
+@keyframes d7Barco { 0% { transform: translate(0, 0); } 25% { transform: translate(35vw, -6px); } 50% { transform: translate(70vw, 4px); } 100% { transform: translate(135vw, 0); } }
+.d7-hoja { box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 0 3px rgba(255,220,150,.25), 0 0 60px rgba(255,200,120,.3), inset 0 0 50px rgba(120,70,20,.4); }
+.d7-hoja .ruta.glow { stroke: #e0562b; filter: drop-shadow(0 0 4px #ffc94d); }
+
+/* ---------- 3. GLOBOS: sol, pájaros, colinas ---------- */
+.d7-globos .sol { right: 7%; top: 9%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #fff8d0 0 40%, #ffd36b 65%, transparent 72%); box-shadow: 0 0 70px 30px rgba(255,220,120,.6); animation: d7Latido 4s ease-in-out infinite; }
+@keyframes d7Latido { 50% { transform: scale(1.1); } }
+.d7-globos .col { left: -10%; right: -10%; bottom: -12%; height: 26%; border-radius: 50% 50% 0 0; background: #4fb06e; box-shadow: inset 0 10px 30px rgba(255,255,255,.3); }
+.d7-globos .col.b { left: 35%; right: -40%; bottom: -16%; height: 22%; background: #3a9a5e; }
+.d7-globos .pj { top: 26%; left: -10%; font-size: 26px; animation: d7Vuela 22s linear infinite; } .d7-globos .pj.b { top: 42%; font-size: 20px; animation-duration: 30s; animation-delay: -14s; }
+@keyframes d7Vuela { 0% { transform: translate(0, 0); } 50% { transform: translate(60vw, -24px); } 100% { transform: translate(125vw, 6px); } }
+.d7-globo.oro i { box-shadow: inset -8px -10px 16px rgba(120,70,0,.3), 0 0 26px 8px rgba(255,214,90,.85); animation: d7Oro 1s ease-in-out infinite; }
+@keyframes d7Oro { 50% { filter: brightness(1.25); } }
+.d7-globo.oro::before { content: "✨"; position: absolute; left: -10px; top: -14px; font-size: 22px; animation: d7Tw 1s infinite; z-index: 2; }
+
+/* ---------- 4. GALLETA: farolitos, luces, taza con vapor ---------- */
+.d7-galleta .fa { top: var(--h); font-size: 46px; transform-origin: 50% -40px; animation: d7Bal 3.6s ease-in-out infinite; filter: drop-shadow(0 0 16px #ff9a3c); }
+.d7-galleta .fa::before { content: ""; position: absolute; left: 50%; top: -80px; width: 2px; height: 80px; background: rgba(255,225,190,.6); }
+@keyframes d7Bal { 50% { transform: rotate(7deg); } 0%,100% { transform: rotate(-7deg); } }
+.d7-galleta .luces { left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 60px); height: 16px; background: radial-gradient(circle, #ffd36b 0 4px, transparent 5px) 0 0/34px 16px repeat-x, radial-gradient(circle, #ff8fc7 0 4px, transparent 5px) 17px 6px/34px 16px repeat-x; animation: d7Tw 1.6s ease-in-out infinite; }
+.d7-galleta .taza { right: 7%; bottom: 33%; font-size: 52px; filter: drop-shadow(0 6px 6px rgba(0,0,0,.5)); }
+.d7-galleta .hum { bottom: 40%; width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(5px); animation: d7Humo 3.6s ease-out infinite; }
+@keyframes d7Humo { from { transform: translateY(0) scale(.6); opacity: .8; } to { transform: translateY(-90px) scale(2.2); opacity: 0; } }
+.d7-papel.on { box-shadow: 0 10px 24px rgba(0,0,0,.5), 0 0 34px rgba(255,214,120,.6); }
+
+/* ---------- 5. ABRAZO: cabaña con chimenea, luna y guirnalda ---------- */
+.d7-abrazo .luna { left: 60%; top: 14%; font-size: 42px; filter: drop-shadow(0 0 18px #fff4b0); z-index: 2; animation: d7Latido 5s ease-in-out infinite; }
+.d7-abrazo .guir { left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 58px); height: 16px; background: radial-gradient(circle, #ff8fc7 0 4px, transparent 5px) 0 0/30px 16px repeat-x, radial-gradient(circle, #ffd36b 0 4px, transparent 5px) 15px 6px/30px 16px repeat-x; animation: d7Tw 1.4s ease-in-out infinite; z-index: 4; }
+.d7-abrazo .piso { left: 0; right: 0; bottom: 0; height: 16%; background: repeating-linear-gradient(90deg, #4a2a16 0 44px, #5b3720 44px 46px); border-top: 3px solid #7a4a26; }
+.d7-abrazo .luz { opacity: .75; transition: opacity .8s, transform .8s; transform-origin: 50% 100%; animation: d7Fuego 2.2s ease-in-out infinite; }
+@keyframes d7Fuego { 50% { opacity: .5; } }
+.d7-abrazo.calor .luz { opacity: 1; transform: scale(1.35); animation: none; }
+.d7-abrazo .fuego { left: 44%; bottom: 3%; font-size: 64px; filter: drop-shadow(0 0 24px #ff8a2a); transform-origin: 50% 100%; animation: d7Llama .5s ease-in-out infinite alternate; z-index: 5; }
+.d7-abrazo .fuego.b { left: 36%; font-size: 46px; animation-delay: -.2s; } .d7-abrazo .fuego.c { left: 54%; font-size: 50px; animation-delay: -.35s; }
+@keyframes d7Llama { from { transform: scale(1, .9) rotate(-3deg); } to { transform: scale(.92, 1.12) rotate(3deg); } }
+.d7-cor.tiembla { animation: d7Tiembla .12s linear infinite; } @keyframes d7Tiembla { 25% { margin: -2px 0 0 2px; } 75% { margin: 2px 0 0 -2px; } }
+.d7-abrazo .d6-frase { z-index: 21; }
+
+@media (prefers-reduced-motion: reduce) { .d7-mascota .nub, .d7-mascota .ban, .d7-mascota .dsc, .d7-mapa .olas, .d7-mapa .barco, .d7-globos .pj, .d7-galleta .fa, .d7-galleta .hum, .d7-abrazo .fuego, .d7-cor.tiembla { animation: none !important; } }
+.d6-ov[class*="d7-"] .d6-pista { animation: none; opacity: 1; font-size: 1.15rem; }

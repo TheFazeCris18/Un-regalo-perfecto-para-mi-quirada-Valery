@@ -34,6 +34,16 @@ Busca `[PERSONAL` con Ctrl+F en `content.js` (día 7 > effects). En pantalla eso
 - [x] Recuerdo con foto al final de Chispa y de la galleta.
 - [x] Audios propios opcionales para Caine.
 
+## Hecho en la entrega 30
+- [x] Fondos con más capas en las 5 escenas.
+- [x] Efectos grandes: ondas, destellos, lluvia de emojis, fuegos artificiales, disco, noche, globo dorado.
+- [x] Contraste reforzado (viñeta, paneles de frase y pistas opacos).
+
+## Canción del día 7
+- Archivo: `media/musica/nuestra-cancion-dia7.mp3` (4:16). Configuración: `content.js` > día 7 > `musicPlayer`.
+- `frases`: `t` = segundo de la canción (negativo = desde el final); `tipo` s pequeña, g grande, m mensaje largo.
+- Si cambias la canción, ajusta los segundos `t` a su duración.
+
 ## Pendiente
 - [ ] Probar en un móvil real (el abrazo usa mantener presionado).
 - [ ] Revisar contraste de los textos en un móvil real.

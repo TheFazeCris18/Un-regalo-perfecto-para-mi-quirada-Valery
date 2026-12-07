@@ -503,6 +503,107 @@ window.ADVENT_CONTENT = [
       "icon": "🎩",
       "line": "¡Salúdame! Hoy tengo el espectáculo preparado para ti.",
       "image": "media/personajes/cameos/caine.svg"
+    },
+    "musicPlayer": {
+      "src": "media/musica/nuestra-cancion-dia7.mp3",
+      "titulo": "Nuestra canción · Día 7 [PERSONAL: pon aquí el nombre de la canción y el artista]",
+      "_ayuda": "En frases, t = segundo de la canción; si es NEGATIVO cuenta desde el final (-20 = 20 s antes de terminar). tipo: s pequeña, g grande, m mensaje largo, fija:true = se queda hasta el final. La canción dura 4:16 (256 s).",
+      "frases": [
+        {
+          "t": 3.0,
+          "tipo": "s",
+          "texto": "Escucha…"
+        },
+        {
+          "t": 12.0,
+          "tipo": "g",
+          "texto": "Esta canción es nuestra, y hoy quise que sonara solo para ti, mi querida Valery."
+        },
+        {
+          "t": 32.0,
+          "tipo": "g",
+          "texto": "[PERSONAL: escribe aquí cuándo o dónde la escucharon juntos, o qué recuerdo te trae esta canción]"
+        },
+        {
+          "t": 58.0,
+          "tipo": "g",
+          "texto": "Hay canciones que se vuelven casa. Esta es la mía contigo."
+        },
+        {
+          "t": 88.0,
+          "tipo": "g",
+          "texto": "[PERSONAL: una frase de la letra, dicha con tus palabras, que sientas que le habla a ustedes]"
+        },
+        {
+          "t": 118.0,
+          "tipo": "g",
+          "texto": "Si tuviera que ponerle banda sonora a lo que siento por ti, sería esta."
+        },
+        {
+          "t": 148.0,
+          "tipo": "g",
+          "texto": "Gracias por convertir los días normales en recuerdos que valen la pena."
+        },
+        {
+          "t": 178.0,
+          "tipo": "g",
+          "texto": "[PERSONAL: una promesa o un deseo para ustedes, en una sola frase]"
+        },
+        {
+          "t": 208.0,
+          "tipo": "g",
+          "texto": "Que nunca nos falte una canción para recordar lo bonito, mi bella niña."
+        },
+        {
+          "t": -22.0,
+          "tipo": "g",
+          "texto": "Gracias por ser mi compañera de aventuras. Esto apenas comienza."
+        }
+      ],
+      "flotantes": [
+        {
+          "t": 8,
+          "texto": "Esta canción suena a ti."
+        },
+        {
+          "t": 22,
+          "texto": "Contigo hasta lo simple se vuelve especial."
+        },
+        {
+          "t": 44,
+          "texto": "Eres mi compañera de aventuras favorita."
+        },
+        {
+          "t": 72,
+          "texto": "Tu sonrisa es mi mejor melodía."
+        },
+        {
+          "t": 102,
+          "texto": "Qué suerte tenerte cerca."
+        },
+        {
+          "t": 132,
+          "texto": "Cada día contigo suma."
+        },
+        {
+          "t": 162,
+          "texto": "Gracias por quedarte."
+        },
+        {
+          "t": 192,
+          "texto": "Eres mi calma favorita."
+        },
+        {
+          "t": 222,
+          "texto": "Siempre tendrás mi cariño."
+        },
+        {
+          "t": 246,
+          "texto": "Esto es solo el comienzo."
+        }
+      ],
+      "final": "Te quiero muchísimo, mi bella niña.",
+      "finalAntes": 12
     }
   },
   {
