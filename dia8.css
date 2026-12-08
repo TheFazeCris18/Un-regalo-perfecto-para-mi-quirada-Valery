@@ -283,3 +283,12 @@
   .d8-tinta .estante { width: 10%; }
 }
 @media (prefers-reduced-motion: reduce) { .d8-palomas .rayos, .d8-sello .guir, .d8-candados .fugaz, .d8-posada { animation: none; } }
+
+/* ---------- ENTREGA 38: animación al tocar la pantalla y sobres separados ---------- */
+.d8-toque { position: absolute; z-index: 13; display: grid; place-items: center; line-height: 1; font-style: normal; pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); will-change: transform, opacity; }
+.d8-toque svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px rgba(70,50,80,.55)) drop-shadow(0 0 8px rgba(255,255,255,.9)); }
+.d8-pet-t { display: block; width: 70%; height: 80%; border-radius: 60% 0 60% 60%; background: radial-gradient(circle at 30% 30%, #ffb3c4, #d62a55 70%); }
+.d8-cohete { filter: drop-shadow(0 0 8px rgba(255,200,120,.9)); }
+.d8-sobrec { z-index: 11; }
+.d8-sobrec:not(.leido) { animation: d8CaeS 2.4s cubic-bezier(.3,.6,.4,1) forwards, d8Mece2 1.8s ease-in-out 2.4s infinite alternate; }
+@media (max-width: 600px) { .d8-sobrec { font-size: 40px; } }

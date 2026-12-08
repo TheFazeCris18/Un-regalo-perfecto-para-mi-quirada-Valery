@@ -126,13 +126,61 @@
   /* polvo de luz que sube despacio (ambiente) */
   const motas = (ov, S, col) => { const iv = setInterval(() => { if (!document.hidden && ov.isConnected) S.sys.rise(rnd(0, S.W), S.H * rnd(.55, .95), col || "#ffd9a0"); }, 420); alCerrar(() => clearInterval(iv)); };
 
+
+  /* ------------------------------------------------------------ ✨ animación al tocar la pantalla (una distinta por cuadro)
+     sello → rosas rojas volando · candados → cohetes que estallan en fuegos · palomas → rosas blancas
+     rosa → pétalos y rosas · tinta → estrellitas doradas */
+  const ROSA_BLANCA = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20,26 C21,34 19,40 20,47" stroke="#4f8a56" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M20,37 C26,32 31,33 34,36 C29,40 24,40 20,37Z" fill="#6fae73"/><path d="M20,33 C15,29 10,30 7,32 C11,36 16,36 20,33Z" fill="#5e9466"/>' +
+    '<path d="M8,16 C8,6 16,2 20,6 C24,2 32,6 32,16 C32,24 26,28 20,28 C14,28 8,24 8,16Z" fill="#fbf8f2" stroke="#b3a696" stroke-width="1.1"/>' +
+    '<path d="M11,18 C10,12 14,9 17,11 C15,15 15,20 18,24 C14,24 12,21 11,18Z" fill="#e4dacb"/><path d="M29,18 C30,12 26,9 23,11 C25,15 25,20 22,24 C26,24 28,21 29,18Z" fill="#ece3d6"/>' +
+    '<path d="M13,15 C14,9 19,8 21,11 C24,8 28,11 27,16 C26,21 22,23 20,23 C16,23 13,20 13,15Z" fill="#fffdf8" stroke="#c2b6a4" stroke-width="1"/>' +
+    '<path d="M17,15 C17,11 23,11 23,14 C23,17 19,18 18,16" stroke="#a99c8a" stroke-width="1.2" fill="none"/></svg>';
+  let ultToque = 0;
+  function toques(ov, S, tipo) {
+    ov.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".d6-x, .d6-snd")) return;
+      const ahora = performance.now(); if (ahora - ultToque < 140) return; ultToque = ahora;
+      const r = ov.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (ov.querySelectorAll(".d8-toque").length > 60) return;
+      ({ rosas: () => vuelan(ov, x, y, 7, () => "🌹", [34, 52], .9, ["#ff5e7a", "#ffd0da"]),
+         blancas: () => vuelan(ov, x, y, 7, () => ROSA_BLANCA, [42, 62], .8, ["#ffffff", "#fff4dd"], true),
+         petalos: () => { vuelan(ov, x, y, 8, () => '<i class="d8-pet-t"></i>', [16, 24], 1.1, ["#ff8fa6"], true); vuelan(ov, x, y, 2, () => "🌹", [30, 40], .7); },
+         estrellas: () => vuelan(ov, x, y, 8, () => pick(["✨", "⭐", "🌟", "♥"]), [20, 34], 1, ["#ffd98a", "#fff4dd"]),
+         cohetes: () => cohete(ov, S, x, y) })[tipo]();
+      if (tipo !== "cohetes") { S.sys.burst(x, y, 26, tipo === "blancas" ? ["#ffffff", "#fff4dd", "#ffe9f2"] : ["#ffd98a", "#ff8fc7", "#fff4dd"], 200, 40); tono(rnd(880, 1320), 0, .25, "sine", .025); }
+    });
+  }
+  function vuelan(ov, x, y, n, fig, tam, fuerza, cols, html) {
+    for (let i = 0; i < n; i++) {
+      const e = el("i", "d8-toque", fig()); const s = rnd(tam[0], tam[1]); e.style.cssText = `left:${x}px;top:${y}px;font-size:${s.toFixed(0)}px;width:${s.toFixed(0)}px;height:${(s * 1.2).toFixed(0)}px`;
+      ov.appendChild(e);
+      const a = rnd(0, TAU), v = rnd(70, 170) * fuerza, dx = Math.cos(a) * v, dy = Math.sin(a) * v - rnd(30, 90), r0 = rnd(-40, 40), r1 = r0 + rnd(-220, 220), t = rnd(1300, 2100);
+      const an = e.animate([
+        { transform: `translate(-50%,-50%) scale(.2) rotate(${r0}deg)`, opacity: 0 },
+        { transform: `translate(calc(-50% + ${(dx * .45).toFixed(0)}px),calc(-50% + ${(dy * .45).toFixed(0)}px)) scale(1) rotate(${((r0 + r1) / 2).toFixed(0)}deg)`, opacity: 1, offset: .3 },
+        { transform: `translate(calc(-50% + ${(dx * .85).toFixed(0)}px),calc(-50% + ${(dy * .85 + 50).toFixed(0)}px)) scale(.92) rotate(${(r1 * .85).toFixed(0)}deg)`, opacity: 1, offset: .72 },
+        { transform: `translate(calc(-50% + ${dx.toFixed(0)}px),calc(-50% + ${(dy + 90).toFixed(0)}px)) scale(.85) rotate(${r1.toFixed(0)}deg)`, opacity: 0 }
+      ], { duration: t, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" });
+      an.onfinish = () => e.remove(); setTimeout(() => e.remove(), t + 200);
+    }
+  }
+  function cohete(ov, S, x, y) {
+    const e = el("i", "d8-toque d8-cohete", "🚀"), y0 = S.H + 30, dur = 650;
+    e.style.cssText = `left:${x}px;top:${y0}px;font-size:34px`; ov.appendChild(e);
+    ruido(0, .6, 600, 3000, .06, "bandpass");
+    const tr = setInterval(() => { if (!e.isConnected) { clearInterval(tr); return; } const b = e.getBoundingClientRect(), a = ov.getBoundingClientRect(); S.sys.burst(b.left - a.left + b.width / 2, b.bottom - a.top, 3, ["#ffd36b", "#ffb86b"], 50, 120); }, 40);
+    const an = e.animate([{ transform: "translate(-50%,-50%) rotate(-45deg)" }, { transform: `translate(-50%,calc(-50% - ${(y0 - y).toFixed(0)}px)) rotate(-45deg)` }], { duration: dur, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
+    an.onfinish = () => { clearInterval(tr); e.remove(); const pal = pick(PAL); onda(ov, x, y, pal[0]); S.sys.burst(x, y, 90, pal, 380, 70); S.sys.burst(x, y, 36, pal, 170, 40); flota(ov, x, y - 10, "♥", pal[0]); ruido(0, .45, 2000, 300, .1, "bandpass"); tono(rnd(300, 600), 0, .3, "sine", .04, 80); };
+  }
+
   /* =====================================================================
      1. 💌 EL SELLO (cuadrito central)
      ===================================================================== */
   FX.sello = function (fx) {
     const M = GS(fx), L = M.carta;
     const ov = capa(fx, "d8-sello", "Un sobre con sello de lacre");
-    const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt));
+    const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); toques(ov, S, "rosas");
     ov.appendChild(el("div", "d8-bg", '<i class="pared"></i><i class="ventana"><i class="luna"></i><i class="nieve"></i><i class="nieve b"></i></i><i class="cuadro"></i><i class="guir"></i><i class="cort"></i><i class="cort b"></i><i class="halo"></i><i class="halo b"></i><i class="mesa"></i><b class="vela">🕯️</b><b class="vela b">🕯️</b><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", M.pista));
     const w = el("div", "d8-esc", '<div class="d8-sobre"><i class="trasera"></i><i class="delantera"></i><i class="solapa"></i><button type="button" class="d8-lacre" aria-label="Romper el sello"><i class="m1"></i><i class="m2"></i><b>V</b></button></div>');
@@ -174,7 +222,7 @@
      ===================================================================== */
   FX.candados = function (fx) {
     const L = G(fx, "candados"), fin = G(fx, "candadosFinal"), POS = [[14, 40], [32, 52], [50, 38], [68, 52], [86, 40]];
-    const ov = capa(fx, "d8-candados", "El puente de los candados"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
+    const ov = capa(fx, "d8-candados", "El puente de los candados"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov); toques(ov, S, "cohetes");
     ov.appendChild(el("div", "d8-bg", '<i class="est"></i><i class="est b"></i><i class="fugaz"></i><b class="luna">🌙</b><i class="ciudad"></i><i class="agua"><i class="olas"></i><i class="reflejo"></i></i><i class="far" style="left:9%"></i><i class="far" style="left:48%"></i><i class="far" style="left:90%"></i><i class="reja"></i><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", "Abre los candados uno por uno 🗝️"));
     const gran = el("div", "d8-gran", '<i class="arco"></i><b>♥</b><span></span>'); ov.appendChild(gran);
@@ -227,7 +275,7 @@
     const ov = capa(fx, "d8-palomas", "Palomas mensajeras");
     const aves = []; let ok = true; alCerrar(() => { ok = false; });
     const S = lienzo(ov, (cx, dt) => { S.sys.draw(cx, dt); for (let i = aves.length - 1; i >= 0; i--) if (vuela(aves[i], dt)) aves.splice(i, 1); });
-    const di = nar(ov);
+    const di = nar(ov); toques(ov, S, "blancas");
     ov.insertAdjacentHTML("beforeend", DEFS_AVE);
     ov.appendChild(el("div", "d8-bg", '<i class="rayos"></i><i class="sol"></i><i class="nube"></i><i class="nube b"></i><i class="nube c"></i><i class="nube d"></i><i class="monte"></i><i class="monte b"></i><i class="pueblo"></i><i class="bruma"></i><i class="col"></i><i class="col b"></i><b class="arb" style="left:58%;bottom:21%">🌳</b><b class="arb" style="left:80%;bottom:19%;font-size:46px">🌳</b><b class="arb" style="left:92%;bottom:24%;font-size:30px">🌲</b><i class="pasto"></i><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", "Toca el palomar para soltar una paloma 🕊️"));
@@ -253,6 +301,9 @@
       for (let k = 0; k < n; k++) { const x0 = dir > 0 ? -60 - k * 34 : W + 60 + k * 34, yk = y + rnd(-24, 24); suelta({ P: [[x0, yk], [x0 + dir * W * .35, yk - 30], [x0 + dir * W * .75, yk + 20], [x0 + dir * (W + 200), yk - 40]], dur: rnd(9, 13), sc0: .2, sc1: .26, dir, lejos: true }); } };
     const ivL = setInterval(lejana, 7000); alCerrar(() => clearInterval(ivL)); setTimeout(lejana, 900);
 
+    /* cada sobre cae en su propio lugar: 5 columnas repartidas y dos alturas alternadas, lejos del palomar y de la frase */
+    const LUG = [0, 1, 2, 3, 4].sort(() => Math.random() - .5);
+    const lugarSobre = (i, W, H) => { const k = LUG[i % 5], x0 = Math.max(W * .24, 150), x1 = W - Math.max(W * .1, 46); return [x0 + (x1 - x0) * k / 4, H * (k % 2 ? .52 : .38)]; };
     const cnt = pal.querySelector(".cnt"); let enviadas = 0, leidas = 0;
     const marcador = () => { cnt.textContent = (TOTAL - enviadas) + " 🕊️"; }; marcador();
 
@@ -290,7 +341,7 @@
         alSoltar: (a) => {
           if (!ok) return; const r = a.carta.getBoundingClientRect(), b = ov.getBoundingClientRect(); a.carta.style.display = "none";
           const ex = clamp(r.left - b.left + r.width / 2, 40, W - 40), ey = r.top - b.top + r.height / 2;
-          const s = el("button", "d8-sobrec", "✉️"); s.type = "button"; s.setAttribute("aria-label", "Abrir el mensaje de la paloma"); s.style.cssText = `left:${ex}px;top:${ey}px;--ty:${(H * rnd(.42, .56) - ey).toFixed(0)}px;--sw:${rnd(-40, 40).toFixed(0)}px`;
+          const s = el("button", "d8-sobrec", "✉️"); s.type = "button"; s.setAttribute("aria-label", "Abrir el mensaje de la paloma"); const [lx, ly] = lugarSobre(idx, W, H); s.style.cssText = `left:${ex}px;top:${ey}px;--ty:${(ly - ey).toFixed(0)}px;--sw:${(lx - ex).toFixed(0)}px`;
           ov.appendChild(s); tono(1000, 0, .1, "triangle", .04, 1500); S.sys.burst(ex, ey, 30, ["#fff4dd", "#ffd98a"], 160, 40);
           s.addEventListener("click", () => {
             if (s.dataset.l) { di(L[idx % L.length]); return; } s.dataset.l = 1; s.classList.add("leido"); leidas++; const [x, y] = centro(ov, s);
@@ -306,7 +357,7 @@
      ===================================================================== */
   FX.rosa = function (fx) {
     const L = G(fx, "rosa"), fin = G(fx, "rosaFinal");
-    const ov = capa(fx, "d8-rosa", "Una rosa bajo una cúpula de cristal"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
+    const ov = capa(fx, "d8-rosa", "Una rosa bajo una cúpula de cristal"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov); toques(ov, S, "petalos");
     ov.appendChild(el("div", "d8-bg", '<i class="pared"></i><i class="ventana"><i class="est"></i><i class="luna"></i><i class="marco"></i></i><i class="velo"></i><i class="velo b"></i><i class="rayo"></i><i class="mesa"></i><b class="libros">📚</b><b class="vela">🕯️</b><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", "Toca la rosa: cada pétalo guarda una razón 🌹"));
     const w = el("div", "d8-esc d8-escr", '<button type="button" class="d8-rosa" aria-label="Tocar la rosa"><span class="flor">🌹</span></button><div class="d8-domo"><i class="brillo"></i></div><i class="d8-base"></i><div class="d8-petalos"></div>');
@@ -355,7 +406,7 @@
     const perg = el("div", "d8-perg", '<i class="mancha"></i><i class="mancha b"></i>'); ov.appendChild(perg);
     L.forEach((t, i) => { const e = el("p", "d8-inv", t); const p = POS[i % POS.length]; e.style.cssText = `left:${p[0]}%;top:${p[1]}%;--r:${(i % 2 ? 1.5 : -1.5)}deg`; marca(e, t); perg.appendChild(e); hall.push({ e, t: 0, fija: false }); });
     const pon = (e) => { const r = ov.getBoundingClientRect(); S.ptr.x = e.clientX - r.left; S.ptr.y = e.clientY - r.top; S.ptr.in = true; };
-    ov.addEventListener("pointerdown", (e) => { pon(e); audio(); }); ov.addEventListener("pointermove", pon);
+    ov.addEventListener("pointerdown", (e) => { pon(e); audio(); }); toques(ov, S, "estrellas"); ov.addEventListener("pointermove", pon);
     ov.addEventListener("pointerleave", () => { S.ptr.in = false; });
     function encontrada(h) {
       h.fija = true; fijas++; h.e.classList.add("fija"); h.e.style.opacity = ""; cuenta(); campanita(fijas + 1);

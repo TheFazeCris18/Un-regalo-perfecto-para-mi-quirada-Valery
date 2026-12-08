@@ -36,6 +36,10 @@ Busca `[PERSONAL` con Ctrl+F en `content.js` (día 8). En pantalla salen con bor
 - [x] Palomas dibujadas con aleteo real, palomar nuevo con 5 palomas posadas, plumitas, bandadas lejanas.
 - [x] Fondos más ricos en sello, candados, palomas, rosa y tinta.
 
+## Hecho en la entrega 38
+- [x] Sobres de las palomas separados (cada uno en su lugar).
+- [x] Animación al tocar la pantalla en cada cuadro: rosas rojas (sello), cohetes con fuegos (candados), rosas blancas (palomas), pétalos (rosa), estrellitas (tinta).
+
 ## Pendiente
 - [ ] Probar en un móvil real (la tinta invisible usa arrastrar el dedo).
 - [ ] Foto del recuerdo, si quieres añadirla como en los días 6 y 7.
