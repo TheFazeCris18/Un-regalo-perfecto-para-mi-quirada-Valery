@@ -31,3 +31,6 @@ El proyecto requiere conexión a Internet para cargar fuentes, Firebase y Three.
 ENTREGA 11: En el día 1, pulsa la carta o el botón “Abrir mi carta” para ver el mensaje completo en una ventana flotante. Puedes editar el texto en content.js, propiedad fullLetter del primer día.
 
 ENTREGA 12 (03-12-2026): día 4 con animaciones base (dia4.js, dia4.css). Detalle en MEJORAS_PROPUESTAS/12-dia4-circo.md.
+
+
+Entrega 34 — 07-12-2026: día 8 (Un secreto bajo el sello), versión base con animaciones y frases románticas: sello de lacre que se rompe y abre una carta que se escribe sola 💌, puente de los candados 🗝️ (5 promesas y un candado grande final), palomas mensajeras 🕊️ con sobrecitos, rosa bajo cristal 🌹 (7 pétalos, 7 razones, la rosa florece), tinta invisible 📜 (linterna que revela 5 frases) y Bubble 🫧 con susurros. Archivos nuevos dia8.js / dia8.css (van DESPUÉS de dia6.js y dia7.js en index.html); textos en content.js > día 8 > effects. Los textos personales siguen marcados con [PERSONAL: ...] (carta, rosa y Bubble). Contraste y retoques: siguiente pasada. Detalle en MEJORAS_PROPUESTAS/16-dia8-secreto.md.

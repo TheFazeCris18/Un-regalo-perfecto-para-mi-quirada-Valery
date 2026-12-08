@@ -736,21 +736,95 @@ window.ADVENT_CONTENT = [
     }
   },
   {
-    "title": "Un secreto bajo el sello",
-    "message": "Hay palabras que merecen abrirse despacio. Pulsa el sello y descubre el mensaje escondido. Ojalá encuentres aquí una frase que te acompañe durante el día y te recuerde todo lo bueno que todavía está por llegar.",
-    "type": "secret",
-    "icon": "🔐",
-    "sound": "paper",
-    "photos": [],
-    "videos": [],
-    "audio": "",
-    "secretMessage": "Día 8: Hay palabras que merecen abrirse despacio.",
-    "guest": {
-      "name": "Bubble",
-      "icon": "🫧",
-      "line": "El sello esconde unas palabras. Tócalo para descubrirlas.",
-      "image": "media/personajes/cameos/bubble.svg"
-    }
+      "title": "Un secreto bajo el sello",
+      "message": "Hay palabras que merecen abrirse despacio, y hoy te dejé varias escondidas. Rompe el sello del sobre del centro y deja que la carta se escriba sola; después abre los candados 🗝️, suelta las palomas 🕊️, deshoja la rosa 🌹 y busca con tu linterna lo que la tinta invisible 📜 esconde.\n\nY si Bubble te susurra algo, escúchalo bien: seguro que él también sabe cuánto te quiero, mi querida Valery.",
+      "type": "secret",
+      "icon": "💌",
+      "sound": "paper",
+      "sceneName": "La habitación de los secretos",
+      "sceneIntro": "Rompe el sello del centro: hay palabras esperándote.",
+      "sceneItems": [
+          "🗝️",
+          "🕊️",
+          "🌹",
+          "📜"
+      ],
+      "propEffects": [
+          "candados",
+          "palomas",
+          "rosa",
+          "tinta"
+      ],
+      "coreEffect": "sello",
+      "guestEffect": "bubble",
+      "photos": [],
+      "videos": [],
+      "audio": "",
+      "secretMessage": "Día 8: Hay palabras que merecen abrirse despacio, y las tuyas son mis favoritas.",
+      "guest": {
+          "name": "Bubble",
+          "icon": "🫧",
+          "line": "El sello esconde unas palabras. Tócalo para descubrirlas.",
+          "image": "media/personajes/cameos/bubble.svg"
+      },
+      "effects": {
+          "sello": {
+              "carta": [
+                  "Mi querida Valery:",
+                  "Hay cosas que se dicen mejor despacio, y esta es una de ellas.",
+                  "Desde que llegaste, mis días tienen otro color: más suave, más cálido, más tuyo.",
+                  "No sé en qué momento exacto empecé a quererte así, pero sé que cada día lo hago un poquito más.",
+                  "Me haces querer ser mejor, y eso, mi bella niña, es de lo más bonito que alguien me ha dado.",
+                  "[PERSONAL: escribe aquí una frase tuya, un recuerdo real o algo que solo ustedes dos entiendan]",
+                  "Si este sello guardara una sola frase, sería esta: gracias por existir en mi vida."
+              ],
+              "firma": "Tuyo, siempre ♥",
+              "final": "Sello roto, carta abierta y mi corazón en tus manos. Feliz día 8, mi querida Valery. ♥"
+          },
+          "candados": [
+              "Este candado guarda mi promesa de escucharte siempre, incluso cuando solo quieras desahogarte.",
+              "Este, la promesa de celebrar tus logros como si fueran míos, porque en el fondo lo son.",
+              "Este, la de cuidar lo nuestro con paciencia, con detalles y con muchas ganas.",
+              "Este, la de hacerte reír aunque me salga una tontería, shi.",
+              "Y este último, el que ya no necesita llave: quiero quedarme a tu lado, mi bella niña."
+          ],
+          "candadosFinal": "Cinco candados abiertos y una sola certeza: mi corazón ya te pertenece, mi querida Valery. ♥",
+          "palomas": [
+              "Esta paloma cruzó el cielo solo para decirte: buenos días, mi bella niña.",
+              "Esta trae un abrazo largo, de esos que se quedan un ratito de más.",
+              "Esta lleva un pensamiento mío: ojalá hoy todo te salga bonito.",
+              "Esta no supo qué decir, así que trae un “te extraño” bien grande.",
+              "Y esta, la más rápida, trae mil besitos para ti. Shi, ¡atrápalos!"
+          ],
+          "palomasFinal": "Cinco palomas, cinco mensajes y un mismo destino: tú, mi querida Valery. ♥",
+          "rosa": [
+              "Una rosa dura lo que dura su belleza; lo que siento por ti dura mucho más.",
+              "Primera razón: tu sonrisa, que me cambia el día entero.",
+              "Segunda razón: tu forma tan dulce de ser, incluso cuando estás cansada.",
+              "Tercera razón: tu voz cuando me cuentas tu día, aunque sea lo más simple del mundo.",
+              "Cuarta razón: tu mirada, que me desarma sin que te des cuenta.",
+              "Quinta razón: tu paciencia conmigo, que no es poca.",
+              "[PERSONAL: escribe aquí una razón real, algo que solo tú sepas de ella]"
+          ],
+          "rosaFinal": "Los pétalos caen, pero la rosa vuelve a florecer. Así de nuevo se siente lo que tengo por ti cada mañana. ♥",
+          "tinta": [
+              "Eres mi lugar favorito.",
+              "Contigo todo se siente en calma.",
+              "Mi corazón sonríe cuando apareces.",
+              "Quiero muchos días más a tu lado.",
+              "Te quiero más de lo que sé escribir."
+          ],
+          "tintaFinal": "Hay cosas que solo se ven con el corazón. Gracias por leerme así, mi querida Valery. ♥",
+          "bubble": [
+              "Shhh… ven, te cuento un secreto: alguien piensa en ti más de lo que imaginas.",
+              "Soy una burbuja, así que olvido casi todo. Pero lo que él siente por ti no se me olvida.",
+              "Me pidieron que te dijera que sonríes bonito. Yo lo confirmo desde aquí adentro.",
+              "Si pudiera, te encerraría en una burbuja de cosas buenas para que nada te toque.",
+              "Pop… ¿lo oíste? Fue mi corazoncito de burbuja derritiéndose con tu nombre.",
+              "[PERSONAL: escribe aquí un mensaje tuyo para que Bubble se lo susurre a Valery]",
+              "Último secreto: lo que él guarda para ti no cabe ni en cien burbujas, mi bella niña."
+          ]
+      }
   },
   {
     "title": "Piezas de una sorpresa",

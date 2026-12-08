@@ -54,3 +54,6 @@ Cada vez que terminemos una mejora, marca su casilla en `02-lista-de-mejoras.md`
 
 ## Entrega 28 — día 7
 - [x] Día 7 (base): Chispa, mapa, globos, galleta, abrazo y Caine. Ver `15-dia7-compañera.md`.
+
+## Entrega 34 — día 8
+- [x] Día 8 (base): sello y carta, candados, palomas, rosa, tinta invisible y Bubble. Ver `16-dia8-secreto.md`.

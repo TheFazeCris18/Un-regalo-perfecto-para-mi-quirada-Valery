@@ -1,0 +1,168 @@
+/* DÍA 8 · UN SECRETO BAJO EL SELLO (versión base: animaciones y dedicatorias) — ver dia8.js.
+   Reutiliza la capa .d6-ov de dia6.css (cerrar, sonido, frase, pista, botones) y .d7-flota/.d7-onda/.d7-flash/.d7-cae de dia7.css;
+   aquí van las escenas en reposo, los fondos y las piezas propias. */
+
+/* ---------- escena en reposo ---------- */
+.scene-day-8 .diorama-core[data-d8] { overflow: visible; isolation: isolate; border-color: rgba(255,200,215,.85); top: 40%;
+  background: linear-gradient(145deg, rgba(255,226,190,.34), rgba(200,50,90,.32)); animation: core-float 4.2s ease-in-out infinite, d8Aura 2.8s ease-in-out infinite; }
+.scene-day-8 .diorama-core[data-d8].core-activated { animation: core-open .65s cubic-bezier(.2,.8,.2,1); }
+@keyframes d8Aura { 0%,100% { box-shadow: 0 18px 35px rgba(0,0,0,.3), 0 0 34px rgba(255,170,190,.4), 0 0 80px rgba(220,60,100,.22); } 50% { box-shadow: 0 18px 35px rgba(0,0,0,.3), 0 0 58px rgba(255,190,200,.8), 0 0 130px rgba(220,60,100,.42); } }
+.scene-day-8 .scene-prop::after { content: "▶"; position: absolute; right: -8px; bottom: -8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; pointer-events: none; z-index: 5; font-size: .66rem; line-height: 1; color: #2a1020; background: var(--pc, #ffd98a); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.scene-day-8 .scene-prop-1 { --pc: #ffd36b; } .scene-day-8 .scene-prop-2 { --pc: #9fd8ff; } .scene-day-8 .scene-prop-3 { --pc: #ff8fa6; } .scene-day-8 .scene-prop-4 { --pc: #e8c98a; }
+.scene-day-8 .scene-prop { filter: drop-shadow(0 0 10px rgba(255,200,215,.35)); }
+
+/* ---------- piezas comunes ---------- */
+.d6-ov[class*="d8-"] .d6-fx { z-index: 12; }
+.d6-ov[class*="d8-"] .d6-pista { top: calc(env(safe-area-inset-top, 0px) + 66px); }
+.d8-bg, .d8-bg i, .d8-bg b { position: absolute; pointer-events: none; font-style: normal; }
+.d8-bg { inset: 0; z-index: 1; overflow: hidden; }
+.d8-esc { position: absolute; left: 50%; z-index: 6; transform: translate(-50%, -50%); }
+@keyframes d8Parp { 0%,100% { transform: scale(1); filter: drop-shadow(0 0 16px #ffb35a); } 40% { transform: scale(1.04,.97); filter: drop-shadow(0 0 28px #ffc77a); } 70% { transform: scale(.98,1.03); filter: drop-shadow(0 0 12px #ff9f45); } }
+@keyframes d8Tw { 50% { opacity: .55; } }
+
+/* ---------- 1. EL SELLO: salita con cortinas y velas ---------- */
+.d6-ov.d8-sello { background: radial-gradient(ellipse 85% 65% at 50% 52%, #6a2236 0%, #2e1020 58%, #10060c 100%); }
+.d8-sello .pared { inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 46px); }
+.d8-sello .cort { left: -3%; top: 0; width: 24%; height: 78%; background: linear-gradient(90deg, #5e1128, #a82244 55%, #6a1029); clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); box-shadow: 10px 0 30px rgba(0,0,0,.4); }
+.d8-sello .cort.b { left: auto; right: -3%; transform: scaleX(-1); }
+.d8-sello .ventana { left: 50%; top: 5%; width: 120px; height: 168px; margin-left: -60px; border-radius: 60px 60px 6px 6px; border: 5px solid #3a1a14; background: radial-gradient(circle at 62% 32%, #fff3d6 0 12%, #8a78b8 40%, #2a2450 85%); opacity: .55; }
+.d8-sello .mesa { left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(180deg, #4a2a1a, #25130b); border-top: 6px solid #6b3f26; box-shadow: 0 -20px 50px rgba(255,160,90,.14); }
+.d8-sello .vela { bottom: 18%; left: 7%; font-size: 52px; animation: d8Parp 2.2s ease-in-out infinite; }
+.d8-sello .vela.b { left: auto; right: 7%; animation-delay: -1s; }
+.d8-sello .d8-esc { top: 46%; width: min(78vw, 340px); height: min(52vw, 230px); }
+.d8-sobre { position: absolute; inset: 0; transition: transform .9s cubic-bezier(.5,0,.3,1), opacity .9s; animation: d8Late 2.6s ease-in-out infinite; }
+@keyframes d8Late { 50% { transform: translateY(-6px) rotate(.6deg); } }
+.d8-sobre.sale { animation: none; transform: translateY(46vh) scale(.8); opacity: 0; }
+.d8-sobre i { position: absolute; display: block; }
+.d8-sobre .trasera { inset: 0; border-radius: 8px; background: linear-gradient(145deg, #dcc18a, #c9a468); box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 40px rgba(255,170,190,.18); }
+.d8-sobre .delantera { inset: 0; border-radius: 8px; z-index: 3; background: linear-gradient(160deg, #f6e6c2, #e6cd9b); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(80,40,20,.3)); }
+.d8-sobre .solapa { left: 0; right: 0; top: 0; height: 58%; z-index: 4; transform-origin: 50% 0; transform: perspective(900px) rotateX(0); background: linear-gradient(180deg, #e9d2a0, #d8b97c); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .9s cubic-bezier(.4,0,.2,1), z-index 0s .45s; }
+.d8-sobre.abre .solapa { transform: perspective(900px) rotateX(180deg); z-index: 1; }
+.d8-lacre { position: absolute; left: 50%; top: 56%; z-index: 6; width: 66px; height: 66px; margin: -33px 0 0 -33px; padding: 0; border: 0; background: none; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 6px 7px rgba(0,0,0,.5)); animation: d8Pulsa 1.8s ease-in-out infinite; }
+@keyframes d8Pulsa { 50% { transform: scale(1.1); } }
+.d8-lacre i { position: absolute; inset: 0; border-radius: 50% 46% 52% 48%; background: radial-gradient(circle at 34% 28%, #ff8fa6, #c4204a 55%, #7a0f2c); box-shadow: inset 0 -4px 8px rgba(0,0,0,.3); transition: transform .8s cubic-bezier(.3,0,.7,1), opacity .8s; }
+.d8-lacre .m1 { clip-path: polygon(0 0, 58% 0, 42% 50%, 62% 100%, 0 100%); }
+.d8-lacre .m2 { clip-path: polygon(58% 0, 100% 0, 100% 100%, 62% 100%, 42% 50%); }
+.d8-lacre b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 1.7rem "Cormorant Garamond", serif; color: #ffd0da; text-shadow: 0 -1px 0 #7a0f2c, 0 1px 1px rgba(255,255,255,.4); transition: opacity .3s; }
+.d8-lacre.roto { animation: none; pointer-events: none; }
+.d8-lacre.roto b { opacity: 0; }
+.d8-lacre.roto .m1 { transform: translate(-26px, 90px) rotate(-40deg); opacity: 0; }
+.d8-lacre.roto .m2 { transform: translate(26px, 110px) rotate(40deg); opacity: 0; }
+.d8-carta { position: absolute; left: 50%; top: 42%; z-index: 8; width: min(88vw, 440px); max-height: min(60vh, 500px); overflow-y: auto; padding: 22px 24px 18px; border-radius: 6px; opacity: 0; pointer-events: none; transform: translate(-50%, -30%) scale(.45);
+  background: linear-gradient(180deg, #fff7e4, #f5e1b8); color: #5a2230; font: italic 600 clamp(1.12rem, 4.3vw, 1.45rem)/1.45 "Cormorant Garamond", Georgia, serif; box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(255,170,190,.25); scrollbar-width: none; }
+.d8-carta::-webkit-scrollbar { display: none; }
+.d8-carta.on { pointer-events: auto; animation: d8Carta 1.1s cubic-bezier(.2,.9,.2,1) forwards; }
+.d8-sello.fin .d8-carta.on { transform: translate(-50%, -50%); }
+@keyframes d8Carta { from { opacity: 0; transform: translate(-50%, 10%) scale(.45); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.d8-sello.fin .d8-carta { top: 33%; max-height: min(44vh, 400px); transition: top 1s ease, max-height 1s ease; }
+.d8-ln { margin: 0 0 .65em; min-height: 1.4em; }
+.d8-ln:first-child { font-weight: 700; font-size: 1.12em; color: #8a1d3d; }
+.d8-firma { margin: .3em 0 0; text-align: right; font-weight: 700; font-size: 1.2em; color: #a82244; opacity: 0; transition: opacity 1.2s; }
+.d8-firma.on { opacity: 1; }
+.d8-carta .d7-pers { color: #8a4b00 !important; }
+
+/* ---------- 2. CANDADOS: puente de noche con farolitas ---------- */
+.d6-ov.d8-candados { background: linear-gradient(180deg, #0b1030 0%, #2a1b5a 46%, #7a3a78 72%, #f0907a 100%); }
+.d8-candados .est { inset: 0 0 45% 0; background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 80px, #fff, transparent), radial-gradient(2px 2px at 160px 20px, #fff8d8, transparent), radial-gradient(1px 1px at 130px 100px, #fff, transparent); background-size: 200px 120px; animation: d8Tw 4s ease-in-out infinite; }
+.d8-candados .luna { right: 9%; top: 7%; font-size: 54px; filter: drop-shadow(0 0 22px rgba(255,240,200,.8)); }
+.d8-candados .agua { left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(180deg, rgba(240,144,122,.35), #1a1030 70%); }
+.d8-candados .far { bottom: 24%; width: 6px; height: 140px; background: #2a1a3a; }
+.d8-candados .far::before { content: ""; position: absolute; left: 50%; top: -14px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 28px 14px rgba(255,214,130,.55); animation: d8Tw 3s ease-in-out infinite; }
+.d8-candados .reja { left: 0; right: 0; top: 27%; bottom: 23%; border-top: 7px solid #4a2d5e; border-bottom: 7px solid #4a2d5e; background: repeating-linear-gradient(45deg, rgba(255,226,170,.2) 0 2px, transparent 2px 28px), repeating-linear-gradient(-45deg, rgba(255,226,170,.2) 0 2px, transparent 2px 28px), linear-gradient(180deg, rgba(20,10,40,.45), rgba(20,10,40,.2)); }
+.d8-cand { position: absolute; z-index: 7; width: 58px; height: 70px; margin: -35px 0 0 -29px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 0; animation: d8Cuelga 3.4s ease-in-out infinite var(--r, 0s); }
+@keyframes d8Cuelga { 50% { transform: rotate(3deg); } 0%,100% { transform: rotate(-3deg); } }
+.d8-cand .arg { position: absolute; left: 50%; top: 0; width: 34px; height: 38px; margin-left: -17px; border: 7px solid #e6c46a; border-bottom: 0; border-radius: 22px 22px 0 0; transform-origin: 100% 100%; transition: transform .55s cubic-bezier(.3,1.4,.5,1); filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.d8-cand .cue { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(145deg, #ffe08a, #c9922e); box-shadow: 0 4px 10px rgba(0,0,0,.5), inset 0 1px rgba(255,255,255,.6); animation: d8Brilla 2.4s ease-in-out infinite var(--r, 0s); }
+@keyframes d8Brilla { 50% { box-shadow: 0 4px 10px rgba(0,0,0,.5), inset 0 1px rgba(255,255,255,.6), 0 0 22px rgba(255,214,120,.8); } }
+.d8-cand .cue b { font-size: 1.5rem; line-height: 1; color: #8a1d3d; text-shadow: 0 1px 0 rgba(255,255,255,.4); }
+.d8-cand.abierto .arg { transform: translateY(-15px) rotate(-38deg); }
+.d8-cand.abierto .cue { background: linear-gradient(145deg, #fff4c8, #ffd36b); animation: none; box-shadow: 0 0 26px rgba(255,214,120,.9); }
+.d8-cand.abierto { animation-duration: 2.2s; }
+.d8-llave { position: absolute; z-index: 14; font-size: 38px; opacity: 0; pointer-events: none; transform: translate(-50%, -100%); filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.d8-llave.gira { animation: d8Llave 1s ease-out; }
+@keyframes d8Llave { 0% { opacity: 0; transform: translate(-50%, -190%) rotate(0) scale(.6); } 30% { opacity: 1; transform: translate(-50%, -90%) rotate(0) scale(1); } 65% { opacity: 1; transform: translate(-50%, -90%) rotate(90deg) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -90%) rotate(100deg) scale(1.2); } }
+.d8-gran { position: absolute; left: 50%; top: 17%; z-index: 5; width: 150px; height: 130px; margin-left: -75px; pointer-events: none; opacity: .28; transition: opacity 1s, transform 1.4s cubic-bezier(.3,1.4,.5,1); }
+.d8-gran b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 126px; line-height: 1; color: #ffd36b; text-shadow: 0 0 24px rgba(255,200,100,.7); }
+.d8-gran .arco { position: absolute; left: 50%; top: 50%; width: 330%; height: 330%; margin: -165% 0 0 -165%; border-radius: 50%; opacity: 0; transition: opacity 1s; background: repeating-conic-gradient(rgba(255,226,160,.35) 0 5deg, transparent 5deg 22deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 60%); mask: radial-gradient(circle, #000 0, transparent 60%); animation: d6Gira 18s linear infinite; }
+.d8-candados.cuatro .d8-gran { opacity: .6; }
+.d8-gran.abre { opacity: 1; transform: scale(1.35); animation: d8Late 1.6s ease-in-out infinite; }
+.d8-gran.abre .arco { opacity: 1; }
+
+/* ---------- 3. PALOMAS: amanecer ---------- */
+.d6-ov.d8-palomas { background: linear-gradient(180deg, #6fa8e8 0%, #f3b6cf 52%, #ffe0b0 100%); }
+.d8-palomas .sol { left: 74%; top: 16%; width: 110px; height: 110px; margin-left: -55px; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0 40%, #ffdc8a 62%, transparent 72%); box-shadow: 0 0 90px 40px rgba(255,225,150,.6); }
+.d8-palomas .nube { left: 10%; top: 24%; width: 150px; height: 46px; border-radius: 50px; background: rgba(255,255,255,.85); filter: blur(2px); box-shadow: 40px -18px 0 8px rgba(255,255,255,.85), 90px -2px 0 -4px rgba(255,255,255,.8); animation: d8Nube 38s linear infinite; }
+.d8-palomas .nube.b { top: 42%; left: 52%; transform: scale(.7); animation-duration: 52s; animation-delay: -20s; opacity: .8; }
+.d8-palomas .nube.c { top: 12%; left: 40%; transform: scale(.55); animation-duration: 64s; animation-delay: -35s; opacity: .7; }
+@keyframes d8Nube { from { translate: -40vw 0; } to { translate: 110vw 0; } }
+.d8-palomas .col { left: -10%; right: -10%; bottom: -14%; height: 34%; border-radius: 50% 50% 0 0; background: #6a9a6a; box-shadow: inset 0 14px 40px rgba(255,235,170,.4); }
+.d8-palomas .col.b { left: 35%; right: -40%; bottom: -18%; height: 30%; background: #4f8a5e; }
+.d8-palomar { position: absolute; left: 5%; bottom: 13%; z-index: 9; width: 92px; height: 138px; padding: 0; border: 0; background: none; cursor: pointer; }
+.d8-palomar i { position: absolute; display: block; }
+.d8-palomar .techo { left: -6px; right: -6px; top: 0; height: 42px; background: linear-gradient(180deg, #a8452f, #7a2e20); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.d8-palomar .cuerpo { left: 4px; right: 4px; top: 40px; height: 70px; border-radius: 0 0 6px 6px; background: linear-gradient(180deg, #d9b27a, #b88a52); box-shadow: 0 6px 16px rgba(0,0,0,.3); display: flex; justify-content: space-evenly; align-items: center; }
+.d8-palomar .cuerpo b { width: 18px; height: 22px; border-radius: 9px 9px 3px 3px; background: #3a2418; box-shadow: inset 0 3px 5px rgba(0,0,0,.6); }
+.d8-palomar .pata { left: 50%; width: 8px; top: 110px; height: 28px; margin-left: -4px; background: #6b4a2e; }
+.d8-palomar .cnt { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); padding: .15em .6em; border-radius: 999px; font: 700 .8rem "DM Sans", sans-serif; color: #4a2030; background: rgba(255,255,255,.85); white-space: nowrap; }
+.d8-palomar::after { content: "▶"; position: absolute; right: -10px; bottom: 30px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; font-size: .66rem; color: #2a1020; background: #ffd98a; animation: d6Pulso 1.8s ease-out infinite; }
+.d8-palomar.sacude { animation: d8Sac .5s; }
+@keyframes d8Sac { 20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+.d8-palomar.vacio { opacity: .55; filter: grayscale(.6); cursor: default; }
+.d8-palomar.vacio::after { display: none; }
+.d8-paj { position: absolute; z-index: 10; margin-left: -22px; font-size: 46px; line-height: 1; pointer-events: none; font-style: normal; filter: drop-shadow(0 5px 6px rgba(60,30,60,.35)); animation: d8Aletea .5s ease-in-out infinite alternate; }
+@keyframes d8Aletea { from { scale: 1 1; } to { scale: 1 .86; } }
+.d8-sobrec { position: absolute; z-index: 11; padding: 0; border: 0; background: none; cursor: pointer; font-size: 46px; line-height: 1; transform: translate(-50%, -50%); filter: drop-shadow(0 0 12px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,0,0,.4));
+  animation: d8CaeS 2.4s cubic-bezier(.3,.6,.4,1) forwards, d8Mece2 1.8s ease-in-out 2.4s infinite alternate; }
+@keyframes d8CaeS { from { translate: 0 0; } to { translate: var(--sw) var(--ty); } }
+@keyframes d8Mece2 { from { rotate: -10deg; } to { rotate: 10deg; } }
+.d8-sobrec.leido { opacity: .5; filter: grayscale(.4) drop-shadow(0 4px 5px rgba(0,0,0,.3)); animation: d8CaeS 0s forwards; }
+
+/* ---------- 4. ROSA: sala de luna bajo una cúpula ---------- */
+.d6-ov.d8-rosa { background: radial-gradient(ellipse 80% 70% at 50% 40%, #2a2150 0%, #120c26 60%, #050310 100%); }
+.d8-rosa .ventana { left: 50%; top: 4%; width: 130px; height: 184px; margin-left: -65px; border-radius: 65px 65px 6px 6px; border: 5px solid #2a2040; background: radial-gradient(circle at 50% 34%, #f6f2ff 0 13%, #6a66b8 42%, #1b1840 85%); box-shadow: 0 0 60px rgba(180,170,255,.4); }
+.d8-rosa .rayo { left: 50%; top: 16%; width: 300px; height: 62%; margin-left: -150px; background: linear-gradient(180deg, rgba(215,205,255,.3), transparent); clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
+.d8-rosa .mesa { left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(180deg, #2b1c3a, #120a1c); border-top: 5px solid #45305a; }
+.d8-escr { top: 50%; width: 220px; height: 320px; }
+.d8-domo { position: absolute; left: 0; right: 0; top: 0; height: 278px; border-radius: 110px 110px 12px 12px; border: 2px solid rgba(220,235,255,.6); transition: transform 1.3s cubic-bezier(.5,0,.3,1), opacity 1.2s;
+  background: linear-gradient(120deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 40%, rgba(255,255,255,.1)); box-shadow: inset 0 0 40px rgba(180,200,255,.28), 0 0 34px rgba(180,170,255,.28); z-index: 3; pointer-events: none; }
+.d8-domo .brillo { position: absolute; left: 16%; top: 10%; width: 14%; height: 46%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.55), transparent); transform: rotate(14deg); }
+.d8-base { position: absolute; left: -12px; right: -12px; top: 276px; height: 30px; border-radius: 8px; background: linear-gradient(180deg, #7a4a2a, #4a2a16); box-shadow: 0 10px 22px rgba(0,0,0,.6); z-index: 4; }
+.d8-rosa .d8-rosa { position: absolute; left: 50%; bottom: 52px; z-index: 2; transform: translateX(-50%); padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; font-size: 124px; line-height: 1; filter: drop-shadow(0 0 28px rgba(255,80,130,.6)); transform-origin: 50% 100%; }
+.d8-rosa .flor { display: inline-block; filter: saturate(calc(1 - var(--n, 0) * .55)) brightness(calc(1 - var(--n, 0) * .2)); transition: filter 1s; animation: d8Late 3.4s ease-in-out infinite; }
+.d8-rosa .d8-rosa.mece { animation: d8MeceR .9s ease-out; }
+@keyframes d8MeceR { 20% { transform: translateX(-50%) rotate(-9deg); } 45% { transform: translateX(-50%) rotate(7deg); } 70% { transform: translateX(-50%) rotate(-4deg); } }
+.d8-petalos { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.d8-pet { position: absolute; width: 20px; height: 27px; margin: -13px 0 0 -10px; border-radius: 60% 0 60% 60%; background: radial-gradient(circle at 30% 30%, #ff9fb4, #c4204a 70%); box-shadow: 0 2px 6px rgba(0,0,0,.4); animation: d8Pet 3.6s cubic-bezier(.4,0,.6,1) forwards; }
+@keyframes d8Pet { 0% { translate: 0 0; rotate: 0deg; } 30% { translate: calc(var(--dx) * .3) 40px; rotate: calc(var(--r) * .4); } 65% { translate: calc(var(--dx) * -.2) 90px; rotate: calc(var(--r) * .8); } 100% { translate: var(--dx) 142px; rotate: var(--r); } }
+.d8-escr.florece .d8-domo { transform: translateY(-140%); opacity: 0; }
+.d8-escr.florece .flor { animation: d8Flor 1.8s ease-out forwards; filter: saturate(1.35) brightness(1.15) drop-shadow(0 0 30px #ffd98a); }
+@keyframes d8Flor { 0% { transform: scale(1); } 40% { transform: scale(1.5) rotate(-4deg); } 100% { transform: scale(1.38); } }
+
+/* ---------- 5. TINTA INVISIBLE: estudio con velas ---------- */
+.d6-ov.d8-tinta { background: radial-gradient(ellipse 90% 70% at 50% 45%, #3c2b1b 0%, #1b120a 60%, #070403 100%); touch-action: none; }
+.d8-tinta .est { inset: 0; }
+.d8-tinta .estante { left: -2%; top: 10%; width: 8%; height: 62%; background: repeating-linear-gradient(180deg, #4a2f1a 0 7px, #251509 7px 62px); box-shadow: 8px 0 24px rgba(0,0,0,.5); }
+.d8-tinta .estante.b { left: auto; right: -2%; }
+.d8-tinta .vela { bottom: 3%; left: 5%; font-size: 46px; animation: d8Parp 2.2s ease-in-out infinite; }
+.d8-tinta .vela.b { left: auto; right: 5%; animation-delay: -1s; }
+.d8-perg { position: absolute; left: 50%; top: 52%; z-index: 5; width: min(90vw, 520px); height: min(70vh, 560px); transform: translate(-50%, -50%); border-radius: 12px 18px 10px 20px; border: 3px solid #3f2a14;
+  background: radial-gradient(ellipse at 50% 40%, #86693c 0%, #6a5128 70%, #4a371a 100%); box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 0 50px rgba(30,15,0,.55); transition: box-shadow 1.5s; }
+.d8-perg .mancha { position: absolute; left: 70%; top: 70%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, rgba(60,30,10,.35), transparent 70%); }
+.d8-perg .mancha.b { left: 10%; top: 20%; width: 60px; height: 60px; }
+.d8-perg { transition: box-shadow 1.5s, top 1s ease, height 1s ease; }
+.d8-perg.brilla { top: 41%; height: min(64vh, 520px); box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 0 50px rgba(30,15,0,.35), 0 0 70px rgba(255,200,120,.6); }
+.d8-inv { position: absolute; z-index: 2; margin: 0; max-width: 64%; opacity: 0; transform: rotate(var(--r)); font: italic 700 clamp(1.3rem, 5vw, 1.8rem)/1.3 "Cormorant Garamond", Georgia, serif; color: #fff6d6; text-shadow: 0 0 3px #2a1400, 0 0 3px #2a1400, 0 1px 3px #000, 0 0 14px #ffb347; pointer-events: none; }
+.d8-inv.fija { opacity: .96; animation: d8Tinta 1.2s ease-out; }
+@keyframes d8Tinta { 0% { opacity: .2; filter: blur(4px); } 100% { opacity: .96; filter: none; } }
+
+/* ---------- 6. BUBBLE ---------- */
+.d8-bubble .d6-zoo-av { background: radial-gradient(circle at 35% 28%, rgba(220,250,255,.6), rgba(70,150,200,.5) 70%); }
+.d8-burb { position: fixed; z-index: 99991; pointer-events: none; opacity: 0; font-style: normal; animation: d8Burb var(--t, 3s) ease-out forwards; }
+@keyframes d8Burb { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 15% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), -68vh) scale(1.2); } }
+
+@media (prefers-reduced-motion: reduce) { .d8-cand, .d8-sobre, .d8-lacre, .d8-rosa .flor, .d8-gran.abre { animation: none; } }
+@media (max-width: 600px) {
+  .scene-day-8 .scene-prop::after { width: 22px; height: 22px; font-size: .6rem; }
+  .d8-cand { width: 50px; height: 62px; margin: -31px 0 0 -25px; } .d8-cand .cue { height: 40px; } .d8-cand .arg { width: 30px; height: 34px; margin-left: -15px; }
+  .d8-gran b { font-size: 104px; } .d8-palomar { left: 3%; }
+}

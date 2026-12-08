@@ -26,3 +26,5 @@ Añade una nueva fila cada vez que se incorpore una mejora. Conserva los ZIP ant
 
 | 03-12-2026 | Día 4 (base): carpa, globos, máscaras, campana, reflectores y conversación con Gangle (3 preguntas con reacción). Archivos nuevos dia4.js y dia4.css. | `dia4.js`, `dia4.css`, `content.js`, `app.js`, `index.html`, `MEJORAS_PROPUESTAS/12-dia4-circo.md` |
 | 03-12-2026 | Día 3: se integra la "nota saltarina" (al tocar la nota central, salta sobre el pentagrama al ritmo del piano y estalla en fuegos artificiales con una frase). | `effects.js`, `dia3.css`, `content.js` |
+
+| 07-12-2026 | Día 8 (base): sello de lacre con carta que se escribe sola, puente de candados, palomas mensajeras, rosa bajo cristal, tinta invisible y susurros de Bubble. | `dia8.js`, `dia8.css`, `content.js`, `index.html`, `MEJORAS_PROPUESTAS/16-dia8-secreto.md` |
