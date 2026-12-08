@@ -21,9 +21,9 @@ En `content.js`, día 8, `effects`: `sello` (`carta` = lista de líneas, `firma`
 
 ## Lo personal (marcado con [PERSONAL: ...])
 Busca `[PERSONAL` con Ctrl+F en `content.js` (día 8). En pantalla salen con borde punteado ámbar y no se leen en voz alta.
-- [ ] `sello.carta`: una línea tuya con un recuerdo real.
-- [ ] `rosa`: una razón real (la última de la lista).
-- [ ] `bubble`: un mensaje tuyo para que Bubble se lo susurre.
+- [x] `sello.carta`: una línea tuya con un recuerdo real.
+- [x] `rosa`: una razón real (la última de la lista).
+- [x] `bubble`: un mensaje tuyo para que Bubble se lo susurre.
 - [ ] Opcional: cambiar frases genéricas por recuerdos reales (como el mapa y el globo del día 7).
 
 ## Hecho en la pasada de contraste (entrega 35)
@@ -31,6 +31,11 @@ Busca `[PERSONAL` con Ctrl+F en `content.js` (día 8). En pantalla salen con bor
 - [x] Tinta invisible: letra más grande y con contorno oscuro; el pergamino se recoge al terminar para no quedar bajo la frase.
 - [x] Sobres de las palomas caen más arriba (no quedan tras la frase).
 
+## Hecho en la entrega 36
+- [x] Música de fondo «Hecha pa mí» en las 5 animaciones (`media/musica/hecha-pa-mi-dia8.mp3`; cambiar con `effects.musica`).
+- [x] Palomas dibujadas con aleteo real, palomar nuevo con 5 palomas posadas, plumitas, bandadas lejanas.
+- [x] Fondos más ricos en sello, candados, palomas, rosa y tinta.
+
 ## Pendiente
 - [ ] Probar en un móvil real (la tinta invisible usa arrastrar el dedo).
-- [ ] Música suave de fondo y/o foto del recuerdo, si quieres añadirlas como en los días 6 y 7.
+- [ ] Foto del recuerdo, si quieres añadirla como en los días 6 y 7.

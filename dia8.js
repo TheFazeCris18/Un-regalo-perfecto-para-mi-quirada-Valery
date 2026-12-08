@@ -84,6 +84,32 @@
   const G = (fx, k) => (fx && fx[k] != null && fx[k].length ? fx[k] : DEF[k]);
   const GS = (fx) => Object.assign({}, DEF.sello, (fx && fx.sello) || {});
 
+
+  /* ------------------------------------------------------------ 🎵 música de fondo del día 8 («Hecha pa mí»)
+     Suena en todas las animaciones del día 8, sube despacio al abrir, sigue donde iba al pasar de una a otra
+     y baja al cerrar. Respeta el botón 🔊/🔇. Para cambiarla: content.js > día 8 > effects > "musica". */
+  const MUSICA = "media/musica/hecha-pa-mi-dia8.mp3", VOL = 0.42;
+  let musa = null, musaIv = 0;
+  function musica(fx) {
+    try {
+      const src = (fx && typeof fx.musica === "string" && fx.musica) || MUSICA;
+      if (!musa || musa.__src !== src) { if (musa) musa.pause(); musa = new Audio(src); musa.__src = src; musa.loop = true; musa.preload = "auto"; musa.volume = 0; }
+      /* que no suenen dos canciones a la vez: pausa el reproductor de abajo u otros audios */
+      document.querySelectorAll("audio, video").forEach((m) => { if (m !== musa && !m.paused) { try { m.pause(); } catch (e) {} } });
+      if (!U.silencio()) musa.play().catch(() => {});
+      clearInterval(musaIv);
+      musaIv = setInterval(() => {
+        const abierta = !!document.querySelector('.d6-ov[class*="d8-"]:not(.sale)'), meta = abierta && !U.silencio() ? VOL : 0;
+        const v = musa.volume + Math.sign(meta - musa.volume) * Math.min(Math.abs(meta - musa.volume), meta ? .02 : .035);
+        musa.volume = clamp(v, 0, 1);
+        if (meta > 0 && musa.paused) musa.play().catch(() => {});
+        if (meta === 0 && musa.volume <= .001) { musa.pause(); if (!abierta) clearInterval(musaIv); }
+      }, 120);
+    } catch (e) {}
+  }
+  /* abre la capa de pantalla completa y enciende la música */
+  const capa = (fx, clase, aria) => { const ov = abrirCapa(clase, aria); musica(fx); return ov; };
+
   /* ------------------------------------------------------------ piezas comunes */
   /* los textos con [PERSONAL ...] se resaltan con borde punteado para que no se te pasen; no se leen en voz alta */
   const marca = (n, t) => { if (n) n.classList.toggle("d7-pers", /\[PERSONAL/.test(t || "")); };
@@ -105,9 +131,9 @@
      ===================================================================== */
   FX.sello = function (fx) {
     const M = GS(fx), L = M.carta;
-    const ov = abrirCapa("d8-sello", "Un sobre con sello de lacre");
+    const ov = capa(fx, "d8-sello", "Un sobre con sello de lacre");
     const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt));
-    ov.appendChild(el("div", "d8-bg", '<i class="pared"></i><i class="cort"></i><i class="cort b"></i><i class="ventana"></i><b class="vela">🕯️</b><b class="vela b">🕯️</b><i class="mesa"></i>'));
+    ov.appendChild(el("div", "d8-bg", '<i class="pared"></i><i class="ventana"><i class="luna"></i><i class="nieve"></i><i class="nieve b"></i></i><i class="cuadro"></i><i class="guir"></i><i class="cort"></i><i class="cort b"></i><i class="halo"></i><i class="halo b"></i><i class="mesa"></i><b class="vela">🕯️</b><b class="vela b">🕯️</b><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", M.pista));
     const w = el("div", "d8-esc", '<div class="d8-sobre"><i class="trasera"></i><i class="delantera"></i><i class="solapa"></i><button type="button" class="d8-lacre" aria-label="Romper el sello"><i class="m1"></i><i class="m2"></i><b>V</b></button></div>');
     const carta = el("div", "d8-carta", '<div class="d8-lineas"></div><p class="d8-firma"></p>'); carta.setAttribute("aria-live", "polite");
@@ -148,8 +174,8 @@
      ===================================================================== */
   FX.candados = function (fx) {
     const L = G(fx, "candados"), fin = G(fx, "candadosFinal"), POS = [[14, 40], [32, 52], [50, 38], [68, 52], [86, 40]];
-    const ov = abrirCapa("d8-candados", "El puente de los candados"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
-    ov.appendChild(el("div", "d8-bg", '<i class="est"></i><b class="luna">🌙</b><i class="agua"></i><i class="far" style="left:9%"></i><i class="far" style="left:48%"></i><i class="far" style="left:90%"></i><i class="reja"></i>'));
+    const ov = capa(fx, "d8-candados", "El puente de los candados"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
+    ov.appendChild(el("div", "d8-bg", '<i class="est"></i><i class="est b"></i><i class="fugaz"></i><b class="luna">🌙</b><i class="ciudad"></i><i class="agua"><i class="olas"></i><i class="reflejo"></i></i><i class="far" style="left:9%"></i><i class="far" style="left:48%"></i><i class="far" style="left:90%"></i><i class="reja"></i><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", "Abre los candados uno por uno 🗝️"));
     const gran = el("div", "d8-gran", '<i class="arco"></i><b>♥</b><span></span>'); ov.appendChild(gran);
     let n = 0; const llave = el("b", "d8-llave", "🗝️"); ov.appendChild(llave); motas(ov, S, "#ffe9a8");
@@ -169,42 +195,109 @@
   };
 
   /* =====================================================================
-     3. 🕊️ PALOMAS MENSAJERAS
+     3. 🕊️ PALOMAS MENSAJERAS (palomas dibujadas, con alas que baten de verdad)
      ===================================================================== */
+  /* paloma de perfil mirando a la derecha (viewBox 120×84). El ala gira y se aplana desde el hombro (66,44):
+     arriba → de canto → abajo, como se ve un aleteo real de lado. */
+  const ALA = "M66,44 C62,30 54,18 40,8 C38,12 34,12 32,9 C31,14 27,15 24,13 C24,18 21,20 17,19 C19,24 17,27 13,27 C22,36 40,44 56,48 Z";
+  const PLUMAS = "M40,8 L54,40 M32,9 L50,42 M24,13 L46,44 M17,19 L42,45";
+  const DEFS_AVE = '<svg class="d8-defs" width="0" height="0" aria-hidden="true"><defs>' +
+    '<linearGradient id="d8gCu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef0f7"/><stop offset="1" stop-color="#b7bed0"/></linearGradient>' +
+    '<linearGradient id="d8gAl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3e7f0"/><stop offset="1" stop-color="#b9c0d2"/></linearGradient>' +
+    '<radialGradient id="d8gPe" cx=".3" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4ee"/></radialGradient></defs></svg>';
+  const AVE = (carta) => '<svg viewBox="0 0 120 84" aria-hidden="true">' +
+    '<g class="ala lejos"><path d="' + ALA + '" fill="#a9b0c3"/></g>' +
+    '<path d="M42,50 L12,43 L7,49 L11,52 L8,58 L15,60 L42,56 Z" fill="#dfe3ec" stroke="#9ea6ba" stroke-width=".8"/>' +
+    '<path d="M14,46 L40,51 M12,52 L40,53 M15,58 L40,55" stroke="#b8bfd0" stroke-width=".7"/>' +
+    '<ellipse cx="64" cy="49" rx="28" ry="12.5" transform="rotate(-9 64 49)" fill="url(#d8gCu)" stroke="#9aa2b6" stroke-width=".8"/>' +
+    '<path d="M78,44 Q84,31 91,25 L99,38 Q92,50 80,55 Z" fill="url(#d8gPe)"/>' +
+    '<circle cx="92" cy="33" r="9.5" fill="url(#d8gPe)" stroke="#9aa2b6" stroke-width=".8"/>' +
+    '<path d="M80,47 Q88,42 96,40" stroke="#c9a7c9" stroke-width="2" fill="none" opacity=".55"/>' +
+    '<path d="M100,31.5 L110,34.6 L100,37 Z" fill="#e59b7b"/><ellipse cx="100.5" cy="32.2" rx="2" ry="1.3" fill="#fff"/>' +
+    '<circle cx="94.5" cy="31" r="2.3" fill="#2a1d2a"/><circle cx="95.2" cy="30.3" r=".75" fill="#fff"/><circle cx="94.5" cy="31" r="3.2" fill="none" stroke="#f2b9a5" stroke-width=".8"/>' +
+    '<path d="M60,60 L57,66 M66,60 L64,66" stroke="#e48a8a" stroke-width="1.8" stroke-linecap="round"/>' +
+    (carta ? '<g class="carta" transform="translate(103 34) rotate(16)"><rect x="0" y="0" width="17" height="12" rx="1.2" fill="#fff6e2" stroke="#c49a5e" stroke-width=".8"/><path d="M0,0 L8.5,6.5 L17,0" fill="none" stroke="#c49a5e" stroke-width=".8"/><circle cx="8.5" cy="7.2" r="2.2" fill="#d1334f"/></g>' : "") +
+    '<g class="ala cerca"><path d="' + ALA + '" fill="url(#d8gAl)" stroke="#9aa2b6" stroke-width=".8"/><path d="' + PLUMAS + '" stroke="#aeb5c7" stroke-width=".7" fill="none"/></g></svg>';
+  /* pose del ala: s = 1 arriba, 0 de canto, -1 abajo; r = giro extra */
+  const pose = (g, s, r) => { if (g) g.setAttribute("transform", `translate(66 44) rotate(${r.toFixed(1)}) scale(1 ${s.toFixed(3)}) translate(-66 -44)`); };
+  const bez = (p, u) => { const v = 1 - u; return [v * v * v * p[0][0] + 3 * v * v * u * p[1][0] + 3 * v * u * u * p[2][0] + u * u * u * p[3][0], v * v * v * p[0][1] + 3 * v * v * u * p[1][1] + 3 * v * u * u * p[2][1] + u * u * u * p[3][1]]; };
+
   FX.palomas = function (fx) {
     const L = G(fx, "palomas"), fin = G(fx, "palomasFinal"), TOTAL = 5;
-    const ov = abrirCapa("d8-palomas", "Palomas mensajeras"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
-    ov.appendChild(el("div", "d8-bg", '<i class="sol"></i><i class="nube"></i><i class="nube b"></i><i class="nube c"></i><i class="col"></i><i class="col b"></i>'));
+    const ov = capa(fx, "d8-palomas", "Palomas mensajeras");
+    const aves = []; let ok = true; alCerrar(() => { ok = false; });
+    const S = lienzo(ov, (cx, dt) => { S.sys.draw(cx, dt); for (let i = aves.length - 1; i >= 0; i--) if (vuela(aves[i], dt)) aves.splice(i, 1); });
+    const di = nar(ov);
+    ov.insertAdjacentHTML("beforeend", DEFS_AVE);
+    ov.appendChild(el("div", "d8-bg", '<i class="rayos"></i><i class="sol"></i><i class="nube"></i><i class="nube b"></i><i class="nube c"></i><i class="nube d"></i><i class="monte"></i><i class="monte b"></i><i class="pueblo"></i><i class="bruma"></i><i class="col"></i><i class="col b"></i><b class="arb" style="left:58%;bottom:21%">🌳</b><b class="arb" style="left:80%;bottom:19%;font-size:46px">🌳</b><b class="arb" style="left:92%;bottom:24%;font-size:30px">🌲</b><i class="pasto"></i><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", "Toca el palomar para soltar una paloma 🕊️"));
-    const pal = el("button", "d8-palomar", '<i class="techo"></i><i class="cuerpo"><b></b><b></b><b></b></i><i class="pata"></i><span class="cnt"></span>'); pal.type = "button"; pal.setAttribute("aria-label", "Soltar una paloma"); ov.appendChild(pal);
-    const cnt = pal.querySelector(".cnt"); let enviadas = 0, leidas = 0, ok = true; alCerrar(() => { ok = false; });
-    const marcador = () => { cnt.textContent = (TOTAL - enviadas) + " 🕊️"; };
-    marcador();
+
+    /* palomar de madera con cinco palomas posadas */
+    const pal = el("button", "d8-palomar", '<svg viewBox="0 0 130 200" aria-hidden="true">' +
+      '<defs><linearGradient id="d8gMa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98a55"/><stop offset=".5" stop-color="#e2bd86"/><stop offset="1" stop-color="#a87a48"/></linearGradient>' +
+      '<linearGradient id="d8gTe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c25a3c"/><stop offset="1" stop-color="#7c2c1f"/></linearGradient></defs>' +
+      '<rect x="60" y="126" width="10" height="74" fill="#6b4a2e"/><path d="M48,200 L65,184 L82,200 Z" fill="#5a3c24"/>' +
+      '<rect x="20" y="60" width="90" height="66" fill="url(#d8gMa)" stroke="#7a5432" stroke-width="1.5"/>' +
+      '<path d="M20,76 H110 M20,92 H110 M20,108 H110" stroke="#a37446" stroke-width="1" opacity=".7"/>' +
+      '<path d="M36,92 v-12 a8,8 0 0 1 16,0 v12 Z M57,92 v-12 a8,8 0 0 1 16,0 v12 Z M78,92 v-12 a8,8 0 0 1 16,0 v12 Z" fill="#2c1a10"/>' +
+      '<rect x="30" y="92" width="70" height="5" rx="1.5" fill="#7a5432"/><rect x="12" y="124" width="106" height="6" rx="2" fill="#7a5432"/>' +
+      '<path d="M8,64 L65,16 L122,64 Z" fill="url(#d8gTe)" stroke="#5e2116" stroke-width="1.5"/>' +
+      '<path d="M22,52 L108,52 M34,42 L96,42 M46,32 L84,32" stroke="#9c3e2a" stroke-width="1.4"/>' +
+      '<rect x="61" y="6" width="8" height="14" fill="#7c2c1f"/><circle cx="65" cy="5" r="3" fill="#ffd36b"/></svg><span class="cnt"></span>');
+    pal.type = "button"; pal.setAttribute("aria-label", "Soltar una paloma"); ov.appendChild(pal);
+    const PER = [[42, 92, 1], [90, 92, -1], [26, 124, 1], [104, 124, -1], [66, 124, 1]]; /* sobre el palomar (coordenadas del dibujo) */
+    const posadas = PER.map((p, i) => { const d = el("i", "d8-posada", AVE(true)); d.style.cssText = `left:${(p[0] / 130 * 100).toFixed(1)}%;top:${(p[1] / 200 * 100).toFixed(1)}%;--f:${p[2]};--r:${(i * .7).toFixed(1)}s`; pal.appendChild(d); pose(d.querySelector(".cerca"), .3, 4); pose(d.querySelector(".lejos"), .26, 8); return d; });
+
+    /* bandadas lejanas que cruzan de vez en cuando (ambiente) */
+    const lejana = () => { if (!ok || document.hidden) return; const dir = Math.random() < .5 ? 1 : -1, W = S.W, H = S.H, y = H * rnd(.1, .32), n = 2 + (Math.random() * 3 | 0);
+      for (let k = 0; k < n; k++) { const x0 = dir > 0 ? -60 - k * 34 : W + 60 + k * 34, yk = y + rnd(-24, 24); suelta({ P: [[x0, yk], [x0 + dir * W * .35, yk - 30], [x0 + dir * W * .75, yk + 20], [x0 + dir * (W + 200), yk - 40]], dur: rnd(9, 13), sc0: .2, sc1: .26, dir, lejos: true }); } };
+    const ivL = setInterval(lejana, 7000); alCerrar(() => clearInterval(ivL)); setTimeout(lejana, 900);
+
+    const cnt = pal.querySelector(".cnt"); let enviadas = 0, leidas = 0;
+    const marcador = () => { cnt.textContent = (TOTAL - enviadas) + " 🕊️"; }; marcador();
+
+    function suelta(o) {
+      const e = el("i", "d8-ave" + (o.lejos ? " lejos" : ""), AVE(!!o.conCarta)); ov.appendChild(e);
+      const a = Object.assign({ e, near: e.querySelector(".cerca"), far: e.querySelector(".lejos"), carta: e.querySelector(".carta"), u: 0, ph: rnd(0, TAU), amp: 1, reloj: rnd(0, 2), dir: 1 }, o);
+      aves.push(a); vuela(a, 0); return a;
+    }
+    function vuela(a, dt) {
+      if (!a.e.isConnected) return true;
+      a.u += dt / a.dur; a.reloj += dt; const u = Math.min(a.u, 1);
+      const [x, y] = bez(a.P, u), [x2, y2] = bez(a.P, Math.min(1, u + .01));
+      const despega = u < .2, planea = !despega && !a.lejos && (a.reloj % 2.4) > 1.5;
+      a.amp += ((planea ? 0 : 1) - a.amp) * Math.min(1, dt * 5);
+      a.ph += dt * TAU * (despega ? 4.4 : a.lejos ? 3.2 : 3) * (.25 + .75 * a.amp);
+      const sw = Math.sin(a.ph), sN = .5 + (sw - .5) * a.amp, sF = .48 + (Math.sin(a.ph - .35) - .48) * a.amp;
+      const sg = (v) => (v < 0 ? -1 : 1) * Math.max(.09, Math.abs(v));
+      pose(a.near, sg(sN), -6 * a.amp - 10 * (1 - a.amp)); pose(a.far, sg(sF) * .9, 4 - 8 * (1 - a.amp));
+      let ang = Math.atan2(y2 - y, Math.abs(x2 - x) || .001) * 180 / Math.PI; ang = clamp(ang, -32, 28);
+      const sc = a.sc0 + (a.sc1 - a.sc0) * Math.sin(Math.PI * Math.min(1, u * 1.15)), bob = -Math.cos(a.ph) * 3.5 * a.amp;
+      a.e.style.transform = `translate(${x.toFixed(1)}px,${(y + bob).toFixed(1)}px) translate(-50%,-50%) rotate(${(a.dir > 0 ? ang : -ang).toFixed(1)}deg) scale(${(sc * a.dir).toFixed(3)},${sc.toFixed(3)})`;
+      if (a.carta && !a.solto && u >= .46) { a.solto = true; if (a.alSoltar) a.alSoltar(a); }
+      if (a.u >= 1) { a.e.remove(); return true; }
+      return false;
+    }
+    const pluma = (x, y) => { for (let k = 0; k < 3; k++) { const p = el("i", "d8-pluma"); p.style.cssText = `left:${(x + rnd(-14, 14)).toFixed(0)}px;top:${(y + rnd(-6, 6)).toFixed(0)}px;--dx:${rnd(-70, 70).toFixed(0)}px;--t:${rnd(3.2, 4.8).toFixed(1)}s;--r:${rnd(-30, 30).toFixed(0)}deg`; ov.appendChild(p); setTimeout(() => p.remove(), 5000); } };
+    const aleteo = () => { for (let k = 0; k < 7; k++) ruido(k * .085, .07, 1100, 450, .08, "bandpass"); tono(430, .1, .22, "sine", .03, 380); tono(410, .4, .32, "sine", .03, 330); };
+
     pal.addEventListener("click", () => {
       if (enviadas >= TOTAL) return; const idx = enviadas++; quitaPista(ov); marcador(); if (enviadas >= TOTAL) pal.classList.add("vacio");
-      pal.classList.remove("sacude"); void pal.offsetWidth; pal.classList.add("sacude"); ruido(0, .5, 700, 2400, .1); tono(520, 0, .1, "sine", .04, 760); tono(700, .12, .12, "sine", .04, 980);
-      const W = S.W, H = S.H, r = pal.getBoundingClientRect(), a = ov.getBoundingClientRect(), x0 = r.left - a.left + r.width / 2, y0 = r.top - a.top;
-      const d = el("b", "d8-paj", "🕊️"); d.style.left = x0 + "px"; d.style.top = y0 + "px"; ov.appendChild(d);
-      const yy = rnd(.14, .3) * H, dur = 5600;
-      const an = d.animate([
-        { transform: "translate(0,0) scale(.5) rotate(-10deg)", offset: 0 },
-        { transform: `translate(${W * .22}px,${yy - y0 - 40}px) scale(1.1) rotate(8deg)`, offset: .3 },
-        { transform: `translate(${W * .46}px,${yy - y0 + 10}px) scale(1.25) rotate(-6deg)`, offset: .52 },
-        { transform: `translate(${W * .8}px,${yy - y0 - 50}px) scale(1.1) rotate(6deg)`, offset: .8 },
-        { transform: `translate(${W * 1.1}px,${yy - y0 - 90}px) scale(.8) rotate(0)`, offset: 1 }
-      ], { duration: dur, easing: "ease-in-out", fill: "forwards" });
-      an.onfinish = () => d.remove(); alCerrar(() => { try { an.cancel(); } catch (e) {} });
-      const estela = setInterval(() => { if (!ok || !d.isConnected) { clearInterval(estela); return; } const b = d.getBoundingClientRect(); S.sys.rise(b.left - a.left + b.width / 2, b.top - a.top + b.height / 2, "#fff4dd"); }, 150); alCerrar(() => clearInterval(estela));
-      setTimeout(() => {
-        if (!ok || !d.isConnected) return; const b = d.getBoundingClientRect(), ex = clamp(b.left - a.left + b.width / 2, 40, W - 40), ey = b.top - a.top + b.height / 2;
-        const s = el("button", "d8-sobrec", "✉️"); s.type = "button"; s.setAttribute("aria-label", "Abrir el mensaje de la paloma"); s.style.cssText = `left:${ex}px;top:${ey}px;--ty:${(H * rnd(.42, .56) - ey).toFixed(0)}px;--sw:${rnd(-40, 40).toFixed(0)}px`;
-        ov.appendChild(s); tono(1000, 0, .1, "triangle", .04, 1500); S.sys.burst(ex, ey, 30, ["#fff4dd", "#ffd98a"], 160, 40);
-        s.addEventListener("click", () => {
-          if (s.dataset.l) { di(L[idx % L.length]); return; } s.dataset.l = 1; s.classList.add("leido"); leidas++; const [x, y] = centro(ov, s);
-          di(L[idx % L.length]); campanita(idx + 1); S.sys.burst(x, y, 60, COLS, 260, 60); onda(ov, x, y, "#ffd98a"); for (let k = 0; k < 4; k++) flota(ov, x + rnd(-30, 30), y, "♥", "#ff8fc7");
-          if (leidas === TOTAL) esperar(ov, () => { di(fin); final(ov, S, ["🕊️", "♥", "✨", "💌", "🤍"]); }, 5200);
-        });
-      }, dur * .46);
+      pal.classList.remove("sacude"); void pal.offsetWidth; pal.classList.add("sacude"); aleteo();
+      const W = S.W, H = S.H, po = posadas[idx], [x0, y0] = centro(ov, po); po.classList.add("fuera"); pluma(x0, y0);
+      const yy = rnd(.14, .28) * H;
+      suelta({ conCarta: true, dur: 6.2, sc0: .45, sc1: clamp(W / 900, .7, 1.05), P: [[x0, y0], [x0 + W * .06, y0 - H * .32], [W * .5, yy + rnd(-30, 30)], [W + 160, yy - H * .1]],
+        alSoltar: (a) => {
+          if (!ok) return; const r = a.carta.getBoundingClientRect(), b = ov.getBoundingClientRect(); a.carta.style.display = "none";
+          const ex = clamp(r.left - b.left + r.width / 2, 40, W - 40), ey = r.top - b.top + r.height / 2;
+          const s = el("button", "d8-sobrec", "✉️"); s.type = "button"; s.setAttribute("aria-label", "Abrir el mensaje de la paloma"); s.style.cssText = `left:${ex}px;top:${ey}px;--ty:${(H * rnd(.42, .56) - ey).toFixed(0)}px;--sw:${rnd(-40, 40).toFixed(0)}px`;
+          ov.appendChild(s); tono(1000, 0, .1, "triangle", .04, 1500); S.sys.burst(ex, ey, 30, ["#fff4dd", "#ffd98a"], 160, 40);
+          s.addEventListener("click", () => {
+            if (s.dataset.l) { di(L[idx % L.length]); return; } s.dataset.l = 1; s.classList.add("leido"); leidas++; const [x, y] = centro(ov, s);
+            di(L[idx % L.length]); campanita(idx + 1); S.sys.burst(x, y, 60, COLS, 260, 60); onda(ov, x, y, "#ffd98a"); for (let k = 0; k < 4; k++) flota(ov, x + rnd(-30, 30), y, "♥", "#ff8fc7");
+            if (leidas === TOTAL) esperar(ov, () => { di(fin); final(ov, S, ["🕊️", "♥", "✨", "💌", "🤍"]); for (let k = 0; k < 6; k++) setTimeout(() => ok && suelta({ dur: rnd(5, 7), sc0: .35, sc1: .7, P: [[-80, H * rnd(.3, .6)], [W * .3, H * rnd(.1, .3)], [W * .7, H * rnd(.15, .35)], [W + 120, H * rnd(.05, .2)]] }), k * 350); }, 5200);
+          });
+        } });
     });
   };
 
@@ -213,8 +306,8 @@
      ===================================================================== */
   FX.rosa = function (fx) {
     const L = G(fx, "rosa"), fin = G(fx, "rosaFinal");
-    const ov = abrirCapa("d8-rosa", "Una rosa bajo una cúpula de cristal"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
-    ov.appendChild(el("div", "d8-bg", '<i class="ventana"></i><i class="rayo"></i><i class="mesa"></i>'));
+    const ov = capa(fx, "d8-rosa", "Una rosa bajo una cúpula de cristal"); const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov);
+    ov.appendChild(el("div", "d8-bg", '<i class="pared"></i><i class="ventana"><i class="est"></i><i class="luna"></i><i class="marco"></i></i><i class="velo"></i><i class="velo b"></i><i class="rayo"></i><i class="mesa"></i><b class="libros">📚</b><b class="vela">🕯️</b><i class="vin"></i>'));
     ov.appendChild(el("p", "d6-pista", "Toca la rosa: cada pétalo guarda una razón 🌹"));
     const w = el("div", "d8-esc d8-escr", '<button type="button" class="d8-rosa" aria-label="Tocar la rosa"><span class="flor">🌹</span></button><div class="d8-domo"><i class="brillo"></i></div><i class="d8-base"></i><div class="d8-petalos"></div>');
     ov.appendChild(w); motas(ov, S, "#ffc2d8");
@@ -239,7 +332,7 @@
      ===================================================================== */
   FX.tinta = function (fx) {
     const L = G(fx, "tinta"), fin = G(fx, "tintaFinal"), POS = [[8, 6], [26, 22], [6, 38], [28, 54], [12, 70]];
-    const ov = abrirCapa("d8-tinta", "Tinta invisible"); const di = nar(ov);
+    const ov = capa(fx, "d8-tinta", "Tinta invisible"); const di = nar(ov);
     const hall = []; let fijas = 0, terminado = false;
     const S = lienzo(ov, (cx, dt, t) => {
       S.sys.draw(cx, dt);
@@ -257,7 +350,7 @@
         if (h.t > .7) encontrada(h);
       });
     });
-    ov.appendChild(el("div", "d8-bg", '<i class="est"></i><b class="vela">🕯️</b><b class="vela b">🕯️</b><i class="estante"></i><i class="estante b"></i>'));
+    ov.appendChild(el("div", "d8-bg", '<i class="est"></i><i class="ventana"><i class="luna"></i></i><i class="estante"></i><i class="estante b"></i><i class="calida"></i><i class="escritorio"></i><b class="vela">🕯️</b><b class="vela b">🕯️</b><b class="pluma">🪶</b><i class="vin"></i>'));
     const pista = el("p", "d6-pista", ""); ov.appendChild(pista); const cuenta = () => { pista.textContent = "Mueve la linterna 🔦 · secretos " + fijas + "/" + L.length; }; cuenta();
     const perg = el("div", "d8-perg", '<i class="mancha"></i><i class="mancha b"></i>'); ov.appendChild(perg);
     L.forEach((t, i) => { const e = el("p", "d8-inv", t); const p = POS[i % POS.length]; e.style.cssText = `left:${p[0]}%;top:${p[1]}%;--r:${(i % 2 ? 1.5 : -1.5)}deg`; marca(e, t); perg.appendChild(e); hall.push({ e, t: 0, fija: false }); });
@@ -312,5 +405,5 @@
   vigilar();
 
   const prev = FX.stopAll;
-  FX.stopAll = function () { if (bub) { bub.remove(); bub = null; } if (typeof prev === "function") return prev.apply(this, arguments); };
+  FX.stopAll = function () { if (bub) { bub.remove(); bub = null; } if (musa) { musa.pause(); clearInterval(musaIv); } if (typeof prev === "function") return prev.apply(this, arguments); };
 })();

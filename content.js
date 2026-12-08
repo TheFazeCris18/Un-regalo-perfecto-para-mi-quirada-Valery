@@ -472,7 +472,7 @@ window.ADVENT_CONTENT = [
         "Lo mejor de tu semana todavía no llega… pero ya está en camino.",
         "Eres más fuerte y capaz de lo que crees; yo lo vi en tu exposición.",
         "Quien te quiere de verdad te elegiría una y mil veces.",
-        "[PERSONAL: escribe aquí un papelito con un recuerdo o una promesa solo de ustedes]",
+        "Un recuerdo hermoso que tengo de los dos fue el día en que fuimos al cine en Halloween y pude ver tus reacciones a la película: fueron de las mejores porque eran diferentes a las de los demás, y eso me encantó. Además, veíamos a los niños disfrazados: unos eran muy tiernos y otros muy chéveres, como el del dinosaurio, que fue uno de los mejores.",
         "Un abrazo te espera. No sé cuándo, pero te espera."
       ],
       "galletaFinal": "Se acabaron las galletitas, pero no mis ganas de sorprenderte, mi bella niña.",
@@ -559,7 +559,7 @@ window.ADVENT_CONTENT = [
         {
           "t": 93.0,
           "tipo": "g",
-          "texto": "[PERSONAL: una frase de la letra, dicha con tus palabras, que sientas que le habla a ustedes]",
+          "texto": "Esta canción es perfecta para dedicártela, mi hermosa y bella niña. Te quiero muchísimoooo.",
           "fija": true
         },
         {
@@ -606,20 +606,20 @@ window.ADVENT_CONTENT = [
         },
         {
           "t": 181.0,
-          "tipo": "g",
-          "texto": "[PERSONAL: una promesa o un deseo para ustedes, en una sola frase]",
+          "tipo": "m",
+          "texto": "Si tuviera un deseo para pedir, sería el de estar a tu lado por muchísimo tiempo. Aunque nos conozcamos relativamente poco, me encantará pasar cada día conociéndote más y más,",
           "fija": true
         },
         {
           "t": 192.0,
-          "tipo": "g",
-          "texto": "Que la vida nos regale muchas más canciones, muchos más atardeceres y muchas más risas.",
+          "tipo": "m",
+          "texto": "porque cada día me sorprendes y me voy enamorando cada vez más de tu forma de ser, de cómo me miras y de cómo me hablas cuando estamos los dos solitos.",
           "fija": true
         },
         {
           "t": 203.0,
-          "tipo": "g",
-          "texto": "Estoy aprendiendo a quererte un día a la vez, y cada día me gusta más.",
+          "tipo": "m",
+          "texto": "Y cuando eres tiernaaaa… ahhhh, cómo me gusta. Y cuando te hago enojar, me gusta aún más, mi bella niña. Te quiero muchísimo, mi queridísima Valery.",
           "fija": true
         },
         {
@@ -645,6 +645,14 @@ window.ADVENT_CONTENT = [
         {
           "t": 8,
           "texto": "Esta canción suena a ti."
+        },
+        {
+          "t": 200,
+          "texto": "Que la vida nos regale muchas más canciones, muchos más atardeceres y muchas más risas."
+        },
+        {
+          "t": 211,
+          "texto": "Estoy aprendiendo a quererte un día a la vez, y cada día me gusta más."
         },
         {
           "t": 19,
@@ -775,7 +783,7 @@ window.ADVENT_CONTENT = [
                   "Desde que llegaste, mis días tienen otro color: más suave, más cálido, más tuyo.",
                   "No sé en qué momento exacto empecé a quererte así, pero sé que cada día lo hago un poquito más.",
                   "Me haces querer ser mejor, y eso, mi bella niña, es de lo más bonito que alguien me ha dado.",
-                  "[PERSONAL: escribe aquí una frase tuya, un recuerdo real o algo que solo ustedes dos entiendan]",
+                  "Sabes, mi hermosa niña, una promesa que te puedo hacer es la de mejorar cada vez más. Eres mi inspiración para aprender inglés y lo voy a cumplir: en cualquier momento te voy a sorprender, y me encantaría ver tu reacción ese bello día.",
                   "Si este sello guardara una sola frase, sería esta: gracias por existir en mi vida."
               ],
               "firma": "Tuyo, siempre ♥",
@@ -804,7 +812,7 @@ window.ADVENT_CONTENT = [
               "Tercera razón: tu voz cuando me cuentas tu día, aunque sea lo más simple del mundo.",
               "Cuarta razón: tu mirada, que me desarma sin que te des cuenta.",
               "Quinta razón: tu paciencia conmigo, que no es poca.",
-              "[PERSONAL: escribe aquí una razón real, algo que solo tú sepas de ella]"
+              "Lo tierna que te pones cuando estamos solos y lo tierna que te ves cuando te enojas son de las veces que más me encanta verte, mi querida niña hermosa."
           ],
           "rosaFinal": "Los pétalos caen, pero la rosa vuelve a florecer. Así de nuevo se siente lo que tengo por ti cada mañana. ♥",
           "tinta": [
@@ -821,7 +829,7 @@ window.ADVENT_CONTENT = [
               "Me pidieron que te dijera que sonríes bonito. Yo lo confirmo desde aquí adentro.",
               "Si pudiera, te encerraría en una burbuja de cosas buenas para que nada te toque.",
               "Pop… ¿lo oíste? Fue mi corazoncito de burbuja derritiéndose con tu nombre.",
-              "[PERSONAL: escribe aquí un mensaje tuyo para que Bubble se lo susurre a Valery]",
+              "La mejor parte de mis días es poder conversar contigo, escuchar tu hermosa voz y ver esa carita linda. Poder abrazarte me hace muy feliz, y agarrar tu mano es lo que hace latir rápido mi corazón. Te amo muchísimo, mi hermosísima, bellísima, lindísima niña. Eres mi preciosa enamorada, y eso es algo que siempre tendré en mi corazón.",
               "Último secreto: lo que él guarda para ti no cabe ni en cien burbujas, mi bella niña."
           ]
       }
