@@ -392,3 +392,83 @@
 
 @media (max-width: 600px) { .d9x-prog { gap: 4px; padding: 5px 9px; } .d9x-prog i { font-size: 13px; } .d9x-cajas .girnalda { height: 38px; } }
 @media (prefers-reduced-motion: reduce) { .d9x-amb *, .d9x-iris, .d9x-cf, .d9x-petalo, .d9x-fugaz, .d9-tab:not(.completo), .d9-hilo .agua, .d9-hilosvg .guia { animation: none !important; } .d9x-iris { display: none; } }
+
+/* =====================================================================
+   ENTREGA 44 · CAJAS (día 9): sala navideña más rica + historia en capítulos
+   ===================================================================== */
+.d6-ov.d9-cajas { background: linear-gradient(180deg, #2c0b16 0%, #4a1424 55%, #200810 100%); }
+.d9-cajas .sala-pared { left: 0; right: 0; top: 0; bottom: 13%; z-index: 0;
+  background: radial-gradient(circle, rgba(255,214,140,.16) 0 2px, transparent 3px) 0 0 / 52px 52px, radial-gradient(circle, rgba(255,214,140,.1) 0 2px, transparent 3px) 26px 26px / 52px 52px,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 26px, rgba(0,0,0,.05) 26px 52px), linear-gradient(180deg, #4d1526 0%, #6a1d34 70%, #3c0f1d 100%); }
+.d9-cajas .sala-zocalo { left: 0; right: 0; bottom: 13%; height: 15%; z-index: 1; border-top: 5px solid #8a5a34;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(130px - 3px), rgba(0,0,0,.4) calc(130px - 3px) 130px), linear-gradient(180deg, #4a2214, #2a110a); box-shadow: 0 -4px 14px rgba(0,0,0,.45), inset 0 3px 0 rgba(255,220,170,.18); }
+.d9-cajas .piso { z-index: 1; height: 13%; background: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 2px, transparent 2px 76px), linear-gradient(180deg, rgba(255,200,140,.12), transparent 40%), linear-gradient(180deg, #6a3a20, #2a1409); }
+.d9-cajas .sala-alfombra { left: 50%; bottom: 2.2%; width: min(62%, 600px); height: 9%; z-index: 2; transform: translateX(-50%); border-radius: 50%; opacity: .92;
+  background: repeating-radial-gradient(ellipse at center, #94203c 0 22px, #6e1228 22px 28px, #e0b062 28px 31px, #94203c 31px 50px); box-shadow: 0 6px 16px rgba(0,0,0,.5), inset 0 0 20px rgba(0,0,0,.35); }
+
+/* ventana con noche nevada y cortinas */
+.d9-cajas .ventana { left: 5%; top: 12%; width: 140px; height: 190px; z-index: 3; }
+.d9-cajas .ventana .nieve { opacity: .85; }
+.d9-cajas .sala-alfeizar { left: calc(5% - 10px); top: calc(12% + 190px + 14px); width: 164px; height: 11px; z-index: 3; border-radius: 3px; background: linear-gradient(#a06a3c, #5a3318); box-shadow: 0 6px 10px rgba(0,0,0,.45); }
+.d9-cajas .sala-cortina { left: calc(5% - 24px); top: calc(12% - 20px); width: 40px; height: 250px; z-index: 4; border-radius: 4px 4px 22px 22px;
+  background: repeating-linear-gradient(90deg, #8e1f3c 0 6px, #c23a58 6px 12px, #7a1630 12px 18px); box-shadow: 0 8px 14px rgba(0,0,0,.4); transform-origin: top; animation: d9Cort 6s ease-in-out infinite alternate; }
+.d9-cajas .sala-cortina.d { left: calc(5% + 124px); animation-delay: -3s; }
+@keyframes d9Cort { to { transform: skewX(1.6deg); } }
+.d9-cajas .sala-marco { left: 25%; top: 11%; width: 86px; height: 110px; z-index: 3; border: 6px solid #c99a4a; border-radius: 4px; background: radial-gradient(circle at 50% 40%, #7a2440, #3a0f1f); box-shadow: 0 8px 16px rgba(0,0,0,.5), inset 0 0 0 2px #8a6128, inset 0 0 18px rgba(0,0,0,.5); display: grid; place-items: center; }
+.d9-cajas .sala-marco b { position: static; font-size: 42px; line-height: 1; color: #ff6b95; text-shadow: 0 0 16px rgba(255,100,150,.8); animation: d9Late 2.2s ease-in-out infinite; }
+
+/* bokeh de luces, más suave y cálido */
+.d9-cajas .bokeh { z-index: 5; opacity: .5; mix-blend-mode: screen; }
+
+/* árbol */
+.d9-cajas .sala-arbol { position: absolute; left: 2%; bottom: 10.5%; width: 200px; height: 340px; z-index: 3; overflow: visible; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,.5)); transform-origin: left bottom; }
+.d9-cajas .sala-arbol .lz { animation: d9Luz 1.8s ease-in-out infinite; filter: drop-shadow(0 0 4px currentColor); }
+.d9-cajas .sala-arbol .est9 { animation: d9Luz 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 8px #ffd36b); }
+@keyframes d9Luz { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* chimenea con repisa, medias, corona, velas, llamas y brasas */
+.d9-cajas .sala-brillo { right: -6%; bottom: 0; width: min(86vw, 760px); height: min(74vh, 660px); z-index: 7; mix-blend-mode: screen; background: radial-gradient(ellipse at 82% 86%, rgba(255,150,70,.4), rgba(255,110,50,.14) 40%, transparent 68%); animation: d9Llama 1.8s ease-in-out infinite; }
+.d9-cajas .sala-hogar { right: 2%; bottom: 13%; width: 240px; height: 340px; z-index: 3; transform-origin: right bottom; }
+.d9-cajas .sala-pecho { left: 18px; right: 18px; top: -80vh; bottom: 190px; background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, transparent 2px 26px), repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 2px, transparent 2px 46px), linear-gradient(90deg, #5e2a1e, #86422d 50%, #5a271b); box-shadow: inset 0 0 26px rgba(0,0,0,.45); }
+.d9-cajas .sala-cuerpo { left: 8px; right: 8px; bottom: 0; height: 190px; background: repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 2px, transparent 2px 24px), repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 2px, transparent 2px 48px), linear-gradient(90deg, #66301f, #8e4830 50%, #5c281a); box-shadow: 0 14px 30px rgba(0,0,0,.5), inset 0 0 18px rgba(0,0,0,.4); }
+.d9-cajas .sala-arco { left: 40px; right: 40px; bottom: 0; height: 122px; overflow: hidden; border-radius: 72px 72px 0 0; background: radial-gradient(ellipse at 50% 100%, #4a1d0a 0, #170805 62%, #0b0403 100%); box-shadow: inset 0 0 0 5px #3b1c12, inset 0 0 34px #000; }
+.d9-cajas .sala-arco .tronco { left: 14px; bottom: 6px; width: 104px; height: 17px; border-radius: 9px; background: linear-gradient(#7a4422, #3a1d0d); transform: rotate(-5deg); box-shadow: 0 0 10px rgba(255,120,40,.5); }
+.d9-cajas .sala-arco .tronco.b { left: 24px; bottom: 16px; transform: rotate(6deg); }
+.d9-cajas .sala-arco .llama { left: 28px; bottom: 10px; width: 56px; height: 92px; border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%; background: radial-gradient(ellipse at 50% 86%, #fff6c0 0 12%, #ffc04a 34%, #ff6a2a 62%, transparent 74%); filter: blur(1.4px); transform-origin: 50% 100%; animation: d9Lla .9s ease-in-out infinite alternate; }
+.d9-cajas .sala-arco .llama.b { left: 52px; bottom: 8px; width: 62px; height: 104px; animation-duration: 1.2s; animation-delay: -.4s; }
+.d9-cajas .sala-arco .llama.c { left: 78px; bottom: 10px; width: 48px; height: 78px; animation-duration: .75s; animation-delay: -.2s; }
+@keyframes d9Lla { 0% { transform: scaleY(.88) skewX(-3deg); opacity: .9; } 50% { transform: scaleY(1.1) scaleX(.94) skewX(3deg); opacity: 1; } 100% { transform: scaleY(.95) skewX(-2deg); opacity: .92; } }
+.d9-cajas .sala-repisa { left: 0; right: 0; bottom: 190px; height: 18px; z-index: 2; border-radius: 6px; background: linear-gradient(#9a6a3c, #4e2e18); box-shadow: 0 8px 14px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,230,190,.4); }
+.d9-cajas .sala-corona { left: 50%; top: calc(100% - 190px - 150px); width: 76px; height: 76px; margin-left: -38px; z-index: 2; border-radius: 50%;
+  background: radial-gradient(circle at 24% 38%, #e8344f 0 3.5px, transparent 4.5px), radial-gradient(circle at 74% 30%, #e8344f 0 3.5px, transparent 4.5px), radial-gradient(circle at 60% 76%, #e8344f 0 3.5px, transparent 4.5px), radial-gradient(circle at 50% 50%, transparent 0 21px, #1e6b3b 22px 37px, transparent 38px); filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+.d9-cajas .sala-corona b { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); font-size: 28px; line-height: 1; }
+.d9-cajas .sala-vela { left: 22px; bottom: 208px; width: 12px; height: 34px; z-index: 3; border-radius: 3px; background: linear-gradient(90deg, #f6e6c4, #fff6dc 50%, #e8d2a4); box-shadow: 0 0 16px rgba(255,200,120,.25); }
+.d9-cajas .sala-vela.d { left: auto; right: 22px; height: 26px; }
+.d9-cajas .sala-vela i { left: 50%; top: -17px; width: 9px; height: 16px; margin-left: -4.5px; border-radius: 50% 50% 40% 40%; background: radial-gradient(ellipse at 50% 80%, #fff 0, #ffd36b 40%, #ff8a2a 75%, transparent 80%); box-shadow: 0 0 14px 5px rgba(255,170,60,.55); animation: d9Lla .6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.d9-cajas .sala-med { top: calc(100% - 190px - 6px); width: 38px; height: 58px; z-index: 3; transform-origin: 50% 0; animation: d9Med 3.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.9s); }
+.d9-cajas .sala-med svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
+@keyframes d9Med { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.d9-cajas .brasa { bottom: 46px; width: 4px; height: 4px; border-radius: 50%; background: #ffc15a; box-shadow: 0 0 8px 2px rgba(255,150,50,.85); opacity: 0; z-index: 2; animation: d9Brasa var(--d) ease-out infinite; }
+@keyframes d9Brasa { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -190px) scale(.3); } }
+
+/* la historia en capítulos */
+.d6-frase.larga { width: min(90vw, 700px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12vh); font-size: clamp(1.04rem, 3.5vw, 1.42rem); line-height: 1.5; padding: .8em 1.3em; max-height: 54vh; overflow: hidden; }
+.d9-hist { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px; transform: translateX(-50%); transition: opacity .6s; }
+.d9-hist.fuera { opacity: 0; pointer-events: none; }
+.d9-hpts { display: flex; gap: 7px; }
+.d9-hpts i { position: static; display: block; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,226,170,.28); transition: background .4s, transform .4s, box-shadow .4s; }
+.d9-hpts i.on { background: #ffd98a; box-shadow: 0 0 8px rgba(255,217,138,.9); }
+.d9-sigue { opacity: .6; transition: opacity .5s, transform .2s, box-shadow .4s; }
+.d9-sigue.lista { opacity: 1; animation: d9nPulso 2.2s ease-in-out infinite; }
+.d9-sigue:active { transform: scale(.95); }
+
+@media (max-width: 600px) {
+  .d9-cajas .ventana, .d9-cajas .sala-cortina, .d9-cajas .sala-alfeizar, .d9-cajas .sala-marco { display: none; }
+  .d9-cajas .sala-arbol { transform: scale(.55); left: 0; }
+  .d9-cajas .sala-hogar { transform: scale(.6); }
+}
+@media (max-height: 760px) and (min-width: 601px) {
+  .d9-cajas .sala-arbol { transform: scale(.8); }
+  .d9-cajas .sala-hogar { transform: scale(.8); }
+}
+@media (prefers-reduced-motion: reduce) { .d9-cajas .sala-arbol .lz, .d9-cajas .sala-arbol .est9, .d9-cajas .llama, .d9-cajas .brasa, .d9-cajas .sala-med, .d9-cajas .sala-cortina, .d9-sigue.lista { animation: none; } }
