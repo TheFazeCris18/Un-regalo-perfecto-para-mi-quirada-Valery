@@ -218,7 +218,7 @@
 .mini-puzzle.d9n-host { width: min(100%, 560px); padding: 0; background: none; border: 1px solid rgba(255,217,138,.55); border-radius: 20px; overflow: hidden;
   box-shadow: 0 14px 44px rgba(0,0,0,.5), 0 0 40px rgba(255,150,190,.16); }
 .d9n { --T: clamp(68px, 21vw, 92px); --g: 4px; --o: 0px; position: relative; isolation: isolate; overflow: hidden; padding: 22px 16px 20px; text-align: center; background: #170c24; }
-.d9n-fondo { position: absolute; inset: -35%; z-index: -2; filter: blur(10px);
+.d9n-fondo { position: absolute; inset: -35%; z-index: -2; will-change: transform;
   background: radial-gradient(38% 34% at 24% 30%, rgba(255,110,170,.42), transparent 70%), radial-gradient(44% 40% at 78% 24%, rgba(140,110,255,.46), transparent 70%),
               radial-gradient(48% 44% at 56% 84%, rgba(255,196,110,.34), transparent 70%), radial-gradient(30% 30% at 8% 80%, rgba(90,200,255,.22), transparent 70%);
   animation: d9nAurora 14s ease-in-out infinite alternate; }
@@ -472,3 +472,5 @@
   .d9-cajas .sala-hogar { transform: scale(.8); }
 }
 @media (prefers-reduced-motion: reduce) { .d9-cajas .sala-arbol .lz, .d9-cajas .sala-arbol .est9, .d9-cajas .llama, .d9-cajas .brasa, .d9-cajas .sala-med, .d9-cajas .sala-cortina, .d9-sigue.lista { animation: none; } }
+
+.d9n-tablero, .d9n-ficha { touch-action: manipulation; user-select: none; -webkit-user-select: none; }

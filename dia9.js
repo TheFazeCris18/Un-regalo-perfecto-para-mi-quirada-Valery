@@ -554,7 +554,15 @@
       f.style.setProperty("--c", col(v - 1)); f.style.setProperty("--r", fila(v - 1));
       return f;
     };
-    for (let v = 1; v <= 8; v++) { const f = hacer(v, true); f.addEventListener("click", () => tocar(v)); fichas[v] = f; tab.appendChild(f); }
+    for (let v = 1; v <= 8; v++) { const f = hacer(v, true); f.addEventListener("click", (e) => { if (e.detail === 0) tocar(v); }); fichas[v] = f; tab.appendChild(f); }
+    /* el toque se calcula por POSICIÓN en el tablero (no depende de qué elemento reciba el clic) y responde al instante, con mouse, dedo o lápiz */
+    tab.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      const r = tab.getBoundingClientRect(), T = fichas[1].offsetWidth, g = parseFloat(getComputedStyle(tab).getPropertyValue("--g")) || 4, paso = T + g;
+      const x = e.clientX - r.left - tab.clientLeft - 10, y = e.clientY - r.top - tab.clientTop - 10;
+      const c = Math.floor(x / paso), fl = Math.floor(y / paso); if (c < 0 || c > 2 || fl < 0 || fl > 2) return;
+      const v = t[fl * 3 + c]; if (v) tocar(v);
+    });
     const nueve = hacer(9, false); nueve.querySelector(".d9n-num").textContent = "♥"; tab.appendChild(nueve);
     const pista = el("div", "d9n-pista"); tab.appendChild(pista);
     const lado = el("div", "d9n-lado");
