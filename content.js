@@ -896,6 +896,15 @@ window.ADVENT_CONTENT = [
         "Guardé lo mejor para el final, como se hace con las cosas que de verdad importan.",
         "La caja más pequeña guarda lo más grande: todo lo que siento por ti."
       ],
+      "cajasHistoria": [
+        "Cuando empecé a preparar estas cajas, quise regalarte algo que se pudiera envolver. Pero cada vez que intentaba escoger, me daba cuenta de que lo que más quería darte no cabía en ningún papel de regalo, mi bella niña.",
+        "Porque lo mejor que tengo no se compra. Es aquella tarde en la playa, con Ronal y Toñito, caminando a tu lado mientras caía el atardecer. Ese día se quedó guardado en mi corazón, y fue la primera cajita que llené.",
+        "Después vino la noche del cine en Halloween. Yo veía la película, pero más me gustaba ver tus reacciones, tan distintas a las de los demás, y mirar juntos a los niños disfrazados, sobre todo al del dinosaurio. Otra cajita, y también la guardé.",
+        "Y están esos días que parecían cualquiera: yo hacía una tontería, o tú me decías algo que no entendía, y de pronto nos reíamos de la nada. Hasta preparar el debate y estudiar por Meet contigo se volvió algo que me gustaba esperar, shi.",
+        "También guardé las conversaciones en las que hablamos con total confianza y logramos soltar esos pensamientos que nos tenían tristes. Ahí entendí lo valioso que es poder hablar contigo sin miedo, y lo mucho que me importas.",
+        "Y llegó el día en que aceptaste ser mi enamorada. Me puse tan emotivo que lloré antes de tiempo, porque llevaba mucho pensando en cómo decírtelo. Desde entonces, abrazarte y agarrar tu mano son mis lugares favoritos del mundo.",
+        "Por eso la última caja, la más pequeña, no guardaba un objeto: guardaba todo esto. Y quiero seguir llenando cajitas contigo, con más tardes, más risas, más abrazos y más días cualquiera que acaben siendo los mejores."
+      ],
       "cajasFinal": "El regalo más grande no cabía en ninguna caja, así que te lo doy así: te quiero muchísimo, mi bella niña. ♥",
       "corazon": [
         "Esta pieza es por la primera vez que hablamos.",

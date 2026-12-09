@@ -41,6 +41,15 @@
       "Guardé lo mejor para el final, como se hace con las cosas que de verdad importan.",
       "La caja más pequeña guarda lo más grande: todo lo que siento por ti."
     ],
+    cajasHistoria: [
+      "Cuando empecé a preparar estas cajas, quise regalarte algo que se pudiera envolver. Pero cada vez que intentaba escoger, me daba cuenta de que lo que más quería darte no cabía en ningún papel de regalo, mi bella niña.",
+      "Porque lo mejor que tengo no se compra. Es aquella tarde en la playa, con Ronal y Toñito, caminando a tu lado mientras caía el atardecer. Ese día se quedó guardado en mi corazón, y fue la primera cajita que llené.",
+      "Después vino la noche del cine en Halloween. Yo veía la película, pero más me gustaba ver tus reacciones, tan distintas a las de los demás, y mirar juntos a los niños disfrazados, sobre todo al del dinosaurio. Otra cajita, y también la guardé.",
+      "Y están esos días que parecían cualquiera: yo hacía una tontería, o tú me decías algo que no entendía, y de pronto nos reíamos de la nada. Hasta preparar el debate y estudiar por Meet contigo se volvió algo que me gustaba esperar, shi.",
+      "También guardé las conversaciones en las que hablamos con total confianza y logramos soltar esos pensamientos que nos tenían tristes. Ahí entendí lo valioso que es poder hablar contigo sin miedo, y lo mucho que me importas.",
+      "Y llegó el día en que aceptaste ser mi enamorada. Me puse tan emotivo que lloré antes de tiempo, porque llevaba mucho pensando en cómo decírtelo. Desde entonces, abrazarte y agarrar tu mano son mis lugares favoritos del mundo.",
+      "Por eso la última caja, la más pequeña, no guardaba un objeto: guardaba todo esto. Y quiero seguir llenando cajitas contigo, con más tardes, más risas, más abrazos y más días cualquiera que acaben siendo los mejores."
+    ],
     cajasFinal: "El regalo más grande no cabía en ninguna caja, así que te lo doy así: te quiero muchísimo, mi bella niña. ♥",
     corazon: [
       "Esta pieza es por la primera vez que hablamos.",
@@ -263,12 +272,62 @@
      2. 🎁 CAJAS DENTRO DE CAJAS
      ===================================================================== */
   const CAJAS = [["#d6304f", "#ff7a8f", "#ffd36b"], ["#2f6fd1", "#7fb4ff", "#fff4dd"], ["#1f8a5b", "#5fd6a0", "#ffd36b"], ["#c78a1d", "#ffd36b", "#d6304f"], ["#c2407e", "#ff9fd0", "#ffffff"]];
+
+  /* ---- 🏠 sala navideña del cuadro de las cajas: ventana con nieve, árbol con luces, chimenea con medias y brasas, alfombra ---- */
+  function salaNavidena() {
+    const cols = ["#ff5e7a", "#ffd36b", "#7fe0ff", "#9cf0b8", "#ffb3e0"];
+    const gar = [[52, 92, 100, 112, 148, 92], [36, 148, 100, 176, 164, 148], [26, 208, 100, 242, 174, 208], [16, 270, 100, 306, 184, 270]];
+    let luces = "", bolas = "";
+    gar.forEach((g, gi) => { for (let k = 0; k < 6; k++) { const t = .08 + k * .17, u = 1 - t, x = u * u * g[0] + 2 * u * t * g[2] + t * t * g[4], y = u * u * g[1] + 2 * u * t * g[3] + t * t * g[5] + 4; luces += `<circle class="lz" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${cols[(gi + k) % cols.length]}" style="animation-delay:${((gi * 6 + k) * .37 % 2.2).toFixed(2)}s"/>`; } });
+    [[78, 122, "#d6304f"], [124, 130, "#2f6fd1"], [60, 182, "#ffd36b"], [138, 186, "#d6304f"], [100, 200, "#c2407e"], [44, 244, "#2f6fd1"], [96, 252, "#ffd36b"], [152, 246, "#d6304f"], [70, 60, "#ffd36b"]].forEach((b) => { bolas += `<circle cx="${b[0]}" cy="${b[1]}" r="6.2" fill="${b[2]}" stroke="rgba(0,0,0,.25)" stroke-width="1"/><circle cx="${b[0] - 2}" cy="${b[1] - 2.2}" r="1.8" fill="rgba(255,255,255,.75)"/>`; });
+    const arbol = '<svg class="sala-arbol" viewBox="0 0 200 340" aria-hidden="true"><defs><linearGradient id="d9v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c3f24"/><stop offset=".55" stop-color="#1f7a45"/><stop offset="1" stop-color="#0e4a2a"/></linearGradient></defs>'
+      + '<rect x="91" y="262" width="18" height="34" rx="3" fill="#5a3418"/>'
+      + '<path d="M100,170 L194,276 L6,276 Z" fill="url(#d9v)"/><path d="M100,118 L178,214 L22,214 Z" fill="url(#d9v)"/><path d="M100,70 L160,152 L40,152 Z" fill="url(#d9v)"/><path d="M100,26 L142,96 L58,96 Z" fill="url(#d9v)"/>'
+      + gar.map((g) => `<path d="M${g[0]},${g[1]} Q${g[2]},${g[3]} ${g[4]},${g[5]}" fill="none" stroke="#ffd36b" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.1 7" opacity=".9"/>`).join("")
+      + bolas + luces
+      + '<polygon class="est9" points="100,2 105,15 119,15 108,23 112,37 100,29 88,37 92,23 81,15 95,15" fill="#ffd36b" stroke="#fff4c4" stroke-width="1.2"/>'
+      + '<g><rect x="22" y="300" width="46" height="38" rx="3" fill="#d6304f"/><rect x="42" y="300" width="7" height="38" fill="#ffd36b"/><rect x="22" y="316" width="46" height="7" fill="#ffd36b"/><path d="M45,300 C34,288 30,300 45,300 C60,288 56,300 45,300Z" fill="#ffd36b"/></g>'
+      + '<g><rect x="78" y="314" width="36" height="24" rx="3" fill="#2f6fd1"/><rect x="92" y="314" width="6" height="24" fill="#fff4dd"/><rect x="78" y="323" width="36" height="5" fill="#fff4dd"/></g>'
+      + '<g><rect x="122" y="298" width="52" height="40" rx="3" fill="#1f8a5b"/><rect x="144" y="298" width="8" height="40" fill="#ffd36b"/><rect x="122" y="314" width="52" height="7" fill="#ffd36b"/><path d="M148,298 C136,284 132,298 148,298 C164,284 160,298 148,298Z" fill="#ffd36b"/></g></svg>';
+    const media = (c, i) => `<b class="sala-med" style="--i:${i};left:${40 + i * 62}px"><svg viewBox="0 0 40 62" aria-hidden="true"><path d="M9,6 H31 V34 C31,44 38,46 38,54 C38,60 33,62 27,62 H15 C6,62 3,55 8,48 C11,43 9,41 9,34 Z" fill="${c}" stroke="rgba(0,0,0,.25)"/><ellipse cx="14" cy="56" rx="7" ry="4" fill="rgba(255,255,255,.35)"/><rect x="6" y="0" width="28" height="13" rx="5" fill="#fff4dd" stroke="rgba(0,0,0,.15)"/></svg></b>`;
+    let brasas = ""; for (let i = 0; i < 9; i++) brasas += `<i class="brasa" style="left:${(70 + rnd(0, 100)).toFixed(0)}px;--dx:${rnd(-34, 34).toFixed(0)}px;--d:${rnd(2.4, 4.4).toFixed(1)}s;animation-delay:${(-rnd(0, 4)).toFixed(1)}s"></i>`;
+    return '<i class="sala-pared"></i><i class="sala-zocalo"></i>'
+      + '<i class="sala-marco"><b>♥</b></i>'
+      + '<i class="sala-cortina"></i><i class="sala-cortina d"></i><i class="ventana"><i class="est"></i><i class="luna"></i><i class="nieve"></i></i><i class="sala-alfeizar"></i>'
+      + '<i class="bokeh"></i><i class="bokeh b"></i>'
+      + '<i class="piso"></i><i class="sala-alfombra"></i>' + arbol
+      + '<i class="sala-brillo"></i>'
+      + '<i class="sala-hogar"><i class="sala-pecho"></i><i class="sala-corona"><b>🎀</b></i><i class="sala-cuerpo"></i><i class="sala-arco"><i class="tronco"></i><i class="tronco b"></i><i class="llama"></i><i class="llama b"></i><i class="llama c"></i></i><i class="sala-repisa"></i>'
+      + '<i class="sala-vela"><i></i></i><i class="sala-vela d"><i></i></i>' + media("#d6304f", 0) + media("#1f8a5b", 1) + media("#2f6fd1", 2) + brasas + '</i>'
+      + '<i class="vin"></i>';
+  }
+
+  /* ---- 📖 la historia de las cajas: varios párrafos, uno por toque, antes del mensaje final ---- */
+  function contarHistoria(ov, di, lista, S, esc, alFin) {
+    const fr = ov.querySelector(".d6-frase"); if (fr) fr.classList.add("larga");
+    esc.style.transition = "top .9s cubic-bezier(.3,.7,.3,1)"; esc.style.top = "29%";
+    const caja = el("div", "d9-hist"), pts = el("div", "d9-hpts", lista.map(() => "<i></i>").join("")), b = el("button", "d6-btn d9-sigue", "Seguir 💗");
+    b.type = "button"; caja.append(pts, b); ov.appendChild(caja);
+    let i = 0;
+    const mostrar = () => {
+      di(lista[i]); [...pts.children].forEach((p, k) => p.classList.toggle("on", k <= i));
+      const ult = i === lista.length - 1; b.textContent = ult ? "Mi regalo ♥" : "Seguir 💗"; b.disabled = true; b.classList.remove("lista");
+      esperar(ov, () => { b.disabled = false; b.classList.add("lista"); }, clamp(String(lista[i]).split(/\s+/).length * 150, 2400, 7000));
+      try { onda(ov, S.W * .5, S.H * .3, "#ff8fc7"); for (let k = 0; k < 3; k++) flota(ov, S.W * .5 + rnd(-50, 50), S.H * .3, pick(["♥", "✨", "💗"]), "#ffc2dc"); campanita(i + 1); } catch (e) {}
+    };
+    b.addEventListener("click", () => {
+      if (b.disabled) return; try { audio(); } catch (e) {}
+      i++; if (i < lista.length) { mostrar(); return; }
+      caja.classList.add("fuera"); setTimeout(() => caja.remove(), 700); if (fr) fr.classList.remove("larga"); alFin();
+    });
+    esperar(ov, mostrar, 900);
+  }
   FX.cajasSorpresa = function (fx) {
     const L = G(fx, "cajas"), fin = G(fx, "cajasFinal");
     const ov = capa(fx, "d9-cajas", "Cajas sorpresa"); let ok = true; alCerrar(() => { ok = false; });
     const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov); motas(ov, S, "#ffe9a8");
     toques(ov, S, (i) => (i % 3 ? `<b class="cinta" style="background:${pick(["#ff5e8a", "#ffd36b", "#7fc8ff", "#6fd6a0", "#c3a6ff"])}"></b>` : "🎀"), [18, 30], ["#ffd36b", "#ff5e8a", "#7fc8ff", "#6fd6a0"]);
-    ov.appendChild(el("div", "d8-bg d9-bg", '<i class="bokeh"></i><i class="bokeh b"></i><i class="nieve"></i><i class="chimenea"><i class="fuego"></i></i><i class="estante"></i><b class="calce" style="left:12%">🧦</b><b class="calce" style="left:22%">🧦</b><i class="piso"></i><i class="vin"></i>'));
+    ov.appendChild(el("div", "d8-bg d9-bg", salaNavidena()));
     ov.appendChild(el("p", "d6-pista", "Toca la caja para desatarla 🎁"));
     const esc = el("div", "d8-esc d9-escc"); esc.style.top = "47%"; ov.appendChild(esc);
     let n = 0, ocupado = false; const W2 = () => S.W;
@@ -283,7 +342,9 @@
         setTimeout(() => {
           if (!ok) return; b.classList.add("fuera"); setTimeout(() => b.remove(), 600);
           if (idx + 1 < L.length) { nueva(); ocupado = false; }
-          else esperar(ov, () => { const c = el("div", "d9-regalo", '<svg viewBox="0 0 200 180" aria-hidden="true"><defs><radialGradient id="d9rg" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffd0e0"/><stop offset=".45" stop-color="#ff4f86"/><stop offset="1" stop-color="#a80f45"/></radialGradient></defs><path d="M100,172 C40,122 0,88 0,52 C0,22 24,2 52,2 C74,2 92,15 100,32 C108,15 126,2 148,2 C176,2 200,22 200,52 C200,88 160,122 100,172Z" fill="url(#d9rg)" stroke="#ffe0ea" stroke-width="3"/><path d="M40,30 C28,34 20,46 22,60" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="8" stroke-linecap="round"/></svg>'); for (let k = 0; k < 10; k++) setTimeout(() => ok && S.sys.rise(W2() * rnd(.35, .65), S.H * .5, pick(["#ffd36b", "#ff8fc7", "#fff4dd"])), k * 60); esc.appendChild(c); di(fin); final(ov, S, ["🎁", "🎀", "♥", "✨", "💖"]); }, 3600);
+          else esperar(ov, () => { const c = el("div", "d9-regalo", '<svg viewBox="0 0 200 180" aria-hidden="true"><defs><radialGradient id="d9rg" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffd0e0"/><stop offset=".45" stop-color="#ff4f86"/><stop offset="1" stop-color="#a80f45"/></radialGradient></defs><path d="M100,172 C40,122 0,88 0,52 C0,22 24,2 52,2 C74,2 92,15 100,32 C108,15 126,2 148,2 C176,2 200,22 200,52 C200,88 160,122 100,172Z" fill="url(#d9rg)" stroke="#ffe0ea" stroke-width="3"/><path d="M40,30 C28,34 20,46 22,60" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="8" stroke-linecap="round"/></svg>'); for (let k = 0; k < 10; k++) setTimeout(() => ok && S.sys.rise(W2() * rnd(.35, .65), S.H * .5, pick(["#ffd36b", "#ff8fc7", "#fff4dd"])), k * 60); esc.appendChild(c); S.sys.burst(S.W * .5, S.H * .47, 90, ["#ffd36b", "#ff8fc7", "#fff4dd"], 320, 60); try { campanita(6); } catch (e) {}
+            const cierre = () => { di(fin); final(ov, S, ["🎁", "🎀", "♥", "✨", "💖"]); }, H = G(fx, "cajasHistoria");
+            if (H && H.length) contarHistoria(ov, di, H, S, esc, cierre); else cierre(); }, 3600);
         }, 1300);
       });
     };
