@@ -99,7 +99,7 @@
       }, 120);
     } catch (e) {}
   }
-  const capa = (fx, clase, aria) => { const ov = abrirCapa(clase, aria); musica(fx); return ov; };
+  const capa = (fx, clase, aria) => { const ov = abrirCapa(clase, aria); musica(fx); ambiente(ov, clase); return ov; };
 
   /* ------------------------------------------------------------ piezas comunes */
   const marca = (n, t) => { if (n) n.classList.toggle("d7-pers", /\[PERSONAL/.test(t || "")); };
@@ -231,7 +231,7 @@
     const pos = (p) => { p.cv.style.left = p.x.toFixed(1) + "px"; p.cv.style.top = p.y.toFixed(1) + "px"; };
     function encaja(p) {
       p.lista = true; p.x = p.tx; p.y = p.ty; p.cv.classList.add("lista"); p.cv.classList.remove("toma"); pos(p); p.cv.style.zIndex = 8;
-      const idx = puestas++; di(L[idx % L.length]); quitaPista(ov);
+      const idx = puestas++; prog(ov, puestas); di(L[idx % L.length]); quitaPista(ov);
       const x = p.tx + lado2 / 2, y = p.ty + lado2 / 2; S.sys.burst(x, y, 40, ["#ffd98a", "#fff4dd", "#ff8fc7"], 220, 40); onda(ov, x, y, "#ffd98a"); campanita(idx + 1); ruido(0, .06, 2400, 1200, .06, "bandpass");
       if (puestas === N * N) { ayuda.remove(); esperar(ov, () => { tab.classList.add("completo"); piezas.forEach((q) => q.cv.classList.add("funde")); di(fin); final(ov, S, ["🧩", "♥", "✨", "⭐", "💗"]); }, 4200); }
     }
@@ -278,8 +278,8 @@
       b.style.cssText = `--c1:${col[0]};--c2:${col[1]};--cc:${col[2]};--s:${s.toFixed(3)}`; esc.appendChild(b); requestAnimationFrame(() => b.classList.add("in"));
       b.addEventListener("click", () => {
         if (ocupado || b.classList.contains("abre")) return; ocupado = true; quitaPista(ov); audio(); b.classList.add("abre");
-        const [x, y] = centro(ov, b), idx = n++; ruido(0, .25, 1600, 600, .08, "bandpass"); whoosh();
-        setTimeout(() => { if (!ok) return; S.sys.burst(x, y - 30, 80, [col[1], col[2], "#fff4dd"], 320, 90); onda(ov, x, y - 20, col[1]); di(L[idx % L.length]); campanita(idx + 1); for (let k = 0; k < 4; k++) flota(ov, x + rnd(-40, 40), y - 30, pick(["♥", "✨", "⭐"]), col[2]); }, 380);
+        const [x, y] = centro(ov, b), idx = n++; prog(ov, n); ruido(0, .25, 1600, 600, .08, "bandpass"); whoosh();
+        setTimeout(() => { if (!ok) return; S.sys.burst(x, y - 30, 80, [col[1], col[2], "#fff4dd"], 320, 90); serpentinas(ov, x, y - 30, [col[1], col[2], "#fff4dd", "#ffd36b"]); onda(ov, x, y - 20, col[1]); di(L[idx % L.length]); campanita(idx + 1); for (let k = 0; k < 4; k++) flota(ov, x + rnd(-40, 40), y - 30, pick(["♥", "✨", "⭐"]), col[2]); }, 380);
         setTimeout(() => {
           if (!ok) return; b.classList.add("fuera"); setTimeout(() => b.remove(), 600);
           if (idx + 1 < L.length) { nueva(); ocupado = false; }
@@ -334,7 +334,7 @@
     let n = 0;
     peds.forEach((g) => g.addEventListener("click", () => {
       if (g.classList.contains("en")) return; quitaPista(ov); audio(); g.classList.add("en"); g.style.transform = "translate(0px,0px) rotate(0deg)";
-      const idx = n++; whoosh();
+      const idx = n++; prog(ov, n); caja.style.setProperty("--p", (n / N).toFixed(2)); whoosh();
       const estela = setInterval(() => { if (!ok) return clearInterval(estela); const [x, y] = centro(ov, g); S.sys.burst(x, y, 4, ["#ffd0e0", "#ff8fc7", "#fff4dd"], 40, 10); }, 45); setTimeout(() => clearInterval(estela), 950);
       setTimeout(() => { if (!ok) return; const [x, y] = centro(ov, g); S.sys.burst(x, y, 40, ["#ffd98a", "#ff8fc7", "#fff4dd"], 200, 40); onda(ov, x, y, "#ff8fc7"); di(L[idx % L.length]); campanita(idx + 1); tono(523 + idx * 60, 0, .3, "sine", .04); }, 850);
       if (n === N) esperar(ov, () => { caja.classList.add("completo"); di(fin); orito(); const [x, y] = [W / 2, oy + 87 * k]; S.sys.burst(x, y, 140, ["#ffd36b", "#fff2b0", "#ff8fc7"], 380, 40); final(ov, S, ["💖", "✨", "💛", "♥", "🌟"]); }, 4600);
@@ -376,7 +376,7 @@
     });
     /* si pasa un rato sin encontrar nada, una pieza brilla un poco más como pista */
     const iv = setInterval(() => { if (!ok || n >= N) return; quieto += 1; if (quieto >= 9) { quieto = 0; const p = ps.find((q) => !q.classList.contains("hallada")); if (p) { p.classList.remove("pista"); void p.offsetWidth; p.classList.add("pista"); } } }, 1000);
-    alCerrar(() => clearInterval(iv)); di("");
+    alCerrar(() => clearInterval(iv)); proximidad(ov, ps, lup); di("");
   };
 
   /* =====================================================================
@@ -397,7 +397,7 @@
     const A = [Math.max(30, cx0 - 17 * s * 1.25), cy0 + 15 * s], Bp = [Math.min(W - 30, cx0 + 17 * s * 1.25), cy0 + 15 * s], tip = hp(Math.PI);
     const tramo = (t0, t1, desde, hasta) => { let d = ""; if (desde) d += `M${desde[0].toFixed(1)},${desde[1].toFixed(1)} Q${((desde[0] + tip[0]) / 2).toFixed(1)},${(tip[1] + 40).toFixed(1)} ${tip[0].toFixed(1)},${tip[1].toFixed(1)}`; const n = 34; for (let i = 0; i <= n; i++) { const q = hp(t0 + (t1 - t0) * i / n); d += (d && i ? " L" : desde ? " L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); } if (hasta) d += ` Q${((hasta[0] + tip[0]) / 2).toFixed(1)},${(tip[1] + 40).toFixed(1)} ${hasta[0].toFixed(1)},${hasta[1].toFixed(1)}`; return d; };
     const segs = [tramo(T[0], T[1], A), tramo(T[1], T[2]), tramo(T[2], T[3]), tramo(T[3], T[4]), tramo(T[4], T[5]), tramo(T[5], T[6], null, Bp)];
-    const svg = el("div", "d9-hilosvg", `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><path class="guia" d="${tramo(T[0], T[6], A, Bp)}"/>${segs.map((d) => `<path class="hilo" pathLength="1" d="${d}"/>`).join("")}</svg>`);
+    const svg = el("div", "d9-hilosvg", `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><path class="guia" d="${tramo(T[0], T[6], A, Bp)}"/><path class="luzhilo" pathLength="1" d="${tramo(T[0], T[6], A, Bp)}"/>${segs.map((d) => `<path class="hilo" pathLength="1" d="${d}"/>`).join("")}</svg>`);
     ov.appendChild(svg);
     const hilos = [...svg.querySelectorAll(".hilo")];
     const punta = (q, txt, cls) => { const e = el("b", "d9-punta " + cls, txt); e.style.left = q[0] + "px"; e.style.top = q[1] + "px"; ov.appendChild(e); return e; };
@@ -413,7 +413,7 @@
       b.addEventListener("click", () => {
         if (b.classList.contains("hecha")) return;
         if (i !== n) { const sig = est[n]; sig.classList.remove("sacude"); void sig.offsetWidth; sig.classList.add("sacude"); tono(260, 0, .15, "sine", .03); return; }
-        quitaPista(ov); audio(); b.classList.add("hecha"); hilos[i].classList.add("on"); chispa(hilos[i]); n++; marcaSig();
+        quitaPista(ov); audio(); b.classList.add("hecha"); hilos[i].classList.add("on"); chispa(hilos[i]); n++; prog(ov, n); marcaSig();
         setTimeout(() => { if (!ok) return; S.sys.burst(q[0], q[1], 40, ["#ff4060", "#ffd98a", "#fff4dd"], 200, 40); onda(ov, q[0], q[1], "#ff4060"); di(L[i % L.length]); campanita(i + 1); }, 650);
         if (n === 5) setTimeout(() => { if (!ok) return; hilos[5].classList.add("on"); chispa(hilos[5]); }, 1400), esperar(ov, () => { svg.classList.add("completo"); pb.classList.add("brilla"); ov.querySelector(".d9-punta.a").classList.add("brilla"); di(fin); final(ov, S, ["❤️", "🏮", "✨", "♥", "💗"]); for (let k = 0; k < 6; k++) setTimeout(() => ok && flota(ov, cx0 + rnd(-60, 60), cy0, "♥", "#ff4060"), k * 200); }, 5200);
       });
@@ -461,6 +461,187 @@
   const vigilar = () => { if (!pend) { pend = true; requestAnimationFrame(buscar); } };
   if (window.MutationObserver) new MutationObserver(vigilar).observe(document.body, { childList: true, subtree: true });
   vigilar();
+
+  /* =====================================================================
+     8. PUZZLE DE NÚMEROS (la ventana del día 9): fichas bonitas con la foto, botón «Armar solito»,
+        fondo animado y celebración. app.js lo llama con: FX.puzzleNumeros(contenedor, parrafoEstado, {foto})
+     ===================================================================== */
+  FX.puzzleNumeros = function (host, status, opts) {
+    opts = opts || {};
+    const META = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+    const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+    const fila = (i) => (i / 3) | 0, col = (i) => i % 3;
+    let t = META.slice(), movs = 0, auto = false, cancelar = false, listo = false, ocupado = false, token = 0;
+    const ESTADO0 = status.textContent;
+
+    /* ---- estructura ---- */
+    const raiz = el("div", "d9n"); raiz.style.setProperty("--foto", opts.foto ? 'url("' + opts.foto + '")' : "none");
+    raiz.appendChild(el("div", "d9n-fondo"));
+    for (let i = 0; i < 22; i++) { const s = el("i", "d9n-est"); s.style.cssText = "left:" + rnd(2, 98) + "%;top:" + rnd(2, 98) + "%;--s:" + rnd(2, 4.5) + "px;--r:" + rnd(0, 4) + "s;--d:" + rnd(2.2, 4.6) + "s"; raiz.appendChild(s); }
+    ["♥", "✦", "🧩", "🌸", "♥", "✧", "🧩", "♥", "✦", "🌸"].forEach((c, i) => { const s = el("i", "d9n-flota", c); s.style.cssText = "left:" + (4 + i * 10 + rnd(-3, 3)) + "%;--s:" + rnd(12, 24) + "px;--d:" + rnd(9, 16) + "s;--r:" + (-rnd(0, 14)) + "s;--x:" + rnd(-30, 30) + "px"; raiz.appendChild(s); });
+    status.classList.add("d9n-estado"); raiz.appendChild(status);
+    const zona = el("div", "d9n-fila"), tab = el("div", "d9n-tablero"), huecos = el("div", "d9n-huecos");
+    for (let i = 0; i < 9; i++) huecos.appendChild(el("span", "d9n-hueco", i === 8 ? "♥" : ""));
+    tab.appendChild(huecos);
+    const fichas = [null];
+    const hacer = (v, esBoton) => {
+      const f = el(esBoton ? "button" : "div", "d9n-ficha" + (esBoton ? "" : " d9n-nueve"), '<span class="d9n-num">' + v + "</span>");
+      if (esBoton) { f.type = "button"; f.setAttribute("aria-label", "Ficha " + v); f.classList.add("entra"); }
+      f.style.setProperty("--hc", col(v - 1)); f.style.setProperty("--hr", fila(v - 1)); f.style.setProperty("--h", v - 1);
+      f.style.setProperty("--c", col(v - 1)); f.style.setProperty("--r", fila(v - 1));
+      return f;
+    };
+    for (let v = 1; v <= 8; v++) { const f = hacer(v, true); f.addEventListener("click", () => tocar(v)); fichas[v] = f; tab.appendChild(f); }
+    const nueve = hacer(9, false); nueve.querySelector(".d9n-num").textContent = "♥"; tab.appendChild(nueve);
+    const pista = el("div", "d9n-pista"); tab.appendChild(pista);
+    const lado = el("div", "d9n-lado");
+    const bSolito = el("button", "d9n-btn d9n-solito", "✨ Armar solito"), bMezcla = el("button", "d9n-btn", "🔀 Mezclar"), bPista = el("button", "d9n-btn", "👁 Ver la foto");
+    [bSolito, bMezcla, bPista].forEach((b) => (b.type = "button"));
+    const cuenta = el("p", "d9n-cuenta", "Movimientos: <b>0</b>"), ayuda = el("p", "d9n-ayuda", "¿Se complicó? Yo lo armo por ti. 💗");
+    lado.append(bSolito, bMezcla, bPista, cuenta, ayuda);
+    zona.append(tab, lado); raiz.appendChild(zona); host.appendChild(raiz);
+    if (opts.foto) { const im = new Image(); im.onload = () => raiz.classList.add("con-foto"); im.src = opts.foto; }
+
+    /* ---- lógica ---- */
+    const resuelto = () => t.every((v, k) => v === META[k]);
+    function mover(i) {
+      const z = t.indexOf(0); if (i === z || (fila(i) !== fila(z) && col(i) !== col(z))) return false;
+      const paso = fila(i) === fila(z) ? (i > z ? 1 : -1) : (i > z ? 3 : -3);
+      for (let n = z; n !== i; n += paso) t[n] = t[n + paso];
+      t[i] = 0; return true;
+    }
+    function pos() {
+      const z = t.indexOf(0);
+      for (let v = 1; v <= 8; v++) {
+        const i = t.indexOf(v), f = fichas[v];
+        f.style.setProperty("--c", col(i)); f.style.setProperty("--r", fila(i));
+        f.classList.toggle("mov", !listo && !ocupado && (fila(i) === fila(z) ? Math.abs(i - z) === 1 : col(i) === col(z) && Math.abs(i - z) === 3));
+      }
+      cuenta.querySelector("b").textContent = movs;
+    }
+    function destello(i, n) {
+      const w = fichas[1].offsetWidth, g = parseFloat(getComputedStyle(tab).getPropertyValue("--g")) || 4;
+      const x = 10 + col(i) * (w + g) + w / 2, y = 10 + fila(i) * (w + g) + w / 2;
+      for (let k = 0; k < (n || 5); k++) { const s = el("i", "d9n-chispa", pick(["✦", "✧", "♥", "·"])); s.style.cssText = "left:" + x + "px;top:" + y + "px;--dx:" + rnd(-34, 34) + "px;--dy:" + rnd(-38, 22) + "px;color:" + pick(COLS); tab.appendChild(s); setTimeout(() => s.remove(), 900); }
+    }
+    const clic = () => { tono(rnd(620, 760), 0, .12, "triangle", .035, 420); tono(1320, .03, .1, "sine", .012); };
+    function tocar(v) {
+      if (ocupado || listo) return;
+      const i = t.indexOf(v); if (!mover(i)) { fichas[v].classList.remove("no"); void fichas[v].offsetWidth; fichas[v].classList.add("no"); tono(180, 0, .12, "sine", .03); return; }
+      movs++; clic(); destello(t.indexOf(v), 4); pos(); revisar(false);
+    }
+    function revisar(solito) {
+      if (!resuelto() || listo) return false;
+      listo = true; tab.classList.add("listo"); raiz.classList.add("listo"); pos();
+      status.textContent = solito ? "¡Se armó solito y quedó precioso! ⭐" : "¡Rompecabezas completado! ⭐ Eres lo máximo, mi querida Valery.";
+      arpegio(); setTimeout(() => campanita(7), 560); setTimeout(() => campanita(4), 760);
+      const emo = ["💗", "✨", "⭐", "🌸", "💖", "🧩", "🎉"];
+      for (let k = 0; k < 34; k++) { const c = el("i", "d9n-conf", pick(emo)); c.style.cssText = "--dx:" + rnd(-170, 170) + "px;--dy:" + rnd(-210, -40) + "px;--rot:" + rnd(-260, 260) + "deg;--s:" + rnd(14, 30) + "px;animation-delay:" + rnd(0, .5) + "s"; raiz.appendChild(c); setTimeout(() => c.remove(), 2600); }
+      return true;
+    }
+    function aleatorio(prev) {
+      const z = t.indexOf(0), v = [z - 3, z + 3, z - 1, z + 1].filter((n) => n >= 0 && n < 9 && !(Math.abs(n - z) === 1 && fila(n) !== fila(z)) && n !== prev);
+      const n = pick(v); mover(n); return z;
+    }
+    function mezclaSilenciosa(pasos) { let p = -1; for (let i = 0; i < pasos; i++) p = aleatorio(p); while (resuelto()) p = aleatorio(p); }
+    async function mezclar() {
+      if (auto || ocupado) return;
+      ocupado = true; ++token; raiz.classList.add("mezclando");
+      if (listo) { listo = false; tab.classList.remove("listo"); raiz.classList.remove("listo"); await dormir(380); }
+      status.textContent = "Mezclando las piezas… 🌀"; movs = 0;
+      let p = -1; for (let i = 0; i < 26; i++) { if (!raiz.isConnected) return; p = aleatorio(p); pos(); tono(380 + (i % 6) * 60, 0, .08, "triangle", .02); await dormir(95); }
+      while (resuelto()) { p = aleatorio(p); } pos();
+      ocupado = false; raiz.classList.remove("mezclando"); status.textContent = ESTADO0; pos();
+    }
+    /* Resuelve el tablero con IDA* (distancia Manhattan): siempre encuentra el camino más corto, máx. 31 pasos. */
+    function resolver(ini) {
+      const man = (a) => { let s = 0; for (let i = 0; i < 9; i++) { const v = a[i]; if (v) { const h = v - 1; s += Math.abs(fila(i) - fila(h)) + Math.abs(col(i) - col(h)); } } return s; };
+      const cam = [], dirs = [-3, 3, -1, 1];
+      const bus = (a, z, g, lim, prev) => {
+        const h = man(a), f = g + h; if (f > lim) return f; if (h === 0) return -1;
+        let min = Infinity;
+        for (const d of dirs) {
+          const n = z + d; if (n < 0 || n > 8 || n === prev || (d === 1 && col(z) === 2) || (d === -1 && col(z) === 0)) continue;
+          a[z] = a[n]; a[n] = 0; cam.push(n);
+          const r = bus(a, n, g + 1, lim, z); if (r === -1) return -1;
+          cam.pop(); a[n] = a[z]; a[z] = 0; if (r < min) min = r;
+        }
+        return min;
+      };
+      let lim = man(ini); const a = ini.slice();
+      for (let k = 0; k < 40; k++) { const r = bus(a, a.indexOf(0), 0, lim, -1); if (r === -1) return cam; if (r === Infinity) return null; lim = r; }
+      return null;
+    }
+    async function solito() {
+      if (auto) { cancelar = true; return; }
+      if (listo || ocupado) return;
+      const camino = resolver(t); if (!camino) return;
+      auto = true; ocupado = true; cancelar = false; raiz.classList.add("auto"); bSolito.innerHTML = "⏹ Detener"; pos();
+      status.textContent = "Mira cómo se arma solito… ✨"; const mi = ++token;
+      whoosh();
+      for (const idx of camino) {
+        if (cancelar || mi !== token || !raiz.isConnected) break;
+        const z0 = t.indexOf(0); mover(idx); movs++; clic(); destello(z0, 3); pos(); await dormir(430);
+      }
+      auto = false; ocupado = false; raiz.classList.remove("auto"); bSolito.innerHTML = "✨ Armar solito";
+      if (!raiz.isConnected) return;
+      if (!revisar(true)) status.textContent = "Lo dejé a medias, ¡termínalo tú! 💪";
+      pos();
+    }
+    let pi = 0;
+    bSolito.addEventListener("click", solito); bMezcla.addEventListener("click", mezclar);
+    bPista.addEventListener("click", () => { tab.classList.add("ver"); clearTimeout(pi); pi = setTimeout(() => tab.classList.remove("ver"), 2600); });
+    mezclaSilenciosa(70); movs = 0; pos();
+  };
+
+  /* =====================================================================
+     9. ✨ AMBIENTE (entrega 42): más capas de fondo, partículas, contador de progreso, estela de brillitos,
+        luz que se abre al entrar y efectos extra en las 5 animaciones del día 9
+     ===================================================================== */
+  const motas9 = (n) => [...Array(n)].map(() => `<i class="mota" style="left:${rnd(2, 98).toFixed(0)}%;top:${rnd(10, 95).toFixed(0)}%;--s:${rnd(2, 5).toFixed(1)}px;--d:${rnd(7, 14).toFixed(1)}s;--r:${(-rnd(0, 14)).toFixed(1)}s;--x:${rnd(-30, 30).toFixed(0)}px"></i>`).join("");
+  const luci9 = (n) => [...Array(n)].map(() => `<i class="luci" style="left:${rnd(3, 97).toFixed(0)}%;top:${rnd(35, 90).toFixed(0)}%;--s:${rnd(3, 6).toFixed(1)}px;--d:${rnd(6, 12).toFixed(1)}s;--r:${(-rnd(0, 12)).toFixed(1)}s;--x:${rnd(-70, 70).toFixed(0)}px;--y:${rnd(-60, 60).toFixed(0)}px"></i>`).join("");
+  const cada = (ov, ms, fn) => { const iv = setInterval(() => { if (!document.hidden && ov.isConnected) fn(); }, ms); alCerrar(() => clearInterval(iv)); };
+  const poner = (ov, h, cls, css, ms) => { const e = el("i", cls, h); e.style.cssText = css; ov.appendChild(e); setTimeout(() => e.remove(), ms); };
+  const fugaz = (ov) => cada(ov, 3200, () => { if (Math.random() < .35) return; const r = ov.getBoundingClientRect(); poner(ov, "", "d9x-fugaz", `left:${rnd(r.width * .2, r.width * .9).toFixed(0)}px;top:${rnd(0, r.height * .3).toFixed(0)}px;--len:${rnd(140, 240).toFixed(0)}px`, 1400); });
+  const AMB = {
+    puzzle: { cols: ["#ffd98a", "#fff4dd", "#ff8fc7"], prog: [9, "🧩"], html: () => '<i class="rayos"></i><i class="rayos r2"></i>' + motas9(18) },
+    cajas: { cols: ["#ffd36b", "#ff8fa6", "#fff4dd"], prog: [5, "🎁"], html: () => '<i class="foco"></i><i class="girnalda"></i>' + motas9(10),
+      timer: (ov) => cada(ov, 650, () => { if (ov.querySelectorAll(".d9x-cf").length < 18) poner(ov, "", "d9x-cf", `left:${rnd(0, 98).toFixed(0)}%;background:${pick(["#ff5e8a", "#ffd36b", "#7fc8ff", "#6fd6a0", "#c3a6ff"])};--t:${rnd(6, 10).toFixed(1)}s;--x:${rnd(-70, 70).toFixed(0)}px`, 10500); }) },
+    corazon: { cols: ["#ff8fc7", "#ffd98a", "#fff4dd"], prog: [6, "💗"], html: () => '<i class="aurora"></i><i class="aurora b"></i><i class="anillo"></i><i class="anillo b"></i>' + motas9(14),
+      timer: (ov) => { fugaz(ov); cada(ov, 1100, () => { if (ov.querySelectorAll(".d9x-petalo").length < 14) poner(ov, pick(["🌸", "💗", "✿", "♥"]), "d9x-petalo", `left:${rnd(0, 98).toFixed(0)}%;font-size:${rnd(12, 22).toFixed(0)}px;--t:${rnd(7, 12).toFixed(1)}s;--x:${rnd(-80, 80).toFixed(0)}px`, 12500); }); } },
+    busca: { cols: ["#ffd36b", "#fff4dd", "#ffe2b0"], html: () => '<i class="haz"></i><i class="calor"></i>' + motas9(22) },
+    hilo: { cols: ["#ff6b85", "#ffd98a", "#fff4dd"], prog: [5, "⭐"], html: () => '<i class="aurora"></i>' + luci9(16), timer: fugaz }
+  };
+  function ambiente(ov, clase) {
+    const tipo = (String(clase).match(/d9-(\w+)/) || [])[1], cap = AMB[tipo]; if (!tipo || !cap) return;
+    ov.appendChild(el("div", "d9x-amb d9x-" + tipo, cap.html()));
+    const iris = el("i", "d9x-iris"); ov.appendChild(iris); setTimeout(() => iris.remove(), 1700);
+    if (cap.prog) { const p = el("div", "d9x-prog"); for (let i = 0; i < cap.prog[0]; i++) p.appendChild(el("i", "", cap.prog[1])); ov.appendChild(p); }
+    if (cap.timer) cap.timer(ov);
+    let ult = 0; /* estela de brillitos que sigue al dedo o al ratón */
+    ov.addEventListener("pointermove", (e) => {
+      const t = performance.now(); if (t - ult < 50 || e.target.closest(".d6-x, .d6-snd")) return; ult = t;
+      if (ov.querySelectorAll(".d9x-rastro").length > 24) return;
+      const r = ov.getBoundingClientRect(), s = el("i", "d9x-rastro", pick(["✦", "✧", "·", "✦"]));
+      s.style.cssText = `left:${(e.clientX - r.left).toFixed(0)}px;top:${(e.clientY - r.top).toFixed(0)}px;color:${pick(cap.cols)};font-size:${rnd(10, 18).toFixed(0)}px;--dx:${rnd(-16, 16).toFixed(0)}px`; ov.appendChild(s); setTimeout(() => s.remove(), 950);
+    });
+  }
+  function prog(ov, n) {
+    const p = ov && ov.querySelector(".d9x-prog"); if (!p) return;
+    [...p.children].forEach((c, i) => { if (i < n && !c.classList.contains("on")) { c.classList.add("on"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); } });
+    p.classList.toggle("listo", n >= p.children.length);
+  }
+  function serpentinas(ov, x, y, cols) {
+    for (let i = 0; i < 18; i++) poner(ov, "", "d9x-serp", `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--c:${pick(cols)};--dx:${rnd(-170, 170).toFixed(0)}px;--dy:${rnd(-230, -40).toFixed(0)}px;--rot:${rnd(-540, 540).toFixed(0)}deg;animation-delay:${rnd(0, .25).toFixed(2)}s`, 2100);
+  }
+  /* «caliente / frío»: la pieza dorada brilla más cuanto más cerca pasa la lupa o el dedo */
+  function proximidad(ov, ps, lup) {
+    ov.addEventListener("pointermove", (e) => {
+      let max = 0;
+      ps.forEach((p) => { if (!p.isConnected || p.classList.contains("hallada")) return; const b = p.getBoundingClientRect(), v = clamp(1 - Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2)) / 230, 0, 1); p.style.setProperty("--prox", v.toFixed(2)); if (v > max) max = v; });
+      lup.style.setProperty("--hot", max.toFixed(2));
+    });
+  }
 
   const prev = FX.stopAll;
   FX.stopAll = function () { if (pom) { pom.remove(); pom = null; } if (musa) { musa.pause(); clearInterval(musaIv); } if (typeof prev === "function") return prev.apply(this, arguments); };

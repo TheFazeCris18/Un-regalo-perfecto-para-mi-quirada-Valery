@@ -263,14 +263,22 @@
     } else if (type === "puzzle") {
       const puzzle = document.createElement("div"); puzzle.className = "mini-puzzle";
       const status = document.createElement("p"); status.textContent = "Ordena los números del 1 al 8. El espacio vacío debe quedar al final.";
-      const tiles = [1,2,3,4,5,6,7,0];
-      for (let i=0;i<tiles.length;i++) { const j=Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]]=[tiles[j],tiles[i]]; }
-      // Asegura que el tablero inicial sea resoluble.
-      const inversions = tiles.filter(v=>v!==0).reduce((n,v,i,a)=>n+a.slice(i+1).filter(w=>w!==0&&w<v).length,0);
-      if (inversions % 2) [tiles[0],tiles[1]]=[tiles[1],tiles[0]];
-      const board=document.createElement("div"); board.className="puzzle-board";
-      const draw=()=>{ board.innerHTML=""; tiles.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.textContent=v||"";b.className=v?"":"puzzle-empty";b.disabled=!v;b.addEventListener("click",()=>{const z=tiles.indexOf(0);if([z-3,z+3,z-1,z+1].includes(i)&&!(Math.abs(z-i)===1&&Math.floor(z/3)!==Math.floor(i/3))){[tiles[z],tiles[i]]=[tiles[i],tiles[z]];draw();if(tiles.every((x,k)=>x===((k+1)%9)))status.textContent="¡Rompecabezas completado! ⭐";}});board.appendChild(b);});};
-      draw(); puzzle.append(status,board); activity.appendChild(puzzle);
+      if (window.ValeryFX && typeof window.ValeryFX.puzzleNumeros === "function") {
+        // Puzzle bonito del día 9 (dia9.js > FX.puzzleNumeros): fichas con la foto, botón «Armar solito», fondo animado.
+        puzzle.classList.add("d9n-host");
+        window.ValeryFX.puzzleNumeros(puzzle, status, { foto: (gift.effects && gift.effects.rompecabezasImagen && gift.effects.rompecabezasImagen.foto) || "" });
+        activity.appendChild(puzzle);
+      } else {
+        const status = document.createElement("p"); status.textContent = "Ordena los números del 1 al 8. El espacio vacío debe quedar al final.";
+        const tiles = [1,2,3,4,5,6,7,0];
+        for (let i=0;i<tiles.length;i++) { const j=Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]]=[tiles[j],tiles[i]]; }
+        // Asegura que el tablero inicial sea resoluble.
+        const inversions = tiles.filter(v=>v!==0).reduce((n,v,i,a)=>n+a.slice(i+1).filter(w=>w!==0&&w<v).length,0);
+        if (inversions % 2) [tiles[0],tiles[1]]=[tiles[1],tiles[0]];
+        const board=document.createElement("div"); board.className="puzzle-board";
+        const draw=()=>{ board.innerHTML=""; tiles.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.textContent=v||"";b.className=v?"":"puzzle-empty";b.disabled=!v;b.addEventListener("click",()=>{const z=tiles.indexOf(0);if([z-3,z+3,z-1,z+1].includes(i)&&!(Math.abs(z-i)===1&&Math.floor(z/3)!==Math.floor(i/3))){[tiles[z],tiles[i]]=[tiles[i],tiles[z]];draw();if(tiles.every((x,k)=>x===((k+1)%9)))status.textContent="¡Rompecabezas completado! ⭐";}});board.appendChild(b);});};
+        draw(); puzzle.append(status,board); activity.appendChild(puzzle);
+      }
     } else if (type === "pet") {
       let mood=0; const pet=document.createElement("button");pet.type="button";pet.className="virtual-pet";pet.textContent="🐧";
       const moods=["¡Hola! Me alegra que hayas venido.","¡Estoy muy feliz! ¿Jugamos otra vez?","¡Gracias por cuidarme! 💗"];
