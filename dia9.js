@@ -473,6 +473,8 @@
     const fila = (i) => (i / 3) | 0, col = (i) => i % 3;
     let t = META.slice(), movs = 0, auto = false, cancelar = false, listo = false, ocupado = false, token = 0;
     const ESTADO0 = status.textContent;
+    /* los sonidos y chispas NUNCA deben impedir que la ficha se mueva: si fallan, se ignoran */
+    const seguro = (fn) => { try { return fn(); } catch (e) { return undefined; } };
 
     /* ---- estructura ---- */
     const raiz = el("div", "d9n"); raiz.style.setProperty("--foto", opts.foto ? 'url("' + opts.foto + '")' : "none");
@@ -500,6 +502,7 @@
     const cuenta = el("p", "d9n-cuenta", "Movimientos: <b>0</b>"), ayuda = el("p", "d9n-ayuda", "¿Se complicó? Yo lo armo por ti. 💗");
     lado.append(bSolito, bMezcla, bPista, cuenta, ayuda);
     zona.append(tab, lado); raiz.appendChild(zona); host.appendChild(raiz);
+    raiz.addEventListener("pointerdown", () => seguro(() => audio()));
     if (opts.foto) { const im = new Image(); im.onload = () => raiz.classList.add("con-foto"); im.src = opts.foto; }
 
     /* ---- lógica ---- */
@@ -524,17 +527,18 @@
       const x = 10 + col(i) * (w + g) + w / 2, y = 10 + fila(i) * (w + g) + w / 2;
       for (let k = 0; k < (n || 5); k++) { const s = el("i", "d9n-chispa", pick(["✦", "✧", "♥", "·"])); s.style.cssText = "left:" + x + "px;top:" + y + "px;--dx:" + rnd(-34, 34) + "px;--dy:" + rnd(-38, 22) + "px;color:" + pick(COLS); tab.appendChild(s); setTimeout(() => s.remove(), 900); }
     }
-    const clic = () => { tono(rnd(620, 760), 0, .12, "triangle", .035, 420); tono(1320, .03, .1, "sine", .012); };
+    const clic = () => seguro(() => { tono(rnd(620, 760), 0, .12, "triangle", .035, 420); tono(1320, .03, .1, "sine", .012); });
     function tocar(v) {
       if (ocupado || listo) return;
-      const i = t.indexOf(v); if (!mover(i)) { fichas[v].classList.remove("no"); void fichas[v].offsetWidth; fichas[v].classList.add("no"); tono(180, 0, .12, "sine", .03); return; }
-      movs++; clic(); destello(t.indexOf(v), 4); pos(); revisar(false);
+      const i = t.indexOf(v); if (!mover(i)) { fichas[v].classList.remove("no"); void fichas[v].offsetWidth; fichas[v].classList.add("no"); seguro(() => tono(180, 0, .12, "sine", .03)); return; }
+      movs++; pos();
+      clic(); seguro(() => destello(t.indexOf(v), 4)); seguro(() => revisar(false));
     }
     function revisar(solito) {
       if (!resuelto() || listo) return false;
       listo = true; tab.classList.add("listo"); raiz.classList.add("listo"); pos();
       status.textContent = solito ? "¡Se armó solito y quedó precioso! ⭐" : "¡Rompecabezas completado! ⭐ Eres lo máximo, mi querida Valery.";
-      arpegio(); setTimeout(() => campanita(7), 560); setTimeout(() => campanita(4), 760);
+      seguro(() => arpegio()); setTimeout(() => seguro(() => campanita(7)), 560); setTimeout(() => seguro(() => campanita(4)), 760);
       const emo = ["💗", "✨", "⭐", "🌸", "💖", "🧩", "🎉"];
       for (let k = 0; k < 34; k++) { const c = el("i", "d9n-conf", pick(emo)); c.style.cssText = "--dx:" + rnd(-170, 170) + "px;--dy:" + rnd(-210, -40) + "px;--rot:" + rnd(-260, 260) + "deg;--s:" + rnd(14, 30) + "px;animation-delay:" + rnd(0, .5) + "s"; raiz.appendChild(c); setTimeout(() => c.remove(), 2600); }
       return true;
@@ -549,7 +553,7 @@
       ocupado = true; ++token; raiz.classList.add("mezclando");
       if (listo) { listo = false; tab.classList.remove("listo"); raiz.classList.remove("listo"); await dormir(380); }
       status.textContent = "Mezclando las piezas… 🌀"; movs = 0;
-      let p = -1; for (let i = 0; i < 26; i++) { if (!raiz.isConnected) return; p = aleatorio(p); pos(); tono(380 + (i % 6) * 60, 0, .08, "triangle", .02); await dormir(95); }
+      let p = -1; for (let i = 0; i < 26; i++) { if (!raiz.isConnected) return; p = aleatorio(p); pos(); seguro(() => tono(380 + (i % 6) * 60, 0, .08, "triangle", .02)); await dormir(95); }
       while (resuelto()) { p = aleatorio(p); } pos();
       ocupado = false; raiz.classList.remove("mezclando"); status.textContent = ESTADO0; pos();
     }
@@ -578,10 +582,10 @@
       const camino = resolver(t); if (!camino) return;
       auto = true; ocupado = true; cancelar = false; raiz.classList.add("auto"); bSolito.innerHTML = "⏹ Detener"; pos();
       status.textContent = "Mira cómo se arma solito… ✨"; const mi = ++token;
-      whoosh();
+      seguro(() => whoosh());
       for (const idx of camino) {
         if (cancelar || mi !== token || !raiz.isConnected) break;
-        const z0 = t.indexOf(0); mover(idx); movs++; clic(); destello(z0, 3); pos(); await dormir(430);
+        const z0 = t.indexOf(0); mover(idx); movs++; pos(); clic(); seguro(() => destello(z0, 3)); await dormir(430);
       }
       auto = false; ocupado = false; raiz.classList.remove("auto"); bSolito.innerHTML = "✨ Armar solito";
       if (!raiz.isConnected) return;
