@@ -836,19 +836,101 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "Piezas de una sorpresa",
-    "message": "Cada pieza por separado parece pequeña, pero al juntarlas aparece algo nuevo. Completa este pequeño rompecabezas y descubre la imagen que espera al otro lado. Tómate tu tiempo: lo bonito también está en el proceso.",
+    "message": "Hoy todo está hecho de piezas: un rompecabezas, cajas dentro de cajas, un corazón que se vuelve a unir, piezas escondidas y un hilo rojo. Cada una guarda algo que quiero decirte. Tómate tu tiempo: lo bonito también está en el camino.",
     "type": "puzzle",
     "icon": "🧩",
     "sound": "pop",
+    "sceneName": "El rincón de las piezas",
+    "sceneIntro": "Toca el rompecabezas del centro: cada pieza guarda algo para ti.",
+    "sceneItems": [
+      "🎁",
+      "💖",
+      "🔍",
+      "🧶"
+    ],
+    "propEffects": [
+      "cajasSorpresa",
+      "corazonOro",
+      "piezasEscondidas",
+      "hiloRojo"
+    ],
+    "coreEffect": "rompecabezas",
+    "guestEffect": "pomni",
     "photos": [],
     "videos": [],
     "audio": "",
-    "secretMessage": "Día 9: Cada pieza por separado parece pequeña, pero al juntarlas aparece algo nuevo.",
+    "secretMessage": "Día 9: Cada pieza por separado parece pequeña, pero al juntarlas aparece algo nuevo. Así somos tú y yo.",
     "guest": {
       "name": "Pomni",
       "icon": "🤹",
       "line": "Las piezas encajan cuando tienes paciencia.",
       "image": "media/personajes/cameos/pomni.svg"
+    },
+    "effects": {
+      "_ayuda": "musica = canción de fondo del día 9. rompecabezasImagen.foto = ruta de una foto suya (opcional, cuadrada mejor); si queda vacía se dibuja a los dos bajo las estrellas. rompecabezasImagen.nombre = texto de la imagen. hiloIniciales = las dos letras de los extremos del hilo rojo.",
+      "musica": "media/musica/flores-amarillas-dia9.mp3",
+      "rompecabezasImagen": {
+        "foto": "media/fotos/dia9-rompecabezas.jpg",
+        "nombre": "Valery ♥"
+      },
+      "hiloIniciales": [
+        "C",
+        "V"
+      ],
+      "rompecabezas": [
+        "Esta es la primera pieza, y como tú al llegar a mi vida, encajó sin pedir permiso.",
+        "Hay piezas que parecen no tener lugar… hasta que aparece la persona correcta. Esa eres tú.",
+        "Cada momento contigo es una pieza que guardo con muchísimo cuidado.",
+        "Tu risa encaja perfecto con mis días.",
+        "Contigo, hasta lo que estaba incompleto empieza a tener sentido.",
+        "No necesito tener todas las respuestas; me basta con saber que tú estás en la imagen.",
+        "Me gusta construir esto contigo, pieza por pieza, sin prisa.",
+        "Eres la pieza que no sabía que me faltaba, mi bella niña.",
+        "Y la última pieza siempre es la más bonita: la que completa la imagen. Como tú."
+      ],
+      "rompecabezasFinal": "Rompecabezas completo: tú y yo en la misma imagen. Feliz día 9, mi querida Valery. ♥",
+      "cajas": [
+        "Una sorpresa dentro de otra… porque contigo siempre hay algo más bonito por descubrir.",
+        "Así eres tú: cada vez que creo conocerte, encuentro algo nuevo que me encanta.",
+        "No importa el tamaño del regalo; lo que importa es quién lo abre. Y lo abres tú.",
+        "Guardé lo mejor para el final, como se hace con las cosas que de verdad importan.",
+        "La caja más pequeña guarda lo más grande: todo lo que siento por ti."
+      ],
+      "cajasFinal": "El regalo más grande no cabía en ninguna caja, así que te lo doy así: te quiero muchísimo, mi bella niña. ♥",
+      "corazon": [
+        "Esta pieza es por la primera vez que hablamos.",
+        "Esta, por cada vez que me hiciste reír sin darte cuenta.",
+        "Esta, por tu dulzura y tu paciencia conmigo.",
+        "Esta, por las conversaciones que nunca quiero que terminen.",
+        "Esta, por cómo me miras cuando crees que no me doy cuenta.",
+        "Y esta, por todo lo que todavía nos falta vivir juntos."
+      ],
+      "corazonFinal": "Dicen que en Japón reparan lo roto con oro, y que así queda aún más bonito. Así está mi corazón contigo: completo y brillando. ♥",
+      "escondidas": [
+        "¡Encontraste una! Igual que yo te encontré a ti: sin buscarte, pero justo a tiempo.",
+        "Las cosas más bonitas a veces se esconden en los detalles.",
+        "Me encanta que te fijes en lo pequeño; ahí también vive el cariño.",
+        "Contigo, hasta buscar se vuelve divertido.",
+        "La última pieza estuvo aquí todo el tiempo… como lo que siento por ti."
+      ],
+      "escondidasFinal": "Cinco piezas encontradas y un corazón que ya era tuyo. Gracias por buscarme tú también, mi querida Valery. ♥",
+      "hilo": [
+        "Dicen que un hilo rojo invisible une a dos personas destinadas a encontrarse.",
+        "Ese hilo puede estirarse o enredarse, pero nunca se rompe.",
+        "Quizás por eso, entre tantas personas en el mundo, nuestros caminos se cruzaron.",
+        "Y cada día que pasa siento ese hilo un poquito más corto: más cerca de ti.",
+        "Si el destino tiene forma, creo que se parece mucho a ti."
+      ],
+      "hiloFinal": "De mi meñique al tuyo: un hilo rojo que, al final, siempre dibuja un corazón. ♥",
+      "pomni": [
+        "¡Hola! Soy Pomni… y sí, estoy un poquito nerviosa, pero vine a decirte algo bonito.",
+        "Ok, respira… Él me pidió que te recordara que eres su persona favorita.",
+        "Yo me pierdo en este circo todo el tiempo, pero él siempre sabe dónde encontrarte: en sus pensamientos.",
+        "Las piezas encajan cuando tienes paciencia… y ustedes dos encajan sin ningún esfuerzo.",
+        "¿Sabes qué es lo único que no da miedo en este lugar? Lo bonito que él siente por ti.",
+        "Si alguna vez te sientes perdida, recuerda que alguien te quiere muchísimo, Valery.",
+        "Bueno… me voy antes de que Caine invente otra aventura rara. ¡Feliz día 9!"
+      ]
     }
   },
   {

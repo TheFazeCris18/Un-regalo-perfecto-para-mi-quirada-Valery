@@ -57,3 +57,4 @@ Cada vez que terminemos una mejora, marca su casilla en `02-lista-de-mejoras.md`
 
 ## Entrega 34 — día 8
 - [x] Día 8 (base): sello y carta, candados, palomas, rosa, tinta invisible y Bubble. Ver `16-dia8-secreto.md`.
+- `17-dia9-piezas.md` — Día 9: rompecabezas, cajas, corazón de oro, piezas escondidas, hilo rojo y Pomni.
