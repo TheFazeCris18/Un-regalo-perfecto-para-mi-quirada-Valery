@@ -944,14 +944,56 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "Constelación de buenos deseos",
-    "message": "Elige una estrella y recibe un deseo. Puedes abrirlas una por una: cada luz guarda una idea distinta para este diciembre. Que nunca falten motivos para aprender, descansar, reír y comenzar de nuevo.",
+    "message": "Hoy el jardín de buganvilias se llenó de estrellas. Mira por el telescopio, deja que la rama florezca y descubre el cielo de una noche que no olvido. Cada luz guarda un deseo y un recuerdo para ti.",
     "type": "stars",
-    "icon": "🌟",
+    "icon": "🔭",
     "sound": "sparkle",
+    "sceneName": "Jardín de buganvilias bajo las estrellas",
+    "sceneIntro": "Toca el telescopio del centro: el cielo guarda constelaciones con nombre propio.",
+    "sceneItems": ["🌸", "🌌", "🌿", "🎶"],
+    "propEffects": ["ramaFlorece", "cielo4dic", "petalosFoto", "corazonCancion"],
+    "coreEffect": "telescopio",
     "photos": [],
     "videos": [],
     "audio": "",
     "secretMessage": "Día 10: Elige una estrella y recibe un deseo.",
+    "effects": {
+      "_ayuda": "musica = canción de fondo del día 10 (si falta el archivo suena musica-suave.mp3). foto = foto de Valery con las buganvilias (portada de la escena y foto bajo los pétalos); fotoNombre = texto sobre la foto. bpm = ritmo fijo del corazón si la canción no se puede analizar. cielo = fecha, hora (24 h), lugar y huso horario del cielo; cieloFrase / cieloFinal = textos. Los textos con [PERSONAL: ...] son para que los reemplaces por un recuerdo real.",
+      "musica": "media/musica/estoy-enamorado-dia10.mp3",
+      "musicaTitulo": "Estoy enamorado",
+      "bpm": 96,
+      "foto": "media/fotos/dia10-buganvilias.jpg",
+      "fotoNombre": "Valery ♥",
+      "cielo": { "fecha": "2026-12-04", "hora": 20, "minuto": 0, "utc": -5, "lat": -12.05, "lon": -77.04, "ciudad": "Lima" },
+      "cieloFrase": "Así se veía el cielo cuando dijiste que sí.",
+      "cieloFinal": "Estas eran las estrellas sobre Lima esa noche. Ellas ya lo sabían todo antes que yo. ♥",
+      "rama": [
+        "Una rama desnuda también guarda flores: solo necesita que alguien la toque con cariño.",
+        "Así floreciste en mi vida: poquito a poquito, y de pronto todo se llenó de color.",
+        "Las buganvilias crecen donde hay sol y paciencia. Contigo aprendí a tener las dos.",
+        "[PERSONAL: cuándo y dónde fue la foto de las buganvilias, y qué recuerdas de ese momento]",
+        "Mientras tú mirabas las flores, yo pensaba que la más bonita del jardín eras tú.",
+        "Gracias por llenar de color mis días, mi bella niña."
+      ],
+      "ramaFinal": "La rama ya no está desnuda… y mi corazón tampoco, desde que llegaste tú. ♥",
+      "telescopio": [
+        { "nombre": "La de la playa", "texto": "Aquella tarde en la playa, con Ronal y Toñito, caminando a tu lado mientras caía el atardecer. Ese día se quedó guardado en mi corazón." },
+        { "nombre": "La del cine", "texto": "La noche del cine en Halloween: yo veía la película, pero más me gustaba ver tus reacciones y a los niños disfrazados, sobre todo al del dinosaurio." },
+        { "nombre": "La de las risas", "texto": "Esos días cualquiera en que nos reíamos de la nada. Hasta preparar el debate y estudiar por Meet contigo se volvió algo que me gustaba esperar." },
+        { "nombre": "La del 4 de diciembre", "texto": "El día en que aceptaste ser mi enamorada. Me puse tan emotivo que lloré antes de tiempo, y desde entonces abrazarte y agarrar tu mano son mis lugares favoritos." }
+      ],
+      "telescopioFinal": "Cuatro constelaciones, ninguna igual a otra, y en el centro de todas estás tú. ♥",
+      "petalosPista": "Pasa el dedo para quitar los pétalos 🌸",
+      "petalosTexto": "[PERSONAL: cuándo y dónde se tomó esta foto y qué recuerdas de ese momento]",
+      "corazon": [
+        "Mi corazón tiene un ritmo nuevo desde que estás en mi vida.",
+        "Late más rápido cuando agarro tu mano.",
+        "Cada pétalo es un día contigo.",
+        "Esta canción es lo que siento cuando te veo sonreír.",
+        "Estoy enamorado de ti, mi querida Valery."
+      ],
+      "corazonFinal": "Te quiero muchísimo, mi bella niña. ♥"
+    },
     "starMessages": [
       "Que tengas tiempo para lo que te hace bien.",
       "Que no te falte curiosidad para descubrir cosas nuevas.",
