@@ -15,7 +15,11 @@
   const ADMIN_MODE = new URLSearchParams(window.location.search).get("admin") === "1";
   let adminUnlocked = false; // true solo tras escribir la contraseña correcta del administrador
   let gifts = JSON.parse(JSON.stringify(window.ADVENT_CONTENT || []));
-  try { const savedDraft = JSON.parse(localStorage.getItem(draftKey) || "null"); if (Array.isArray(savedDraft) && savedDraft.length === 24) gifts = savedDraft; } catch (_) {}
+  /* el borrador del modo admin solo se usa si se guardó sobre ESTA versión de content.js;
+     si subes un content.js nuevo, se ignora el borrador viejo y se ve lo nuevo */
+  const baseHash = (() => { const s = JSON.stringify(window.ADVENT_CONTENT || []); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); })();
+  const guardaBase = () => { try { localStorage.setItem(draftKey + "-base", baseHash); } catch (_) {} };
+  try { const savedDraft = JSON.parse(localStorage.getItem(draftKey) || "null"); if (Array.isArray(savedDraft) && savedDraft.length === 24 && localStorage.getItem(draftKey + "-base") === baseHash) gifts = savedDraft; } catch (_) {}
 
   function limaParts(date = new Date()) {
     const parts = new Intl.DateTimeFormat("en-CA", {
@@ -686,13 +690,13 @@
       if (!g.character) g.character={name:"Pomni",image:"media/personajes/pomni-placeholder.svg",interactions:{}};
       g.character.name="Pomni"; g.character.greeting=panel.querySelector("#adminGreeting").value;
       g.character.interactions={head:panel.querySelector("#adminHead").value,hand:panel.querySelector("#adminHand").value,body:panel.querySelector("#adminBody").value,feet:panel.querySelector("#adminFeet").value};
-      localStorage.setItem(draftKey,JSON.stringify(gifts)); select.options[i].textContent=`Día ${String(i+1).padStart(2,"0")} — ${g.title}`; refreshDayList();
+      localStorage.setItem(draftKey,JSON.stringify(gifts)); guardaBase(); select.options[i].textContent=`Día ${String(i+1).padStart(2,"0")} — ${g.title}`; refreshDayList();
       panel.querySelector("#adminStatus").textContent="Borrador guardado en este navegador. Usa Exportar para conservarlo o trasladarlo.";
       if (activeDay===i+1) renderGift(activeDay);
     });
     panel.querySelector("#adminPreview").addEventListener("click",()=>{ const i=Number(select.value)+1; if (activeDay) closeModal(); openDay(i, null, true); });
     panel.querySelector("#adminExport").addEventListener("click",()=>downloadJson("valery-contenido-24-dias.json",gifts));
-    panel.querySelector("#adminImport").addEventListener("change",async e=>{ const f=e.target.files?.[0]; if(!f)return; try { const parsed=JSON.parse(await f.text()); if(!Array.isArray(parsed)||parsed.length!==24) throw new Error("El archivo debe contener exactamente 24 regalos."); gifts=parsed; localStorage.setItem(draftKey,JSON.stringify(gifts)); select.innerHTML=""; gifts.forEach((g,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=`Día ${String(i+1).padStart(2,"0")} — ${g.title||"Sin título"}`;select.appendChild(o);});loadDay();refreshDayList();panel.querySelector("#adminStatus").textContent="Borrador importado correctamente."; } catch(err){panel.querySelector("#adminStatus").textContent="No se pudo importar: "+err.message;} });
+    panel.querySelector("#adminImport").addEventListener("change",async e=>{ const f=e.target.files?.[0]; if(!f)return; try { const parsed=JSON.parse(await f.text()); if(!Array.isArray(parsed)||parsed.length!==24) throw new Error("El archivo debe contener exactamente 24 regalos."); gifts=parsed; localStorage.setItem(draftKey,JSON.stringify(gifts)); guardaBase(); select.innerHTML=""; gifts.forEach((g,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=`Día ${String(i+1).padStart(2,"0")} — ${g.title||"Sin título"}`;select.appendChild(o);});loadDay();refreshDayList();panel.querySelector("#adminStatus").textContent="Borrador importado correctamente."; } catch(err){panel.querySelector("#adminStatus").textContent="No se pudo importar: "+err.message;} });
   }
   function targetDayOpening(day) {
     // Medianoche de Lima (UTC-5), correspondiente al día elegido de diciembre.
