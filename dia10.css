@@ -135,3 +135,13 @@
 /* la carta por partes: texto un poco más chico y se puede tocar para pasar */
 .d10-carta .d6-frase { pointer-events: auto; cursor: pointer; font-size: clamp(1rem, 2.4vw, 1.4rem); width: min(92vw, 720px); bottom: calc(env(safe-area-inset-bottom, 0px) + 4vh); }
 @media (prefers-reduced-motion: reduce) { .d10-corazonfondo, .d10-buga { animation: none !important; } .d10-corazonfondo .linea { animation: none; stroke-dashoffset: 0; } }
+
+/* ---------- 💗 fondo de la rama: corazón detrás del ramo ---------- */
+.d10-rama { background: radial-gradient(ellipse 75% 55% at 50% 42%, #6a2a72 0%, #3a1a5e 45%, #1a1040 80%), linear-gradient(#1b1240, #4a2670); }
+.d10-corazonfondo.en-rama { left: -28%; top: -12%; width: 156%; height: 128%; z-index: 0; }
+.d10-corazonfondo.en-rama .relleno { transition: opacity 2.5s ease; }
+.d10-rama-box .d10-rama-svg, .d10-rama-box .d10-flor { position: relative; z-index: 1; }
+.d10-rama-box .d10-flor { position: absolute; }
+.d10-rama-box { transition: top 1.2s ease; }
+.d10-rama.d10-carta .d10-rama-box { top: 39%; }
+.d10-rama.d10-carta .d10-prog { opacity: 0; transition: opacity .6s; }

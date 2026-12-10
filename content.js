@@ -971,11 +971,20 @@ window.ADVENT_CONTENT = [
         "Una rama desnuda también guarda flores: solo necesita que alguien la toque con cariño.",
         "Así floreciste en mi vida: poquito a poquito, y de pronto todo se llenó de color.",
         "Las buganvilias crecen donde hay sol y paciencia. Contigo aprendí a tener las dos.",
-        "[PERSONAL: cuándo y dónde fue la foto de las buganvilias, y qué recuerdas de ese momento]",
+        "Aquel día en la huaca, entre buganvilias y nombres científicos, entendí que no necesito saber de plantas para saber cuál es mi flor favorita: eres tú, la que hace florecer hasta mis días más grises.",
         "Mientras tú mirabas las flores, yo pensaba que la más bonita del jardín eras tú.",
         "Gracias por llenar de color mis días, mi bella niña."
       ],
-      "ramaFinal": "La rama ya no está desnuda… y mi corazón tampoco, desde que llegaste tú. ♥",
+      "ramaFinal": [
+        "Mi hermosa niña, no sabes cuántos recuerdos tengo de ti en mi cabecita.",
+        "Quiero que sepas que, entre todas las rosas que hay y que habrá, tú eres la que permanece florecida: hermosa todos los días, fuerte en los momentos difíciles, dándome amor con tu forma de ser que me encanta.",
+        "Me gustas tal y como eres. A pesar de algunas diferencias que tenemos, cada día me enamoro más de ti, porque cada día conozco algo nuevo de ti, así sea algo pequeñito o muy grande.",
+        "Eres una de las inspiraciones más importantes de mi vida. Verte superarte cada día me inspira a salir adelante, a ser una mejor persona y a aprender cosas que no pensé que me atrevería a aprender.",
+        "Hiciste todo eso y más, mi hermosa niña, mi bellísima Valery. Quiero que sepas que te quiero y te amo muchísimo.",
+        "Y aunque llevemos poco tiempo juntos, me gustaría que esto dure mucho más, porque quiero saber cómo se siente tener a mi lado, por mucho tiempo, a la persona que me hace tan feliz todos los días.",
+        "No sé qué nos depare el futuro, pero créeme que me esforzaré para que sea el mejor de todos.",
+        "Te amo, mi querida Valery, y eso no cambiará con el tiempo, porque seguirá aumentando cada vez más. ♥"
+      ],
       "telescopio": [
         { "nombre": "La de la playa", "texto": "Aquella tarde en la playa, con Ronal y Toñito, caminando a tu lado mientras caía el atardecer. Ese día se quedó guardado en mi corazón." },
         { "nombre": "La del cine", "texto": "La noche del cine en Halloween: yo veía la película, pero más me gustaba ver tus reacciones y a los niños disfrazados, sobre todo al del dinosaurio." },

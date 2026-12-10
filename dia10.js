@@ -201,6 +201,20 @@
   /* =====================================================================
      2. 🌸 LA RAMA QUE FLORECE
      ===================================================================== */
+  /* 💗 corazón gigante de fondo (se dibuja solo, late y se llena de color) */
+  const corazonGrande = () => el("div", "d10-corazonfondo", '<svg viewBox="-6 -6 112 102" aria-hidden="true"><defs><radialGradient id="d10cf" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".95"/><stop offset=".55" stop-color="#e0204a" stop-opacity=".7"/><stop offset="1" stop-color="#7a0a3a" stop-opacity=".15"/></radialGradient></defs><path class="glow" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/><path class="relleno" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z" fill="url(#d10cf)"/><path class="linea" pathLength="1" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/><path class="linea b" pathLength="1" transform="translate(50 47) scale(.82) translate(-50 -47)" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/></svg>');
+  /* ramitas de buganvilia colgando en las esquinas de arriba */
+  function ramitas(ov) { const rami = (lado) => { let g = ""; [[18, 26, 1.1], [44, 16, .9], [30, 52, .95], [66, 30, .8], [12, 74, .85], [52, 62, .7], [84, 14, .7]].forEach((q, i) => { g += `<g transform="translate(${q[0] - 30 * q[2]} ${q[1] - 30 * q[2]}) scale(${q[2]})">${racimo(i, rnd(0, 120))}</g>`; }); const d = el("div", "d10-buga " + lado, '<svg viewBox="0 0 110 100" aria-hidden="true"><path d="M-6,4 C20,14 40,30 60,30 S96,10 112,4 M-6,4 C10,30 20,60 10,92" fill="none" stroke="#4a2e24" stroke-width="2"/>' + g + "</svg>"); ov.appendChild(d); }; rami("izq"); rami("der"); }
+  /* lee una carta por partes (si es una lista); el corazón late con cada parte. Tocar el texto pasa a la siguiente */
+  function lector(ov, di, corazon, vivo, alFinal) {
+    const latido = () => { if (!corazon) return; corazon.classList.remove("late"); void corazon.offsetWidth; corazon.classList.add("late"); };
+    return (L) => {
+      if (!Array.isArray(L)) { di(L); latido(); if (alFinal) alFinal(); return; } let i = 0, id = 0, tv = 0; ov.classList.add("d10-carta");
+      const sig = () => { if (!vivo()) return; if (i >= L.length) return;  clearTimeout(id); tv = performance.now(); di(L[i]); latido(); const w = String(L[i]).split(/\s+/).length; i++; if (i < L.length) id = setTimeout(sig, 3000 + w * 360); else if (alFinal) esperar(ov, alFinal, 1200);  };
+      alCerrar(() => clearTimeout(id)); const fr = ov.querySelector(".d6-frase"); if (fr) fr.addEventListener("click", (e) => { e.stopPropagation(); if (i < L.length && performance.now() - tv > 1500) { audio(); sig(); } }); sig();
+    };
+  }
+
   const ANCLAS = [[36, 84], [54, 42], [92, 81], [10, 60], [81, 14], [96, 22]];
   /* colores de las brácteas: rojo carmesí como las buganvilias de la foto de la huaca. Cámbialos aquí si tu foto tiene otro tono */
   const TINTES = [["#ff3b5c", "#d90f3a", "#7a0620"], ["#ff4f6e", "#e0204a", "#8a0b2a"], ["#ff3d7f", "#d3125a", "#7d0838"]];
@@ -245,6 +259,10 @@
     ov.appendChild(el("p", "d6-pista", "Toca la rama desnuda 🌿"));
     const caja = el("div", "d10-rama-box", '<svg class="d10-rama-svg" viewBox="0 0 100 125" aria-hidden="true"><g class="hojas">' + HOJAS.map(hojaRama).join("") + '</g><g class="tr"><path pathLength="1" d="M-2,112 C20,100 30,86 44,80 S70,66 78,50 S96,28 104,18"/><path pathLength="1" d="M44,80 C50,66 46,52 54,40"/><path pathLength="1" d="M62,72 C74,78 88,76 98,84"/><path pathLength="1" d="M28,92 C20,80 14,70 8,58"/><path pathLength="1" d="M78,50 C70,38 72,26 80,12"/></g></svg>');
     ov.appendChild(caja);
+    /* 💗 fondo: corazón gigante detrás de la rama (se llena cuando se arma el ramo) + ramitas en las esquinas + pétalos que caen */
+    const corazon = corazonGrande(); corazon.classList.add("en-rama"); caja.insertBefore(corazon, caja.firstChild); ramitas(ov);
+    const ivp = setInterval(() => { if (!document.hidden && ov.isConnected) petalo(ov, rnd(0, ov.clientWidth), -20); }, 1400); alCerrar(() => clearInterval(ivp));
+    const leer = lector(ov, di, corazon, () => ok, () => { corazon.classList.add("final"); fuegos(ov, S, 5); lluviaPetalos(ov, 40); arpegio(); });
     let brotado = false, abiertas = 0, p2 = null; const flores = [];
     /* al abrir las 6: las flores vuelan al centro, la rama se desvanece y se arma el ramo completo */
     const juntar = () => {
@@ -256,7 +274,7 @@
         const [x, y] = centro(ov, caja); S.sys.burst(x, y - caja.clientHeight * .12, 80, ["#ff8fc7", "#ffd98a", "#fff4dd"], 260, 20); onda(ov, x, y - caja.clientHeight * .12, "#ff8fc7");
         for (let k = 0; k < 7; k++) tono(520 + k * 80, .8 + k * .28, .45, "sine", .035, 1000 + k * 80);
       }, 1300);
-      esperar(ov, () => { di(fin); lluviaPetalos(ov, 44); fuegos(ov, S, 5); arpegio(); caja.classList.add("completa"); }, 5200);
+      esperar(ov, () => { corazon.classList.add("lleno"); lluviaPetalos(ov, 44); fuegos(ov, S, 3); caja.classList.add("completa"); leer(fin); }, 5200);
     };
     const brotar = () => {
       if (brotado) return; brotado = true; quitaPista(ov); audio(); whoosh(); caja.classList.add("brotada");
@@ -412,18 +430,11 @@
     ov.appendChild(el("p", "d6-pista", pista));
     const W = S.W, H = S.H, bw = Math.round(Math.min(W * .86, H * .58 * .8)), bh = Math.round(bw * 1.25), dpr = S.dpr;
     const caja = el("div", "d10-fotobox"); caja.style.cssText = `width:${bw}px;height:${bh}px;top:${Math.round(H * .43 - bh / 2)}px`;
-    /* 💗 corazón gigante detrás de la foto (se dibuja solo, late y brilla) + ramitas de buganvilia en las esquinas */
-    const cw = Math.round(Math.min(W * 1.15, bh * 1.75)), corazon = el("div", "d10-corazonfondo", '<svg viewBox="-6 -6 112 102" aria-hidden="true"><defs><radialGradient id="d10cf" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".95"/><stop offset=".55" stop-color="#e0204a" stop-opacity=".7"/><stop offset="1" stop-color="#7a0a3a" stop-opacity=".15"/></radialGradient></defs><path class="glow" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/><path class="relleno" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z" fill="url(#d10cf)"/><path class="linea" pathLength="1" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/><path class="linea b" pathLength="1" transform="translate(50 47) scale(.82) translate(-50 -47)" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/></svg>');
+    /* 💗 corazón gigante detrás de la foto + ramitas de buganvilia en las esquinas */
+    const cw = Math.round(Math.min(W * 1.15, bh * 1.75)), corazon = corazonGrande();
     corazon.style.cssText = `width:${cw}px;height:${Math.round(cw * .91)}px;left:${Math.round(W / 2 - cw / 2)}px;top:${Math.round(H * .43 - cw * .91 * .47)}px`; ov.appendChild(corazon);
-    const rami = (lado) => { let g = ""; [[18, 26, 1.1], [44, 16, .9], [30, 52, .95], [66, 30, .8], [12, 74, .85], [52, 62, .7], [84, 14, .7]].forEach((q, i) => { g += `<g transform="translate(${q[0] - 30 * q[2]} ${q[1] - 30 * q[2]}) scale(${q[2]})">${racimo(i, rnd(0, 120))}</g>`; }); const d = el("div", "d10-buga " + lado, '<svg viewBox="0 0 110 100" aria-hidden="true"><path d="M-6,4 C20,14 40,30 60,30 S96,10 112,4 M-6,4 C10,30 20,60 10,92" fill="none" stroke="#4a2e24" stroke-width="2"/>' + g + "</svg>"); ov.appendChild(d); };
-    rami("izq"); rami("der");
-    const latido = () => { corazon.classList.remove("late"); void corazon.offsetWidth; corazon.classList.add("late"); };
-    /* la carta: si petalosTexto es una lista, se lee por partes (toca el texto para pasar a la siguiente) */
-    const leer = (L) => {
-      if (!Array.isArray(L)) { di(L); return; } let i = 0, id = 0, tv = 0; ov.classList.add("d10-carta");
-      const sig = () => { if (!ok || i >= L.length) return; clearTimeout(id); tv = performance.now(); di(L[i]); latido(); const w = String(L[i]).split(/\s+/).length; i++; if (i < L.length) id = setTimeout(sig, 3000 + w * 360); else esperar(ov, () => { corazon.classList.add("final"); fuegos(ov, S, 4); lluviaPetalos(ov, 30); }, 1200); };
-      alCerrar(() => clearTimeout(id)); const fr = ov.querySelector(".d6-frase"); if (fr) fr.addEventListener("click", (e) => { e.stopPropagation(); if (i < L.length && performance.now() - tv > 1500) { audio(); sig(); } }); sig();
-    };
+    ramitas(ov);
+    const leer = lector(ov, di, corazon, () => ok, () => { corazon.classList.add("final"); fuegos(ov, S, 4); lluviaPetalos(ov, 30); });
     const cvF = el("canvas", "d10-lienzo"), cvP = el("canvas", "d10-lienzo d10-pet"); [cvF, cvP].forEach((q) => { q.width = Math.round(bw * dpr); q.height = Math.round(bh * dpr); }); caja.append(cvF, cvP); ov.appendChild(caja);
     pintaFoto(cvF, null, nombre); const im = new Image(); im.onload = () => { if (ok) pintaFoto(cvF, im, nombre); }; im.src = ruta;
     /* capa de pétalos */
