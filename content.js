@@ -984,7 +984,15 @@ window.ADVENT_CONTENT = [
       ],
       "telescopioFinal": "Cuatro constelaciones, ninguna igual a otra, y en el centro de todas estás tú. ♥",
       "petalosPista": "Pasa el dedo para quitar los pétalos 🌸",
-      "petalosTexto": "[PERSONAL: cuándo y dónde se tomó esta foto y qué recuerdas de ese momento]",
+      "petalosTexto": [
+        "Esta foto es una de las mejores que tengo guardadas en mi corazón, porque ese día fuimos a la huaca, nos divertimos, reímos juntos y, lo mejor de todo, te vi muy feliz.",
+        "Y más aún cuando me explicabas las distintas clases de plantas que había en el jardín. Tal vez no recuerde mucho sus nombres, porque me los decías en su nombre científico…",
+        "…y me sorprendía cada vez más de ti: de tu inteligencia y de tu elegancia para escoger las palabras al describir las cosas que te gustan.",
+        "Pude ver que, tal como me lo habías dicho, las plantas te fascinan: sus compuestos químicos, sus beneficios, su hermoso color y muchas cosas más que me contaste ese día, mi bella niña.",
+        "Quiero decirte que ese día fue muy especial para mí, porque a pesar de las dificultades y los problemas que llevábamos encima, encontramos un huequito de tiempo para divertirnos, despejar la mente y ser felices.",
+        "Gracias por hacer de mis días los mejores, así sea el día más simple de todos: con solo escuchar tu voz o recordarte, se vuelven más que especiales, mi queridísima niña hermosa.",
+        "Te quiero mucho y eso no cambiará. Muchos beshitos y abracitos para la niña más hermosa de todas, mi querida Valery. ♥"
+      ],
       "corazon": [
         "Mi corazón tiene un ritmo nuevo desde que estás en mi vida.",
         "Late más rápido cuando agarro tu mano.",

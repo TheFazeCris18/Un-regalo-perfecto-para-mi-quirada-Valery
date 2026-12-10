@@ -202,28 +202,75 @@
      2. 🌸 LA RAMA QUE FLORECE
      ===================================================================== */
   const ANCLAS = [[36, 84], [54, 42], [92, 81], [10, 60], [81, 14], [96, 22]];
-  const FLOR_SVG = '<svg viewBox="0 0 60 60" aria-hidden="true"><g class="br"><path d="M30,30 C16,24 12,7 28,3 C44,7 42,24 30,30Z" transform="rotate(0 30 30)"/><path d="M30,30 C16,24 12,7 28,3 C44,7 42,24 30,30Z" transform="rotate(120 30 30)"/><path d="M30,30 C16,24 12,7 28,3 C44,7 42,24 30,30Z" transform="rotate(240 30 30)"/></g><circle cx="30" cy="30" r="4.5" fill="#fff6d6"/><circle cx="27" cy="28" r="1.6" fill="#ffd36b"/><circle cx="33" cy="29" r="1.6" fill="#ffd36b"/><circle cx="30" cy="33" r="1.6" fill="#ffd36b"/></svg>';
+  /* colores de las brácteas: rojo carmesí como las buganvilias de la foto de la huaca. Cámbialos aquí si tu foto tiene otro tono */
+  const TINTES = [["#ff3b5c", "#d90f3a", "#7a0620"], ["#ff4f6e", "#e0204a", "#8a0b2a"], ["#ff3d7f", "#d3125a", "#7d0838"]];
+  let gid = 0;
+  /* florecita blanca de 5 puntas (la flor verdadera de la buganvilia, en el centro) */
+  const estrellita = (x, y, s) => { s = s || 2.4; let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? .42 : 1) * s; d += (i ? "L" : "M") + (x + Math.cos(a) * r).toFixed(2) + "," + (y + Math.sin(a) * r).toFixed(2); } return `<path d="${d}Z" fill="#fffaf0"/><circle cx="${x}" cy="${y}" r="${(s * .32).toFixed(2)}" fill="#ffcf5a"/>`; };
+  /* un racimo: 3 brácteas de papel con nervaduras + 3 florecitas blancas */
+  function racimo(t, rot) {
+    const id = "d10b" + (++gid), c = TINTES[t % TINTES.length];
+    const br = `<path class="bc" fill="url(#${id})" d="M30,31 C21,27 15,18 18.5,10.5 C21.5,5 26.5,2.8 30,1.8 C33.5,2.8 38.5,5 41.5,10.5 C45,18 39,27 30,31Z"/><path class="vn" d="M30,29 L30,5 M30,24 Q25,20 21.5,13.5 M30,24 Q35,20 38.5,13.5 M30,16 Q27,12.5 24.5,8 M30,16 Q33,12.5 35.5,8"/>`;
+    return `<defs><radialGradient id="${id}" cx="50%" cy="95%" r="95%"><stop offset="0" stop-color="${c[2]}"/><stop offset=".3" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></radialGradient></defs>` +
+      `<g transform="rotate(${(rot || 0).toFixed(0)} 30 30)"><g class="br">${[0, 120, 240].map((a) => `<g transform="rotate(${a} 30 30)"><g class="bi">${br}</g></g>`).join("")}</g>` +
+      `<g class="fl"><path d="M30,30 L30,25 M30,30 L26.5,32.5 M30,30 L33.5,32.5" stroke="#e9f2c8" stroke-width=".9"/>${estrellita(30, 24.6)}${estrellita(26, 33)}${estrellita(34, 33)}</g></g>`;
+  }
+  /* hojitas verdes que salen en la rama al brotar */
+  const HOJAS = [[18, 101, -35, 1], [34, 88, -60, .9], [52, 76, -30, 1.1], [66, 63, -70, .9], [86, 38, -45, 1], [49, 62, -115, .9], [75, 75, 25, .9], [17, 76, -125, .85], [76, 30, -105, .9], [92, 82, 20, .8], [60, 73, 60, .8], [40, 82, 140, .8]];
+  const hojaRama = (h, i) => `<g transform="translate(${h[0]} ${h[1]}) rotate(${h[2]}) scale(${h[3]})"><g class="hj" style="--d:${(i * .08).toFixed(2)}s"><path d="M0,0 C2.5,-3.2 8,-3.6 11,0 C8,3.6 2.5,3.2 0,0Z" fill="${i % 2 ? "#3d7a44" : "#2f6638"}"/><path d="M.5,0 L10,0" stroke="#7fb27a" stroke-width=".35"/></g></g>`;
+
+  /* el ramo completo (SVG 200×250): papel, tallos, hojas, ~21 racimos, nubecitas blancas, papel kraft y lazo */
+  function ramoSVG() {
+    let hojas = "", tallos = "", nubes = "", racs = [];
+    for (let i = 0; i < 16; i++) { const a = (-200 + i * 220 / 15 + rnd(-6, 6)) * Math.PI / 180, x = 100 + Math.cos(a) * 52, y = 96 + Math.sin(a) * 42, s = rnd(1.4, 2);
+      hojas += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 180 / Math.PI).toFixed(0)}) scale(${s.toFixed(2)})"><g class="hj" style="--d:${(.5 + i * .04).toFixed(2)}s"><path d="M0,0 C3,-4.2 10,-4.6 14,0 C10,4.6 3,4.2 0,0Z" fill="${i % 2 ? "#3d7a44" : "#2c6236"}"/><path d="M.5,0 L13,0" stroke="#86b97f" stroke-width=".4"/></g></g>`; }
+    for (let i = 0; i < 8; i++) { const x1 = 100 + (i - 3.5) * 9, x2 = 100 + (i - 3.5) * 2.4; tallos += `<path d="M${x1.toFixed(1)},118 Q${((x1 + x2) / 2).toFixed(1)},175 ${x2.toFixed(1)},243"/>`; }
+    const N = 21;
+    for (let i = 0; i < N; i++) { const r = Math.sqrt((i + .6) / N), a = i * 2.39996 + .4; racs.push({ x: 100 + Math.cos(a) * r * 62, y: 92 + Math.sin(a) * r * 50, s: 1.12 - r * .25 + rnd(-.05, .08), t: i % 3 === 2 ? 2 : i % 2, d: 1 + r * 1.5 + rnd(0, .25) }); }
+    racs.sort((p, q) => p.y - q.y);
+    for (let i = 0; i < 24; i++) { const a = rnd(-200, 20) * Math.PI / 180, r = rnd(.82, 1.08); nubes += `<circle cx="${(100 + Math.cos(a) * r * 66).toFixed(1)}" cy="${(94 + Math.sin(a) * r * 54).toFixed(1)}" r="${rnd(1, 1.8).toFixed(1)}"/>`; }
+    return `<defs><linearGradient id="d10pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ee"/><stop offset="1" stop-color="#f0a4c2"/></linearGradient><linearGradient id="d10kr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd0ad"/><stop offset=".55" stop-color="#d7ad80"/><stop offset="1" stop-color="#b98a5e"/></linearGradient></defs>` +
+      `<path class="pap" d="M14,78 L92,230 L108,230 L186,78 Q160,38 128,48 Q100,26 72,48 Q40,38 14,78Z" fill="url(#d10pa)" stroke="rgba(255,255,255,.6)" stroke-width=".8"/>` +
+      `<g class="tal" stroke="#52803f" stroke-width="2.2" fill="none" stroke-linecap="round">${tallos}</g>` + hojas +
+      racs.map((p) => `<g transform="translate(${(p.x - 30 * p.s).toFixed(1)} ${(p.y - 30 * p.s).toFixed(1)}) scale(${p.s.toFixed(2)})"><g class="cl" style="animation-delay:${p.d.toFixed(2)}s">${racimo(p.t, rnd(0, 120))}</g></g>`).join("") +
+      `<g class="nb" fill="#fffaf2">${nubes}</g>` +
+      `<g class="kr"><path d="M34,136 L92,230 L108,230 L166,136 Q134,152 100,146 Q66,152 34,136Z" fill="url(#d10kr)"/><path d="M100,147 L100,229 M66,147 L95,228 M134,147 L105,228" stroke="rgba(110,60,25,.25)" stroke-width=".8" fill="none"/></g>` +
+      `<g class="lazo"><path d="M71,193 Q100,199 129,193 L128,199 Q100,205 72,199Z" fill="#ffe9c4" stroke="#d9a55a" stroke-width=".6"/><path d="M100,196 C84,178 68,184 72,196 C76,208 90,204 100,196Z" fill="#fff1d6" stroke="#d9a55a" stroke-width=".8"/><path d="M100,196 C116,178 132,184 128,196 C124,208 110,204 100,196Z" fill="#fff1d6" stroke="#d9a55a" stroke-width=".8"/><path d="M98,197 L86,226 L91,223 L94,229 L100,199Z" fill="#ffe2a8" stroke="#d9a55a" stroke-width=".6"/><path d="M102,197 L114,226 L109,223 L106,229 L100,199Z" fill="#ffe2a8" stroke="#d9a55a" stroke-width=".6"/><circle cx="100" cy="196" r="4.2" fill="#ffe2a8" stroke="#d9a55a" stroke-width=".8"/></g>`;
+  }
+
   FX.ramaFlorece = function (fx) {
     const L = G(fx, "rama"), fin = G(fx, "ramaFinal"), N = ANCLAS.length;
     const ov = capa(fx, "d10-rama", "La rama que florece"); let ok = true; alCerrar(() => { ok = false; });
     const S = lienzo(ov, (cx, dt) => S.sys.draw(cx, dt)); const di = nar(ov), pr = prog(ov, N, "🌸"); motas(ov, S, "#ffb3d9");
     ov.appendChild(el("p", "d6-pista", "Toca la rama desnuda 🌿"));
-    const caja = el("div", "d10-rama-box", '<svg class="d10-rama-svg" viewBox="0 0 100 125" aria-hidden="true"><g class="tr"><path pathLength="1" d="M-2,112 C20,100 30,86 44,80 S70,66 78,50 S96,28 104,18"/><path pathLength="1" d="M44,80 C50,66 46,52 54,40"/><path pathLength="1" d="M62,72 C74,78 88,76 98,84"/><path pathLength="1" d="M28,92 C20,80 14,70 8,58"/><path pathLength="1" d="M78,50 C70,38 72,26 80,12"/></g></svg>');
+    const caja = el("div", "d10-rama-box", '<svg class="d10-rama-svg" viewBox="0 0 100 125" aria-hidden="true"><g class="hojas">' + HOJAS.map(hojaRama).join("") + '</g><g class="tr"><path pathLength="1" d="M-2,112 C20,100 30,86 44,80 S70,66 78,50 S96,28 104,18"/><path pathLength="1" d="M44,80 C50,66 46,52 54,40"/><path pathLength="1" d="M62,72 C74,78 88,76 98,84"/><path pathLength="1" d="M28,92 C20,80 14,70 8,58"/><path pathLength="1" d="M78,50 C70,38 72,26 80,12"/></g></svg>');
     ov.appendChild(caja);
-    let brotado = false, abiertas = 0; const flores = [];
+    let brotado = false, abiertas = 0, p2 = null; const flores = [];
+    /* al abrir las 6: las flores vuelan al centro, la rama se desvanece y se arma el ramo completo */
+    const juntar = () => {
+      if (!ok) return; caja.classList.add("junta"); if (p2) p2.classList.add("off"); whoosh();
+      flores.forEach((b, i) => setTimeout(() => { if (!ok) return; b.classList.add("vuela"); b.style.left = "50%"; b.style.top = "36%"; }, i * 110));
+      esperar(ov, () => {
+        const r = el("div", "d10-ramo", '<svg viewBox="0 0 200 250" role="img" aria-label="Ramo de buganvilias">' + ramoSVG() + "</svg>");
+        caja.appendChild(r); requestAnimationFrame(() => r.classList.add("on"));
+        const [x, y] = centro(ov, caja); S.sys.burst(x, y - caja.clientHeight * .12, 80, ["#ff8fc7", "#ffd98a", "#fff4dd"], 260, 20); onda(ov, x, y - caja.clientHeight * .12, "#ff8fc7");
+        for (let k = 0; k < 7; k++) tono(520 + k * 80, .8 + k * .28, .45, "sine", .035, 1000 + k * 80);
+      }, 1300);
+      esperar(ov, () => { di(fin); lluviaPetalos(ov, 44); fuegos(ov, S, 5); arpegio(); caja.classList.add("completa"); }, 5200);
+    };
     const brotar = () => {
-      if (brotado) return; brotado = true; quitaPista(ov); audio(); whoosh();
-      ov.appendChild(el("p", "d6-pista", "Toca cada brote para abrirlo 💗"));
+      if (brotado) return; brotado = true; quitaPista(ov); audio(); whoosh(); caja.classList.add("brotada");
+      p2 = el("p", "d6-pista", "Toca cada brote para abrirlo 💗"); ov.appendChild(p2);
       ANCLAS.forEach((a, i) => {
-        const b = el("button", "d10-flor", FLOR_SVG); b.type = "button"; b.setAttribute("aria-label", "Brote de buganvilia " + (i + 1));
+        const b = el("button", "d10-flor", '<svg viewBox="0 0 60 60" aria-hidden="true">' + racimo(i, rnd(-20, 20)) + "</svg>"); b.type = "button"; b.setAttribute("aria-label", "Brote de buganvilia " + (i + 1));
         b.style.cssText = `left:${a[0]}%;top:${(a[1] / 125 * 100).toFixed(1)}%;--r:${rnd(-25, 25).toFixed(0)}deg;--d:${(-i * .6).toFixed(1)}s`; caja.appendChild(b); flores.push(b);
         setTimeout(() => { if (!ok) return; b.classList.add("brota"); tono(500 + i * 90, 0, .35, "sine", .04, 900 + i * 90); }, 300 + i * 420);
         b.addEventListener("click", (e) => {
           e.stopPropagation(); if (!brotado || b.classList.contains("abierta") || !b.classList.contains("brota")) return;
-          b.classList.add("abierta"); audio(); quitaPista(ov); const [x, y] = centro(ov, b);
+          b.classList.add("abierta"); audio(); p2.classList.add("off"); const [x, y] = centro(ov, b);
           for (let q = 0; q < 10; q++) setTimeout(() => ok && petalo(ov, x + rnd(-14, 14), y + rnd(-10, 10)), q * 80);
           S.sys.burst(x, y, 34, ["#ff8fc7", "#ffd98a", "#fff4dd"], 190, 30); onda(ov, x, y, "#ff8fc7"); campanita(abiertas); di(L[abiertas % L.length]); abiertas++; pr(abiertas);
-          if (abiertas === N) esperar(ov, () => { di(fin); lluviaPetalos(ov, 44); fuegos(ov, S, 5); arpegio(); caja.classList.add("completa"); }, 4800);
+          if (abiertas === N) esperar(ov, juntar, 4800);
         });
       });
     };
@@ -237,6 +284,12 @@
   const ESTRELLAS = [["Sirio", 6.752, -16.716, -1.46], ["Canopus", 6.399, -52.696, -.74], ["Arturo", 14.261, 19.182, -.05], ["Alfa Centauri", 14.660, -60.834, -.27], ["Vega", 18.616, 38.784, .03], ["Capella", 5.278, 45.998, .08], ["Rigel", 5.242, -8.202, .13], ["Procyon", 7.655, 5.225, .34], ["Achernar", 1.629, -57.237, .46], ["Betelgeuse", 5.919, 7.407, .5], ["Hadar", 14.064, -60.373, .61], ["Altair", 19.846, 8.868, .76], ["Acrux", 12.443, -63.099, .76], ["Aldebarán", 4.599, 16.509, .85], ["Antares", 16.490, -26.432, 1.06], ["Spica", 13.420, -11.161, .97], ["Pollux", 7.755, 28.026, 1.14], ["Fomalhaut", 22.961, -29.622, 1.16], ["Mimosa", 12.795, -59.689, 1.25], ["Deneb", 20.690, 45.280, 1.25], ["Régulo", 10.140, 11.967, 1.35], ["Adhara", 6.977, -28.972, 1.5], ["Cástor", 7.577, 31.889, 1.58], ["Gacrux", 12.519, -57.113, 1.64], ["Shaula", 17.560, -37.104, 1.62], ["Bellatrix", 5.419, 6.350, 1.64], ["Elnath", 5.438, 28.608, 1.65], ["Miaplacidus", 9.220, -69.717, 1.67], ["Alnilam", 5.604, -1.202, 1.69], ["Alnitak", 5.679, -1.943, 1.74], ["Mintaka", 5.533, -.299, 2.2], ["Saiph", 5.796, -9.670, 2.07], ["Imai", 12.252, -58.749, 2.8], ["Alción", 3.791, 24.105, 2.9], ["Sargas", 17.622, -42.998, 1.87], ["Atria", 16.811, -69.028, 1.9], ["Alphard", 9.460, -8.659, 1.98], ["Hamal", 2.119, 23.462, 2.0], ["Diphda", .726, -17.987, 2.04], ["Alpheratz", .139, 29.09, 2.06], ["Mirfak", 3.405, 49.861, 1.8], ["Menkar", 3.038, 4.09, 2.5], ["Tau Sco", 16.598, -28.216, 2.8]];
   const LINEAS = [["Betelgeuse", "Bellatrix"], ["Bellatrix", "Mintaka"], ["Mintaka", "Alnilam"], ["Alnilam", "Alnitak"], ["Alnitak", "Saiph"], ["Saiph", "Rigel"], ["Rigel", "Mintaka"], ["Betelgeuse", "Alnitak"],
     ["Acrux", "Gacrux"], ["Mimosa", "Imai"], ["Antares", "Tau Sco"], ["Tau Sco", "Sargas"], ["Sargas", "Shaula"], ["Aldebarán", "Alción"], ["Cástor", "Pollux"], ["Sirio", "Adhara"], ["Alpheratz", "Hamal"]];
+  /* más estrellas reales (AR en horas, Dec en grados, magnitud) para que el cielo se vea más lleno */
+  ESTRELLAS.push(["Mirach", 1.162, 35.621, 2.05], ["Almach", 2.065, 42.33, 2.1], ["Algol", 3.136, 40.956, 2.1], ["Schedar", .675, 56.537, 2.24], ["Caph", .153, 59.15, 2.28], ["Ankaa", .438, -42.306, 2.4], ["Alnair", 22.137, -46.961, 1.74], ["Peacock", 20.427, -56.735, 1.94], ["Enif", 21.736, 9.875, 2.39], ["Markab", 23.079, 15.205, 2.48], ["Scheat", 23.063, 28.083, 2.42], ["Algenib", .221, 15.184, 2.83], ["Sadr", 20.370, 40.257, 2.23], ["Rasalhague", 17.582, 12.56, 2.08], ["Kaus Australis", 18.403, -34.385, 1.85], ["Nunki", 18.921, -26.297, 2.05], ["Suhail", 9.133, -43.43, 2.21], ["Avior", 8.375, -59.51, 1.86], ["Aspidiske", 9.285, -59.275, 2.25], ["Naos", 8.060, -40.003, 2.25], ["Wezen", 7.140, -26.393, 1.83], ["Mirzam", 6.378, -17.956, 1.98], ["Aludra", 7.402, -29.303, 2.45], ["Phact", 5.661, -34.074, 2.65], ["Arneb", 5.546, -17.822, 2.58], ["Nihal", 5.471, -20.759, 2.84], ["Menkalinan", 5.992, 44.947, 1.9], ["Alhena", 6.629, 16.399, 1.93], ["Tejat", 6.383, 22.514, 2.88], ["Mebsuta", 6.732, 25.131, 3.0], ["Zaurak", 3.967, -13.509, 2.95], ["Acamar", 2.971, -40.305, 2.9], ["Ain", 4.477, 19.18, 3.5], ["Theta Tau", 4.476, 15.87, 3.4], ["Gamma Tau", 4.330, 15.628, 3.65], ["Electra", 3.747, 24.113, 3.7], ["Maia", 3.763, 24.368, 3.87], ["Atlas", 3.819, 24.053, 3.6], ["Merope", 3.772, 23.948, 4.1], ["Taygeta", 3.754, 24.467, 4.3], ["Meissa", 5.585, 9.934, 3.39], ["Hatysa", 5.590, -5.91, 2.77], ["Cursa", 5.131, -5.086, 2.78], ["Sheratan", 1.911, 20.808, 2.64], ["Mira", 2.322, -2.977, 3.0], ["Baten Kaitos", 1.858, -10.335, 3.7], ["Alfa Pictoris", 6.803, -61.94, 3.27], ["Alfa Doradus", 4.567, -55.045, 3.27], ["Alfa Reticuli", 4.240, -62.474, 3.35], ["Beta Hydri", .429, -77.25, 2.8], ["Alfa Hydri", 1.98, -61.57, 2.86]);
+  LINEAS.push(["Sirio", "Mirzam"], ["Sirio", "Wezen"], ["Wezen", "Adhara"], ["Wezen", "Aludra"], ["Markab", "Scheat"], ["Scheat", "Alpheratz"], ["Alpheratz", "Algenib"], ["Algenib", "Markab"], ["Alpheratz", "Mirach"], ["Mirach", "Almach"], ["Pollux", "Alhena"], ["Capella", "Menkalinan"], ["Mirfak", "Algol"], ["Arneb", "Nihal"], ["Meissa", "Betelgeuse"], ["Meissa", "Bellatrix"], ["Aldebarán", "Ain"], ["Ain", "Gamma Tau"], ["Gamma Tau", "Theta Tau"], ["Theta Tau", "Aldebarán"], ["Hamal", "Sheratan"]);
+  /* frasecitas que salen al romper una estrella mágica */
+  const FRASES_ESTALLIDO = ["Te quiero 💗", "Mi niña ✨", "Valery ♥", "Por siempre 💫", "Mi lugar favorito 🌙", "Mi estrella ⭐", "Contigo 💞"];
+  const COLF = [["#ff5e97", "#ffd98a", "#fff4dd"], ["#8fe0ff", "#c3a6ff", "#ffffff"], ["#ffb3d9", "#ff8fc7", "#fff4dd"], ["#9dffb0", "#ffe08a", "#ffffff"], ["#ffd36b", "#ff8a5c", "#fff4dd"]];
   const FASES = [[.03, "nueva"], [.22, "creciente"], [.28, "en cuarto creciente"], [.47, "gibosa creciente"], [.53, "llena"], [.72, "gibosa menguante"], [.78, "en cuarto menguante"], [.97, "menguante"], [2, "nueva"]];
 
   function luna(cx, x, y, r, ph) {
@@ -259,29 +312,79 @@
     const lunaAA = altaz(((Math.atan2(my, mx) / rad + 360) % 360) / 15, Math.asin(mz) / rad), g = (357.528 + .9856003 * d) * rad, lonS = (280.460 + .9856474 * d + 1.915 * Math.sin(g)) * rad;
     const ph = (((lonL - lonS) / TAU) % 1 + 1) % 1, nombreFase = FASES.find((f) => ph < f[0])[1], ilum = Math.round((1 - Math.cos(ph * TAU)) / 2 * 100);
     const textoLuna = `Luna ${nombreFase} · ${ilum}% iluminada` + (lunaAA[0] > 0 ? "" : " · aún bajo el horizonte");
-    let unidas = -1, ahora = 0; const nac = performance.now();
+    let unidas = -1, ahora = 0, rotas = 0, p2 = null; const nac = performance.now();
+    /* fondo con más estrellitas: unas fuera del mapa y otras muy tenues dentro */
+    const fondo = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(.4, 1.4), f: rnd(0, TAU), v: rnd(.6, 2.2) }));
+    const polvo = Array.from({ length: 130 }, () => ({ a: rnd(0, TAU), d: Math.sqrt(Math.random()) * .96, r: rnd(.3, .95), f: rnd(0, TAU), v: rnd(.8, 2.5) }));
+    /* ✨ estrellas mágicas: titilan en colores; al tocarlas estallan en un fuego artificial */
+    const magicas = [], chis = [], flash = [];
+    const nuevaMagica = () => { if (!ok || magicas.length >= 4) return; magicas.push({ a: rnd(0, TAU), d: rnd(.18, .86), h: rnd(0, 360), nace: performance.now() / 1000, f: rnd(0, TAU), x: -99, y: -99 }); };
+    function estalla(x, y) {
+      const pal = pick(COLF), corazon = Math.random() < .4; flash.push({ x, y, t: 0 });
+      if (corazon) for (let i = 0; i < 72; i++) { const q = i / 72 * TAU, hx = 16 * Math.pow(Math.sin(q), 3), hy = -(13 * Math.cos(q) - 5 * Math.cos(2 * q) - 2 * Math.cos(3 * q) - Math.cos(4 * q)); chis.push({ x, y, vx: hx * 9.5, vy: hy * 9.5, life: 1.7, m: 1.7, c: pal[i % 2], s: 2.1, g: 28, cr: false }); }
+      else for (let i = 0; i < 90; i++) { const a = i / 90 * TAU + rnd(-.05, .05), v = rnd(150, 215); chis.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(1.3, 1.9), m: 1.9, c: pick(pal), s: rnd(1.6, 2.4), g: 55, cr: Math.random() < .5 }); }
+      for (let i = 0; i < 40; i++) { const a = rnd(0, TAU), v = rnd(20, 90); chis.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.6, 1.1), m: 1.1, c: "#ffffff", s: rnd(1, 1.8), g: 20, cr: true }); }
+      ruido(0, .5, 2000, 300, .14, "bandpass"); tono(rnd(300, 600), 0, .3, "sine", .05, 80);
+      for (let k = 0; k < 6; k++) { ruido(.55 + k * .07, .06, 4000, 2500, .05, "highpass"); }
+      esperar(ov, () => { for (let k = 0; k < 4; k++) S.sys.burst(x + rnd(-60, 60), y + rnd(-50, 40), 14, pal, 70, 30); }, 650);
+    }
     const S = lienzo(ov, (cx, dt, t, S) => {
       ahora = t; const W = S.W, H = S.H, R = Math.min(W * .46, H * .34), x0 = W / 2, y0 = H * .4, ap = clamp((performance.now() - nac) / 1800, 0, 1);
       const P = (aa) => { const r = (Math.PI / 2 - aa[0]) / (Math.PI / 2) * R; return [x0 - r * Math.sin(aa[1]), y0 - r * Math.cos(aa[1])]; };
+      /* estrellitas del fondo (fuera del mapa) */
+      cx.fillStyle = "#dfe8ff"; fondo.forEach((s) => { const x = s.x * W, y = s.y * H; if (Math.hypot(x - x0, y - y0) < R + 6) return; cx.globalAlpha = ap * (.25 + .5 * (.5 + .5 * Math.sin(t * s.v + s.f))); cx.beginPath(); cx.arc(x, y, s.r, 0, TAU); cx.fill(); });
       const gr = cx.createRadialGradient(x0, y0, R * .1, x0, y0, R); gr.addColorStop(0, "#0b1030"); gr.addColorStop(.75, "#1a1646"); gr.addColorStop(1, "#4a2a5e");
       cx.globalAlpha = ap; cx.fillStyle = gr; cx.beginPath(); cx.arc(x0, y0, R, 0, TAU); cx.fill();
       cx.strokeStyle = "rgba(255,200,160,.65)"; cx.lineWidth = 2; cx.stroke(); cx.strokeStyle = "rgba(255,255,255,.08)"; cx.lineWidth = 1;
       [1 / 3, 2 / 3].forEach((q) => { cx.beginPath(); cx.arc(x0, y0, R * q, 0, TAU); cx.stroke(); });
+      /* polvo de estrellas tenue dentro del mapa */
+      cx.fillStyle = "#e8eeff"; polvo.forEach((s) => { cx.globalAlpha = ap * (.18 + .32 * (.5 + .5 * Math.sin(t * s.v + s.f))); cx.beginPath(); cx.arc(x0 + Math.cos(s.a) * s.d * R, y0 + Math.sin(s.a) * s.d * R, s.r, 0, TAU); cx.fill(); });
+      cx.globalAlpha = ap;
       cx.fillStyle = "rgba(255,230,190,.8)"; cx.font = `700 ${clamp(R * .1, 12, 18)}px "DM Sans", sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle";
       [["N", 0, -1], ["S", 0, 1], ["E", -1, 0], ["O", 1, 0]].forEach((q) => cx.fillText(q[0], x0 + q[1] * (R + 14), y0 + q[2] * (R + 14)));
       /* constelaciones (se dibujan al tocar «unir») */
       if (unidas >= 0) { const u = clamp((t - unidas) / 2.4, 0, 1); cx.strokeStyle = "rgba(255,226,160,.85)"; cx.lineWidth = 1.5; LINEAS.forEach((ln, q) => { const a = por[ln[0]], b = por[ln[1]]; if (!a || !b || a.aa[0] < 0 || b.aa[0] < 0) return; const f = clamp(u * LINEAS.length - q * .6, 0, 1); if (f <= 0) return; const [x1, y1] = P(a.aa), [x2, y2] = P(b.aa); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f); cx.stroke(); }); }
       est.forEach((e) => { if (e.aa[0] < 0) return; const [x, y] = P(e.aa), r = clamp(3.1 - e.m * .75, .9, 4.6), a = (.75 + .25 * Math.sin(t * 2 + e.f)) * ap; cx.globalAlpha = a * .3; cx.fillStyle = "#cfe0ff"; cx.beginPath(); cx.arc(x, y, r * 2.6, 0, TAU); cx.fill(); cx.globalAlpha = a; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(x, y, r, 0, TAU); cx.fill();
         if (e.m < 1 && unidas >= 0) { cx.globalAlpha = .75 * ap; cx.fillStyle = "#ffe8b8"; cx.font = `italic 600 ${clamp(R * .075, 11, 14)}px "Cormorant Garamond", serif`; cx.textAlign = "left"; cx.fillText(e.n, x + r + 4, y - 3); } });
+      /* estrellas mágicas */
+      magicas.forEach((m) => {
+        const ed = clamp((t - m.nace) / .8, 0, 1), pul = 1 + .28 * Math.sin(t * 4 + m.f), r = clamp(R * .022, 4.5, 7) * pul * ed, col = `hsl(${((m.h + t * 70) % 360).toFixed(0)}, 100%, 74%)`;
+        m.x = x0 + Math.cos(m.a) * m.d * R; m.y = y0 + Math.sin(m.a) * m.d * R;
+        cx.save(); cx.translate(m.x, m.y); cx.globalCompositeOperation = "lighter";
+        const g = cx.createRadialGradient(0, 0, 0, 0, 0, r * 4.5); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); cx.globalAlpha = .55 * ap; cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r * 4.5, 0, TAU); cx.fill();
+        cx.rotate(t * .6 + m.f); cx.globalAlpha = .9 * ap; cx.fillStyle = col; cx.beginPath();
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, l = (i % 2 ? r * .55 : r * 3.2); cx.lineTo(Math.cos(a) * l, Math.sin(a) * l); } cx.closePath(); cx.fill();
+        cx.globalAlpha = ap; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(0, 0, r * .6, 0, TAU); cx.fill(); cx.restore();
+      });
       cx.globalAlpha = ap;
       if (lunaAA[0] > 0) { const [x, y] = P(lunaAA); luna(cx, x, y, clamp(R * .075, 9, 16), ph); }
       /* la luna de ese día, siempre visible en la esquina */
-      const lx = clamp(W * .15, 44, 90), ly = H * .17; luna(cx, lx, ly, clamp(W * .045, 15, 24), ph); cx.fillStyle = "#fff0cf"; cx.font = `italic 600 ${clamp(W * .03, 12, 15)}px "Cormorant Garamond", serif`; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(textoLuna, lx, ly + clamp(W * .045, 15, 24) + 17);
+      cx.font = `italic 600 ${clamp(W * .03, 12, 15)}px "Cormorant Garamond", serif`; const lx = Math.max(clamp(W * .15, 44, 90), cx.measureText(textoLuna).width / 2 + 10), ly = H * .17; luna(cx, lx, ly, clamp(W * .045, 15, 24), ph); cx.fillStyle = "#fff0cf"; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(textoLuna, lx, ly + clamp(W * .045, 15, 24) + 17);
       cx.fillStyle = "rgba(255,230,190,.75)"; cx.font = `italic 600 ${clamp(W * .03, 12, 15)}px "Cormorant Garamond", serif`; cx.fillText(`${c.ciudad} · ${c.fecha.split("-").reverse().join("/")} · ${String(c.hora).padStart(2, "0")}:${String(c.minuto || 0).padStart(2, "0")}`, x0, y0 + R + 36);
+      /* fuegos artificiales de las estrellas rotas */
+      cx.globalCompositeOperation = "lighter";
+      for (let i = flash.length - 1; i >= 0; i--) { const f = flash[i]; f.t += dt; if (f.t > .4) { flash.splice(i, 1); continue; } const rr = 10 + f.t * 220, g = cx.createRadialGradient(f.x, f.y, 0, f.x, f.y, rr); g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(255,255,255,0)"); cx.globalAlpha = 1 - f.t / .4; cx.fillStyle = g; cx.beginPath(); cx.arc(f.x, f.y, rr, 0, TAU); cx.fill(); }
+      for (let i = chis.length - 1; i >= 0; i--) { const p = chis[i]; p.life -= dt; if (p.life <= 0) { chis.splice(i, 1); continue; }
+        const dr = Math.pow(.955, dt * 60); p.vx *= dr; p.vy = p.vy * dr + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        let al = clamp(p.life / p.m * 1.6, 0, 1); if (p.cr && p.life < .7) al *= Math.random() < .5 ? 1 : .15;
+        cx.globalAlpha = al * .8; cx.strokeStyle = p.c; cx.lineWidth = p.s; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(p.x - p.vx * .045, p.y - p.vy * .045); cx.lineTo(p.x, p.y); cx.stroke();
+        cx.globalAlpha = al; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.s * .9, 0, TAU); cx.fill(); }
+      cx.globalCompositeOperation = "source-over";
       cx.globalAlpha = 1; S.sys.draw(cx, dt);
     });
+    /* tocar una estrella mágica → se rompe y se vuelve fuego artificial; luego aparece otra en otro lugar */
+    ov.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return; const rc = ov.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
+      let k = -1, mejor = 34; magicas.forEach((m, i) => { const d = Math.hypot(m.x - x, m.y - y); if (d < mejor) { mejor = d; k = i; } });
+      if (k < 0) return; const m = magicas.splice(k, 1)[0]; audio(); rotas++; if (p2) p2.classList.add("off");
+      estalla(m.x, m.y); setTimeout(() => ok && flota(ov, m.x, m.y - 30, FRASES_ESTALLIDO[(rotas - 1) % FRASES_ESTALLIDO.length], "#fff0cf"), 250);
+      esperar(ov, nuevaMagica, rnd(2500, 5000));
+    });
+    const pista2 = () => { if (p2 || rotas || !ok) return; quitaPista(ov); p2 = el("p", "d6-pista", "Las estrellas que titilan en colores… tócalas 💥"); ov.appendChild(p2); };
+    [0, 1, 2].forEach((i) => esperar(ov, nuevaMagica, 1200 + i * 900));
+    esperar(ov, pista2, 9000);
     const b = el("button", "d10-btn", "✨ Unir las estrellas"); b.type = "button"; ov.appendChild(b);
-    b.addEventListener("click", () => { if (unidas >= 0) return; unidas = ahora; quitaPista(ov); b.classList.add("off"); audio(); whoosh(); arpegio(); S.sys.burst(S.W / 2, S.H * .4, 90, ["#ffd98a", "#fff4dd", "#ff8fc7"], 300, 20); esperar(ov, () => { di(fin); fuegos(ov, S, 4); }, 3200); });
+    b.addEventListener("click", () => { if (unidas >= 0) return; unidas = ahora; quitaPista(ov); b.classList.add("off"); audio(); whoosh(); arpegio(); S.sys.burst(S.W / 2, S.H * .4, 90, ["#ffd98a", "#fff4dd", "#ff8fc7"], 300, 20); esperar(ov, () => { di(fin); fuegos(ov, S, 4); }, 3200); esperar(ov, pista2, 4500); });
     motas(ov, S, "#cfe0ff"); esperar(ov, () => di(frase), 1700); di("");
   };
 
@@ -309,10 +412,22 @@
     ov.appendChild(el("p", "d6-pista", pista));
     const W = S.W, H = S.H, bw = Math.round(Math.min(W * .86, H * .58 * .8)), bh = Math.round(bw * 1.25), dpr = S.dpr;
     const caja = el("div", "d10-fotobox"); caja.style.cssText = `width:${bw}px;height:${bh}px;top:${Math.round(H * .43 - bh / 2)}px`;
+    /* 💗 corazón gigante detrás de la foto (se dibuja solo, late y brilla) + ramitas de buganvilia en las esquinas */
+    const cw = Math.round(Math.min(W * 1.15, bh * 1.75)), corazon = el("div", "d10-corazonfondo", '<svg viewBox="-6 -6 112 102" aria-hidden="true"><defs><radialGradient id="d10cf" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".95"/><stop offset=".55" stop-color="#e0204a" stop-opacity=".7"/><stop offset="1" stop-color="#7a0a3a" stop-opacity=".15"/></radialGradient></defs><path class="glow" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/><path class="relleno" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z" fill="url(#d10cf)"/><path class="linea" pathLength="1" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/><path class="linea b" pathLength="1" transform="translate(50 47) scale(.82) translate(-50 -47)" d="M50 86C10 58 2 34 14 18 26 4 44 10 50 26 56 10 74 4 86 18 98 34 90 58 50 86Z"/></svg>');
+    corazon.style.cssText = `width:${cw}px;height:${Math.round(cw * .91)}px;left:${Math.round(W / 2 - cw / 2)}px;top:${Math.round(H * .43 - cw * .91 * .47)}px`; ov.appendChild(corazon);
+    const rami = (lado) => { let g = ""; [[18, 26, 1.1], [44, 16, .9], [30, 52, .95], [66, 30, .8], [12, 74, .85], [52, 62, .7], [84, 14, .7]].forEach((q, i) => { g += `<g transform="translate(${q[0] - 30 * q[2]} ${q[1] - 30 * q[2]}) scale(${q[2]})">${racimo(i, rnd(0, 120))}</g>`; }); const d = el("div", "d10-buga " + lado, '<svg viewBox="0 0 110 100" aria-hidden="true"><path d="M-6,4 C20,14 40,30 60,30 S96,10 112,4 M-6,4 C10,30 20,60 10,92" fill="none" stroke="#4a2e24" stroke-width="2"/>' + g + "</svg>"); ov.appendChild(d); };
+    rami("izq"); rami("der");
+    const latido = () => { corazon.classList.remove("late"); void corazon.offsetWidth; corazon.classList.add("late"); };
+    /* la carta: si petalosTexto es una lista, se lee por partes (toca el texto para pasar a la siguiente) */
+    const leer = (L) => {
+      if (!Array.isArray(L)) { di(L); return; } let i = 0, id = 0, tv = 0; ov.classList.add("d10-carta");
+      const sig = () => { if (!ok || i >= L.length) return; clearTimeout(id); tv = performance.now(); di(L[i]); latido(); const w = String(L[i]).split(/\s+/).length; i++; if (i < L.length) id = setTimeout(sig, 3000 + w * 360); else esperar(ov, () => { corazon.classList.add("final"); fuegos(ov, S, 4); lluviaPetalos(ov, 30); }, 1200); };
+      alCerrar(() => clearTimeout(id)); const fr = ov.querySelector(".d6-frase"); if (fr) fr.addEventListener("click", (e) => { e.stopPropagation(); if (i < L.length && performance.now() - tv > 1500) { audio(); sig(); } }); sig();
+    };
     const cvF = el("canvas", "d10-lienzo"), cvP = el("canvas", "d10-lienzo d10-pet"); [cvF, cvP].forEach((q) => { q.width = Math.round(bw * dpr); q.height = Math.round(bh * dpr); }); caja.append(cvF, cvP); ov.appendChild(caja);
     pintaFoto(cvF, null, nombre); const im = new Image(); im.onload = () => { if (ok) pintaFoto(cvF, im, nombre); }; im.src = ruta;
     /* capa de pétalos */
-    const p = cvP.getContext("2d"); p.scale(dpr, dpr); const n = Math.round(bw * bh / 360);
+    const p = cvP.getContext("2d"); p.scale(dpr, dpr); const n = Math.round(bw * bh / 150);
     for (let i = 0; i < n; i++) { const x = rnd(-6, bw + 6), y = rnd(-6, bh + 6), s = rnd(12, 22), a = rnd(0, TAU); p.save(); p.translate(x, y); p.rotate(a); p.fillStyle = pick(PET); p.globalAlpha = .96; p.beginPath(); p.moveTo(0, 0); p.bezierCurveTo(-s * .9, -s * .5, -s * .5, -s * 1.1, 0, -s * .8); p.bezierCurveTo(s * .5, -s * 1.1, s * .9, -s * .5, 0, 0); p.fill(); p.strokeStyle = "rgba(255,255,255,.18)"; p.lineWidth = .8; p.stroke(); p.restore(); }
     /* máscara pequeña para medir cuánto se ha limpiado */
     const mw = 32, mh = 40, mk = document.createElement("canvas"); mk.width = mw; mk.height = mh; const m = mk.getContext("2d"); m.fillStyle = "#000"; m.fillRect(0, 0, mw, mh);
@@ -328,7 +443,7 @@
     const suelta = () => { abajo = false; ult = null; }; cvP.addEventListener("pointerup", suelta); cvP.addEventListener("pointercancel", suelta);
     const iv = setInterval(() => {
       if (!ok || listo) return; const d = m.getImageData(0, 0, mw, mh).data; let v = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 128) v++;
-      if (v / (mw * mh) > .55) { listo = true; cvP.classList.add("fuera"); caja.classList.add("completa"); S.sys.burst(W / 2, H * .43, 120, ["#ff8fc7", "#ffd98a", "#fff4dd"], 380, 40); lluviaPetalos(ov, 40); campanita(3); arpegio(); di(texto); fuegos(ov, S, 3); }
+      if (v / (mw * mh) > .55) { listo = true; cvP.classList.add("fuera"); caja.classList.add("completa"); S.sys.burst(W / 2, H * .43, 120, ["#ff8fc7", "#ffd98a", "#fff4dd"], 380, 40); lluviaPetalos(ov, 40); campanita(3); arpegio(); corazon.classList.add("lleno"); leer(texto); fuegos(ov, S, 3); }
     }, 350); alCerrar(() => clearInterval(iv));
     di("");
   };
