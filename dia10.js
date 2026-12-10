@@ -40,11 +40,11 @@
       { nombre: "La de la playa", texto: "Aquella tarde en la playa, con Ronal y Toñito, caminando a tu lado mientras caía el atardecer. Ese día se quedó guardado en mi corazón." },
       { nombre: "La del cine", texto: "La noche del cine en Halloween: yo veía la película, pero más me gustaba ver tus reacciones y a los niños disfrazados, sobre todo al del dinosaurio." },
       { nombre: "La de las risas", texto: "Esos días cualquiera en que nos reíamos de la nada. Hasta preparar el debate y estudiar por Meet contigo se volvió algo que me gustaba esperar." },
-      { nombre: "La del 4 de diciembre", texto: "El día en que aceptaste ser mi enamorada. Me puse tan emotivo que lloré antes de tiempo, y desde entonces abrazarte y agarrar tu mano son mis lugares favoritos." }
+      { nombre: "La del 4 de diciembre", texto: "El 4 de diciembre, a las 3:04 de la tarde, aceptaste ser mi enamorada. Me puse tan emotivo que lloré antes de tiempo, y desde entonces abrazarte y agarrar tu mano son mis lugares favoritos." }
     ],
     telescopioFinal: "Cuatro constelaciones, ninguna igual a otra, y en el centro de todas estás tú. ♥",
-    cielo: "Así se veía el cielo cuando dijiste que sí.",
-    cieloFinal: "Estas eran las estrellas sobre Lima esa noche. Ellas ya lo sabían todo antes que yo. ♥",
+    cielo: "A las 3:04 de la tarde dijiste que sí. Así se veía el cielo esa noche.",
+    cieloFinal: "Estas eran las estrellas sobre Lima esa noche, la del día en que dijiste que sí. ♥",
     petalosPista: "Pasa el dedo para quitar los pétalos 🌸",
     petalosTexto: "[PERSONAL: cuándo y dónde se tomó esta foto y qué recuerdas de ese momento]",
     corazon: [
@@ -101,7 +101,7 @@
   const quitaPista = (ov) => { const p = ov.querySelector(".d6-pista"); if (p) p.classList.add("off"); };
 
   /* pétalos de buganvilia que caen (CSS) */
-  const PET = ["#d81b72", "#e83e8c", "#f06aa8", "#b3125f", "#ff7bb5", "#c2338f"];
+  const PET = ["#e0143c", "#d81b4a", "#f0305a", "#c2123a", "#ff4d6d", "#e8336d"];
   function petalo(ov, x, y) {
     if (ov.querySelectorAll(".d10-petalo").length > 70) return;
     const p = el("i", "d10-petalo"), dy = Math.max(120, ov.clientHeight - y + 40), t = rnd(2.6, 4.4);

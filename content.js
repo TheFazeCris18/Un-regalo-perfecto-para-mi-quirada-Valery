@@ -961,12 +961,12 @@ window.ADVENT_CONTENT = [
       "_ayuda": "musica = canción de fondo del día 10 (si falta el archivo suena musica-suave.mp3). foto = foto de Valery con las buganvilias (portada de la escena y foto bajo los pétalos); fotoNombre = texto sobre la foto. bpm = ritmo fijo del corazón si la canción no se puede analizar. cielo = fecha, hora (24 h), lugar y huso horario del cielo; cieloFrase / cieloFinal = textos. Los textos con [PERSONAL: ...] son para que los reemplaces por un recuerdo real.",
       "musica": "media/musica/estoy-enamorado-dia10.mp3",
       "musicaTitulo": "Estoy enamorado",
-      "bpm": 96,
+      "bpm": 68,
       "foto": "media/fotos/dia10-buganvilias.jpg",
       "fotoNombre": "Valery ♥",
       "cielo": { "fecha": "2026-12-04", "hora": 20, "minuto": 0, "utc": -5, "lat": -12.05, "lon": -77.04, "ciudad": "Lima" },
-      "cieloFrase": "Así se veía el cielo cuando dijiste que sí.",
-      "cieloFinal": "Estas eran las estrellas sobre Lima esa noche. Ellas ya lo sabían todo antes que yo. ♥",
+      "cieloFrase": "A las 3:04 de la tarde dijiste que sí. Así se veía el cielo esa noche.",
+      "cieloFinal": "Estas eran las estrellas sobre Lima esa noche, la del día en que dijiste que sí. ♥",
       "rama": [
         "Una rama desnuda también guarda flores: solo necesita que alguien la toque con cariño.",
         "Así floreciste en mi vida: poquito a poquito, y de pronto todo se llenó de color.",
@@ -980,7 +980,7 @@ window.ADVENT_CONTENT = [
         { "nombre": "La de la playa", "texto": "Aquella tarde en la playa, con Ronal y Toñito, caminando a tu lado mientras caía el atardecer. Ese día se quedó guardado en mi corazón." },
         { "nombre": "La del cine", "texto": "La noche del cine en Halloween: yo veía la película, pero más me gustaba ver tus reacciones y a los niños disfrazados, sobre todo al del dinosaurio." },
         { "nombre": "La de las risas", "texto": "Esos días cualquiera en que nos reíamos de la nada. Hasta preparar el debate y estudiar por Meet contigo se volvió algo que me gustaba esperar." },
-        { "nombre": "La del 4 de diciembre", "texto": "El día en que aceptaste ser mi enamorada. Me puse tan emotivo que lloré antes de tiempo, y desde entonces abrazarte y agarrar tu mano son mis lugares favoritos." }
+        { "nombre": "La del 4 de diciembre", "texto": "El 4 de diciembre, a las 3:04 de la tarde, aceptaste ser mi enamorada. Me puse tan emotivo que lloré antes de tiempo, y desde entonces abrazarte y agarrar tu mano son mis lugares favoritos." }
       ],
       "telescopioFinal": "Cuatro constelaciones, ninguna igual a otra, y en el centro de todas estás tú. ♥",
       "petalosPista": "Pasa el dedo para quitar los pétalos 🌸",
