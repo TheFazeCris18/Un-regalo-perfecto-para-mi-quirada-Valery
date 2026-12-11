@@ -149,7 +149,7 @@ window.ADVENT_CONTENT = [
     "musicPlayer": {
       "src": "media/musica/enamorado-dia4.mp3",
       "titulo": "Until I Found You (Español) · Stephen Sanchez",
-      "_ayuda": "En frases, t = segundo de la canción; si es NEGATIVO cuenta desde el final (-20 = 20 s antes de terminar). tipo: s pequeña, g grande, fija:true = se queda hasta el final.",
+      "_ayuda": "whatsapp = tu número con código de país (ej. 51987654321) para que ella te envíe su respuesta; vacío = no aparece el botón. fotoFinal = foto que aparece detrás de Pomni en el telón. pomniImagen vacío = Pomni dibujada con caras. En frases, t = segundo de la canción; si es NEGATIVO cuenta desde el final (-20 = 20 s antes de terminar). tipo: s pequeña, g grande, fija:true = se queda hasta el final.",
       "frases": [{"t": 4.0, "tipo": "m", "fija": true, "texto": "Sé que hemos pasado por mucho, el estrés de la universidad nos ha ido consumiendo, pero encontramos la manera de sobrellevarlo."}, {"t": 10.6, "tipo": "m", "fija": true, "texto": "Tal vez no obteniendo los resultados que queríamos, pero al menos hicimos el intento de hacerlo y sobresalir, y lo logramos con algunos cursos."}, {"t": 18.1, "tipo": "m", "fija": true, "texto": "Pero llegaron los cursos más difíciles: cálculo, química y también era física… pero ya podemos respirar por un momento."}, {"t": 24.1, "tipo": "m", "fija": true, "texto": "Quiero que dejes de pensar en eso por un instante. Sé que lo que te voy a proponer puede ser algo intenso, pero no lo puedo guardar más, porque en verdad te lo quería decir hace mucho tiempo."}, {"t": 36.0, "tipo": "m", "fija": true, "texto": "En estos 2 meses que hemos estado saliendo me he dado cuenta de que eres aquella persona que quiero verdaderamente, y con mucha felicidad y orgullo te lo digo."}, {"t": 45.1, "tipo": "m", "fija": true, "texto": "Para mí el amor era algo que yo no quería al momento de entrar a la universidad, porque estuve demasiado tiempo solo y aislado de todos, y pensaba que nadie me querría de verdad porque no tengo mucho que ofrecer."}, {"t": 57.7, "tipo": "m", "fija": true, "texto": "Pero tú hiciste que esa idea poco a poco se fuera desvaneciendo; hiciste que mis días fueran más bonitos y sentir esa emoción que sigo sintiendo hasta ahora, y la seguiré sintiendo."}, {"t": 67.7, "tipo": "m", "fija": true, "texto": "Esa felicidad que me das no se puede comparar con nada; la alegría que haces que sienta todos los días es mucha."}, {"t": 74.6, "tipo": "m", "fija": true, "texto": "Te quería decir que, a pesar de no obtener aquellos planes que teníamos al principio, me gustaría apoyarte a superarte, y cuando tú te superas, me nace superarme a mí mismo."}, {"t": 84.4, "tipo": "m", "fija": true, "texto": "Eres mi inspiración de cada día, porque me pregunto: ¿cómo estará?, ¿cómo se sentirá?, ¿estará bien o estará mal?"}, {"t": 90.3, "tipo": "m", "fija": true, "texto": "Quiero que sepas que, después de todo, pase lo que pase con estos cursos, seguirás teniendo todo mi apoyo. No te sientas mal si jalamos un curso, pero es peor no hacer el intento hasta el final."}, {"t": 102.0, "tipo": "m", "fija": true, "texto": "Así que ánimos, mi queridísima y bella niña. Te deseo lo mejor en esta semana de exámenes."}, {"t": 107.3, "tipo": "m", "fija": true, "texto": "Sé que si ahora nos esforzamos, ya no como siempre sino el doble, sin dormir, podremos tal vez aprobar los cursos y celebrar como se debe luego."}, {"t": 115.8, "tipo": "m", "fija": true, "texto": "Y si no se da, hay que celebrar que, aunque no pudimos lograrlo, hicimos el intento de hacerlo."}, {"t": 121.4, "tipo": "m", "fija": true, "texto": "Te quiero muchísimo, mi querida Valery. Y si tu respuesta a la propuesta que te voy a dar es no, lo voy a entender, así que ntp shi."}, {"t": 130.2, "tipo": "m", "fija": true, "texto": "Sabes que yo te seguiré queriendo como lo he estado haciendo hasta ahora, y lo haré mucho más. Hasta luego, mi bella niña… no sabes cuánto te quiero."}, {"t": -37, "tipo": "g", "texto": "Antes de que se acabe, quiero preguntarte algo que llevo guardado en el corazón."}, {"t": -30, "tipo": "s", "texto": "Respira hondo, Valery…"}, {"t": -22, "tipo": "g", "fija": true, "texto": "¿Dejarías que entre a tu corazón siendo algo más que salientes?"}],
       "flotantes": [{"t": 8.0, "texto": "Contigo hasta el silencio suena a música."}, {"t": 17.2, "texto": "Eres mi lugar favorito en medio del cansancio."}, {"t": 26.5, "texto": "Tu sonrisa es mi mejor mañana."}, {"t": 35.7, "texto": "Cada día a tu lado se siente como un regalo."}, {"t": 44.9, "texto": "Eres la calma que no sabía que necesitaba."}, {"t": 54.2, "texto": "Mi corazón aprendió tu nombre de memoria."}, {"t": 63.4, "texto": "Hay cosas que solo contigo se sienten bonitas."}, {"t": 72.6, "texto": "Gracias por hacer más ligero lo difícil."}, {"t": 81.8, "texto": "Eres luz incluso en las noches de examen."}, {"t": 91.1, "texto": "Contigo, hasta lo imposible se siente posible."}, {"t": 100.3, "texto": "Tu risa es mi canción favorita."}, {"t": 109.5, "texto": "Estar contigo es volver a casa."}, {"t": 118.8, "texto": "Eres mi razón para sonreír sin motivo."}, {"t": 128.0, "texto": "Ojalá la vida nos regale muchos días así."}],
       "final": "¿Quisieras ser mi enamorada?",
@@ -1028,18 +1028,82 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "Una charla con Pomni",
-    "message": "¡Volviste! Hoy tengo varias preguntas para ti. Elige la que más te guste y responderé según lo que quieras contarme. Prometo no repetir exactamente la misma conversación: cada elección abre un camino diferente.",
+    "message": "Hoy Pomni vino al camerino solo para conversar contigo. Toca el centro y elige tus respuestas: cada elección abre un camino distinto. Y si exploras los otros rincones, descubrirás lo que Pomni le preguntó a Cristhian sobre ti.",
     "type": "character",
     "icon": "💬",
     "sound": "pop",
+    "sceneName": "El camerino de Pomni",
+    "sceneIntro": "Toca el 💬 del centro: Pomni tiene varias preguntas para ti.",
+    "sceneItems": ["🎙️", "💭", "🎲", "🎪"],
+    "propEffects": ["entrevista", "burbujas", "dadoTierno", "telonFinal"],
+    "coreEffect": "charlaPomni",
+    "ocultarPanelPersonaje": true,
     "photos": [],
     "videos": [],
     "audio": "",
     "secretMessage": "Día 11: ¡Volviste! Hoy tengo varias preguntas para ti.",
+    "effects": {
+      "_ayuda": "charla = conversación con Pomni. Cada paso tiene t (lo que dice Pomni), animo (normal, feliz, nerviosa, sonrojada, sorprendida, enamorada), voz (audio opcional grabado por ti) y op (botones: [texto, paso siguiente]). Un paso sin op es el final. guardar: true recuerda la respuesta elegida y {eleccion} la escribe. Los textos con [PERSONAL: ...] son para que los cambies por un recuerdo real.",
+      "musica": "media/musica/musica-suave.mp3",
+      "musicaTitulo": "",
+      "pomniImagen": "",
+      "fotoFinal": "media/fotos/dia11-final.jpg",
+      "telonVoz": "media/voces/pomni-final.mp3",
+      "whatsapp": "",
+      "whatsappTexto": "Pomni me preguntó qué te diría si estuvieras aquí y elegí: «{eleccion}» 💗",
+      "charlaRecuerdo": "¡Volviste! La última vez me dijiste «{eleccion}»… y se lo conté a Cristhian, jeje.",
+      "charla": {
+        "inicio": { "t": "¡Hola, Valery! Soy Pomni. Cristhian me pidió que hoy conversara contigo… y estoy un poquito nerviosa. ¿Empezamos?", "animo": "nerviosa", "voz": "media/voces/pomni-inicio.mp3", "op": [["¡Claro, Pomni! 😊", "dia"], ["¿Qué estás tramando? 🤨", "trama"]] },
+        "trama": { "t": "¿Yo? ¡Nada, nada! Bueno… solo tengo una misión secreta: hacerte sonreír hoy. ¿Lo estoy logrando?", "animo": "sorprendida", "op": [["Un poquito 😊", "dia"], ["¡Sí! 💗", "dia"]] },
+        "dia": { "t": "Entonces cuéntame: ¿cómo va tu día hoy?", "animo": "normal", "op": [["Muy bien ☀️", "bien"], ["Cansadita 😴", "cansada"], ["Más o menos 🙃", "masomenos"]] },
+        "bien": { "t": "¡Qué alegría! Cristhian dice que cuando tú estás bien, su día también se ilumina.", "animo": "feliz", "op": [["¿En serio? 🥹", "secreto"]] },
+        "cansada": { "t": "Entonces descansa un ratito aquí conmigo. Él me dijo que eres muy fuerte, pero que también mereces que te cuiden y te consientan.", "animo": "sonrojada", "op": [["Gracias, Pomni 💗", "secreto"]] },
+        "masomenos": { "t": "Pues este camerino existe para que ese «más o menos» se vuelva un «muy bien». Y para eso… te voy a contar un secreto.", "animo": "nerviosa", "op": [["¿Cuál? 👀", "secreto"]] },
+        "secreto": { "t": "Me contó que le encanta tu inteligencia: cómo explicas las plantas con sus nombres científicos y sus compuestos… y esa sonrisa que le alumbra los días.", "animo": "sonrojada", "op": [["Awww 🥹", "pregunta"], ["¿Te contó algún recuerdo? 👀", "recuerdos"]] },
+        "recuerdos": { "t": "¡Muchísimos! Tiene la cabeza llena de recuerdos contigo. ¿Cuál quieres que te cuente?", "animo": "feliz", "op": [["La playa 🌊", "playa"], ["El cine 🎬", "cine"], ["La huaca 🌸", "huaca"]] },
+        "playa": { "t": "Dice que aquella tarde en la playa, caminando a tu lado mientras caía el atardecer, se quedó guardada en su corazón… y que algún día quiere repetirla.", "animo": "enamorada", "op": [["Yo también 💗", "pregunta"], ["Otro recuerdo", "recuerdos"]] },
+        "cine": { "t": "¡La noche del cine en Halloween! Confesó que miraba más tus reacciones que la película… y al niño disfrazado de dinosaurio, jaja.", "animo": "feliz", "op": [["Jajaja 🦖", "pregunta"], ["Otro recuerdo", "recuerdos"]] },
+        "huaca": { "t": "El día de la huaca, entre buganvilias, tú le explicabas cada planta con su nombre científico… y él pensaba que la flor más bonita del jardín eras tú.", "animo": "sonrojada", "op": [["Awww 🌸", "pregunta"], ["Otro recuerdo", "recuerdos"]] },
+        "pregunta": { "t": "Ahora te toca a ti: si Cristhian estuviera aquí ahora mismo, ¿qué le dirías?", "animo": "sorprendida", "guardar": true, "op": [["Que lo quiero mucho 💗", "fin"], ["Que me hace muy feliz ✨", "fin"], ["Le daría un abrazo fuerte 🤗", "fin"]] },
+        "fin": { "t": "«{eleccion}»… ¡se lo diré tal cual! Aunque creo que él ya lo siente, porque te quiere muchísimo, mi querida Valery. ♥", "animo": "enamorada", "voz": "media/voces/pomni-fin.mp3", "op": [] }
+      },
+      "entrevista": [
+        { "p": "¿Qué sentiste el 4 de diciembre a las 3:04?", "r": "Que era el chico más afortunado del mundo… me emocioné tanto que lloré antes de tiempo." },
+        { "p": "¿Cuál es tu lugar favorito?", "r": "Abrazarla y agarrar su mano. No hay otro lugar mejor." },
+        { "p": "¿Qué te inspira de ella?", "r": "Verla superarse cada día. Por ella quiero aprender inglés y ser mejor persona." },
+        { "p": "¿Cuándo supiste que te gustaba?", "r": "[PERSONAL: el momento en que te diste cuenta de que te gustaba]" },
+        { "p": "¿Qué es lo más bonito que te ha dicho?", "r": "[PERSONAL: una frase que ella te dijo y no olvidas]" },
+        { "p": "¿Qué quieres decirle hoy?", "r": "Que la quiero muchísimo y que quiero estar a su lado por mucho tiempo." }
+      ],
+      "entrevistaFinal": "Fin de la entrevista: todas sus respuestas terminaban en ti. ♥",
+      "burbujas": [
+        "Cuando no estás, pienso en qué estarás haciendo.",
+        "Me gusta cómo cambias el tono cuando algo te emociona.",
+        "Cada vez que sonríes, se me olvida lo que iba a decir.",
+        "Me encanta aprender cosas nuevas contigo.",
+        "Contigo puedo hablar libremente, y eso vale muchísimo.",
+        "Ojalá ahora mismo pudiera darte un abrazo."
+      ],
+      "burbujasFinal": "Todas mis burbujas tenían tu nombre escrito, mi bella niña. ♥",
+      "dado": [
+        "Reto: mándale a Cristhian un audio diciendo «hola» con tu voz más tierna. 🎙️",
+        "Reto: dile una palabra en inglés para que él practique. 😄",
+        "Reto: envíale el emoji que mejor describa tu día.",
+        "Reto: cuéntale el nombre científico de tu planta favorita. 🌿",
+        "Reto: elige el próximo lugar al que quieres ir con él.",
+        "Reto: sonríe mirando la pantalla… él sabrá que funcionó. 😊"
+      ],
+      "telon": [
+        "Damas y caballeros… ¡bienvenidos al acto más importante del circo!",
+        "Hoy no hay malabares ni trucos: solo un chico que quiere a una niña muy especial.",
+        "Valery, gracias por cada charla, cada risa y cada día que compartes con él.",
+        "Y aquí va el mensaje que me pidió leer: te quiero muchísimo, mi hermosa y bella niña. ♥"
+      ]
+    },
     "character": {
       "name": "Pomni",
       "image": "media/personajes/pomni-placeholder.svg",
-      "greeting": "¡Volviste! Hoy quiero conversar contigo. Escoge una pregunta y veamos a dónde nos lleva.",
+      "greeting": "¡Volviste! Hoy quiero conversar contigo. Toca el 💬 del centro y veamos a dónde nos lleva.",
       "interactions": {
         "head": "Estoy pensando en una nueva sorpresa.",
         "hand": "¡Choca esos cinco, Valery!",
@@ -1050,7 +1114,7 @@ window.ADVENT_CONTENT = [
     "guest": {
       "name": "Ragatha",
       "icon": "🧸",
-      "line": "¡Tengo una pregunta nueva para ti!",
+      "line": "¡Pomni está nerviosa, pero preparó algo muy bonito!",
       "image": "media/personajes/cameos/ragatha.svg"
     }
   },

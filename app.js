@@ -606,7 +606,7 @@
       letter.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showFullLetter(gift.fullLetter); } });
     }
     content.appendChild(letter);
-    const characterPanel = gift.character ? addCharacter(gift.character, gift) : null;
+    const characterPanel = gift.character && !gift.ocultarPanelPersonaje ? addCharacter(gift.character, gift) : null;
     if (characterPanel) content.appendChild(characterPanel);
     addDayActivity(gift, content);
     content.appendChild(addMedia({ ...gift, type: gift.type }));
