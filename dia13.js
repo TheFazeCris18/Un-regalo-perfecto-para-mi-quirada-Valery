@@ -67,6 +67,7 @@
     try {
       const src = (fx && fx.musica) || MUSICA;
       if (!musa || musa.__o !== src) { if (musa) musa.pause(); musa = new Audio(src); musa.__o = src; musa.loop = true; musa.volume = .25; }
+      const c = window.cancionDia4; if (c && c.sonando && c.pause) c.pause(); /* que no suene a la vez que el reproductor de la ventana */
       if (!U.silencio()) musa.play().catch(() => {});
       alCerrar(() => { if (musa) musa.pause(); });
     } catch (e) {}
@@ -92,21 +93,6 @@
     col.innerHTML = '<div class="d13-cofre-c" aria-hidden="true"><div class="luz"></div><div class="tapa"><i class="fl a"></i><i class="fl b"></i></div><div class="cuerpo"><i class="fl a"></i><i class="fl b"></i><div class="placa"><span class="candado">🔒</span></div></div></div>' +
       '<div class="d13-panel"><div class="gemas">' + "<i></i>".repeat(N) + '</div><div class="d13-pistas" aria-label="Pistas encontradas">' + ["🕯️", "📜", "🧭", "🪙"].map((e, i) => `<span class="${hallas().includes(i) ? "on" : ""}">${e}</span>`).join("") + '</div>' + (texto ? '<input class="d13-frase" type="text" placeholder="Escribe la clave…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Clave del cofre"><p class="d13-patron">' + raw.trim().split(/\s+/).map((w) => "_ ".repeat(w.length).trim()).join("&nbsp;&nbsp;&nbsp;") + '</p>' : '<div class="ruedas">' + CERRADURA(N) + '</div>') + '<button type="button" class="d13-probar">🔑 Probar</button><p class="d13-msg" aria-live="polite"></p>' + (texto ? '<p class="d13-hint" aria-live="polite"></p><button type="button" class="d13-ayuda" hidden></button>' : '') + '</div>';
     ov.appendChild(col);
-    /* cuadro de música (abajo): play/pausa, barra y tiempo; comparte el mismo audio de fondo */
-    const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-    const dock = el("div", "d13-dock", '<button type="button" class="dk-play" aria-label="Reproducir o pausar la música">▶</button><div class="dk-info"><b></b><input type="range" class="dk-bar" min="0" max="1000" value="0" aria-label="Posición de la canción"></div><span class="dk-t">0:00</span>');
-    dock.querySelector("b").textContent = "♫ " + ((fx && fx.musicaTitulo) || "Música para ti");
-    ov.appendChild(dock);
-    (function () {
-      const pb = dock.querySelector(".dk-play"), bar = dock.querySelector(".dk-bar"), tt = dock.querySelector(".dk-t"); let arrastra = false;
-      const pinta = () => { if (!musa) return; const d = musa.duration || 0; pb.textContent = musa.paused ? "▶" : "❚❚"; if (!arrastra) bar.value = d ? Math.round(musa.currentTime / d * 1000) : 0; tt.textContent = fmt(musa.currentTime) + (d ? " / " + fmt(d) : ""); };
-      pb.onclick = () => { if (!musa) return; if (musa.paused) musa.play().catch(() => {}); else musa.pause(); pinta(); };
-      bar.addEventListener("input", () => { arrastra = true; if (musa && musa.duration) musa.currentTime = bar.value / 1000 * musa.duration; tt.textContent = fmt(musa && musa.currentTime); });
-      bar.addEventListener("change", () => { arrastra = false; pinta(); });
-      ["play", "pause", "timeupdate", "loadedmetadata", "ended"].forEach((e) => musa && musa.addEventListener(e, pinta));
-      alCerrar(() => { ["play", "pause", "timeupdate", "loadedmetadata", "ended"].forEach((e) => musa && musa.removeEventListener(e, pinta)); });
-      pinta();
-    })();
     const cofre = col.querySelector(".d13-cofre-c"), panel = col.querySelector(".d13-panel"), msg = col.querySelector(".d13-msg"), ruedas = [...col.querySelectorAll(".rueda")], gemas = [...col.querySelectorAll(".gemas i")], btn = col.querySelector(".d13-probar"), inp = col.querySelector(".d13-frase");
     if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") btn.click(); });
     let falla = null, ivA = null; const val = ruedas.map(() => 0);

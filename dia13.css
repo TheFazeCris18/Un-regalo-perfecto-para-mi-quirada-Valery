@@ -15,7 +15,6 @@
 .d13-bg .suelo { left: 0; right: 0; bottom: 0; height: 24vh; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
 
 .d13-col { position: absolute; z-index: 8; inset: calc(env(safe-area-inset-top, 0px) + 110px) 0 calc(env(safe-area-inset-bottom, 0px) + 14px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: clamp(14px, 3vh, 28px); padding: 0 4vw; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-.d13-cofre .d13-col { bottom: calc(env(safe-area-inset-bottom, 0px) + 88px); }
 .d13-col > :first-child { margin-top: auto; } .d13-col > :last-child { margin-bottom: auto; }
 .d13 button { -webkit-tap-highlight-color: transparent; }
 
@@ -119,15 +118,6 @@
 @keyframes d13Moneda { 0% { transform: translate(-50%,-50%) rotateY(0) scale(1); } 45% { transform: translate(-50%,-260%) rotateY(900deg) scale(1.3); } 100% { transform: translate(-50%,-50%) rotateY(1800deg) scale(1); } }
 .d13.hecha .d6-pista { display: none; }
 @media (prefers-reduced-motion: reduce) { .d13-vela-b .llama { animation: none; } }
-
-/* ---------- cuadro de música ---------- */
-.d13-dock { position: absolute; z-index: 15; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); box-sizing: border-box; width: min(92vw, 460px); display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; background: rgba(26,14,8,.88); border: 2px solid #b8892c; box-shadow: 0 8px 24px rgba(0,0,0,.55), inset 0 0 16px rgba(255,200,90,.08); color: #fff0cf; }
-.d13-dock .dk-play { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #ffd98a; background: linear-gradient(145deg, #f4d36b, #b8892c); color: #2a1608; font: 800 1rem/1 system-ui, sans-serif; cursor: pointer; }
-.d13-dock .dk-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.d13-dock b { font: 700 .95rem/1.1 "DM Sans", system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.d13-dock .dk-bar { width: 100%; margin: 0; height: 24px; accent-color: #ffd23f; cursor: pointer; }
-.d13-dock .dk-t { flex: none; font: 600 .78rem/1 monospace; color: #d9c493; white-space: nowrap; }
-@media (max-width: 380px) { .d13-dock .dk-t { display: none; } }
 
 /* ---------- ayuda ---------- */
 .d13-hint { margin: 0; min-height: 0; text-align: center; font: italic 600 1rem/1.4 "Cormorant Garamond", Georgia, serif; color: #bfe9ff; opacity: 0; transition: opacity .8s; } .d13-hint.on { opacity: 1; min-height: 2.6em; }

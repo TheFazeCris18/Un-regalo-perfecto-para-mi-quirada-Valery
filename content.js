@@ -1150,6 +1150,11 @@ window.ADVENT_CONTENT = [
     "photos": [],
     "videos": [],
     "audio": "",
+    "musicPlayer": {
+      "src": "media/musica/musica-dia-13.mp3",
+      "titulo": "Música para Valery",
+      "frases": []
+    },
     "secretMessage": "Día 13: Un cofre no se abre con prisa: primero hay que observar, encontrar la pista y probar una respuesta.",
     "effects": {
       "_ayuda": "clave = la frase del cofre (se ignoran mayúsculas, tildes y la ñ; también sirve un número de 3 a 6 cifras y entonces salen ruedas). pista = texto de arriba. cercaFrase = 3 mensajes según cuántas palabras encajan (0, 1, 2). vela / pergamino / brujula / moneda = textos de las 4 pistas. abre = mensaje al abrir. ayuda = pistas del botón 💡 (de menos a más; «llena: n» escribe las primeras n palabras de la frase; {faltan} se cambia por las pistas que aún no ha visto). ayudaEspera = segundos de espera para la primera pista y para las siguientes (cada intento fallido resta 10 s). tesoro = lo que guarda el cofre: foto (ruta), fotoTexto, cartaTitulo, carta (lista: cada elemento es un párrafo), firma y final (se muestra al ver la foto y la carta). musica = canción de fondo. Para probar: abre la página con ?probar y usa «volver a cerrar».",
@@ -1210,8 +1215,7 @@ window.ADVENT_CONTENT = [
         "firma": "Con todo mi cariño, Cristhian ♥",
         "final": "Eso es todo lo que guardé para ti. Gracias por abrir el cofre hasta el final. ♥"
       },
-      "musica": "media/musica/musica-dia-13.mp3",
-      "musicaTitulo": "Música para Valery"
+      "musica": "media/musica/musica-dia-13.mp3"
     },
     "guest": {
       "name": "Kinger",
