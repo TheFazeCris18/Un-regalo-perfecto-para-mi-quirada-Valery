@@ -219,8 +219,8 @@
       im.decoding = "async"; im.onerror = () => { im.remove(); pol.classList.add("falta"); }; im.src = T.foto;
       const termina = (primera) => { if (!(visto.foto && visto.carta)) return; fin.textContent = T.final; fin.classList.add("on"); if (primera) { arpegio(); campanita(4); [[.15, .2], [.85, .25], [.5, .15], [.3, .3], [.7, .32], [.5, .28], [.2, .4], [.8, .42]].forEach((p, i) => setTimeout(() => { if (ov.isConnected) mo.cohete(p[0], p[1]); }, i * 350)); for (let i = 0; i < 6; i++) setTimeout(() => { if (ov.isConnected) S.sys.burst(S.W * rnd(.15, .85), S.H * rnd(.12, .45), 80, pick(PAL), 360, 60); }, i * 400); } };
       box.querySelector(".jfoto").onclick = () => {
-        audio(); const ph = el("div", "gr", `<span class="pol grande${im.isConnected ? "" : " falta"}">${im.isConnected ? `<img src="${T.foto}" alt="Foto del cofre">` : "<i>🖼️</i>"}</span><p class="${pers(T.fotoTexto) ? "pers" : ""}">${T.fotoTexto}</p>`);
-        const w = visor("vfoto", ""); w.v.appendChild(ph); const nuevo = !visto.foto; marcaVisto("foto"); campanita(2); S.sys.burst(S.W / 2, S.H * .4, 40, PAL[1], 240, 40);
+        audio(); const ftA = [].concat(T.fotoTexto || []), ftTodo = ftA.join(" "), ftP = ftA.map((t) => `<p>${t}</p>`).join(""); const ph = el("div", "gr", `<span class="pol grande${im.isConnected ? "" : " falta"}">${im.isConnected ? `<img src="${T.foto}" alt="Foto del cofre">` : "<i>🖼️</i>"}</span><div class="ft${pers(ftTodo) ? " pers" : ""}">${ftP}</div>`);
+        const w = visor("vfoto", ""); w.v.appendChild(ph); { const fps = [...ph.querySelectorAll(".ft p")]; fps.forEach((p) => p.classList.add("tapada")); fps.forEach((p, i) => esperar(ov, () => p.classList.remove("tapada"), 500 + i * 1100)); } const nuevo = !visto.foto; marcaVisto("foto"); campanita(2); S.sys.burst(S.W / 2, S.H * .4, 40, PAL[1], 240, 40);
         w.cierra(() => termina(nuevo && visto.carta));
       };
       box.querySelector(".jcarta").onclick = () => {
