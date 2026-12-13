@@ -198,6 +198,80 @@
   if (window.MutationObserver) new MutationObserver(vigilar).observe(document.body, { childList: true, subtree: true });
   vigilar();
 
+  /* música del día en cada animación; si el navegador la bloquea, arranca al primer toque */
+  function musica(ov, fx) {
+    const src = T(fx, "musica"); if (!src) return null;
+    let a; try { a = new Audio(src); } catch (_) { return null; }
+    a.loop = true; a.volume = 0; a.muted = silencio();
+    const toca = () => { const p = a.play(); if (p && p.catch) p.catch(() => {}); };
+    toca(); let v = 0, baja = 0;
+    const sube = setInterval(() => { v = Math.min(.6, v + .04); a.volume = v; if (v >= .6) clearInterval(sube); }, 120);
+    ov.addEventListener("pointerdown", () => { if (a.paused && !baja) toca(); });
+    const sn = ov.querySelector(".d6-snd"); if (sn) sn.addEventListener("click", () => { a.muted = silencio(); });
+    alCerrar(() => { clearInterval(sube); let w = a.volume; baja = setInterval(() => { w -= .08; if (w <= 0) { clearInterval(baja); a.pause(); } else a.volume = w; }, 60); });
+    return a;
+  }
+
+  /* magia: estela de chispas al tocar y fuegos artificiales al lograr algo */
+  function magia(ov) {
+    const c = el("canvas", "d12-magia"), g = c.getContext("2d"), COL = ["#ffd45e", "#ff8fb1", "#7fe3ff", "#b8ff9d", "#ffffff"];
+    ov.appendChild(c); let P = [], cola = [], last = performance.now();
+    const chispa = (x, y, vx, vy, color, vida, r) => { if (P.length < 700) P.push({ x, y, vx, vy, color, vida, max: vida, r }); };
+    const estela = (e) => { const b = c.getBoundingClientRect(); for (let i = 0; i < (REDUCED ? 1 : 3); i++) chispa(e.clientX - b.left, e.clientY - b.top, rnd(-40, 40), rnd(-60, 20), pick(COL), rnd(.4, .9), rnd(2, 5)); };
+    ov.addEventListener("pointerdown", estela); ov.addEventListener("pointermove", (e) => { if (e.buttons) estela(e); });
+    (function paso(now) {
+      const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+      if (c.width !== c.clientWidth || c.height !== c.clientHeight) { c.width = c.clientWidth; c.height = c.clientHeight; }
+      g.clearRect(0, 0, c.width, c.height); g.globalCompositeOperation = "lighter";
+      cola = cola.filter((k) => {
+        if ((k.t -= dt) > 0) return true;
+        const x = rnd(.15, .85) * c.width, y = rnd(.12, .45) * c.height, color = pick(COL), n = REDUCED ? 20 : 64;
+        for (let i = 0; i < n; i++) { const a = i / n * TAU, v = i % 2 ? rnd(150, 190) : rnd(60, 110); chispa(x, y, Math.cos(a) * v, Math.sin(a) * v, i % 5 ? color : "#ffffff", rnd(1, 1.7), rnd(1.8, 3)); }
+        tono(rnd(500, 900), 0, .35, "sine", .04, 200); return false;
+      });
+      P = P.filter((p) => (p.vida -= dt) > 0);
+      for (const p of P) {
+        p.vy += 70 * dt; p.vx *= .985; p.vy *= .985; p.x += p.vx * dt; p.y += p.vy * dt;
+        g.globalAlpha = p.vida / p.max; g.strokeStyle = p.color; g.lineWidth = p.r; g.lineCap = "round";
+        g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .05, p.y - p.vy * .05 - .1); g.stroke();
+      }
+      if (ov.isConnected) requestAnimationFrame(paso);
+    })(last);
+    return { fuegos() { for (let i = 0; i < (REDUCED ? 2 : 8); i++) cola.push({ t: i * .45 }); } };
+  }
+
+  /* fondo a pantalla completa, distinto para cada animación */
+  function fondo(ov, tema) {
+    const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+    const cielo = (a, b) => `<linearGradient id="d12f-${tema}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+    const base = `<rect width="400" height="800" fill="url(#d12f-${tema})"/>`;
+    const estrellas = () => rep(60, () => `<circle class="d12-estr" style="--d:${rnd(0, 3).toFixed(2)}s" cx="${f1(rnd(0, 400))}" cy="${f1(rnd(0, 460))}" r="${rnd(.5, 1.6).toFixed(1)}" fill="#fff"/>`);
+    const monte = (y, c) => `<path d="M0 ${y} Q80 ${y - 70} 170 ${y - 15} T400 ${y - 40} V800 H0Z" fill="${c}"/>`;
+    const pinos = (y, c) => rep(14, (i) => pinoChico(i * 31 + rnd(-8, 8), y + rnd(-14, 14), rnd(.5, .95), c));
+    let d, b;
+    if (tema === "sala") {
+      d = cielo("#2a1420", "#5a2a24") + `<radialGradient id="d12fuego"><stop offset="0" stop-color="#ffb04a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient>`;
+      b = base + rep(10, (i) => `<rect x="${i * 42}" width="16" height="800" fill="#fff" opacity=".035"/>`)
+        + `<rect x="24" y="90" width="112" height="150" rx="56" fill="#10254a" stroke="#c9974a" stroke-width="7"/><path d="M80 90V240M24 170H136" stroke="#c9974a" stroke-width="4"/>`
+        + rep(14, () => `<circle class="d12-estr" style="--d:${rnd(0, 3).toFixed(2)}s" cx="${f1(rnd(36, 124))}" cy="${f1(rnd(120, 230))}" r="1.8" fill="#fff"/>`)
+        + `<rect y="690" width="400" height="110" fill="#4a2a1a"/>` + rep(5, (i) => `<path d="M0 ${705 + i * 22}H400" stroke="#2e180e" stroke-width="2"/>`)
+        + `<ellipse cx="330" cy="660" rx="170" ry="150" fill="url(#d12fuego)" class="d12-vent"/><path d="M278 700V590H400V700Z" fill="#7a3b2c"/><rect x="268" y="576" width="140" height="18" fill="#d9b48a"/><path d="M300 700V640Q345 605 390 640V700Z" fill="#160a08"/>`
+        + rep(3, (i) => `<path class="d12-llama" style="--d:${i * .23}s" d="M${318 + i * 20} 698q-16-22 4-48q2 16 12 22q10 14-2 26Z" fill="${["#ff6b2c", "#ffc13d", "#ff8a2c"][i]}"/>`);
+    } else if (tema === "bosque") {
+      d = cielo("#31518c", "#f2b7a0"); b = base + `<circle cx="310" cy="130" r="34" fill="#fff3d6"/>` + monte(560, "#8ea6d2") + pinos(575, "#35607c") + monte(660, "#c9d9f2") + pinos(690, "#1f4a52") + monte(760, "#f4f8ff");
+    } else if (tema === "aurora") {
+      d = cielo("#020818", "#12335c"); b = base + estrellas() + rep(3, (i) => `<path class="d12-aurora" style="animation-delay:${-i * 3}s;filter:blur(14px)" d="M-20 ${150 + i * 70}Q100 ${60 + i * 80} 210 ${160 + i * 60}T420 ${110 + i * 70}V${200 + i * 70}Q300 ${270 + i * 60} 200 ${220 + i * 60}T-20 ${250 + i * 70}Z" fill="${["#5dffb8", "#58d6ff", "#a98cff"][i]}"/>`) + monte(700, "#16294a") + monte(770, "#cfe0fa");
+    } else {
+      d = cielo("#050d24", "#284a80"); b = base + estrellas() + `<circle cx="62" cy="110" r="24" fill="#fff6dc" style="filter:drop-shadow(0 0 18px #fff0c0)"/>` + monte(590, "#27497a") + pinos(610, "#143850") + monte(690, "#5779ad")
+        + rep(7, (i) => `<g transform="translate(${i * 62 - 6} ${700 + (i % 2) * 18})"><path d="M0 30V8L22-12L44 8V30Z" fill="#3a2a45"/><path d="M-4 10L22-16L48 10" stroke="#f3f8ff" stroke-width="6" fill="none"/><rect class="d12-vent" x="16" y="10" width="12" height="11" fill="#ffd27a"/></g>`) + monte(790, "#eaf2ff");
+    }
+    b += `<path d="M-5 8Q100 62 200 14T405 8" stroke="#1f5a3c" stroke-width="5" fill="none"/>` + rep(17, (i) => { const x = i * 25, t = (x % 200) / 200, y = 12 + Math.sin(t * Math.PI) * 27, col = ["#ff5d73", "#ffd45e", "#7fe3ff", "#9dff9d"][i % 4]; return `<ellipse class="d12-luz" style="--d:${(i * .2).toFixed(1)}s;filter:drop-shadow(0 0 6px ${col})" cx="${x}" cy="${f1(y + 8)}" rx="4" ry="7" fill="${col}"/>`; });
+    if (tema === "sala") b += [["#c8414f", 14, 660, 56], ["#3f7fd0", 66, 682, 40], ["#3f9d6b", 108, 694, 30]].map((r) => `<g transform="translate(${r[1]} ${r[2]})"><rect width="${r[3]}" height="${r[3]}" rx="4" fill="${r[0]}"/><path d="M${r[3] / 2} 0V${r[3]}M0 ${r[3] / 2}H${r[3]}" stroke="#ffe29a" stroke-width="6"/><path d="M${r[3] / 2} 0q-18-20-4-18t4 18q4-18 18-16t-18 16" fill="#ffe29a"/></g>`).join("")
+      + [292, 330, 368].map((x) => `<path d="M${x} 594h16v26q0 14-16 14t-10-10l10-8Z" fill="#c8414f"/><rect x="${x - 1}" y="592" width="19" height="8" rx="3" fill="#fff"/>`).join("");
+    else b += `<path class="d12-fugaz" d="M0 0l-60-26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+    ov.insertBefore(el("div", "d12-fondo", `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${d}</defs>${b}</svg>`), ov.firstChild);
+  }
+
   /* =====================================================================
      ❄️ LA ESFERA DE NIEVE (cuadrito central)
      ===================================================================== */
@@ -208,18 +282,8 @@
     const ov = abrirCapa("d12-ov", "Un invierno en miniatura");
     ov.appendChild(el("p", "d6-sub", "❄ UN INVIERNO EN MINIATURA ❄"));
 
-    // música de fondo (suave al entrar y al salir); el botón 🔊 de la esquina también la silencia
-    let aud = null; const mus = T(fx, "musica");
-    if (mus) {
-      try {
-        aud = new Audio(mus); aud.loop = true; aud.volume = 0; aud.muted = silencio();
-        const p = aud.play(); let v = 0;
-        const sube = setInterval(() => { v = Math.min(.6, v + .04); aud.volume = v; if (v >= .6) clearInterval(sube); }, 120);
-        if (p && p.catch) p.catch(() => { clearInterval(sube); });
-        alCerrar(() => { clearInterval(sube); const a = aud; let w = a.volume; const baja = setInterval(() => { w -= .08; if (w <= 0) { clearInterval(baja); a.pause(); } else a.volume = w; }, 60); });
-        const sn = ov.querySelector(".d6-snd"); if (sn) sn.addEventListener("click", () => { aud.muted = silencio(); });
-      } catch (_) { aud = null; }
-    }
+    const aud = musica(ov, fx);
+    fondo(ov, "esfera"); const mg = magia(ov);
 
     // estructura: escena > objeto (se sacude) > globo (cristal) + base de madera
     const esc = el("div", "d12-escena"), obj = el("div", "d12-obj");
@@ -322,7 +386,7 @@
     /* ---- la sorpresa: el recuerdo (foto + carta) ---- */
     let recuerdo = null;
     function revelar() {
-      decir(T(fx, "sorpresaAviso")); arpegio(); globo.classList.add("brilla");
+      decir(T(fx, "sorpresaAviso")); arpegio(); mg.fuegos(); globo.classList.add("brilla");
       if (S) S.sys.burst(S.W / 2, S.H * .42, 90, ["#fff0c0", "#ffd98a", "#ffffff", "#ffb3d1"], 260, 40);
       esperar(ov, mostrarRecuerdo, 2400);
     }
@@ -352,7 +416,6 @@
     /* ---- arrastre: gira el paisaje por capas; un toque (sin arrastrar) agita ---- */
     const punto = (e) => { const r = globo.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, t: performance.now() / 1000 }; };
     globo.addEventListener("pointerdown", (e) => {
-      if (aud && aud.paused) { aud.volume = .6; const p = aud.play(); if (p && p.catch) p.catch(() => {}); }   // si el navegador bloqueó la música
       try { globo.setPointerCapture(e.pointerId); } catch (_) {}
       if (modoDib) { actual = [punto(e)]; trazos.push(actual); return; }
       const q = punto(e); drag = { x: e.clientX, off: offT, nx: q.x, ny: q.y }; moved = 0; lastX = e.clientX; lastT = performance.now();
@@ -445,27 +508,28 @@
   /* =====================================================================
      LOS 4 CUADRITOS (parte 3)
      ===================================================================== */
-  function juego(fx, titulo, pistaTxt) {
+  function juego(fx, titulo, pistaTxt, tema) {
     const ov = abrirCapa("d12-ov", titulo);
     ov.appendChild(el("p", "d6-sub", "❄ " + titulo.toUpperCase() + " ❄"));
+    musica(ov, fx); fondo(ov, tema); const mg = magia(ov);
     const st = el("div", "d12-juego"); ov.appendChild(st);
     const decir = narrador(ov);
     const pista = el("p", "d6-pista", pistaTxt); ov.appendChild(pista);
     const copos = Array.from({ length: REDUCED ? 20 : 60 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(.8, 2.4), v: rnd(.02, .07), ph: rnd(0, TAU) }));
     const S = lienzo(ov, (cx, dt, t, S) => {
       cx.fillStyle = "#fff";
-      for (const c of copos) { c.y += c.v * dt; if (c.y > 1.02) c.y = -.02; cx.globalAlpha = .2 + c.r * .1; cx.beginPath(); cx.arc(c.x * S.W + Math.sin(t * .6 + c.ph) * 12, c.y * S.H, c.r, 0, TAU); cx.fill(); }
+      for (const c of copos) { c.y += c.v * c.r * .8 * dt; c.x = (c.x + Math.sin(t * .25) * .012 * c.r * dt + 1) % 1; if (c.y > 1.02) c.y = -.02; cx.globalAlpha = .2 + c.r * .1; cx.beginPath(); cx.arc(c.x * S.W + Math.sin(t * .6 + c.ph) * 12, c.y * S.H, c.r, 0, TAU); cx.fill(); }
       cx.globalAlpha = 1; S.sys.draw(cx, dt);
     });
-    const fiesta = () => { arpegio(); if (S) S.sys.burst(S.W / 2, S.H * .42, 100, ["#fff0c0", "#ffd98a", "#ffffff", "#ffb3d1"], 280, 40); };
+    const fiesta = () => { mg.fuegos(); arpegio(); if (S) S.sys.burst(S.W / 2, S.H * .42, 100, ["#fff0c0", "#ffd98a", "#ffffff", "#ffb3d1"], 280, 40); };
     const boton = (cls, txt, fn, label) => { const b = el("button", cls, txt); b.type = "button"; if (label) b.setAttribute("aria-label", label); b.addEventListener("click", fn); return b; };
-    return { ov, st, decir, pista, fiesta, boton };
+    return { ov, st, decir, pista, fiesta, boton, S: () => S };
   }
   const lista = (fx, k) => [].concat(T(fx, k));
 
   FX.casitaLuces = function (fx) {
-    const J = juego(fx, "La casita de las luces", T(fx, "casitaPista")), frases = lista(fx, "casita");
-    const casa = el("div", "d12-casa", '<svg viewBox="0 0 200 170" aria-hidden="true"><path d="M30 82 H170 V165 H30Z" fill="#a65a45"/><path d="M14 88 L100 18 L186 88Z" fill="#5a3144"/><path d="M8 90 L100 12 L192 90 L180 92 L100 26 L20 92Z" fill="#f3f8ff"/><path d="M86 165 V128 Q100 110 114 128 V165Z" fill="#4a2a22"/></svg>');
+    const J = juego(fx, "La casita de las luces", T(fx, "casitaPista"), "pueblo"), frases = lista(fx, "casita");
+    const casa = el("div", "d12-casa", '<svg viewBox="0 0 200 170" aria-hidden="true"><defs><pattern id="d12lad" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#a65a45"/><path d="M0 0H20M0 6H20M5 0V6M15 6V12" stroke="#7a3b2c" stroke-width="1"/></pattern></defs><rect x="138" y="24" width="16" height="40" fill="#7b4a3a"/><circle class="d12-humo" cx="146" cy="22" r="6" fill="#fff"/><circle class="d12-humo" style="--d:1.7s" cx="146" cy="22" r="6" fill="#fff"/><circle class="d12-humo" style="--d:3.4s" cx="146" cy="22" r="6" fill="#fff"/><path d="M30 82 H170 V165 H30Z" fill="url(#d12lad)"/><path d="M14 88 L100 18 L186 88Z" fill="#5a3144"/><path d="M8 90 L100 12 L192 90 L180 92 L100 26 L20 92Z" fill="#f3f8ff"/><g class="d12-vent" fill="#ffd27a" stroke="#4a2a22" stroke-width="3"><rect x="86" y="52" width="28" height="24" rx="12"/></g><path d="M34 90l3 14 3-14M62 90l3 10 3-10M132 90l3 12 3-12M158 90l3 9 3-9" fill="#dff0ff"/><ellipse cx="100" cy="166" rx="96" ry="6" fill="#f3f8ff"/><path d="M86 165 V128 Q100 110 114 128 V165Z" fill="#4a2a22"/></svg>');
     J.st.appendChild(casa);
     const COL = ["#ff6b6b", "#ffd45e", "#7fe3ff", "#9dff9d"], NOTA = [523, 659, 784, 988];
     let seq = [], paso = 0, ronda = 0, libre = false;
@@ -491,7 +555,7 @@
   };
 
   FX.munecoArma = function (fx) {
-    const J = juego(fx, "Armemos un muñeco de nieve", "Toca el botón para juntar la nieve ⛄");
+    const J = juego(fx, "Armemos un muñeco de nieve", "Toca el botón para juntar la nieve ⛄", "bosque");
     const bolas = lista(fx, "munecoBolas"), piezas = lista(fx, "munecoPiezas"), dice = lista(fx, "munecoDice");
     const P = [
       ["🥕", "Nariz", '<polygon points="100,58 128,64 100,68" fill="#ff8a3c"/><circle cx="90" cy="50" r="3" fill="#222"/><circle cx="110" cy="50" r="3" fill="#222"/>'],
@@ -500,41 +564,55 @@
       ["⚫", "Botones", '<g fill="#2a2a3a"><circle cx="100" cy="112" r="4"/><circle cx="100" cy="128" r="4"/><circle cx="100" cy="174" r="4"/></g>'],
       ["🌿", "Brazos", '<path d="M68 112 L24 84 M40 94 L36 76 M132 112 L176 84 M160 94 L164 76" stroke="#8a5a3a" stroke-width="5" stroke-linecap="round" fill="none"/>']
     ];
-    const lienzoM = el("div", "d12-armado", '<svg viewBox="0 0 200 225" role="img" aria-label="Muñeco de nieve"><ellipse cx="100" cy="212" rx="90" ry="10" fill="#dbe9fb"/></svg>');
+    const lienzoM = el("div", "d12-armado", '<svg viewBox="0 0 200 225" role="img" aria-label="Muñeco de nieve"><defs><radialGradient id="d12sn" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#e3eefc"/><stop offset="1" stop-color="#9fbbe0"/></radialGradient></defs><ellipse cx="100" cy="212" rx="90" ry="10" fill="#dbe9fb"/></svg>');
     const s = lienzoM.firstChild, band = el("div", "d12-bandeja"); J.st.append(lienzoM, band);
     const pon = (html) => { s.insertAdjacentHTML("beforeend", '<g class="d12-pone">' + html + "</g>"); };
     let n = 0, puestas = 0, vivo = false, k = 0;
     const bola = J.boton("d6-btn", "❄️ Juntar nieve", () => {
-      const b = [[175, 42], [119, 32], [61, 28]][n]; pon('<circle cx="100" cy="' + b[0] + '" r="' + b[1] + '" fill="#fff" stroke="#cfe0f7" stroke-width="2"/>');
+      const b = [[175, 42], [119, 32], [61, 28]][n]; pon('<ellipse cx="100" cy="' + (b[0] + b[1] * .9) + '" rx="' + b[1] * .8 + '" ry="5" fill="#7f9cc4" opacity=".35"/><circle cx="100" cy="' + b[0] + '" r="' + b[1] + '" fill="url(#d12sn)"/>' + Array.from({ length: 22 }, () => { const a = rnd(0, TAU), d = rnd(0, b[1] * .85); return '<circle cx="' + f1(100 + Math.cos(a) * d) + '" cy="' + f1(b[0] + Math.sin(a) * d) + '" r="' + f1(rnd(.5, 1.4)) + '" fill="#fff"/>'; }).join(""));
+      esperar(J.ov, () => { const r = s.getBoundingClientRect(); if (J.S()) J.S().sys.burst(r.left + r.width / 2, r.top + r.height * (b[0] + b[1]) / 225, 22, ["#ffffff", "#cfe8ff"], 110, 20); ruido(0, .25, 300, 900, .08, "lowpass"); }, 420);
       tono(300 + n * 120, 0, .25, "sine", .08, 500 + n * 120); J.decir(bolas[n % bolas.length]); if (++n < 3) return;
       bola.remove(); J.pista.textContent = "Ahora elige cada accesorio 🎩";
       P.forEach((p, i) => { const btn = J.boton("d12-chip", p[0], () => {
         btn.disabled = true; pon(p[2]); tono(880, 0, .2, "triangle", .06, 1180); J.decir(piezas[i % piezas.length]);
         if (++puestas < P.length) return;
-        J.pista.textContent = "Tócalo, quiere decirte algo"; logro("muneco"); esperar(J.ov, () => { vivo = true; lienzoM.classList.add("vivo"); band.remove(); J.fiesta(); J.decir(T(fx, "munecoFinal")); }, 2200);
+        J.pista.textContent = "Tócalo, quiere decirte algo"; logro("muneco"); esperar(J.ov, () => { vivo = true; lienzoM.classList.add("vivo"); pon('<g fill="#ff8fa3" opacity=".7"><ellipse cx="82" cy="62" rx="6" ry="4"/><ellipse cx="118" cy="69" rx="5" ry="3"/></g><path d="M86 72q12 12 28 2" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>'); band.remove(); J.fiesta(); J.decir(T(fx, "munecoFinal")); }, 2200);
       }, p[1]); band.appendChild(btn); });
     });
     band.appendChild(bola);
     s.addEventListener("click", () => { if (!vivo) return; lienzoM.classList.remove("salta"); void lienzoM.offsetWidth; lienzoM.classList.add("salta"); tono(660, 0, .2, "triangle", .06, 990); J.decir(dice[k++ % dice.length]); });
   };
 
+  function agujas() {
+    let o = "";
+    for (let y = 36; y <= 194; y += 5) {
+      const w = 6 + (y - 24) * .4 + ((y - 36) % 45) * .35;
+      for (let x = -w; x <= w; x += 6) {
+        const px = 100 + x + rnd(-3, 3), py = y + rnd(-3, 3) + Math.abs(x) * .06;
+        o += `<path d="M${f1(px - 8)} ${f1(py + 7)}Q${f1(px)} ${f1(py - 9)} ${f1(px + 8)} ${f1(py + 7)}Q${f1(px)} ${f1(py + 1)} ${f1(px - 8)} ${f1(py + 7)}Z" fill="${pick(["#14563c", "#1f7a55", "#2a9468", "#186447"])}"/>`;
+        if (Math.random() < .09) o += `<circle cx="${f1(px)}" cy="${f1(py)}" r="2" fill="#eef6ff"/>`;
+      }
+    }
+    return o;
+  }
+
   FX.arbolDeseos = function (fx) {
-    const J = juego(fx, "El árbol de los deseos", "Cuelga los adornos: cada uno guarda un deseo 🎄"), deseos = lista(fx, "arbol");
-    const a = el("div", "d12-armado d12-pino", '<svg viewBox="0 0 200 225" role="img" aria-label="Árbol de Navidad"><path d="M88 190 h24 v26 h-24Z" fill="#5a3524"/><path d="M100 24 L142 82 H58Z M100 62 L160 140 H40Z M100 108 L182 194 H18Z" fill="#1f7a55"/><path class="d12-cima" d="M100 2 L106 19 L124 19 L110 30 L115 47 L100 37 L85 47 L90 30 L76 19 L94 19Z" fill="#ffd45e"/></svg>');
+    const J = juego(fx, "El árbol de los deseos", "Cuelga los adornos: cada uno guarda un deseo 🎄", "sala"), deseos = lista(fx, "arbol");
+    const a = el("div", "d12-armado d12-pino", '<svg viewBox="0 0 200 225" role="img" aria-label="Árbol de Navidad"><path d="M88 190 h24 v26 h-24Z" fill="#5a3524"/><defs><radialGradient id="d12vid" cx=".32" cy=".28" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>' + agujas() + '<path class="d12-cima" d="M100 2 L106 19 L124 19 L110 30 L115 47 L100 37 L85 47 L90 30 L76 19 L94 19Z" fill="#ffd45e"/></svg>');
     const band = el("div", "d12-bandeja"); J.st.append(a, band);
     const POS = [[100, 68], [76, 124], [126, 118], [52, 176], [104, 164], [150, 174]], COL = ["#ff5d73", "#ffd45e", "#7fe3ff", "#ff9ff3", "#b79cff", "#ffffff"];
     let n = 0;
     COL.forEach((c, i) => { const b = J.boton("d12-chip d12-bola", "", () => {
       b.disabled = true; const p = POS[n];
-      a.firstChild.insertAdjacentHTML("beforeend", '<g class="d12-pone"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="' + c + '" style="filter:drop-shadow(0 0 6px ' + c + ')"/></g>');
+      a.firstChild.insertAdjacentHTML("beforeend", '<g class="d12-pone"><g class="d12-colg"><path d="M' + p[0] + ' ' + (p[1] - 20) + 'v10" stroke="#e8c877" stroke-width="1.2"/><rect x="' + (p[0] - 4) + '" y="' + (p[1] - 13) + '" width="8" height="5" fill="#e8c877"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="' + c + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="url(#d12vid)"/></g></g>');
       tono(784 + n * 110, 0, .4, "sine", .07); J.decir(deseos[n % deseos.length]);
       if (++n < 6) return;
-      J.pista.classList.add("off"); logro("arbol"); esperar(J.ov, () => { a.classList.add("fin"); band.remove(); J.fiesta(); J.decir(T(fx, "arbolFinal")); }, 3200);
+      J.pista.classList.add("off"); logro("arbol"); esperar(J.ov, () => { a.classList.add("fin"); a.firstChild.insertAdjacentHTML("beforeend", '<g class="d12-oro" fill="none" stroke="#ffe29a" stroke-width="3" stroke-linecap="round"><path d="M78 74Q104 98 130 80"/><path d="M62 120Q104 156 148 128"/><path d="M38 170Q106 212 170 164"/></g>'); band.remove(); J.fiesta(); J.decir(T(fx, "arbolFinal")); }, 3200);
     }, "Adorno " + (i + 1)); b.style.setProperty("--c", c); band.appendChild(b); });
   };
 
   FX.copoPropio = function (fx) {
-    const J = juego(fx, "Tu propio copo", "Dibuja con el dedo: se repite en las seis puntas ❄️");
+    const J = juego(fx, "Tu propio copo", "Dibuja con el dedo: se repite en las seis puntas ❄️", "aurora");
     const caja = el("div", "d12-lamina"), c = el("canvas"), g = c.getContext("2d"), W = 600; c.width = c.height = W; c.setAttribute("aria-label", "Lienzo para dibujar tu copo"); caja.appendChild(c);
     const band = el("div", "d12-bandeja"); J.st.append(caja, band); J.decir(T(fx, "copo"));
     let prev = null, largo = 0, ido = false, vuelo = 0;
@@ -544,8 +622,14 @@
       for (let i = 0; i < 6; i++) { g.rotate(TAU / 6); for (const m of [1, -1]) { g.beginPath(); g.moveTo(a[0], a[1] * m); g.lineTo(b[0], b[1] * m); g.stroke(); } }
       g.restore();
     }
+    let rama = 0;
+    function cristal(a, b) {
+      rama += Math.hypot(b[0] - a[0], b[1] - a[1]); if (rama < 34) return; rama = 0;
+      const d = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      for (const k of [-1, 1]) linea(b, [b[0] + Math.cos(d + k * 1.05) * 26, b[1] + Math.sin(d + k * 1.05) * 26]);
+    }
     c.addEventListener("pointerdown", (e) => { if (ido) return; try { c.setPointerCapture(e.pointerId); } catch (_) {} prev = pt(e); linea(prev, prev); tono(1320, 0, .2, "sine", .03); });
-    c.addEventListener("pointermove", (e) => { if (!prev || ido) return; const p = pt(e); linea(prev, p); largo += Math.hypot(p[0] - prev[0], p[1] - prev[1]); prev = p; });
+    c.addEventListener("pointermove", (e) => { if (!prev || ido) return; const p = pt(e); linea(prev, p); cristal(prev, p); largo += Math.hypot(p[0] - prev[0], p[1] - prev[1]); prev = p; });
     ["pointerup", "pointercancel"].forEach((n) => c.addEventListener(n, () => { prev = null; }));
     const borrar = J.boton("d6-btn", "🧽 Borrar", () => { if (ido) { ido = false; caja.classList.remove("vuela"); soltar.disabled = false; borrar.textContent = "🧽 Borrar"; } g.clearRect(0, 0, W, W); largo = 0; });
     const soltar = J.boton("d6-btn", "✨ Soltar al cielo", () => {

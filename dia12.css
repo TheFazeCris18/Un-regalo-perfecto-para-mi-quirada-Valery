@@ -182,3 +182,26 @@
 
 /* PARTE 5 · pantallas bajas (celular en horizontal o con poco alto) */
 @media (max-height: 640px) { .d6-ov.d12-ov { --D: min(70vw, 38vh); } .d12-chip { width: 40px; height: 40px; font-size: 1.15rem; } }
+
+/* fondos temáticos y realismo */
+.d12-fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.d12-fondo svg { width: 100%; height: 100%; display: block; }
+.d12-llama { transform-box: fill-box; transform-origin: 50% 100%; animation: d12Llama .8s ease-in-out infinite alternate var(--d, 0s); }
+@keyframes d12Llama { from { transform: scale(1, .8) skewX(-5deg); } to { transform: scale(.9, 1.2) skewX(6deg); } }
+.d12-armado .d12-pone { animation: d12Caida .75s cubic-bezier(.4,0,.6,1) both; transform-origin: 50% 100%; }
+@keyframes d12Caida { 0% { opacity: 0; transform: translateY(-90px); } 55% { opacity: 1; transform: translateY(0) scale(1.12, .84); } 75% { transform: translateY(-9px) scale(.95, 1.06); } 100% { transform: none; } }
+.d12-colg { transform-box: fill-box; transform-origin: 50% 0; animation: d12Colg 2.6s ease-in-out infinite; }
+@keyframes d12Colg { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) { .d12-llama, .d12-colg, .d12-armado .d12-pone { animation: none !important; } }
+.d12-pino.fin circle { animation: none; }
+.d12-pino.fin .d12-colg { filter: drop-shadow(0 0 7px #ffe9a0); }
+
+/* magia y detalles */
+.d12-magia { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 44; pointer-events: none; }
+.d12-fugaz { opacity: 0; animation: d12Fugaz 7s ease-in infinite 2s; }
+@keyframes d12Fugaz { 0% { opacity: 0; transform: translate(80px, 90px); } 4% { opacity: 1; } 14%, 100% { opacity: 0; transform: translate(380px, 220px); } }
+.d12-oro path { stroke-dasharray: 3 9; animation: d12Oro 1s linear infinite; filter: drop-shadow(0 0 4px #ffd45e); }
+@keyframes d12Oro { to { stroke-dashoffset: -24; } }
+.d12-armado.vivo { animation: d12Baile 1.8s ease-in-out infinite; }
+@keyframes d12Baile { 0%,100% { transform: rotate(-4deg); } 25% { transform: translateY(-10px); } 50% { transform: rotate(4deg); } 75% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .d12-fugaz, .d12-oro path, .d12-armado.vivo { animation: none !important; } }
