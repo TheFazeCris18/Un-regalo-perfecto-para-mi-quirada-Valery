@@ -1071,8 +1071,8 @@ window.ADVENT_CONTENT = [
         { "p": "¿Qué sentiste el 4 de diciembre a las 3:04?", "r": "Que era el chico más afortunado del mundo… me emocioné tanto que lloré antes de tiempo." },
         { "p": "¿Cuál es tu lugar favorito?", "r": "Abrazarla y agarrar su mano. No hay otro lugar mejor." },
         { "p": "¿Qué te inspira de ella?", "r": "Verla superarse cada día. Por ella quiero aprender inglés y ser mejor persona." },
-        { "p": "¿Cuándo supiste que te gustaba?", "r": "[PERSONAL: el momento en que te diste cuenta de que te gustaba]" },
-        { "p": "¿Qué es lo más bonito que te ha dicho?", "r": "[PERSONAL: una frase que ella te dijo y no olvidas]" },
+        { "p": "¿Cuándo supiste que te gustaba?", "r": "El día que la vi pasar por la puerta del salón e inconscientemente no paré de verla. Pensé que no me iba a enamorar de una persona dentro de la universidad, porque ya era un poco mayor y sabía que nadie me iba a querer, pero encontré a la persona que no esperaba tener, y cuando sucedió no sabes la felicidad que me hizo estar a su lado. Es lo más hermoso que me ha tocado vivir en estos años y espero seguir viviéndolo por mucho tiempo." },
+        { "p": "¿Qué es lo más bonito que te ha dicho?", "r": "La primera vez que me dijo «te quiero», ese día se me rompió el alma y lloré de felicidad con esa palabra que le salió del corazón. Ese día supe que quería estar a su lado, porque la felicidad y el amor que ella me da es inigualable. Además, me prometí a mí mismo que iba a hacer todo lo posible para no lastimarla, porque ella es una de las personas más importantes en mi vida." },
         { "p": "¿Qué quieres decirle hoy?", "r": "Que la quiero muchísimo y que quiero estar a su lado por mucho tiempo." }
       ],
       "entrevistaFinal": "Fin de la entrevista: todas sus respuestas terminaban en ti. ♥",

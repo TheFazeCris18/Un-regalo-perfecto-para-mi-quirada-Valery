@@ -114,6 +114,28 @@
     esperar(ov, () => ir("inicio"), 500);
   };
 
+  /* 📖 ventana de lectura para respuestas largas de la entrevista */
+  function lee(ov, q, i, alCerrarFn) {
+    if (!document.getElementById("d11-lee-css")) {
+      const st = document.createElement("style"); st.id = "d11-lee-css";
+      st.textContent = ".d11-lee{position:absolute;inset:0;z-index:40;display:flex;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 56px) 4vw calc(env(safe-area-inset-bottom,0px) + 24px);background:rgba(10,4,20,.94);opacity:0;transition:opacity .35s}.d11-lee.on{opacity:1}" +
+        ".d11-papel{margin:auto;box-sizing:border-box;width:min(92vw,480px);padding:1.3rem 1.4rem 1.5rem;border-radius:20px;color:#fff;background:linear-gradient(160deg,#c2183c,#8a4a9a 55%,#4d86f0);box-shadow:0 0 40px rgba(255,140,200,.35),0 14px 40px rgba(0,0,0,.55)}" +
+        ".d11-papel small{display:block;margin-bottom:.4rem;font:700 .8rem/1 'DM Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd6e3}.d11-papel h4{margin:0 0 1rem;font:700 1.3rem/1.25 'DM Sans',system-ui,sans-serif}" +
+        ".d11-papel p{margin:0 0 .9rem;font:500 1.06rem/1.6 'DM Sans',system-ui,sans-serif;transition:opacity .9s,transform .9s}.d11-papel p.tapada{opacity:0;transform:translateY(8px)}" +
+        ".d11-lx{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);width:44px;height:44px;border-radius:50%;border:2px solid #ffd6e3;background:rgba(20,8,30,.85);color:#ffd6e3;font-size:1.1rem;cursor:pointer;z-index:2}" +
+        ".d11-tarj.leida{box-shadow:0 0 0 2px #ffd98a,0 0 18px rgba(255,217,138,.5)}";
+      document.head.appendChild(st);
+    }
+    const v = el("div", "d11-lee", '<button type="button" class="d11-lx" aria-label="Cerrar">✕</button><article class="d11-papel"><small></small><h4></h4></article>');
+    v.querySelector("small").textContent = "Pregunta " + (i + 1); v.querySelector("h4").textContent = q.p;
+    const art = v.querySelector(".d11-papel"); String(q.r).split(/\n+/).forEach((t) => { const p = el("p", "tapada"); p.textContent = t; art.appendChild(p); setTimeout(() => p.classList.remove("tapada"), 450); });
+    ov.appendChild(v); requestAnimationFrame(() => v.classList.add("on")); whoosh();
+    let hecho = false; const tecla = (e) => { if (e.key === "Escape") { e.stopImmediatePropagation(); cierra(); } };
+    const cierra = () => { if (hecho) return; hecho = true; document.removeEventListener("keydown", tecla, true); v.classList.remove("on"); setTimeout(() => v.remove(), 350); if (alCerrarFn) alCerrarFn(); };
+    document.addEventListener("keydown", tecla, true); v.querySelector(".d11-lx").onclick = cierra; v.addEventListener("click", (e) => { if (e.target === v) cierra(); });
+    try { v.querySelector(".d11-lx").focus({ preventScroll: true }); } catch (x) {}
+  }
+
   /* =====================================================================
      2. 🎙️ POMNI ENTREVISTA A CRISTHIAN (tarjetas que se voltean)
      ===================================================================== */
@@ -124,7 +146,12 @@
     L.forEach((q, i) => {
       const c = el("button", "d11-tarj", `<span class="f"><small>Pregunta ${i + 1}</small>${q.p}</span><span class="b">${q.r}</span>`); c.type = "button"; c.style.animationDelay = i * .1 + "s";
       if (/\[PERSONAL/.test(q.r)) c.classList.add("pers");
-      c.onclick = () => { if (c.classList.contains("vuelta")) return; c.classList.add("vuelta"); whoosh(); vistas++; if (vistas === L.length) esperar(ov, () => { di((fx && fx.entrevistaFinal) || "Fin de la entrevista: todas sus respuestas terminan en ti. ♥"); conf(S, 4); arpegio(); }, 1400); };
+      const larga = String(q.r).length > 150, marca = () => { vistas++; if (vistas === L.length) esperar(ov, () => { di((fx && fx.entrevistaFinal) || "Fin de la entrevista: todas sus respuestas terminan en ti. ♥"); conf(S, 4); arpegio(); }, 1400); };
+      /* respuestas largas: se leen en una ventana aparte (la tarjeta es pequeña) */
+      c.onclick = () => {
+        if (larga) { lee(ov, q, i, () => { if (!c.classList.contains("leida")) { c.classList.add("leida"); marca(); } }); return; }
+        if (c.classList.contains("vuelta")) return; c.classList.add("vuelta"); whoosh(); marca();
+      };
       mesa.appendChild(c);
     });
     ov.appendChild(mesa); di("");
