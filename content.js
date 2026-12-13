@@ -1200,8 +1200,12 @@ window.ADVENT_CONTENT = [
         "fotoTexto": "[PERSONAL: qué foto es y por qué la guardaste en el cofre]",
         "cartaTitulo": "Para mi bella niña",
         "carta": [
-          "[PERSONAL: aquí irá tu carta. Cada elemento de esta lista es un párrafo.]",
-          "[PERSONAL: segundo párrafo de la carta]"
+          "Eres la persona con la que cada día sueño, en la que cada día pienso, eres mi inspiración más fuerte para seguir adelante, porque eras la única que verdaderamente me escucha, y es más, me escuchas con tanta atención que hay veces en las que no puedo parar de hablar o me soslayo del tema y voy a otro y luego retorno al anterior y a veces le agrego más cosas, pero es algo que me sale natural, y cuando me preguntas algo, en vez de decirte algo corto o directo, me gusta narrártelo, contártelo como si tú también pudieras imaginártelo.",
+          "Porque eres una persona muy especial para mí, mi bella, hermosa, inteligente, muy inteligente mi bella niña, me lo has demostrado muchas veces, incluso en los días en donde estás un poco distante, porque sé que hay veces en las que las personas quieren estar un rato a solas para pensar en su situación, y eso lo entiendo, créeme.",
+          "Pero hay veces en las que no me siento tranquilo si no me dices qué es lo que tienes, porque te veo decaída, triste, y eso me pone mal. No te digo que no esté mal o que trates de disimular que todo está bien para que yo no me sienta mal, pero eso es parte de nuestra relación, mi bella niña: confiar el uno en el otro, diciéndonos algunas cosas un poco tristes, o algo que nos incomoda o algo que nos hace sentir mal, para tratar de resolverlo los dos juntos, o divertirnos un rato para que se pueda despejar la mente y así poder ser un tanto más felices.",
+          "Me alegra que confíes en mí lo suficiente para contarme tus problemas, y eso es algo que está presente en mi corazón. Al igual que yo te cuento los míos, y me aconsejas o tratas de hacer que no piense tanto en eso, y me da mucha felicidad eso, mi bella niña: la confianza entre los dos.",
+          "Sabes que te amo muchísimo, y quiero que sepas que puedes confiar en mí para ciertas cosas que me quieras contar, mi hermosísima niña. Sabes que estaré para ti en todo lo que pueda. El tesoro más grande que te puedo dar es el de mi corazón, porque desde pequeño no dejé que lo tocaran, pero tú lograste entrar en él y hacerlo más feliz, y también creo que pude entrar en el tuyo, y me siento muy feliz de eso. Te amo, mi bella niña, te quiero muchísimo.",
+          "Entre estos días verás mejores regalitos y sorpresas, así que ten paciencia, mi bella niña. Beshitos y abrazos."
         ],
         "firma": "Con todo mi cariño, Cristhian ♥",
         "final": "Eso es todo lo que guardé para ti. Gracias por abrir el cofre hasta el final. ♥"
