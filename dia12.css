@@ -1,0 +1,184 @@
+/* DÍA 12 · UN INVIERNO EN MINIATURA — PARTE 1 (la base de la esfera) — ver dia12.js
+   Reutiliza la capa a pantalla completa, botones y texto de dia6.css (clases d6-*). */
+
+/* =====================================================================
+   1. CUADRITO CENTRAL (en reposo)
+   ===================================================================== */
+.scene-day-12 .diorama-core[data-d12] { overflow: visible; isolation: isolate; border-color: rgba(200,230,255,.85);
+  background: linear-gradient(145deg, rgba(170,214,255,.36), rgba(70,110,190,.3)); animation: core-float 4.2s ease-in-out infinite, d12Aura 3s ease-in-out infinite; }
+.scene-day-12 .diorama-core[data-d12].core-activated { animation: core-open .65s cubic-bezier(.2,.8,.2,1); }
+@keyframes d12Aura { 0%,100% { box-shadow: 0 18px 35px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.35), 0 0 34px rgba(150,210,255,.4), 0 0 80px rgba(120,170,255,.2); }
+  50% { box-shadow: 0 18px 35px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.35), 0 0 58px rgba(190,230,255,.8), 0 0 130px rgba(130,180,255,.4); } }
+.d12-aro { position: absolute; inset: -6px; border-radius: 34px; pointer-events: none; z-index: 2; border: 2px solid rgba(210,236,255,.9); box-shadow: 0 0 18px rgba(160,210,255,.7), inset 0 0 16px rgba(190,225,255,.35); animation: d12Aro 2.8s ease-in-out infinite; }
+@keyframes d12Aro { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.07); opacity: .35; } }
+.d12-brillo { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }
+.d12-brillo::before { content: ""; position: absolute; top: -20%; bottom: -20%; width: 36%; left: -60%; transform: skewX(-22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: d12Brillo 3.8s ease-in-out infinite; }
+@keyframes d12Brillo { 0% { left: -60%; } 45%,100% { left: 130%; } }
+.d12-emoji { position: relative; z-index: 2; display: inline-block; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); animation: d12Copo 6s ease-in-out infinite; }
+@keyframes d12Copo { 0%,100% { transform: rotate(0) scale(1); } 50% { transform: rotate(60deg) scale(1.1); } }
+.d12-chispa { position: absolute; z-index: 4; pointer-events: none; left: var(--x); top: var(--y); font-size: var(--s, 14px); color: #eaf6ff; text-shadow: 0 0 8px #9fd0ff, 0 0 18px #cfe6ff; opacity: 0; animation: d12Chispa var(--d, 2.4s) ease-in-out infinite var(--r, 0s); }
+@keyframes d12Chispa { 0%,100% { opacity: 0; transform: translateY(8px) scale(.2); } 50% { opacity: 1; transform: translateY(-10px) scale(1.15) rotate(90deg); } }
+.d12-play { position: absolute; right: -9px; bottom: -9px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; pointer-events: none; z-index: 5; font-size: .7rem; color: #0b1d3d;
+  background: linear-gradient(135deg, #e8f4ff, #8fc6ff); animation: d12Pulso 1.8s ease-out infinite; }
+@keyframes d12Pulso { 0% { box-shadow: 0 2px 10px rgba(0,0,0,.45), 0 0 0 0 rgba(170,215,255,.8); } 80%,100% { box-shadow: 0 2px 10px rgba(0,0,0,.45), 0 0 0 18px rgba(170,215,255,0); } }
+
+/* =====================================================================
+   2. LA ESFERA DE NIEVE (capa a pantalla completa)
+   ===================================================================== */
+.d6-ov.d12-ov { --D: clamp(230px, min(80vw, 46vh), 400px);
+  background: radial-gradient(ellipse 90% 70% at 50% 52%, #1a3560 0%, #0d1c38 55%, #03070f 100%); }
+.d12-ov .d6-fx { z-index: 9; }                                   /* destellos por encima del cristal */
+.d12-ov .d6-sub { color: #cfe6ff; text-shadow: 0 0 14px rgba(140,190,255,.7); }
+.d12-ov .d6-pista { color: #eaf5ff; border-color: rgba(190,225,255,.55); animation: d6Pista 2.4s ease-in-out infinite; }
+.d12-ov .d6-btn { background: linear-gradient(135deg, #2c5a96, #1b3568); border-color: rgba(200,230,255,.75); box-shadow: 0 0 20px rgba(130,190,255,.4); }
+.d12-ov .d6-frase { border-color: rgba(190,225,255,.55); box-shadow: 0 8px 30px rgba(0,0,0,.55), 0 0 24px rgba(140,190,255,.2); }
+
+.d12-escena { position: absolute; left: 50%; top: 46%; width: var(--D); transform: translate(-50%, -50%); z-index: 5; }
+.d12-escena::after { content: ""; position: absolute; left: -25%; right: -25%; bottom: -9%; height: 14%; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(150,200,255,.32), transparent 70%); }
+.d12-obj { position: relative; transform-origin: 50% 100%; }
+.d12-obj.sacude { animation: d12Sacude .95s ease-in-out; }
+@keyframes d12Sacude {
+  0% { transform: none; } 14% { transform: translate(-8px, -16px) rotate(-5deg); } 28% { transform: translate(9px, -8px) rotate(5deg); }
+  44% { transform: translate(-7px, -12px) rotate(-3.5deg); } 60% { transform: translate(6px, -4px) rotate(3deg); } 80% { transform: translate(-2px, 0) rotate(-1deg); } 100% { transform: none; } }
+
+.d12-globo { position: relative; z-index: 4; width: var(--D); height: var(--D); border-radius: 50%; overflow: hidden; isolation: isolate; cursor: grab; touch-action: none; background: #0b1d3d;
+  -webkit-tap-highlight-color: transparent; outline: none;
+  box-shadow: 0 0 0 2px rgba(200,230,255,.4), 0 0 50px rgba(150,200,255,.38), 0 0 120px rgba(120,170,255,.22), inset 0 0 40px rgba(180,220,255,.35); }
+.d12-globo:active { cursor: grabbing; }
+.d12-globo:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 50px rgba(150,200,255,.5), inset 0 0 40px rgba(180,220,255,.35); }
+.d12-capa { position: absolute; top: 0; bottom: 0; left: -12%; width: 124%; pointer-events: none; will-change: transform; }
+.d12-capa svg { display: block; width: 100%; height: 100%; }
+.d12-copos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+.d12-vidrio { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 8;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55) 0, rgba(255,255,255,.12) 14%, transparent 30%),
+              radial-gradient(circle at 50% 50%, transparent 62%, rgba(170,210,255,.2) 88%, rgba(220,240,255,.5) 100%); }
+.d12-vidrio::after { content: ""; position: absolute; left: 15%; top: 10%; width: 26%; height: 11%; border-radius: 50%; background: rgba(255,255,255,.4); filter: blur(3px); transform: rotate(-32deg); }
+
+/* base de madera con aro dorado */
+.d12-base { position: relative; z-index: 7; width: calc(var(--D) * .78); height: calc(var(--D) * .2); margin: calc(var(--D) * -.04) auto 0; display: grid; place-items: center;
+  border-radius: 6px 6px 22px 22px / 6px 6px 30px 30px; background: linear-gradient(180deg, #8a5a3a, #5b3522 60%, #3b2216);
+  box-shadow: 0 16px 30px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,220,170,.35); }
+.d12-base::before { content: ""; position: absolute; left: -5%; right: -5%; top: -22%; height: 40%; border-radius: 50%;
+  background: linear-gradient(180deg, #f6dc98, #b8853a 70%, #8a5f24); box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 2px 2px rgba(255,255,255,.5); }
+.d12-placa { position: relative; z-index: 1; margin-top: 18%; padding: .12em .9em; border-radius: 6px; font: italic 700 clamp(.7rem, 2.6vw, .95rem)/1.3 "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; white-space: nowrap;
+  color: #4a2c12; background: linear-gradient(180deg, #f2d690, #c9974a); box-shadow: inset 0 1px 1px rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.5); }
+
+/* =====================================================================
+   3. DETALLES ANIMADOS DEL PAISAJE (SVG)
+   ===================================================================== */
+.d12-estr { animation: d12Tw 3s ease-in-out infinite var(--d, 0s); }
+@keyframes d12Tw { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+.d12-aurora { animation: d12Aurora 9s ease-in-out infinite; }
+@keyframes d12Aurora { 0%,100% { opacity: .3; } 50% { opacity: .75; } }
+.d12-vent { animation: d12Vent 4s ease-in-out infinite; }
+@keyframes d12Vent { 0%,100% { opacity: .85; } 45% { opacity: 1; } 70% { opacity: .78; } }
+.d12-luz { animation: d12Luz 2.4s ease-in-out infinite var(--d, 0s); }
+@keyframes d12Luz { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+.d12-humo { opacity: 0; transform-box: fill-box; transform-origin: center; animation: d12Humo 5s linear infinite var(--d, 0s); }
+@keyframes d12Humo { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 15% { opacity: .5; } 100% { opacity: 0; transform: translate(16px, -48px) scale(1.9); } }
+.d12-muneco { transform-box: fill-box; transform-origin: 50% 100%; animation: d12Sway 5s ease-in-out infinite; }
+@keyframes d12Sway { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+.d12-estrella { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 4px #ffd45e); animation: d12Estrella 2.2s ease-in-out infinite; }
+@keyframes d12Estrella { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(8deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .d12-estr, .d12-aurora, .d12-vent, .d12-luz, .d12-humo, .d12-muneco, .d12-estrella, .d12-obj.sacude,
+  .d12-aro, .d12-brillo::before, .d12-emoji, .d12-chispa, .d12-play, .scene-day-12 .diorama-core[data-d12] { animation: none !important; }
+  .d12-estr, .d12-luz { opacity: 1; }
+}
+
+/* =====================================================================
+   4. PARTE 2 · mejoras: luz de la casita, escribir en la nieve, trineo, recuerdo (foto + carta)
+   ===================================================================== */
+.d12-globo .d12-vent { filter: brightness(calc(1 + var(--luz, 0) * .55)); }
+.d12-globo .d12-luz { animation-duration: calc(2.4s - var(--luz, 0) * 1.1s); }
+.d12-calido { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 7; opacity: calc(var(--luz, 0) * .6); transition: opacity 1.2s;
+  background: radial-gradient(circle at 50% 76%, rgba(255,205,125,.5), rgba(255,170,100,.12) 45%, transparent 66%); mix-blend-mode: screen; }
+.d12-globo.brilla { box-shadow: 0 0 0 2px rgba(255,226,170,.6), 0 0 60px rgba(255,210,140,.55), 0 0 140px rgba(255,180,120,.3), inset 0 0 40px rgba(255,220,170,.35); }
+.d12-trazo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 7; }
+.d12-globo.dibuja { cursor: crosshair; }
+.d12-ov .d6-btns { gap: 8px; }
+.d12-ov .d12-bdib, .d12-ov .d12-brec { background: linear-gradient(135deg, #2a4f7a, #183059); }
+.d12-ov .d12-brec { background: linear-gradient(135deg, #a8553f, #6b2f3f); border-color: rgba(255,225,180,.8); }
+.d12-ov .d6-btn[hidden] { display: none; }
+
+.d12-trineo { opacity: 0; animation: d12Trineo 34s linear infinite 6s; filter: drop-shadow(0 0 5px rgba(255,220,150,.8)); }
+@keyframes d12Trineo {
+  0%, 60% { opacity: 0; transform: translate(-100px, 96px); }
+  63% { opacity: 1; }
+  80% { transform: translate(230px, 56px); }
+  97% { opacity: 1; }
+  100% { opacity: 0; transform: translate(520px, 38px); }
+}
+
+/* recuerdo: foto en polaroid + carta */
+.d6-ov.d12-ver .d6-fx { z-index: 45; }
+.d12-recuerdo { position: absolute; inset: 0; z-index: 40; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; place-items: center; opacity: 0; transition: opacity .6s ease;
+  padding: calc(env(safe-area-inset-top, 0px) + 64px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px);
+  background: radial-gradient(ellipse 90% 70% at 50% 40%, rgba(40,28,52,.9), rgba(6,10,24,.94)); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.d12-recuerdo.on { opacity: 1; }
+.d12-recuerdo-in { width: min(92vw, 460px); display: flex; flex-direction: column; align-items: center; gap: 20px; margin: auto; }
+.d12-polaroid { position: relative; width: min(78vw, 340px); padding: 12px 12px 10px; background: #fbf6ea; border-radius: 4px; transform: rotate(-2.5deg); box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 40px rgba(255,214,150,.25);
+  animation: d12Cae 1.1s cubic-bezier(.2,.9,.25,1.1) both; }
+@keyframes d12Cae { from { opacity: 0; transform: translateY(-40px) rotate(6deg) scale(.9); } to { opacity: 1; transform: rotate(-2.5deg); } }
+.d12-polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; object-position: 50% 40%; border-radius: 2px; filter: saturate(1.05) contrast(1.02); background: #20242f; }
+.d12-cinta { position: absolute; left: 50%; top: -12px; width: 90px; height: 26px; transform: translateX(-50%) rotate(3deg); background: rgba(255,226,170,.7); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.d12-pie { margin: 8px 0 0; text-align: center; font: italic 700 1.25rem/1.2 "Cormorant Garamond", Georgia, serif; color: #5a3a2a; }
+.d12-carta { width: 100%; text-align: center; color: #fff4e2; font-family: "Cormorant Garamond", Georgia, serif; }
+.d12-carta h3 { margin: 0 0 .5em; font: italic 700 1.55rem/1.2 "Cormorant Garamond", Georgia, serif; color: #ffe2a8; text-shadow: 0 1px 3px #000; }
+.d12-p, .d12-firma { margin: 0 0 .85em; font: 600 clamp(1.08rem, 4.2vw, 1.3rem)/1.45 "Cormorant Garamond", Georgia, serif; text-shadow: 0 1px 3px #000, 0 2px 12px #000; opacity: 0; animation: d12Aparece 1s ease-out forwards calc(1.2s + var(--i, 0) * 1.1s); }
+.d12-firma { font-style: italic; color: #ffe2a8; margin-top: .4em; }
+@keyframes d12Aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.d12-volver { margin-top: 6px; opacity: 0; animation: d12Aparece 1s ease-out forwards 5.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d12-trineo { animation: none !important; opacity: 0; }
+  .d12-polaroid, .d12-p, .d12-firma, .d12-volver { animation: none !important; opacity: 1; }
+}
+
+/* reacciones dentro de la esfera */
+.d12-muneco.salta { animation: d12Salta .8s ease-out; }
+.d12-arbol.brilla { animation: d12Fulgor .9s ease-out; }
+.d12-boc { position: absolute; z-index: 20; transform: translate(-50%, -100%); width: max-content; max-width: 70%; padding: 8px 12px; border-radius: 14px; background: #fff; color: #1b2d52; font: 600 .85rem/1.3 "DM Sans", sans-serif; text-align: center; pointer-events: none; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+@keyframes d12Salta { 40% { transform: translateY(-18px) rotate(6deg); } 70% { transform: translateY(0) rotate(-4deg); } }
+@keyframes d12Fulgor { 40% { filter: brightness(1.7) drop-shadow(0 0 12px #ffd45e); } }
+
+/* =====================================================================
+   PARTE 3 · los 4 cuadritos
+   ===================================================================== */
+.d12-juego { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: var(--D); z-index: 12; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.d12-casa { position: relative; width: 100%; aspect-ratio: 200 / 170; }
+.d12-casa svg, .d12-armado svg { display: block; width: 100%; height: 100%; }
+.d12-foco { position: absolute; width: 15%; aspect-ratio: 1; border-radius: 8px; border: 3px solid #6e3528; background: var(--c); filter: brightness(.45); cursor: pointer; }
+.d12-foco.on, .d12-casa.fin .d12-foco { filter: brightness(1.25); box-shadow: 0 0 28px var(--c); }
+.d12-foco:focus-visible, .d12-chip:focus-visible { outline: 3px solid #fff; }
+.d12-guir { position: absolute; width: 3.6%; aspect-ratio: 1; border-radius: 50%; background: #56627a; transition: background .5s, box-shadow .5s; }
+.d12-casa[style*="--g: 1"] .d12-guir:nth-of-type(-n+4), .d12-casa[style*="--g: 2"] .d12-guir:nth-of-type(-n+8), .d12-casa[style*="--g: 3"] .d12-guir { background: var(--c); box-shadow: 0 0 12px var(--c); }
+.d12-armado { width: 82%; aspect-ratio: 200 / 225; cursor: pointer; }
+.d12-pone { transform-box: fill-box; transform-origin: center; animation: d12Pone .6s cubic-bezier(.2,.9,.3,1.5) both; }
+@keyframes d12Pone { from { opacity: 0; transform: translateY(-30px) scale(.3); } }
+.d12-armado.vivo { animation: d12Sway 3s ease-in-out infinite; transform-origin: 50% 100%; }
+.d12-armado.vivo.salta { animation: d12Salta .8s ease-out; }
+.d12-pino.fin svg { filter: drop-shadow(0 0 22px #ffd98a); }
+.d12-pino.fin circle, .d12-pino.fin .d12-cima { animation: d12Luz 1.4s ease-in-out infinite; }
+.d12-bandeja { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.d12-chip { width: 48px; height: 48px; border-radius: 50%; font-size: 1.4rem; border: 2px solid rgba(200,230,255,.75); background: #1b3568; cursor: pointer; }
+.d12-bola { width: 40px; height: 40px; background: var(--c); box-shadow: 0 0 12px var(--c); }
+.d12-chip:disabled { opacity: .25; }
+.d12-lamina { width: 100%; aspect-ratio: 1; }
+.d12-lamina canvas { width: 100%; height: 100%; border-radius: 50%; touch-action: none; cursor: crosshair; border: 2px dashed rgba(200,230,255,.5); background: radial-gradient(circle, #1b3d6d, #0b1a36); }
+.d12-lamina.vuela canvas { animation: d12Vuela 2.6s ease-in forwards; }
+@keyframes d12Vuela { 60% { opacity: 1; } 100% { transform: translateY(-75vh) rotate(420deg) scale(.15); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .d12-pone, .d12-armado.vivo, .d12-pino.fin circle { animation: none !important; } .d12-lamina.vuela canvas { animation-duration: .1s; } }
+
+/* PARTE 4 · Gangle */
+.d12-gan { position: absolute; left: -7%; bottom: -3%; width: 23%; aspect-ratio: 1; z-index: 9; padding: 0; border: 0; background: none; cursor: pointer; font-size: 2.4rem; animation: d12Sway 4s ease-in-out infinite; }
+.d12-gan img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }
+.d12-gan.feliz { animation: d12Salta .9s ease-in-out 3; }
+.d12-mascara { position: absolute; top: calc(var(--D) * .72); z-index: 10; border: 0; background: none; padding: 6px; font-size: 1.9rem; cursor: pointer; filter: drop-shadow(0 0 10px #ffd45e); animation: d12Pone .7s both, d12Luz 1.4s ease-in-out .7s infinite; }
+.d12-gan:focus-visible, .d12-mascara:focus-visible { outline: 3px solid #fff; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .d12-gan, .d12-gan.feliz, .d12-mascara { animation: none !important; } }
+
+/* PARTE 5 · pantallas bajas (celular en horizontal o con poco alto) */
+@media (max-height: 640px) { .d6-ov.d12-ov { --D: min(70vw, 38vh); } .d12-chip { width: 40px; height: 40px; font-size: 1.15rem; } }
