@@ -1210,7 +1210,8 @@ window.ADVENT_CONTENT = [
         "firma": "Con todo mi cariño, Cristhian ♥",
         "final": "Eso es todo lo que guardé para ti. Gracias por abrir el cofre hasta el final. ♥"
       },
-      "musica": "media/musica/musica-suave.mp3"
+      "musica": "media/musica/musica-dia-13.mp3",
+      "musicaTitulo": "Música para Valery"
     },
     "guest": {
       "name": "Kinger",
