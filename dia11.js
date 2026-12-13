@@ -16,7 +16,7 @@
   const U = FX._d6;
   if (!U) { console.warn("dia11.js: falta dia6.js"); return; }
   const { el, rnd, pick, tono, campanita, arpegio, whoosh, abrirCapa, narrador, lienzo, esperar, alCerrar, audio } = U;
-  const MUSICA = "media/musica/musica-suave.mp3";
+  const MUSICA = "media/musica/indila-love-story.mp3", VOL = .4;
   const PAL = [["#ff4d6d", "#4d8bff", "#ffd98a"], ["#ff8fc7", "#c3a6ff", "#fff4dd"], ["#ffd23f", "#ff4d6d", "#fff"]];
   const DEF = {
     charla: { inicio: { t: "¡Hola, Valery! Soy Pomni.", op: [["¡Hola!", "fin"]] }, fin: { t: "♥", op: [] } },
@@ -25,7 +25,28 @@
     dado: ["Sonríe 😊"], telon: ["Te quiero muchísimo, Valery. ♥"]
   };
   const G = (fx, k) => (fx && fx[k] != null && (fx[k].length || typeof fx[k] === "object") ? fx[k] : DEF[k]);
-  const conf = (S, n) => { for (let i = 0; i < (n || 4); i++) setTimeout(() => S.sys.burst(S.W * rnd(.15, .85), S.H * rnd(.15, .45), 80, pick(PAL), 380, 60), i * 350); };
+  /* confeti de papel que cae girando */
+  function confeti(ov, n) {
+    if (!ov || !ov.isConnected || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < n; i++) {
+      const c = el("i", "d11-conf");
+      c.style.cssText = `left:${rnd(0, 100)}%;background:${pick(["#ff4d6d", "#4d8bff", "#ffd98a", "#7fe3b0", "#c3a6ff"])};--t:${rnd(2.6, 5)}s;--r:${rnd(0, 1.2)}s;--dx:${rnd(-70, 70) | 0}px`;
+      ov.appendChild(c); setTimeout(() => c.remove(), 6500);
+    }
+  }
+  /* decorado propio de cada escena */
+  function decorado(clase) {
+    const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+    const luces = (cls, n) => `<div class="${cls}">${rep(n, (i) => `<b style="--i:${i % 6}"></b>`)}</div>`;
+    const estrellas = (n) => rep(n, () => `<em class="d11-estr" style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(4, 82).toFixed(1)}%;--r:${rnd(0, 3).toFixed(2)}s">✦</em>`);
+    const banderas = `<div class="d11-banderas">${rep(14, (i) => `<b style="--c:${["#ff4d6d", "#ffd98a", "#4d8bff"][i % 3]};--i:${i}"></b>`)}</div>`;
+    if (clase === "d11-charla") return banderas + `<div class="d11-espejo">${luces("d11-marco", 22)}</div>` + estrellas(14);
+    if (clase === "d11-entrev") return `<div class="d11-aire">● EN VIVO</div><div class="d11-onda">${rep(28, (i) => `<b style="--i:${i}"></b>`)}</div>` + estrellas(10);
+    if (clase === "d11-burb") return `<div class="d11-luna"></div>` + estrellas(60) + rep(3, (i) => `<div class="d11-nube" style="--i:${i}"></div>`);
+    if (clase === "d11-dado") return `<div class="d11-rayos"></div><div class="d11-mesa-juego"></div>` + banderas + estrellas(16);
+    return banderas + luces("d11-candilejas", 12) + estrellas(20);
+  }
+  const conf = (S, n) => { confeti(S.cv.parentNode, (n || 4) * 20); for (let i = 0; i < (n || 4); i++) setTimeout(() => S.sys.burst(S.W * rnd(.15, .85), S.H * rnd(.15, .45), 80, pick(PAL), 380, 60), i * 350); };
 
   /* 🎭 Pomni dibujada con caras distintas: normal, feliz, nerviosa, sonrojada, sorprendida, enamorada */
   const POMNI_SVG = '<svg class="d11-svg" viewBox="0 0 100 122" aria-hidden="true">' +
@@ -53,8 +74,8 @@
   let vozA = null;
   function voz(src) {
     try { if (vozA) vozA.pause(); vozA = null; if (!src || U.silencio()) return; const a = new Audio(src); vozA = a;
-      a.addEventListener("play", () => { if (musa) musa.volume = .08; }); a.addEventListener("ended", () => { if (musa) musa.volume = .3; });
-      a.addEventListener("error", () => { if (musa) musa.volume = .3; }); a.play().catch(() => {}); alCerrar(() => { a.pause(); if (musa) musa.volume = .3; });
+      a.addEventListener("play", () => { if (musa) musa.volume = .08; }); a.addEventListener("ended", () => { if (musa) musa.volume = VOL; });
+      a.addEventListener("error", () => { if (musa) musa.volume = VOL; }); a.play().catch(() => {}); alCerrar(() => { a.pause(); if (musa) musa.volume = VOL; });
     } catch (e) {}
   }
 
@@ -62,15 +83,16 @@
   let musa = null;
   function musica(fx) {
     try {
-      const src = (fx && fx.musica) || MUSICA;
-      if (!musa || musa.__o !== src) { if (musa) musa.pause(); musa = new Audio(src); musa.__o = src; musa.loop = true; musa.volume = .3; }
+      const src = fx && fx.musica && !/musica-suave/.test(fx.musica) ? fx.musica : MUSICA;
+      if (!musa || musa.__o !== src) { if (musa) musa.pause(); musa = new Audio(src); musa.__o = src; musa.loop = true; }
+      musa.volume = VOL;
       if (!U.silencio()) musa.play().catch(() => {});
       alCerrar(() => { if (musa) musa.pause(); });
     } catch (e) {}
   }
   function capa(fx, clase, aria) {
     const ov = abrirCapa("d11 " + clase, aria); musica(fx);
-    ov.appendChild(el("div", "d11-bg", '<i class="carpa"></i><i class="foco"></i><i class="foco b"></i><i class="suelo"></i>'));
+    ov.appendChild(el("div", "d11-bg", '<i class="carpa"></i><i class="foco"></i><i class="foco b"></i><i class="suelo"></i>' + decorado(clase)));
     ov.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return; const r = ov.getBoundingClientRect();
       const f = el("i", "d7-flota", pick(["⭐", "🎈", "💗", "✨"])); f.style.cssText = `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;--dx:${rnd(-30, 30) | 0}px`;
@@ -106,7 +128,7 @@
         return; }
       n.op.forEach(([lab, sig], i) => {
         const b = el("button", "d11-btn", lab); b.type = "button"; b.style.animationDelay = i * .12 + "s";
-        b.onclick = () => { audio(); tono(880, 0, .12, "sine", .04); if (n.guardar) { mem.ultima = lab; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} } const r = b.getBoundingClientRect(); S.sys.burst(r.left + r.width / 2, r.top, 24, pick(PAL), 180, 30); ir(sig, lab); };
+        b.onclick = () => { audio(); tono(880, 0, .12, "sine", .04); if (n.guardar) { mem.ultima = lab; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} } const r = b.getBoundingClientRect(); S.sys.burst(r.left + r.width / 2, r.top, 24, pick(PAL), 180, 30); const emo = pick(["💗", "✨", "🎈", "⭐"]); for (let j = 0; j < 9; j++) { const f = el("i", "d7-flota", emo); f.style.cssText = `left:${rnd(15, 85)}%;top:${rnd(30, 62)}%;--dx:${rnd(-40, 40) | 0}px;animation-delay:${j * .07}s`; ov.appendChild(f); setTimeout(() => f.remove(), 2400); } ir(sig, lab); };
         ops.appendChild(b);
       });
     }
@@ -170,7 +192,8 @@
       b.style.cssText = `left:${rnd(8, 82)}%;--t:${t}s;--dx:${rnd(-40, 40) | 0}px;--s:${rnd(64, 96) | 0}px`;
       b.onclick = () => {
         const r = b.getBoundingClientRect(), o = ov.getBoundingClientRect(); S.sys.burst(r.left - o.left + r.width / 2, r.top - o.top + r.height / 2, 40, ["#bfe9ff", "#ffffff", "#ff8fc7"], 240, 40);
-        tono(rnd(900, 1300), 0, .08, "sine", .05); b.remove(); di(L[n % L.length]); n++;
+        tono(rnd(900, 1300), 0, .08, "sine", .05); b.remove();
+        const pop = el("i", "d11-pop"); pop.style.cssText = `left:${r.left - o.left + r.width / 2}px;top:${r.top - o.top + r.height / 2}px;--s:${r.width}px`; ov.appendChild(pop); setTimeout(() => pop.remove(), 700); di(L[n % L.length]); n++;
         if (n === L.length) { clearInterval(iv); esperar(ov, () => { di(G(fx, "burbujasFinal")); conf(S, 5); campanita(3); }, 3600); }
       };
       ov.appendChild(b); setTimeout(() => b.remove(), t * 1000);
@@ -184,11 +207,14 @@
   FX.dadoTierno = function (fx) {
     const L = G(fx, "dado"), ov = capa(fx, "d11-dado", "El dado tierno"), di = narrador(ov), S = lienzo(ov, (cx, dt, t, S) => S.sys.draw(cx, dt));
     ov.appendChild(el("p", "d6-pista", "🎲 Toca el dado: cada cara es un reto tierno"));
-    const d = el("button", "d11-cubo", "🎲"); d.type = "button"; ov.appendChild(d); let ult = -1, girando = false;
+    const PIPS = [[5], [1, 9], [1, 5, 9], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
+    const GIRO = [[0, 0], [0, -90], [-90, 0], [90, 0], [0, 90], [0, 180]]; let vueltas = 0;
+    const d = el("button", "d11-cubo", '<span class="d11-3d">' + PIPS.map((p, i) => `<span class="c${i}">${p.map((q) => `<i style="grid-area:${Math.ceil(q / 3)}/${(q - 1) % 3 + 1}"></i>`).join("")}</span>`).join("") + "</span>"); d.setAttribute("aria-label", "Lanzar el dado"); d.type = "button"; ov.appendChild(d); let ult = -1, girando = false;
     d.onclick = () => {
       if (girando) return; girando = true; audio(); d.classList.remove("gira"); void d.offsetWidth; d.classList.add("gira");
+      const cara = Math.floor(Math.random() * 6); vueltas += 2; d.firstChild.style.transform = `rotateX(${GIRO[cara][0] + vueltas * 360}deg) rotateY(${GIRO[cara][1] + vueltas * 360}deg)`;
       for (let i = 0; i < 6; i++) tono(rnd(200, 400), i * .1, .05, "square", .02);
-      setTimeout(() => { if (!ov.isConnected) return; let k; do { k = Math.floor(Math.random() * L.length); } while (k === ult && L.length > 1); ult = k; d.textContent = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][k % 6]; di(L[k]); S.sys.burst(S.W / 2, S.H * .4, 50, pick(PAL), 260, 40); campanita(1); girando = false; }, 900);
+      setTimeout(() => { if (!ov.isConnected) return; let k; do { k = Math.floor(Math.random() * L.length); } while (k === ult && L.length > 1); ult = k; di(L[k]); if (k % 6 === 5) confeti(ov, 40); S.sys.burst(S.W / 2, S.H * .4, 50, pick(PAL), 260, 40); campanita(1); girando = false; }, 900);
     };
     di("");
   };
