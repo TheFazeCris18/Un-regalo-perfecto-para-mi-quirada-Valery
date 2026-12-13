@@ -1137,18 +1137,76 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "El cofre de las pistas",
-    "message": "Un cofre no se abre con prisa: primero hay que observar, encontrar la pista y probar una respuesta. Resuelve el pequeño acertijo para descubrir lo que guardé. ¡La curiosidad es parte del regalo!",
+    "message": "En la cámara del tesoro hay un cofre que no se abre con prisa: primero hay que observar y reunir las pistas. La clave no es un número… es una frase que tú conoces muy bien. Toca la vela, el pergamino, la brújula y la moneda, y luego prueba suerte con el cofre. ¡La curiosidad es parte del regalo!",
     "type": "chest",
     "icon": "🗝️",
     "sound": "wood",
+    "sceneName": "La cámara del tesoro",
+    "sceneIntro": "Toca los objetos para reunir pistas. El cofre del centro se abre con una frase.",
+    "sceneItems": ["🕯️", "📜", "🧭", "🪙"],
+    "propEffects": ["pistaVela", "pistaPergamino", "pistaBrujula", "pistaMoneda"],
+    "coreEffect": "cofreCerradura",
+    "ocultarBotonSorpresa": true,
     "photos": [],
     "videos": [],
     "audio": "",
     "secretMessage": "Día 13: Un cofre no se abre con prisa: primero hay que observar, encontrar la pista y probar una respuesta.",
-    "riddle": {
-      "question": "Tengo agujas, pero no coso. ¿Qué soy?",
-      "answer": "reloj",
-      "success": "¡Correcto! El cofre se abre para ti."
+    "effects": {
+      "_ayuda": "clave = la frase del cofre (se ignoran mayúsculas, tildes y la ñ; también sirve un número de 3 a 6 cifras y entonces salen ruedas). pista = texto de arriba. cercaFrase = 3 mensajes según cuántas palabras encajan (0, 1, 2). vela / pergamino / brujula / moneda = textos de las 4 pistas. abre = mensaje al abrir. ayuda = pistas del botón 💡 (de menos a más; «llena: n» escribe las primeras n palabras de la frase; {faltan} se cambia por las pistas que aún no ha visto). ayudaEspera = segundos de espera para la primera pista y para las siguientes (cada intento fallido resta 10 s). tesoro = lo que guarda el cofre: foto (ruta), fotoTexto, cartaTitulo, carta (lista: cada elemento es un párrafo), firma y final (se muestra al ver la foto y la carta). musica = canción de fondo. Para probar: abre la página con ?probar y usa «volver a cerrar».",
+      "clave": "mi bella niña",
+      "pista": "La clave es una frase que él siempre te dice. Busca las pistas en la escena.",
+      "cercaFrase": [
+        "El cofre ni se inmuta…",
+        "Una palabra encajó por dentro. ¡Vas bien!",
+        "Dos palabras en su lugar… ¡solo falta una!"
+      ],
+      "vela": [
+        "Hay una clave, y es una frase.",
+        "Son tres palabras. Las ha dicho muchas veces… sobre todo al empezar a escribirte.",
+        "Las tres empiezan así: m_  b_ _ _ _  n_ _ _ _",
+        "Ahora la llama lo sabe todo. ¿Tú también?"
+      ],
+      "pergamino": [
+        { "t": "Soy muy pequeña, pero digo de quién es su cariño: suyo, para ti. (2 letras)", "p": "_ _" },
+        { "t": "Soy lo que ve cada vez que te mira, y lo dice con el corazón. (5 letras)", "p": "_ _ _ _ _" },
+        { "t": "Con ternura te llama así, como a alguien muy querida, aunque ya seas toda una mujer admirable. (4 letras)", "p": "_ _ _ _" }
+      ],
+      "pergaminoFinal": "Léelas en orden: eso es lo que siempre te dice. ♥",
+      "brujula": [
+        "Al norte, lo que es suyo: la palabra que dice «de él, para ti».",
+        "Al este, lo que ve: la palabra que habla de tu belleza.",
+        "Al sur, lo que eres para él: la palabra que habla de tu ternura."
+      ],
+      "brujulaFinal": "Norte, este, sur: ya tienes la frase completa. Pruébala en el cofre.",
+      "moneda": [
+        "Cara: es una frase corta, de tres palabras.",
+        "Sello: no es un número ni una fecha; son palabras de cariño.",
+        "Cara: casi siempre la lees en tu celular."
+      ],
+      "monedaFinal": "Dila en voz alta, como la oyes en tus mensajes… y pruébala en el cofre. ♥",
+      "abre": "¡Clic! El candado cede y el cofre se abre para ti.",
+      "ayuda": [
+        { "t": "Todavía no has mirado: {faltan}. Cada uno guarda una parte de la frase." },
+        { "t": "Son tres palabras, de 2, 5 y 4 letras. Es lo que él siempre te dice." },
+        { "t": "La primera palabra es «mi». Te la dejé escrita.", "llena": 1 },
+        { "t": "Ya van dos: «mi bella». Solo falta una palabra de 4 letras que empieza con n.", "llena": 2 },
+        { "t": "Te regalo la frase completa. Solo tienes que pulsar Probar. 💗", "llena": 3 }
+      ],
+      "ayudaVistas": "Ya miraste todas las pistas: léelas juntas, en orden, como si fueran una sola frase.",
+      "ayudaEspera": [20, 35],
+      "tesoro": {
+        "titulo": "Lo que guardé para ti",
+        "foto": "media/fotos/dia13-cofre.jpg",
+        "fotoTexto": "[PERSONAL: qué foto es y por qué la guardaste en el cofre]",
+        "cartaTitulo": "Para mi bella niña",
+        "carta": [
+          "[PERSONAL: aquí irá tu carta. Cada elemento de esta lista es un párrafo.]",
+          "[PERSONAL: segundo párrafo de la carta]"
+        ],
+        "firma": "Con todo mi cariño, Cristhian ♥",
+        "final": "Eso es todo lo que guardé para ti. Gracias por abrir el cofre hasta el final. ♥"
+      },
+      "musica": "media/musica/musica-suave.mp3"
     },
     "guest": {
       "name": "Kinger",
