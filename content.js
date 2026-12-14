@@ -1280,6 +1280,206 @@ window.ADVENT_CONTENT = [
     "videos": [],
     "audio": "",
     "secretMessage": "Día 14: Hoy no hay que hacerlo perfecto: basta con dejar que el ritmo acompañe.",
+    "musicPlayer": {"src": "media/musica/musica-dia-14.mp3", "titulo": "Nuestra música para bailar · Día 14", "_ayuda": "t = segundo de la canción; negativo = desde el final. tipo: s pequeña, g grande, m mensaje largo, fija:true = se queda.", "frases": [{"t": 2, "tipo": "s", "texto": "Escucha…"}, {"t": 9, "tipo": "g", "texto": "Si esta canción fuera una pista de baile, tú serías todas las luces."}, {"t": 20, "tipo": "g", "texto": "Hay días que se bailan solos, y los mejores son contigo, Valery."}, {"t": 31, "tipo": "s", "texto": "Mi querida Valery."}, {"t": 36, "tipo": "g", "texto": "Tu risa tiene más ritmo que cualquier canción."}, {"t": 47, "tipo": "g", "texto": "Baila, aunque sea un poquito: el mundo se ve más bonito cuando te mueves feliz."}, {"t": 58, "tipo": "g", "texto": "Contigo cada día es una fiesta pequeña que no quiero que termine."}, {"t": 69, "tipo": "s", "texto": "Respira y sonríe."}, {"t": 74, "tipo": "g", "texto": "Eres mi canción favorita, la que quiero repetir una y otra vez."}, {"t": 85, "tipo": "g", "texto": "Que la música te lleve a donde seas feliz, y que yo te encuentre allí. ♥"}, {"t": 96, "tipo": "g", "texto": "No hay paso perfecto, mi niña bella: el tuyo es perfecto porque es tuyo."}, {"t": 107, "tipo": "s", "texto": "Shhh… escucha."}, {"t": 112, "tipo": "g", "texto": "Tus ojos brillan como las luces de la pista cuando ríes."}, {"t": 123, "tipo": "g", "texto": "Gracias por convertir lo simple en una fiesta."}, {"t": 134, "tipo": "g", "texto": "Si el mundo se apaga, tu sonrisa sigue encendiendo mi diciembre."}, {"t": 145, "tipo": "s", "texto": "Un poquito más…"}, {"t": 150, "tipo": "g", "texto": "Una vuelta más, mi bellísima enamorada… y otra, y otra, y todas contigo."}], "flotantes": [{"t": 10.0, "texto": "Contigo todo se siente más bonito."}, {"t": 19.8, "texto": "Eres mi razón favorita para sonreír."}, {"t": 29.5, "texto": "Tu risa es mi canción preferida."}, {"t": 39.3, "texto": "Gracias por existir, Valery."}, {"t": 49.0, "texto": "Estar contigo es volver a casa."}, {"t": 58.8, "texto": "Eres luz en mis días más grises."}, {"t": 68.5, "texto": "Mi corazón aprendió tu nombre de memoria."}, {"t": 78.3, "texto": "Contigo, cada momento vale la pena."}, {"t": 88.0, "texto": "Eres mi calma y mi alegría."}, {"t": 97.8, "texto": "Ojalá la vida nos regale muchos días así."}, {"t": 107.5, "texto": "Qué suerte la mía de tenerte cerca."}, {"t": 117.3, "texto": "Tu abrazo es mi lugar favorito."}, {"t": 127.0, "texto": "Eres mi persona favorita en todo el mundo."}, {"t": 136.8, "texto": "Tu voz es mi sonido favorito."}, {"t": 146.6, "texto": "Contigo aprendí a querer con calma."}, {"t": 156.3, "texto": "Eres mi bendición más linda, Valery."}], "final": "Te quiero muchísimo, mi querida Valery. ♥", "finalAntes": 14},
+    "sceneName": "La pista de baile",
+    "sceneIntro": "Toca la 🪩 del centro y enciende la pista.",
+    "sceneItems": ["💃", "🎶", "🪩", "✨"],
+    "propEffects": ["baileSigue", "notasCaen", "bolaMini", "deseoFuegos"],
+    "coreEffect": "pistaBaile",
+    "effects": {
+          "_ayuda": "Día 14 · Parte 2. musica = canción de la pista (si el archivo no existe suena un ritmo suave propio). compases = segundos exactos de cada pulso de TU canción (análisis automático, no lo toques). niveles = fuerza de graves/medios/agudos cada 0.25 s (alimenta el ecualizador, no lo toques). frasesTiempo = cada frase con el segundo en que aparece (t); puedes cambiar textos y segundos. frases = lista de respaldo (solo se usa si falta la canción). bpm = ritmo del modo respaldo. pista = ayuda antes de encender. final = mensaje al terminar la canción. PARTE 3: baile = juego 💃 (rondas = una frase por cada paso superado; fallo = mensaje al equivocarse; globos = palabras del globo de la bailarina; final). notas = juego 🎶 (desde = segundo de la canción donde empiezan a caer notas; duracion = segundos; cada = cada cuántos aciertos sale una frase; final: {a} y {n} se cambian por aciertos y total; secreto = mensaje que sale si no falla ninguna nota; perfectoMin = fracción de notas «¡Perfecto!» necesaria, 0.7 = 70%). PARTE 4: bola = juego 🪩 (mensaje = frase que se revela palabra por palabra; cada luz atrapada descubre una palabra). deseo = juego ✨ (sugerencias = deseos listos para tocar; cuantos = cuántos deseos hasta el final; respuestas = lo que le contestas a cada deseo; lo que ella escriba NO se guarda). finalCompleto = mensaje final de la pista cuando ya completó los 4 juegos. PARTE 5: zooble = lo que pasa al terminar la canción (botón 🧩). imagen = dibujo de Zooble; foto = la foto de ustedes (sube media/fotos/dia14-foto.jpg); pie = texto bajo la foto; perfecto = frase extra si sacó el mensaje secreto de las notas; charla = la conversación (cada paso tiene t = texto y op = opciones [texto, siguiente]; {faltan} se cambia por los juegos pendientes). Con las 4 luces encendidas, Zooble le enseña la foto.",
+          "musica": "media/musica/musica-dia-14.mp3",
+          "bpm": 118,
+          "pista": "Toca la bola para cambiar los colores y las baldosas para tocar notas ✨",
+          "frases": [
+                "Que empiece el baile, mi querida Valery. ♥",
+                "Si las luces pudieran hablar, todas dirían tu nombre.",
+                "Contigo hasta el silencio tiene ritmo.",
+                "Baila como si nadie te mirara… aunque yo no podría dejar de hacerlo.",
+                "Tu sonrisa es la luz más bonita de toda esta pista.",
+                "Cada baldosa que se enciende es un motivo más para quererte.",
+                "No hace falta que sea perfecto: basta con que sea contigo.",
+                "Eres la melodía que quiero escuchar en todos mis días.",
+                "Que esta noche te brillen los ojos, mi bellísima enamorada.",
+                "Si pudiera elegir un baile, sería el que da vueltas a tu lado.",
+                "Gracias por convertir lo simple en una fiesta.",
+                "Mi corazón sigue tu ritmo sin que nadie se lo pida.",
+                "Eres alegría, eres calma y eres mi lugar favorito.",
+                "Que todo diciembre te encuentre bailando y sonriendo.",
+                "Una vuelta más, mi niña bella… la última, y la que más te quiero."
+          ],
+          "final": "Gracias por bailar conmigo, aunque sea desde aquí. Te quiero muchísimo, Valery. ♥",
+          "frasesTiempo": [
+        {"t": 3.16, "texto": "Que empiece el baile, mi querida Valery. ♥"},
+        {"t": 13.19, "texto": "Si las luces pudieran hablar, todas dirían tu nombre."},
+        {"t": 22.76, "texto": "Contigo hasta el silencio tiene ritmo."},
+        {"t": 32.79, "texto": "Baila como si nadie te mirara… aunque yo no podría dejar de hacerlo."},
+        {"t": 42.84, "texto": "Tu sonrisa es la luz más bonita de toda esta pista."},
+        {"t": 52.92, "texto": "Cada baldosa que se enciende es un motivo más para quererte."},
+        {"t": 63.04, "texto": "No hace falta que sea perfecto: basta con que sea contigo."},
+        {"t": 73.19, "texto": "Eres la melodía que quiero escuchar en todos mis días."},
+        {"t": 82.78, "texto": "Que esta noche te brillen los ojos, mi bellísima enamorada."},
+        {"t": 93.18, "texto": "Si pudiera elegir un baile, sería el que da vueltas a tu lado."},
+        {"t": 102.82, "texto": "Gracias por convertir lo simple en una fiesta."},
+        {"t": 113.17, "texto": "Mi corazón sigue tu ritmo sin que nadie se lo pida."},
+        {"t": 122.79, "texto": "Eres alegría, eres calma y eres mi lugar favorito."},
+        {"t": 132.89, "texto": "Que todo diciembre te encuentre bailando y sonriendo."},
+        {"t": 150.07, "texto": "Una vuelta más, mi niña bella… la última, y la que más te quiero."}
+      ],
+          "compases": [1.14, 1.63, 2.16, 2.67, 3.16, 3.67, 4.18, 4.69, 5.18, 5.67, 6.18, 6.69, 7.2, 7.69, 8.2, 8.71, 9.22, 9.71, 10.19, 10.68, 11.17, 11.66, 12.17, 12.68, 13.19, 13.68, 14.19, 14.68, 15.19, 15.67, 16.18, 16.72, 17.21, 17.69, 18.2, 18.72, 19.2, 19.71, 20.22, 20.74, 21.25, 21.73, 22.29, 22.76, 23.27, 23.73, 24.24, 24.75, 25.26, 25.75, 26.26, 26.77, 27.26, 27.77, 28.28, 28.79, 29.3, 29.79, 30.3, 30.79, 31.3, 31.79, 32.3, 32.79, 33.3, 33.79, 34.3, 34.81, 35.32, 35.78, 36.29, 36.8, 37.31, 37.8, 38.31, 38.8, 39.31, 39.8, 40.31, 40.8, 41.31, 41.82, 42.33, 42.84, 43.31, 43.82, 44.33, 44.86, 45.35, 45.84, 46.35, 46.83, 47.35, 47.86, 48.37, 48.88, 49.39, 49.88, 50.36, 50.87, 51.39, 51.92, 52.41, 52.92, 53.43, 53.94, 54.45, 54.96, 55.47, 55.98, 56.47, 56.98, 57.52, 58.0, 58.49, 58.98, 59.49, 59.98, 60.49, 61.0, 61.51, 62.02, 62.53, 63.04, 63.53, 64.02, 64.53, 65.06, 65.57, 66.06, 66.57, 67.11, 67.62, 68.08, 68.59, 69.08, 69.59, 70.08, 70.59, 71.12, 71.63, 72.12, 72.66, 73.19, 73.72, 74.16, 74.68, 75.16, 75.67, 76.18, 76.7, 77.21, 77.72, 78.2, 78.72, 79.23, 79.76, 80.25, 80.76, 81.27, 81.78, 82.27, 82.78, 83.29, 83.8, 84.29, 84.8, 85.31, 85.82, 86.33, 86.82, 87.33, 87.84, 88.33, 88.82, 89.28, 89.77, 90.26, 90.7, 91.16, 91.72, 92.18, 92.67, 93.18, 93.67, 94.18, 94.67, 95.18, 95.67, 96.18, 96.69, 97.2, 97.71, 98.2, 98.73, 99.27, 99.78, 100.29, 100.77, 101.29, 101.8, 102.31, 102.82, 103.35, 103.86, 104.37, 104.86, 105.4, 105.91, 106.51, 107.07, 107.6, 108.11, 108.62, 109.16, 109.64, 110.13, 110.64, 111.11, 111.64, 112.15, 112.66, 113.17, 113.66, 114.2, 114.71, 115.22, 115.71, 116.19, 116.7, 117.21, 117.73, 118.24, 118.72, 119.23, 119.75, 120.28, 120.77, 121.28, 121.77, 122.28, 122.79, 123.27, 123.79, 124.3, 124.78, 125.29, 125.81, 126.32, 126.83, 127.32, 127.83, 128.31, 128.82, 129.34, 129.85, 130.36, 130.84, 131.36, 131.87, 132.38, 132.89, 133.4, 133.91, 134.42, 134.93, 135.44, 135.95, 136.44, 136.93, 137.44, 137.95, 138.46, 138.97, 139.46, 139.95, 140.46, 140.97, 141.48, 141.99, 142.48, 142.99, 143.5, 144.01, 144.54, 145.03, 145.54, 146.05, 146.56, 147.05, 147.56, 148.05, 148.56, 149.07, 149.56, 150.07, 150.58, 151.07, 151.58, 152.09, 152.58, 153.09, 153.6, 154.09, 154.6, 155.11, 155.62, 156.11, 156.62, 157.11, 157.62, 158.13, 158.62, 159.1, 159.54, 159.99, 160.43, 160.91, 161.43, 161.94, 162.42, 162.93, 163.42, 163.96, 164.44, 164.93, 165.42, 165.93, 166.42, 166.93, 167.44, 167.95, 168.46, 168.99, 169.51],
+          "niveles": {"paso": 0.25, "graves": "000076167269972571598614753866128547883296487714966898347258961562489824714898237139872384296732852789639859696397698942932889429507994294279941931988318528783285478963875978738758895196289941951699628744897366158643554386644622588449768685276587942832788429427784294278831752776536526765366356875786786733876776248347772383177722941777328418663375367743764668767757767566566763763677525624776238337783172185742763867537626787388587785665787535435786457367862571467723733856337428563274267865875758728747784285267832752678527425785166257652363475634644588548667685486577833833777228217883184278842842766447647776565457787876766757756675475356642552456214313553132044211210131000000000000000000000000000000", "medios": "000021035113410241143101400222014003310131023101300331114102310233887544533584335325433489868854547876445466986655665654552444234598863365667633998777434557675344547644557666545568976555347897689777776769877559886777776977865669978876545654898866647998876446666987666877888665556456899899776688898765577898766879766555655556979765667778559988888666788896666688766688788666799887666579876788768766698775499878787668988866698888976456657998877579988766556667666777777666667677777777878766676767676777777777777767666666776777666766776667667777777777666666666677777777787777777766679777998788666997765798877876799888666888777665578976645788766557876666555554458554347654442223632100300000000000000000000000000", "agudos": "000000510013225211243362112322520013224310132152001311520012004101799563202662432023213569755434315641242048645631656646303322253099743530757745686654264175365631554216305657463157653620158988688656985349885648765767433876654326658853133335796542466876644343276974521688557322322258778676632357676322276575334578733332235423968755337767459877565635776786436775363268786643788767434379887777769966598986588778886647888965487777854244557887655788866568767678899888988887777777877788888878876557555556677777778888877777788778887778888877877878777776787777776777677667677777787777779897998699865998967787778777678788777687877553677776536777766579999878777785558775548754555444534331300000000000000000000000000"},
+          "baile": {
+                "pista": "Mira los pasos de la bailarina y repítelos tocando las flechas 💃",
+                "empezar": "💃 Empezar el baile",
+                "fallo": "¡Casi! No importa, mira otra vez ✨",
+                "rondas": [
+                      "¡Qué bien lo haces, Valery! Con ese paso me ganaste el corazón. ♥",
+                      "Hasta tus pasos más pequeños me parecen un baile precioso.",
+                      "Sigues el ritmo como si lo hubieras inventado tú.",
+                      "Contigo aprendí que bailar es solo un pretexto para sonreír juntos.",
+                      "Ya casi, mi niña bella: un paso más y te regalo todo mi cariño.",
+                      "¡Perfecto! Bailaría contigo toda la vida, mi querida Valery. ♥"
+                ],
+                "final": "Bailaste cada paso sin soltarme el corazón. Te quiero muchísimo, mi bellísima Valery. ♥",
+                "globos": [
+                      "¡Eso!",
+                      "¡Así!",
+                      "♥",
+                      "¡Olé!",
+                      "✨",
+                      "¡Bravo!",
+                      "¡Qué paso!"
+                ]
+          },
+          "notas": {
+                "pista": "Toca cada carril cuando la nota llegue a la línea 🎶 (también sirven las flechas del teclado)",
+                "empezar": "🎶 Empezar",
+                "desde": 24.0,
+                "duracion": 48,
+                "cada": 8,
+                "frases": [
+                      "Cada nota que atrapas me recuerda lo bonito que es escucharte reír.",
+                      "Vas al compás de mi corazón, Valery.",
+                      "Si la vida fuera una canción, tú serías mi estribillo favorito.",
+                      "No dejes de brillar, mi bellísima enamorada.",
+                      "Atrapaste otra nota… y yo sigo atrapado en tu sonrisa.",
+                      "Qué ritmo tan lindo llevas, mi niña bella."
+                ],
+                "final": "Atrapaste {a} de {n} notas, ¡pero tú me atrapaste el corazón! Te quiero muchísimo, mi querida Valery. ♥",
+                "secreto": "🔓 Mensaje secreto: ni una sola nota se te escapó, Valery. Así de perfecta eres para mí… y así de perfecto es cada momento que paso contigo. ♥",
+                "perfectoMin": 0.7
+          },
+          "bola": {
+                "pista": "Gira la bola con el dedo y atrapa las luces que salen ✨",
+                "mensaje": "Eres la luz que hace brillar todos mis días, mi bellísima Valery ♥",
+                "final": "Cada luz que atrapaste dice lo que siento por ti. Te quiero muchísimo, mi querida Valery. ♥"
+          },
+          "deseo": {
+                "pista": "Escribe un deseo (o elige uno) y mándalo a las estrellas ✨",
+                "placeholder": "Escribe tu deseo…",
+                "sugerencias": [
+                      "Que seamos muy felices",
+                      "Más días contigo",
+                      "Que la música nunca se acabe"
+                ],
+                "cuantos": 3,
+                "respuestas": [
+                      "Ese deseo ya llegó al cielo… y yo me encargo de ayudarlo a cumplirse. ♥",
+                      "Otro deseo más. ¡Las estrellas están felices de escucharte, Valery!",
+                      "Pide todos los que quieras, mi niña bella: contigo hasta lo imposible se vuelve bonito."
+                ],
+                "final": "Tres deseos al cielo… y mi único deseo ya lo tengo: seguir a tu lado. Te quiero muchísimo, Valery. ♥"
+          },
+          "finalCompleto": "Las cuatro luces están encendidas, Valery: bailaste, atrapaste notas, giraste la bola y pediste deseos. Eres lo más bonito de mi diciembre. Te quiero muchísimo. ♥",
+          "zooble": {
+                "imagen": "media/personajes/cameos/zooble.svg",
+                "foto": "media/fotos/dia14-foto.jpg",
+                "pie": "Nosotros, en un diciembre mágico ♥",
+                "perfecto": "Ah, y me contaron que no fallaste ni una sola nota: ¡eres de otro mundo, Valery!",
+                "charla": {
+                      "inicio": {
+                            "t": "¡Valery! Soy Zooble. Te estuve viendo bailar desde aquí y brillaste muchísimo. ¿Qué fue lo que más te gustó de la pista?",
+                            "op": [
+                                  [
+                                        "💃 Los pasos de baile",
+                                        "pasos"
+                                  ],
+                                  [
+                                        "🎶 Atrapar las notas",
+                                        "notas"
+                                  ],
+                                  [
+                                        "🪩 Girar la bola",
+                                        "bola"
+                                  ],
+                                  [
+                                        "✨ Pedir deseos",
+                                        "deseo"
+                                  ]
+                            ]
+                      },
+                      "pasos": {
+                            "t": "¡Jaja! Esos pasos… hasta mis piezas sueltas se pusieron a bailar contigo. ♥",
+                            "op": [
+                                  [
+                                        "Sigue, Zooble",
+                                        "cierre"
+                                  ]
+                            ]
+                      },
+                      "notas": {
+                            "t": "Atrapar notas al compás… yo me habría enredado entero. Tú lo haces ver tan fácil, Valery. ✨",
+                            "op": [
+                                  [
+                                        "Sigue, Zooble",
+                                        "cierre"
+                                  ]
+                            ]
+                      },
+                      "bola": {
+                            "t": "La bola girando y las luces por todas partes… parecía que el cielo se había mudado a esta pista. 🪩",
+                            "op": [
+                                  [
+                                        "Sigue, Zooble",
+                                        "cierre"
+                                  ]
+                            ]
+                      },
+                      "deseo": {
+                            "t": "Los deseos son lo mejor. No sé qué pediste y no pienso preguntar… pero ojalá se cumplan todos. ✨",
+                            "op": [
+                                  [
+                                        "Sigue, Zooble",
+                                        "cierre"
+                                  ]
+                            ]
+                      },
+                      "cierre": {
+                            "t": "Y ahora lo importante: alguien que te quiere muchísimo me pidió que te guardara algo para cuando encendieras las cuatro luces. Y las encendiste todas. ¿Quieres verlo?",
+                            "op": [
+                                  [
+                                        "🎁 ¡Sí, quiero verlo!",
+                                        "foto"
+                                  ]
+                            ]
+                      },
+                      "faltan": {
+                            "t": "Todavía hay luces por encender: {faltan}. Cuando las enciendas todas, vuelve conmigo: te estoy guardando una sorpresa muy bonita. 🧩",
+                            "op": [
+                                  [
+                                        "Volver a la pista",
+                                        "salir"
+                                  ]
+                            ]
+                      },
+                      "foto": {
+                            "t": "Esto es lo que me pidió que te enseñara: un momento de ustedes dos, y un mensaje. «Contigo hasta un diciembre cualquiera se vuelve una fiesta. Gracias por bailar conmigo, Valery. Te quiero muchísimo.» ♥",
+                            "foto": true,
+                            "op": []
+                      }
+                }
+          }
+    },
     "guest": {
       "name": "Zooble",
       "icon": "🧩",
