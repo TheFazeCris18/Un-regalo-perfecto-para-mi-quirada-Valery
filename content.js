@@ -1497,6 +1497,133 @@ window.ADVENT_CONTENT = [
     "videos": [],
     "audio": "",
     "secretMessage": "Día 15: Este árbol no se adorna con cosas, sino con deseos.",
+    "musicPlayer": {"src": "media/musica/golden-hour-dia15.mp3", "titulo": "Hora dorada · JVKE", "_ayuda": "t = segundo de la canción; negativo = desde el final. tipo: s pequeña, g grande, m mensaje largo, fija:true = se queda.", "frases": [{"t": 2, "tipo": "s", "texto": "Escucha…"}, {"t": 9, "tipo": "g", "texto": "Hay horas doradas que no dependen del reloj: son las que paso contigo."}, {"t": 21, "tipo": "g", "texto": "Tu sonrisa le pone luz a cualquier día, hasta a los más grises."}, {"t": 33, "tipo": "s", "texto": "Mi querida Valery."}, {"t": 38, "tipo": "g", "texto": "Si cada deseo fuera una lucecita, tendría un árbol entero encendido por ti."}, {"t": 50, "tipo": "g", "texto": "Contigo aprendí que la felicidad cabe en las cosas pequeñas."}, {"t": 62, "tipo": "g", "texto": "Gracias por ser mi calma cuando todo corre y mi risa cuando todo pesa."}, {"t": 74, "tipo": "s", "texto": "Respira y sonríe."}, {"t": 80, "tipo": "g", "texto": "Quisiera guardar este momento en un adorno, para colgarlo en nuestro árbol."}, {"t": 92, "tipo": "g", "texto": "Eres la persona con la que quiero compartir todas las Navidades que vengan."}, {"t": 104, "tipo": "g", "texto": "Mi bella niña, no dejes de brillar: tu luz me hace bien."}, {"t": 116, "tipo": "s", "texto": "Shhh… escucha."}, {"t": 121, "tipo": "g", "texto": "Cada nota de esta canción tiene un pedacito de lo que siento por ti."}, {"t": 133, "tipo": "g", "texto": "Que nunca te falte una razón para sonreír, y que yo sea una de ellas."}, {"t": 145, "tipo": "g", "texto": "Si me dieran a elegir un lugar para quedarme, sería a tu lado."}, {"t": 157, "tipo": "s", "texto": "Un poquito más…"}, {"t": 162, "tipo": "g", "texto": "Gracias por cada risa, cada abrazo y cada día que me regalas."}, {"t": 175, "tipo": "g", "texto": "Que esta hora dorada se quede guardada en tu corazón, Valery."}, {"t": 188, "tipo": "g", "texto": "Feliz Navidad, mi bellísima enamorada… y que sea la primera de muchas juntos. ♥"}], "flotantes": [{"t": 10.0, "texto": "Contigo todo brilla más."}, {"t": 20.6, "texto": "Eres mi deseo favorito."}, {"t": 31.2, "texto": "Tu risa es mi luz de Navidad."}, {"t": 41.8, "texto": "Gracias por existir, Valery."}, {"t": 52.4, "texto": "Estar contigo es volver a casa."}, {"t": 63.0, "texto": "Eres luz en mis días más grises."}, {"t": 73.6, "texto": "Mi corazón aprendió tu nombre de memoria."}, {"t": 84.2, "texto": "Contigo, cada momento vale la pena."}, {"t": 94.8, "texto": "Eres mi calma y mi alegría."}, {"t": 105.4, "texto": "Ojalá la vida nos regale muchas Navidades así."}, {"t": 116.0, "texto": "Qué suerte la mía de tenerte cerca."}, {"t": 126.6, "texto": "Tu abrazo es mi lugar favorito."}, {"t": 137.2, "texto": "Eres mi persona favorita en todo el mundo."}, {"t": 147.8, "texto": "Tu voz es mi sonido favorito."}, {"t": 158.4, "texto": "Contigo aprendí a querer con calma."}, {"t": 169.0, "texto": "Eres mi regalo más lindo, Valery."}, {"t": 179.6, "texto": "Todo árbol necesita una estrella… y tú eres la mía."}, {"t": 190.2, "texto": "Brillas más que todas las luces de diciembre."}], "final": "Te quiero muchísimo, mi querida Valery. ♥", "finalAntes": 14},
+    "sceneName": "El árbol de los deseos",
+    "sceneIntro": "Toca el 🎄 del centro y los cuatro cuadritos: cada uno guarda una luz para el árbol.",
+    "sceneItems": ["🕯️", "🔔", "🎁", "🌟"],
+    "propEffects": ["velasDeseos", "campanasDeseos", "regaloCapas", "estrellaFugaz"],
+    "coreEffect": "arbolDeseos15",
+    "effects": {
+          "_ayuda": "Día 15 · Parte 1 (el árbol). pista = texto de ayuda antes de tocar. deseos = lo que dice cada adorno (hasta 12, en orden; el último es el dorado). final = mensaje al abrir todos los adornos. secreto = mensaje de la estrella de la punta (solo se puede tocar cuando el árbol ya está completo). PARTE 2: musica = canción del día. compases = segundos exactos de cada pulso de la canción (análisis automático, no lo toques). niveles = fuerza de graves/medios/agudos cada 0.25 s (hace latir las luces, no lo toques). frasesTiempo = frases de la canción con el segundo en que aparecen (t); se pueden cambiar textos y segundos, y un deseo recién tocado siempre tiene prioridad sobre ellas.",
+          "pista": "Toca los adornos del árbol para descubrir cada deseo 🎄",
+          "deseos": [
+                "Deseo que cada mañana te encuentre con una sonrisa.",
+                "Deseo que nunca te falte la calma, ni siquiera en los días de mucha prisa.",
+                "Deseo que encuentres tiempo para lo que te hace feliz.",
+                "Deseo que tus sueños te encuentren, aunque tengan que dar mil vueltas.",
+                "Deseo que siempre tengas a alguien que te escuche sin prisa.",
+                "Deseo que tus días tengan música bonita y risas fáciles.",
+                "Deseo que todo lo que empieces termine mejor de lo que imaginaste.",
+                "Deseo que te veas con mis ojos, y entonces entiendas por qué te quiero tanto.",
+                "Deseo que este diciembre te abrace como lo haría yo.",
+                "Deseo que sigas aprendiendo, brillando y sorprendiéndote, Valery.",
+                "Deseo que tus noches sean tranquilas y tus mañanas, ligeras.",
+                "Y mi deseo favorito: seguir a tu lado, mi querida Valery. ♥"
+          ],
+          "final": "El árbol ya brilla completo… porque cada deseo lo escribí pensando en ti. Te quiero muchísimo, mi querida Valery. ♥",
+          "secreto": "🌟 Mensaje secreto: la estrella de la punta guarda el deseo más grande de todos… que cada día contigo sea una Navidad. ♥",
+          "regalo": {
+    "pista": "Este regalo se abre capa por capa 🎁",
+    "capas": [
+      "El primer lazo guarda esto: contigo, hasta un día cualquiera se siente como una sorpresa.",
+      "Bajo el papel está mi parte favorita: tu forma de explicarme el mundo con tanta emoción.",
+      "Casi llegas… dentro no hay nada que se compre. Solo algo que llevo tiempo guardando para ti.",
+      "Era mi corazón, Valery. Cuídalo, que ya hace rato que es tuyo. ♥"
+    ]
+  },
+  "estrella": {
+    "pista": "Atrapa las estrellas fugaces: cada una trae un deseo 🌠",
+    "deseos": [
+      "Que nunca te falten motivos para mirar al cielo.",
+      "Que lo que hoy te preocupa mañana se sienta más liviano.",
+      "Que sigas siendo tan curiosa y tan tú.",
+      "Que la vida te devuelva toda la ternura que das.",
+      "Y que podamos ver muchas estrellas más, juntos."
+    ],
+    "final": "Cinco estrellas atrapadas y mira lo que dibujaron… hasta el cielo sabe lo que siento por ti, mi querida Valery. ♥"
+  },
+          "cierre": {
+  "caine": [
+    "¡Damas y caballeros… y sobre todo, Valery! ¡Bienvenida a la función final!",
+    "Veo cuatro luces encendidas: velas, campanas, un regalo y estrellas. ¡Qué desempeño tan espectacular!",
+    "Hice aparecer mil maravillas en este circo, pero alguien me pidió mostrar solo una.",
+    "Su favorita. Redoble de tambores, por favor… 🥁"
+  ],
+  "pie": "Mi deseo más bonito",
+  "carta": "Valery:\nEste árbol tenía muchos deseos, pero el mío cabe en esta foto: verte así, tranquila, sonriendo con el sol en la cara.\nOjalá me toque seguir mirándote sonreír muchos diciembres más.\nTe quiero muchísimo, mi niña bella. ♥"
+},
+          "velas": {
+                "_ayuda": "Día 15 · Parte 3 · 🕯️ Velas. pista = ayuda antes de tocar. deseos = lo que revela cada vela al encenderla (mantén el dedo presionado); t = título corto, texto = el deseo para Valery (de 3 a 5 velas; el candelabro se forma al encender todas). final = mensaje al formarse el candelabro dorado. respirar = el momento de inhalar y exhalar: ciclos (veces), inhalaSeg / exhalaSeg (duración), silencioSeg (tiempo del deseo en silencio) y final (mensaje al terminar).",
+                "pista": "Mantén el dedo sobre cada vela hasta que se encienda 🕯️",
+                "deseos": [
+                      {"t": "Ilusión", "texto": "Deseo que nunca se te apague la ilusión, ni en los días más cansados. Que siempre encuentres un motivo para sonreír, mi querida Valery."},
+                      {"t": "Sueños", "texto": "Deseo que cada puerta que toques se abra con suavidad y que los sueños que llevas en el pecho lleguen a casa tal como los imaginaste."},
+                      {"t": "Compañía", "texto": "Deseo que estés rodeada de gente que te cuide como mereces, y que en tus días difíciles nunca te falte una mano que te sostenga."},
+                      {"t": "Felicidad", "texto": "Deseo que seas inmensamente feliz, mi niña bella. Y si en esa felicidad hay un lugarcito para mí, seré el chico más afortunado del mundo. ♥"}
+                ],
+                "final": "Las cuatro velas están encendidas y juntas forman un candelabro dorado… porque cada deseo es para ti, mi querida Valery. Te quiero muchísimo. ♥",
+                "respirar": {
+                      "boton": "🌬️ Un momento para respirar",
+                      "otraVez": "🌬️ Respirar otra vez",
+                      "inhala": "Inhala…",
+                      "exhala": "Exhala…",
+                      "pide": "Pide un deseo en silencio…",
+                      "ciclos": 3,
+                      "inhalaSeg": 4,
+                      "exhalaSeg": 6,
+                      "silencioSeg": 6,
+                      "final": "Ese deseo que acabas de pedir quedó guardado en la luz de estas velas. Que se cumpla, Valery… y si puedo ayudar a que suceda, aquí estaré. ♥"
+                }
+          },
+          "campanas": {
+                "_ayuda": "Día 15 · Parte 3 · 🔔 Campanas. Dos modos: carillón libre (tocar o deslizar el dedo) y melodía (se iluminan en secuencia y ella la repite). secreto = mensaje que se desbloquea al tocar las 5 campanas de izquierda a derecha, rápido (secretoMs = tiempo máximo en milisegundos). melodia.melodias = una lista por ronda con los números de campana (0 = la primera de la izquierda … 4 = la última). rondas = un mensaje por cada ronda lograda; fallo = al equivocarse (se repite la ronda); final = al terminar todas.",
+                "pista": "Toca o desliza el dedo sobre las campanas: suenan como un carillón de viento 🎐",
+                "modos": {"libre": "🎐 Carillón libre", "melodia": "🎵 Melodía"},
+                "secretoMs": 3200,
+                "secretoPista": "Psst… dicen que si las tocas todas, de izquierda a derecha y muy rápido, pasa algo 🤫",
+                "secreto": "🔓 Mensaje secreto: si las campanas pudieran hablar, repetirían tu nombre… porque a mí me suena a música. Gracias por existir, Valery. ♥",
+                "melodia": {
+                      "pista": "Escucha cómo se iluminan las campanas y repite la melodía 🔔",
+                      "empezar": "▶ Escuchar la melodía",
+                      "repetir": "🔁 Escuchar otra vez",
+                      "otraVez": "↺ Tocar otra vez",
+                      "escucha": "Escucha con atención…",
+                      "turno": "Tu turno: repítela tocando las campanas 🔔",
+                      "fallo": "¡Casi! No importa, escucha otra vez ✨",
+                      "rondas": [
+                            "¡Muy bien, Valery! Así suena tu risa, mi querida niña. ♥",
+                            "Tus manos hacen música hasta con las campanas.",
+                            "Cada nota que aciertas me hace quererte un poquito más.",
+                            "Ya casi, mi niña bella: la melodía ya es tuya.",
+                            "¡Perfecto! Esa melodía la escribí pensando en ti. ♥"
+                      ],
+                      "final": "Tocaste la melodía completa, Valery. Cada campana sonó como suena tu risa: bonita, clara y capaz de alegrar cualquier día. Te quiero muchísimo. ♥",
+                      "melodias": [[0, 2, 4], [2, 3, 4, 3], [0, 2, 3, 4, 2], [4, 3, 2, 3, 1, 0], [0, 1, 2, 3, 4, 3, 1]]
+                }
+          },
+          "musica": "media/musica/golden-hour-dia15.mp3",
+          "frasesTiempo": [
+        {"t": 3.83, "texto": "Escucha… esta es nuestra hora dorada. ♥"},
+        {"t": 15.91, "texto": "Hay luces que se encienden solas cuando pienso en ti, mi querida Valery."},
+        {"t": 27.96, "texto": "Cada adorno de este árbol es un deseo… y todos empiezan contigo."},
+        {"t": 40.05, "texto": "La luz dorada de la tarde se parece a tu sonrisa."},
+        {"t": 51.99, "texto": "Si pudiera detener el tiempo, lo haría en un momento cualquiera a tu lado."},
+        {"t": 63.76, "texto": "Contigo hasta lo sencillo se vuelve un recuerdo bonito."},
+        {"t": 75.81, "texto": "Gracias por ser mi calma, mi risa y mi mejor compañía."},
+        {"t": 87.86, "texto": "Que este diciembre te abrace con la misma ternura con que yo te pienso."},
+        {"t": 99.94, "texto": "Mi bella niña, brilla: el mundo necesita tu luz."},
+        {"t": 112.01, "texto": "Eres mi lugar favorito, esté donde esté."},
+        {"t": 123.74, "texto": "Qué suerte la mía de que seas parte de mi historia."},
+        {"t": 135.81, "texto": "Si el invierno fuera cálido, sería porque tú estás cerca."},
+        {"t": 148.19, "texto": "Deseo tantas cosas para ti… y todas caben en este árbol."},
+        {"t": 159.94, "texto": "Tu nombre es la parte más bonita de mis días."},
+        {"t": 172.01, "texto": "Gracias por cada instante, por cada risa y por quedarte, Valery."},
+        {"t": 184.09, "texto": "Aunque la canción termine, mi cariño por ti sigue encendido."},
+        {"t": 196.16, "texto": "Feliz Navidad, mi bellísima enamorada. ♥"}
+      ],
+          "compases": [0.65, 1.3, 1.93, 2.58, 3.2, 3.83, 4.48, 5.11, 5.76, 6.39, 7.01, 7.66, 8.29, 8.92, 9.57, 10.19, 10.84, 11.47, 12.1, 12.72, 13.37, 14.0, 14.63, 15.28, 15.91, 16.53, 17.16, 17.81, 18.46, 19.09, 19.71, 20.34, 20.99, 21.62, 22.27, 22.87, 23.52, 24.15, 24.8, 25.43, 26.05, 26.7, 27.33, 27.96, 28.61, 29.26, 29.88, 30.51, 31.14, 31.79, 32.44, 33.07, 33.69, 34.32, 34.97, 35.62, 36.27, 36.9, 37.5, 38.15, 38.78, 39.4, 40.05, 40.7, 41.31, 41.96, 42.59, 43.19, 43.84, 44.44, 45.07, 45.67, 46.25, 46.9, 47.55, 48.18, 48.83, 49.46, 50.09, 50.71, 51.36, 51.99, 52.57, 53.15, 53.73, 54.31, 54.87, 55.5, 56.12, 56.75, 57.4, 58.03, 58.65, 59.3, 59.93, 60.56, 61.21, 61.83, 62.48, 63.11, 63.76, 64.39, 65.02, 65.64, 66.27, 66.92, 67.57, 68.2, 68.82, 69.47, 70.1, 70.73, 71.35, 71.98, 72.63, 73.28, 73.91, 74.54, 75.19, 75.81, 76.44, 77.07, 77.69, 78.34, 78.97, 79.62, 80.25, 80.88, 81.5, 82.15, 82.78, 83.43, 84.06, 84.68, 85.31, 85.96, 86.61, 87.21, 87.86, 88.49, 89.14, 89.77, 90.42, 91.05, 91.7, 92.32, 92.95, 93.6, 94.23, 94.85, 95.48, 96.13, 96.76, 97.38, 98.03, 98.66, 99.31, 99.94, 100.57, 101.19, 101.84, 102.47, 103.1, 103.75, 104.37, 105.0, 105.65, 106.28, 106.9, 107.55, 108.2, 108.83, 109.46, 110.09, 110.71, 111.36, 112.01, 112.64, 113.27, 113.89, 114.52, 115.17, 115.82, 116.45, 117.08, 117.7, 118.35, 118.96, 119.58, 120.19, 120.77, 121.35, 121.93, 122.46, 123.09, 123.74, 124.37, 125.02, 125.64, 126.27, 126.9, 127.55, 128.17, 128.82, 129.45, 130.08, 130.71, 131.36, 131.98, 132.63, 133.26, 133.89, 134.51, 135.16, 135.81, 136.44, 137.07, 137.69, 138.34, 138.99, 139.62, 140.25, 140.88, 141.53, 142.15, 142.78, 143.41, 143.96, 144.54, 145.12, 145.68, 146.29, 146.91, 147.56, 148.19, 148.82, 149.47, 150.09, 150.72, 151.37, 152.0, 152.62, 153.25, 153.88, 154.48, 155.09, 155.69, 156.27, 156.9, 157.5, 158.1, 158.73, 159.34, 159.94, 160.57, 161.19, 161.87, 162.49, 163.12, 163.77, 164.4, 165.02, 165.65, 166.3, 166.93, 167.56, 168.18, 168.83, 169.48, 170.11, 170.74, 171.36, 172.01, 172.64, 173.27, 173.92, 174.57, 175.19, 175.82, 176.45, 177.08, 177.7, 178.35, 178.98, 179.61, 180.26, 180.88, 181.51, 182.16, 182.79, 183.46, 184.09, 184.71, 185.34, 185.97, 186.62, 187.25, 187.87, 188.5, 189.15, 189.8, 190.45, 191.1, 191.73, 192.35, 193.0, 193.63, 194.26, 194.86, 195.51, 196.16, 196.81, 197.44, 198.11, 198.81, 199.53, 200.23, 200.9, 201.5, 202.08, 202.83, 203.55, 204.15, 204.73, 205.29, 205.87, 206.45, 207.05, 207.66],
+          "niveles": {"paso": 0.25, "graves": "0000111111111000110111122222222201111121122222211021111222322331123111322211221123112322222235123212223332242113222322576436666543455554335777665566665445766655666666555667777888887310188888888888888888887888777778888888889889999898898888877888888888888888888888888888877777878888888888888888889888999998887321321123222111222231232232223223231223223322222432233225655666664435555543387776556677644476676554667654466677654767886556656666555555555655555566566667556676656766676567778888884104888888888888888988888888888899999999999999999999999998899999998888888888888998888888888888899999999999999999999999988998875434333333333333333333333333334433333443433334433333368999999999988888888888888888888888888888999989888888888888888888889744321102100010020011002100010033222211200221122223111310000003333323231110201100310011011000010000000000000000", "medios": "0000212244443221010345334655564602333443454576521334333566878751545224676655734265523586666673654443467566656565678679888898887887888867777857899698878999999775655569898875588766766640078988888778877667758856999777887899888865667777667886789788978898998888899877788887889888878988888887787888767877777867787426432356474544343454347875768435544435675665547668666677899978877888887786688879977988878988997655566699887526664677788898885588888789888987999899989999998787777789899877899688765200888888787888776567687568887877777877777634466656577758877788778999989898988767888778899887878777777777777876677776778778874445566545655664555444446655666556557777667555444356768643334677788777887888778778899987888776666666777888899887778776666654354306423100055455536310100065438266512421055437556634220007643620056302522000754032166623300000000000000000", "agudos": "0000011222221100001121222334443411322322233444322123223334555546543224554552543443221656655664444332444464446566677667666677886566788767887867776689969877666554444557877875677789999851687777777776666688888867777788888887888877777777667777888888888888888888898899999988888888899898889988888878888788788778887464533354475546446333337565557764554426665544765666666777767777765678886687777767875787768665556554445676555435444566656677876567888668877768766789888777766656556667878876777799998538888877787777676888877677777888877778887666666666577778877877788988889889889989998889989898988888888888888778887888898988887877888888878786677677777877787787888888877766676788889887888899999999999999998999998999999889999999999998988888889989998631021122230000131011001002000031002131222110021004422211100003200113023000310000100000211000001310000000000000"}
+    },
     "wishes": [
       "Un deseo de tranquilidad.",
       "Un deseo de nuevas oportunidades.",
