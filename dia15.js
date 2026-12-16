@@ -48,9 +48,10 @@
   const MUSICA = "media/musica/golden-hour-dia15.mp3", VOL = .6;
   const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
   let musa = null; const pararMusica = () => { try { if (musa) musa.pause(); } catch (e) {} };
-  const LS = "valery-d15", memoria = {};
+  const LS = "d15-local", memoria = {};
   const leer = () => { try { return Object.assign({}, memoria, JSON.parse(localStorage.getItem(LS)) || {}); } catch (e) { return Object.assign({}, memoria); } };
   const marcar = (k) => {
+    if (leer()[k]) { window.dispatchEvent(new Event("d15-progreso")); return; }
     memoria[k] = 1; try { const p = leer(); p[k] = 1; localStorage.setItem(LS, JSON.stringify(p)); } catch (e) {}
     try { window.dispatchEvent(new Event("d15-progreso")); } catch (e) {}      /* avisa a las lamparitas del árbol */
   };
@@ -322,7 +323,7 @@
       v.setAttribute("aria-label", "Vela " + (i + 1) + " encendida: toca para volver a leer su deseo"); encendidas.add(i); enciendeFondo();
     }
     function enciende(i) {
-      cancelAnimationFrame(est[i].raf); prende(i); marcar("vela" + i);
+      cancelAnimationFrame(est[i].raf); prende(i); memoria["vela" + i] = 1;   /* sin escribir en el dispositivo en cada vela */
       const [x, y] = centroDe(ov, velas[i].querySelector(".llama")), d = el("div", "d15-destello"); d.style.cssText = `left:${x}px;top:${y}px`; ov.appendChild(d); later(() => d.remove(), 800);
       S.sys.burst(x, y, 56, ["#ffe27a", "#fff", "#ffb347", "#ff8fc7"], 250, 46);
       campana(NOTAS[NOTA_VELA[i] || 0]); whoosh(); vibra([30, 40, 50]);
@@ -552,7 +553,7 @@
   const cfg = (fx, k) => ((fx && fx[k]) || (fx && fx.effects && fx.effects[k]) || {});
   const vibra = (p) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
   const marcar = (k) => {
-    try { const p = JSON.parse(localStorage.getItem("valery-d15")) || {}; p[k] = 1; localStorage.setItem("valery-d15", JSON.stringify(p)); } catch (e) {}
+    try { const p = JSON.parse(localStorage.getItem("d15-local")) || {}; p[k] = 1; localStorage.setItem("d15-local", JSON.stringify(p)); } catch (e) {}
     window.dispatchEvent(new Event("d15-progreso"));
   };
 
@@ -651,6 +652,7 @@
 
   function final(C) {
     const ov = abrirCapa("d15 d15f", "El final del día 15"), S = lienzo(ov, (cx, dt, t, S) => S.sys.draw(cx, dt));
+    if (FX._d15son) FX._d15son();
     const timers = [], later = (f, ms) => timers.push(setTimeout(f, ms));
     alCerrar(() => timers.forEach(clearTimeout));
     const lineas = C.caine || [];
@@ -675,4 +677,81 @@
     ov.firstElementChild && ov.querySelector(".d15f-escena").append(foto, carta);
     habla(); later(() => { ov.classList.add("abierto"); whoosh(); }, 300);
   }
+})();
+
+/* la canción del día 15 en los cuadritos y en el final (continúa donde quedó) */
+(function () {
+  "use strict";
+  const FX = window.ValeryFX || {}, U = FX._d6;
+  if (!U) return;
+  let m = null;
+  FX._d15son = function () {
+    try {
+      if (!m) { m = new Audio("media/musica/golden-hour-dia15.mp3"); m.loop = true; m.volume = .35; }
+      document.querySelectorAll("audio").forEach((a) => a.pause());
+      const sigue = () => { if (U.silencio()) m.pause(); else m.play().catch(() => {}); };
+      sigue();
+      const ov = document.querySelector(".d6-ov:not(.sale)");
+      if (ov) {
+        ov.addEventListener("click", (e) => { if (e.target.closest(".d6-snd")) setTimeout(sigue, 0); }, true);
+        ov.addEventListener("pointerdown", () => { if (m.paused) sigue(); });
+      }
+      U.alCerrar(() => m.pause());
+    } catch (e) {}
+  };
+  ["velasDeseos", "campanasDeseos", "regaloCapas", "estrellaFugaz"].forEach((k) => {
+    const abre = FX[k];
+    if (abre) FX[k] = function () { abre.apply(this, arguments); FX._d15son(); };
+  });
+})();
+
+/* animaciones extra: ambiente flotante, ondas al tocar y regalo más vistoso */
+(function () {
+  "use strict";
+  const FX = window.ValeryFX || {}, U = FX._d6;
+  if (!U || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { el, rnd, pick, alCerrar } = U;
+  const COL = ["#ffd23f", "#ff4d6d", "#4de1ff", "#c3a6ff", "#ff8fc7"];
+  function suelta(ov, sim, x, y, n) {
+    for (let i = 0; i < n; i++) {
+      const a = rnd(0, 6.28), d = rnd(50, 170), s = el("i", "d15x-chispa", pick(sim));
+      s.style.cssText = `left:${x}px;top:${y}px;color:${pick(COL)};font-size:${rnd(14, 30)}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 60}px;--g:${rnd(-260, 260)}deg`;
+      s.onanimationend = () => s.remove(); ov.appendChild(s);
+    }
+  }
+  function ambiente(sim) {
+    const ov = document.querySelector(".d6-ov.d15:not(.sale)"); if (!ov) return null;
+    const capa = el("div", "d15x-amb", Array.from({ length: 16 }, () => `<i style="left:${rnd(0, 100)}%;color:${pick(COL)};font-size:${rnd(10, 26)}px;--t:${rnd(7, 14)}s;--r:-${rnd(0, 14)}s;--x:${rnd(-60, 60)}px">${pick(sim)}</i>`).join(""));
+    ov.appendChild(capa);
+    ov.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".d6-x,.d6-snd")) return;
+      const r = ov.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, o = el("i", "d15x-onda");
+      o.style.cssText = `left:${x}px;top:${y}px`; o.onanimationend = () => o.remove(); ov.appendChild(o); suelta(ov, sim, x, y, 7);
+    }, true);
+    return ov;
+  }
+  const TEMAS = { arbolDeseos15: ["✦", "❄"], velasDeseos: ["✨", "✦", "♥"], campanasDeseos: ["♪", "♫", "✦"], regaloCapas: ["♥", "✦", "❀"], estrellaFugaz: ["★", "✦", "✧"] };
+  Object.keys(TEMAS).forEach((k) => {
+    const abre = FX[k]; if (!abre) return;
+    FX[k] = function () {
+      abre.apply(this, arguments);
+      const ov = ambiente(TEMAS[k]); if (!ov) return;
+      if (k === "estrellaFugaz") for (let i = 0; i < 6; i++) { const m = el("i", "d15x-meteoro"); m.style.cssText = `left:${rnd(20, 110)}%;top:${rnd(0, 45)}%;--r:${rnd(0, 6)}s`; ov.appendChild(m); }
+      if (k !== "regaloCapas") return;
+      const caja = ov.querySelector(".d15p-caja"); if (!caja) return;
+      caja.insertAdjacentHTML("afterbegin", '<span class="rayos"></span><span class="sombra"></span>');
+      const puntos = el("div", "d15x-puntos", "<i></i><i></i><i></i><i></i>"); ov.appendChild(puntos);
+      let antes = 0, lluvia = 0;
+      const mira = new MutationObserver(() => {
+        const capa = Number((caja.className.match(/ c(\d)/) || [0, 0])[1]); if (capa === antes) return; antes = capa;
+        Array.from(puntos.children).forEach((p, i) => p.classList.toggle("on", i < capa));
+        const r = caja.getBoundingClientRect(), o = ov.getBoundingClientRect(), x = r.left - o.left + r.width / 2, y = r.top - o.top + r.height / 2;
+        if (capa) suelta(ov, [["🎀", "✦"], ["▰", "◆", "▲"], ["✨", "★"], ["♥", "💖", "✨"]][capa - 1], x, y, 34);
+        clearInterval(lluvia);
+        if (capa === 4) lluvia = setInterval(() => suelta(ov, ["♥", "💗", "✦"], rnd(30, o.width - 30), rnd(o.height * .25, o.height * .75), 4), 450);
+      });
+      mira.observe(caja, { attributes: true, attributeFilter: ["class"] });
+      alCerrar(() => { clearInterval(lluvia); mira.disconnect(); });
+    };
+  });
 })();
