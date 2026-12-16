@@ -1525,11 +1525,11 @@ window.ADVENT_CONTENT = [
           "regalo": {
     "pista": "Este regalo se abre capa por capa 🎁",
     "capas": [
-      "El primer lazo guarda esto: contigo, hasta un día cualquiera se siente como una sorpresa.",
-      "Bajo el papel está mi parte favorita: tu forma de explicarme el mundo con tanta emoción.",
-      "Casi llegas… dentro no hay nada que se compre. Solo algo que llevo tiempo guardando para ti.",
-      "Era mi corazón, Valery. Cuídalo, que ya hace rato que es tuyo. ♥"
-    ]
+  "Desato este lazo como quien abre un secreto: desde que llegaste, hasta los días más comunes tienen algo de Navidad.",
+  "Bajo el papel guardé tu risa. La vuelvo a escuchar en mi memoria y, sin darme cuenta, ya estoy sonriendo.",
+  "Si levantas la tapa, verás que no hay oro ni cosas caras: hay cada momento contigo que no cambiaría por nada.",
+  "Y al fondo de todo estaba mi corazón, Valery. No te lo presto: es tuyo, con cada latido que lleva tu nombre. ♥"
+]
   },
   "estrella": {
     "pista": "Atrapa las estrellas fugaces: cada una trae un deseo 🌠",

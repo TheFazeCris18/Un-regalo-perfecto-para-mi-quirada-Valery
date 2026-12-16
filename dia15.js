@@ -582,7 +582,7 @@
   /* ---------- 🎁 regalo por capas ---------- */
   FX.regaloCapas = function (fx) {
     const C = cfg(fx, "regalo"), capas = C.capas || [], E = escena("d15-regalo-ov", "El regalo por capas", C.pista);
-    const caja = el("button", "d15p-caja c0", '<span class="brillo"></span><span class="corazon">♥</span><span class="base"></span><span class="tapa"></span><span class="papel"></span><span class="cinta"></span><span class="lazo">🎀</span>');
+    const caja = el("button", "d15p-caja c0", '<svg class="g15" viewBox="0 0 200 210" aria-hidden="true"><defs><linearGradient id="g15r" x1="0" x2="1"><stop offset="0" stop-color="#6d0f2c"/><stop offset=".45" stop-color="#e2365b"/><stop offset="1" stop-color="#7c1232"/></linearGradient><linearGradient id="g15o" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#a86f0c"/><stop offset=".4" stop-color="#fff0a8"/><stop offset=".65" stop-color="#e9ac25"/><stop offset="1" stop-color="#8a5606"/></linearGradient><pattern id="g15p" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#126a55"/><path d="M7 3l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3L2.200 6.400 5.500 6z" fill="#ffe27a"/><circle cx="19" cy="18" r="2.6" fill="#fff4dd"/></pattern></defs><g class="g15-base"><rect x="30" y="92" width="140" height="108" rx="8" fill="url(#g15r)"/><rect x="88" y="92" width="24" height="108" fill="url(#g15o)"/><rect x="30" y="188" width="140" height="5" fill="url(#g15o)"/></g><g class="g15-tapa"><rect x="22" y="68" width="156" height="30" rx="6" fill="url(#g15r)"/><rect x="86" y="68" width="28" height="30" fill="url(#g15o)"/><rect x="22" y="93" width="156" height="5" rx="2" fill="url(#g15o)"/></g><g class="g15-papel"><rect x="28" y="92" width="144" height="110" rx="7" fill="url(#g15p)"/><rect x="20" y="66" width="160" height="34" rx="6" fill="url(#g15p)" stroke="#ffe27a" stroke-width="1.5"/><path d="M28 100H172" stroke="#000" stroke-opacity=".3" stroke-width="4"/></g><g class="g15-cinta"><rect x="87" y="66" width="26" height="136" fill="url(#g15o)"/><rect x="20" y="126" width="160" height="18" fill="url(#g15o)"/></g><g class="g15-lazo"><path d="M96 64L68 108l17-4 7 14 14-52zM104 64l28 44-17-4-7 14-14-52z" fill="#c8204a"/><path d="M100 62C80 30 42 26 40 46C39 64 72 68 100 62ZM100 62C120 30 158 26 160 46C161 64 128 68 100 62Z" fill="url(#g15r)" stroke="#ffd98a" stroke-width="2"/><rect x="88" y="50" width="24" height="24" rx="9" fill="url(#g15o)"/></g><g class="g15-nota"><rect x="112" y="150" width="56" height="30" rx="4" fill="#fff4dd" stroke="#c8921a" transform="rotate(8 140 165)"/><text x="140" y="169" text-anchor="middle" font-size="10" font-style="italic" font-weight="700" fill="#8d1430" transform="rotate(8 140 165)">Para Valery</text></g></svg>');
     const otra = el("button", "d15-btn off", "↺ Envolver otra vez"); caja.type = otra.type = "button";
     const toques = [1, 4, 2, 3], ACCION = ["Jala el lazo 🎀", "Rompe el papel: toca varias veces", "Levanta la tapa", "Toca el corazón"];
     let capa = 0, n = 0, bloqueo = false;
@@ -738,8 +738,14 @@
       const ov = ambiente(TEMAS[k]); if (!ov) return;
       if (k === "estrellaFugaz") for (let i = 0; i < 6; i++) { const m = el("i", "d15x-meteoro"); m.style.cssText = `left:${rnd(20, 110)}%;top:${rnd(0, 45)}%;--r:${rnd(0, 6)}s`; ov.appendChild(m); }
       if (k !== "regaloCapas") return;
+      const pino = (x, h) => `<path transform="translate(${x} ${200 - h}) scale(${h / 100})" d="M0 0L22 34H10L30 64H16L38 100H-38L-16 64H-30L-10 34H-22Z"/>`;
+      ov.appendChild(el("div", "g15-fondo", '<i class="aurora"></i>' + Array.from({ length: 50 }, () => `<b style="left:${rnd(0, 100)}%;--s:${rnd(2, 7)}px;--t:${rnd(6, 14)}s;--r:-${rnd(0, 14)}s;--x:${rnd(-50, 50)}px"></b>`).join("") +
+        '<svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice"><path d="M0 130Q160 70 330 140T800 110V220H0Z" fill="#33508c"/><g fill="#0b2a35">' +
+        [[40, 130], [105, 95], [165, 65], [640, 75], [705, 140], [770, 100]].map((p) => pino(p[0], p[1])).join("") +
+        '</g><path d="M0 185Q200 140 420 182T800 170V220H0Z" fill="#dbe9ff"/></svg>'));
+      ov.appendChild(el("div", "g15-guirnalda", Array.from({ length: 16 }, (_, i) => `<i style="--c:${COL[i % COL.length]};--r:-${i * .23}s;margin-top:${Math.round(Math.sin(i / 15 * Math.PI * 3) ** 2 * 22)}px"></i>`).join("")));
       const caja = ov.querySelector(".d15p-caja"); if (!caja) return;
-      caja.insertAdjacentHTML("afterbegin", '<span class="rayos"></span><span class="sombra"></span>');
+      caja.insertAdjacentHTML("afterbegin", '<span class="g15-rayos"></span><span class="g15-sombra"></span>');
       const puntos = el("div", "d15x-puntos", "<i></i><i></i><i></i><i></i>"); ov.appendChild(puntos);
       let antes = 0, lluvia = 0;
       const mira = new MutationObserver(() => {
@@ -748,10 +754,42 @@
         const r = caja.getBoundingClientRect(), o = ov.getBoundingClientRect(), x = r.left - o.left + r.width / 2, y = r.top - o.top + r.height / 2;
         if (capa) suelta(ov, [["🎀", "✦"], ["▰", "◆", "▲"], ["✨", "★"], ["♥", "💖", "✨"]][capa - 1], x, y, 34);
         clearInterval(lluvia);
+        const viejo = ov.querySelector(".d15x-gigante"); if (viejo) viejo.remove();
+        if (capa === 4) {
+          const g = el("div", "d15x-gigante", '<svg viewBox="0 0 100 90" aria-hidden="true"><defs><radialGradient id="d15cor" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ff9ab5"/><stop offset=".45" stop-color="#ff3d68"/><stop offset="1" stop-color="#a80f3d"/></radialGradient></defs><path fill="url(#d15cor)" d="M50 86C20 66 3 48 3 28C3 13 14 3 27 3C38 3 46 10 50 19C54 10 62 3 73 3C86 3 97 13 97 28C97 48 80 66 50 86Z"/></svg><b>Es tuyo,<br>Valery</b>');
+          g.style.setProperty("--desde", (y - o.height * .52) + "px"); ov.appendChild(g);
+        }
         if (capa === 4) lluvia = setInterval(() => suelta(ov, ["♥", "💗", "✦"], rnd(30, o.width - 30), rnd(o.height * .25, o.height * .75), 4), 450);
       });
       mira.observe(caja, { attributes: true, attributeFilter: ["class"] });
       alCerrar(() => { clearInterval(lluvia); mira.disconnect(); });
     };
   });
+})();
+
+/* campanas: pueblo nevado de noche, guirnalda y ondas de sonido */
+(function () {
+  "use strict";
+  const FX = window.ValeryFX || {}, U = FX._d6, abre = FX.campanasDeseos;
+  if (!U || !abre) return;
+  const { el, rnd, alCerrar } = U;
+  FX.campanasDeseos = function () {
+    abre.apply(this, arguments);
+    const ov = document.querySelector(".d15-camp-ov:not(.sale)"); if (!ov) return;
+    const casa = (x, w, h) => `<path d="M${x} 220V${220 - h}l${w / 2} -30l${w / 2} 30V220Z" fill="#14183f"/><path d="M${x - 4} ${222 - h}l${w / 2 + 4} -34l${w / 2 + 4} 34" fill="none" stroke="#e8f1ff" stroke-width="6"/><rect class="luzc" x="${x + w * .2}" y="${232 - h}" width="12" height="14"/><rect class="luzc" x="${x + w * .6}" y="${232 - h}" width="12" height="14"/>`;
+    const pino = (x, h) => `<path transform="translate(${x} ${215 - h}) scale(${h / 100})" d="M0 0L22 34H10L30 64H16L38 100H-38L-16 64H-30L-10 34H-22Z" fill="#0b2733"/>`;
+    ov.appendChild(el("div", "g15c-fondo", '<i class="aurora"></i><svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice">' +
+      pino(30, 120) + casa(70, 70, 60) + casa(160, 56, 45) + pino(250, 85) + casa(300, 60, 52) +
+      casa(392, 42, 80) + '<path d="M413 112v-22M405 98h16" stroke="#ffd98a" stroke-width="4"/>' + casa(450, 70, 55) + pino(550, 90) + casa(590, 60, 48) + casa(670, 72, 64) + pino(775, 125) +
+      '<path d="M0 214Q200 190 420 212T800 205V240H0Z" fill="#dbe9ff"/></svg>'));
+    const fila = ov.querySelector(".d15-camp-fila");
+    const mira = new MutationObserver((ms) => ms.forEach((m) => {
+      const b = m.target; if (!b.classList.contains("suena") || String(m.oldValue).includes("suena")) return;
+      const svg = b.querySelector("svg"), r = svg.getBoundingClientRect(), o = ov.getBoundingClientRect(), a = el("i", "g15c-eco");
+      a.style.cssText = `left:${r.left - o.left + r.width / 2}px;top:${r.top - o.top + r.height / 2}px;--c:${b.style.getPropertyValue("--bc")}`;
+      a.onanimationend = () => a.remove(); ov.appendChild(a);
+    }));
+    mira.observe(fila, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+    alCerrar(() => mira.disconnect());
+  };
 })();
