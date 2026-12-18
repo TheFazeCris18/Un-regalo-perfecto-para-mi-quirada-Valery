@@ -1,0 +1,37 @@
+INTEGRACIÓN DEL DÍA 16 - CALENDARIO DE VALERY  (versión "pequeña historia")
+
+QUÉ CAMBIÓ
+El día 16 ya no es una animación suelta: es una pequeña película romántica de ~108 s, sincronizada con la canción
+(media/musica/musica-dia-16.mp3), que transmite tres cosas: felicidad, cariño y amor.
+
+ARCHIVOS TOCADOS
+- dia16.js  : historia en 5 momentos, sincronía con la música, recuerdos interactivos.
+- dia16.css : estilo romántico y cinematográfico (barras de cine, capítulos, subtítulos, personajes con brazos).
+- content.js: solo el texto del día 16 (message, secretMessage, sceneIntro).
+- index.html: solo se cambió el número de versión (?v=20261218c) para que el navegador cargue lo nuevo.
+
+LA HISTORIA (tiempo de la canción)
+  0 -  16 s  Cap. I   La noche            Dos luces separadas, luciérnagas, cielo estrellado.
+ 16 -  44 s  Cap. II  El encuentro        Se ven, caminan al ritmo de la música, se miran.
+ 44 -  70 s  Cap. III Los pequeños detalles  Se sonrojan, caen pétalos al compás.
+ 70 -  92 s  Cap. IV  El abrazo           Se abrazan, el cielo se vuelve cálido, suben corazones y ondas de luz.
+ 92 - 108 s  Epílogo  Para ti             Un corazón gigante de luces se forma detrás de ellos.
+     108 s  Se abre el álbum con 6 recuerdos (foto1..foto6.jpeg).
+
+SINCRONÍA CON LA MÚSICA
+Los pulsos reales de la canción (≈78 BPM) están guardados dentro de dia16.js (constante SYNC). Con cada pulso:
+los personajes laten, caen pétalos, suben corazones y se expanden ondas de luz. Si cambias la canción por otra,
+avísame y recalculo SYNC (si no, los movimientos seguirán el ritmo de la canción anterior).
+
+CÓMO EDITAR LAS FRASES
+Arriba de dia16.js están CAPITULOS (títulos), FRASES ([segundo, texto]) y RECUERDOS (textos y fotos del álbum).
+Cada frase aparece como subtítulo cuando la canción llega a ese segundo.
+
+INTERACCIÓN
+- Tocar el escenario (o "Comenzar la historia") inicia música + historia a la vez.
+- Después, tocar el escenario suelta corazones y chispas en ese punto.
+- "Saltar a los recuerdos" lleva al abrazo final y abre el álbum (la música continúa).
+- Cerrar con la X o Escape detiene la música. El botón 🔊 silencia también la canción.
+
+PUBLICACIÓN
+Sube la carpeta completa a GitHub (misma estructura). Si no ves el cambio, recarga con Ctrl+F5 en Brave.
