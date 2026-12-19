@@ -521,15 +521,17 @@
         let a = -.02; e.e = [];
         while (a < 1.02) { const w = rnd(.05, .11), h = rnd(.08, .24); e.e.push({ x: a, w, h, v: Array.from({ length: 9 }, () => ({ u: rnd(.12, .8), k: rnd(.1, .9), f: rnd(0, TAU) })) }); a += w; }
       }
+      e.l = (e.l === undefined ? rnd(4, 9) : e.l) - dt; if (e.l < 0) { e.fl = 1; e.l = rnd(8, 16); }
+      if (e.fl > 0) { e.fl -= dt * 1.6; x.fillStyle = `rgba(255,190,230,${(e.fl * .16).toFixed(3)})`; x.fillRect(0, 0, W, H); }
       e.e.forEach(b => {
         const bx = b.x * W, bw = b.w * W + 1, bh = b.h * H, by = H - bh;
         x.fillStyle = "rgba(14,8,26,.78)"; x.fillRect(bx, by, bw, bh);
-        b.v.forEach(v => { const on = Math.sin(t * .3 + v.f) > -.35; if (on) { x.fillStyle = `rgba(255,214,140,${(.35 + .3 * Math.sin(t + v.f)).toFixed(2)})`; x.fillRect(bx + v.u * bw, by + v.k * bh, 3, 4); } });
+        b.v.forEach(v => { const on = Math.sin(t * .3 + v.f) > -.35; if (on) { x.fillStyle = `rgba(255,214,140,${(.6 + .35 * Math.sin(t + v.f)).toFixed(2)})`; x.fillRect(bx + v.u * bw, by + v.k * bh, 3, 4); } });
       });
       x.globalCompositeOperation = "lighter";
       e.b.forEach(b => { b.x += b.v * dt; if (b.x > 1.05) b.x = -.05; brilla(x, b.x * W, b.y * H, b.r * (1 + .08 * Math.sin(t + b.f)), b.c, .2); });
       x.globalCompositeOperation = "source-over";
-      x.strokeStyle = "rgba(190,215,255,.2)"; x.lineWidth = 1; x.beginPath();
+      x.strokeStyle = "rgba(200,222,255,.4)"; x.lineWidth = 1; x.beginPath();
       e.r.forEach(r => { r.y += r.v * dt; r.x -= .04 * r.v * dt; if (r.y > 1.05) { r.y = -.05; r.x = rnd(0, 1.2); } const X = r.x * W, Y = r.y * H; x.moveTo(X, Y); x.lineTo(X - 3, Y - r.l); });
       x.stroke();
       e.d.forEach(d => {
@@ -606,4 +608,81 @@
       return r;
     };
   });
+
+  /* =====================================================================
+     MEJORAS 2 · física de las burbujas + más detalle y contraste en los fondos
+     ===================================================================== */
+  Object.assign(DIB, {
+    /* burbujitas que suben por la pantalla */
+    chicas(x, W, H, t, dt, e) {
+      if (!e.q) e.q = Array.from({ length: 28 }, () => ({ x: rnd(0, 1), y: rnd(0, 1.1), r: rnd(2, 7), v: rnd(.03, .09), f: rnd(0, TAU) }));
+      e.q.forEach(q => { q.y -= q.v * dt; if (q.y < -.05) { q.y = 1.05; q.x = rnd(0, 1); } const X = q.x * W + Math.sin(t * .9 + q.f) * 12, Y = q.y * H;
+        x.fillStyle = "rgba(255,255,255,.06)"; x.beginPath(); x.arc(X, Y, q.r, 0, TAU); x.fill(); x.strokeStyle = "rgba(255,255,255,.4)"; x.lineWidth = 1; x.stroke();
+        x.fillStyle = "rgba(255,255,255,.75)"; x.beginPath(); x.arc(X - q.r * .35, Y - q.r * .35, q.r * .25, 0, TAU); x.fill(); });
+    },
+    /* luz de lámpara que parpadea suave + polvo (café y taza) */
+    lampara(x, W, H, t, dt, e) {
+      const fl = .9 + .1 * Math.sin(t * 2.3) * Math.sin(t * .9);
+      brilla(x, W * .5, H * .38, Math.max(W, H) * .5, "255,200,130", (.24 * fl).toFixed(3)); DIB.motas(x, W, H, t, dt, e);
+    },
+    /* haz de luz de luna hacia la flor */
+    rayo(x, W, H, t) {
+      const mx = W * .86, my = H * .1, g = x.createLinearGradient(mx, my, W * .5, H * .75);
+      g.addColorStop(0, `rgba(255,248,210,${(.18 + .05 * Math.sin(t * .8)).toFixed(3)})`); g.addColorStop(1, "rgba(255,248,210,0)");
+      x.globalCompositeOperation = "lighter"; x.fillStyle = g; x.beginPath(); x.moveTo(mx - 10, my); x.lineTo(mx + 10, my); x.lineTo(W * .74, H * .95); x.lineTo(W * .26, H * .95); x.closePath(); x.fill(); x.globalCompositeOperation = "source-over";
+    },
+    /* chispas que giran alrededor del corazón (más rápido y brillante cuanto más luz) */
+    orbita(x, W, H, t, dt, e, ov) {
+      const lv = ov._lv || 0; if (lv < .02) return; const hx = W / 2, hy = H * .4, s = Math.min(W * .34, H * .24);
+      x.globalCompositeOperation = "lighter";
+      for (let i = 0; i < 28; i++) { const a = t * (.4 + lv * 1.2) + i * TAU / 28, rad = s * (1.45 + .12 * Math.sin(t * 2 + i)); brilla(x, hx + Math.cos(a) * rad * 1.25, hy + Math.sin(a) * rad * .8, 6 + 4 * lv, i % 2 ? "255,200,120" : "255,140,190", (.25 + .5 * lv).toFixed(2)); }
+      x.globalCompositeOperation = "source-over";
+    }
+  });
+  MEJORAS.cafe = ov => cv(ov, 0, DIB.lampara);
+  MEJORAS.taza = ov => { tazaDeco(ov); cv(ov, 0, DIB.lampara); };
+  MEJORAS.burbujas = ov => { cv(ov, 0, (x, W, H, t, dt, e, o) => { DIB.lluvia(x, W, H, t, dt, e, o); DIB.chicas(x, W, H, t, dt, e); }); fisica(ov); };
+  MEJORAS.corazon = ov => cv(ov, 0, (x, W, H, t, dt, e, o) => { DIB.corazon(x, W, H, t, dt, e, o); DIB.orbita(x, W, H, t, dt, e, o); });
+  MEJORAS.margarita = ov => { cv(ov, 0, (x, W, H, t, dt, e, o) => { DIB.margFondo(x, W, H, t, dt, e, o); DIB.rayo(x, W, H, t); }); cv(ov, 2, DIB.margFrente); };
+
+  /* física: las burbujas flotan, chocan entre sí, rebotan en los bordes, huyen del dedo y salen despedidas al tocar el fondo */
+  function fisica(ov) {
+    const campo = ov.querySelector(".d17-b-campo"), bs = campo ? [...campo.querySelectorAll(".d17-burb")] : []; if (!bs.length) return;
+    const o = ov.getBoundingClientRect();
+    const P = bs.map(b => { const r = b.getBoundingClientRect(); b.classList.add("fisica"); b.style.left = "0"; b.style.top = "0";
+      const p = { b, x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, vx: rnd(-25, 25), vy: rnd(-25, 25), r: r.width / 2, f: rnd(0, TAU) };
+      b.addEventListener("click", () => { const ring = el("i", "d17-ring"); ring.style.cssText = `left:${p.x}px;top:${p.y}px`; campo.appendChild(ring); setTimeout(() => ring.remove(), 900); P.forEach(q => { if (q === p) return; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1; if (d < 220) { const f = (220 - d) * 1.1; q.vx += dx / d * f; q.vy += dy / d * f; } }); });
+      return p; });
+    let px = null, py = 0, t = 0, ult = performance.now();
+    ov.addEventListener("pointermove", (e) => { const r = ov.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
+    ov.addEventListener("pointerleave", () => { px = null; });
+    ov.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; const r = ov.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+      P.forEach(p => { const dx = p.x - X, dy = p.y - Y, d = Math.hypot(dx, dy) || 1; if (d < 260) { const f = (260 - d) * 1.4; p.vx += dx / d * f; p.vy += dy / d * f; } }); });
+    (function paso(now) {
+      if (!ov.isConnected) return;
+      const dt = Math.min(.04, (now - ult) / 1000); ult = now; t += dt;
+      const r = ov.getBoundingClientRect(), W = r.width, H = r.height;
+      P.forEach(p => {
+        const k = p.b.classList.contains("leida") ? .5 : 1;
+        p.vx += Math.sin(t * .7 + p.f) * 14 * dt * k; p.vy += (Math.cos(t * .55 + p.f * 1.7) * 14 - 3) * dt * k;
+        if (px !== null) { const dx = p.x - px, dy = p.y - py, d = Math.hypot(dx, dy) || 1; if (d < 150) { const f = (150 - d) * 2.2 * dt; p.vx += dx / d * f; p.vy += dy / d * f; } }
+        let sp = Math.hypot(p.vx, p.vy); const am = 1 - (.5 + Math.max(0, sp - 90) * .02) * dt; p.vx *= am; p.vy *= am;
+        sp = Math.hypot(p.vx, p.vy); if (sp > 320) { p.vx *= 320 / sp; p.vy *= 320 / sp; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+      });
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const a = P[i], b = P[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, mn = a.r + b.r + 4;
+        if (d < mn) { const nx = dx / d, ny = dy / d, ov2 = (mn - d) / 2; a.x -= nx * ov2; a.y -= ny * ov2; b.x += nx * ov2; b.y += ny * ov2;
+          const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; if (rv < 0) { const j2 = -rv * .9; a.vx -= nx * j2; a.vy -= ny * j2; b.vx += nx * j2; b.vy += ny * j2; } }
+      }
+      P.forEach(p => {
+        const x0 = p.r + 6, x1 = W - p.r - 6, y0 = p.r + 74, y1 = H - p.r - 8;
+        if (p.x < x0) { p.x = x0; p.vx = Math.abs(p.vx) * .85; } if (p.x > x1) { p.x = x1; p.vx = -Math.abs(p.vx) * .85; }
+        if (p.y < y0) { p.y = y0; p.vy = Math.abs(p.vy) * .85; } if (p.y > y1) { p.y = y1; p.vy = -Math.abs(p.vy) * .85; }
+        const sp = Math.hypot(p.vx, p.vy), a = Math.atan2(p.vy, p.vx), st = 1 + Math.min(.14, sp / 500);
+        p.b.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${a.toFixed(3)}rad) scale(${st.toFixed(3)},${(1 / st).toFixed(3)}) rotate(${(-a).toFixed(3)}rad)`;
+      });
+      requestAnimationFrame(paso);
+    })(ult);
+  }
 })();

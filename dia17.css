@@ -211,3 +211,16 @@
 .d17-m-pet:nth-child(3n){animation-delay:-.7s}
 .d17-m-pet i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,150,190,.13) 5px 6px)}
 .d17-m-centro::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(rgba(120,60,0,.4) 1px,transparent 1.7px) 0 0/7px 7px}
+
+
+/* =====================================================================
+   MEJORAS 2 · más contraste, brillo y detalle
+   ===================================================================== */
+.d17-burb.fisica{animation:none;box-shadow:0 0 28px 6px rgba(255,200,240,.5),inset 0 -10px 18px rgba(200,140,255,.38),inset 0 6px 14px rgba(255,255,255,.45)}
+.d17-burb.fisica.leida{animation:d17Pop .6s ease-out}
+.d17-ring{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;border:3px solid rgba(255,230,190,.9);box-shadow:0 0 18px rgba(255,200,240,.6);pointer-events:none;animation:d17Ring .8s ease-out forwards}
+@keyframes d17Ring{to{scale:2.6;opacity:0}}
+.d17-burbujas{background:linear-gradient(180deg,#07041a 0%,#240f3f 45%,#6a2a58 78%,#b4506a 100%)}
+.d17-cafe::after,.d17-taza::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 42%,rgba(6,2,10,.62) 100%)}
+.d17-corazon{background:radial-gradient(ellipse 90% 75% at 50% 40%,#52183f 0%,#1d0a22 55%,#04010a 100%)}
+.d17-margarita{background:linear-gradient(180deg,#05041a 0%,#171252 45%,#4a2f7a 78%,#a2557a 100%)}
