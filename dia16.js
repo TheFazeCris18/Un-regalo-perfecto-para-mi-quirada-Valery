@@ -736,4 +736,119 @@
     hoja.addEventListener("click", e => { if (e.target === btn) return; rapido = true; });
     btn.addEventListener("click", () => { hoja.classList.remove("on"); sobre.classList.remove("fuera", "saca", "abre", "roto"); abierta = false; rapido = false; k = 0; caja.textContent = ""; caja.classList.remove("listo"); btn.classList.remove("on"); pista.classList.remove("off"); pista.textContent = "Toca el sello para leerla otra vez 💌"; });
   };
+
+  /* =====================================================================
+     MEJORAS VISUALES · fondos animados por escena (cv + DIB) y detalles en dia16.css
+     ===================================================================== */
+  const quieto = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function cv(host, z, dibuja, alFinal) {
+    const c = el("canvas", "d16x-bg"); c.style.zIndex = z; c.setAttribute("aria-hidden", "true");
+    if (alFinal) host.appendChild(c); else host.insertBefore(c, host.firstChild);
+    const x = c.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), est = {}; let W = 0, H = 0, t = 0, ult = performance.now();
+    (function paso(now) {
+      if (!host.isConnected) return;
+      const dt = Math.min(.05, (now - ult) / 1000); ult = now; t += dt;
+      const r = host.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height);
+      if (w !== W || h !== H) { W = w; H = h; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      x.clearRect(0, 0, W, H); x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
+      try { dibuja(x, W, H, t, dt, est); } catch (_) {}
+      if (!quieto) requestAnimationFrame(paso);
+    })(ult);
+  }
+  const brilla = (x, X, Y, r, rgb, a) => { const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); };
+  const estrellas = (x, W, H, t, e, n, rgb, hMax) => {
+    if (!e.s) e.s = Array.from({ length: n }, () => ({ x: rnd(0, 1), y: rnd(0, hMax || 1), r: rnd(.4, 1.6), f: rnd(0, TAU), v: rnd(.6, 2) }));
+    e.s.forEach(s => { x.fillStyle = `rgba(${rgb},${(.2 + .65 * Math.sin(t * s.v + s.f) ** 2).toFixed(2)})`; x.beginPath(); x.arc(s.x * W, s.y * H, s.r, 0, TAU); x.fill(); });
+  };
+  const fugaz = (x, W, H, dt, e) => {
+    e.n = (e.n === undefined ? rnd(2, 6) : e.n) - dt; if (e.n < 0 && !e.e) e.e = { x: rnd(.1, .7), y: rnd(0, .3), p: 0 };
+    if (e.e) { const s = e.e; s.p += dt * 1.1; const X = (s.x + s.p * .25) * W, Y = (s.y + s.p * .12) * H, g = x.createLinearGradient(X, Y, X - 100, Y - 50); g.addColorStop(0, `rgba(255,255,240,${Math.max(0, 1 - s.p).toFixed(2)})`); g.addColorStop(1, "rgba(255,255,240,0)"); x.strokeStyle = g; x.lineWidth = 2; x.lineCap = "round"; x.beginPath(); x.moveTo(X, Y); x.lineTo(X - 100, Y - 50); x.stroke(); if (s.p > 1) { e.e = null; e.n = rnd(6, 13); } }
+  };
+  const luciernagas = (x, W, H, t, dt, e, n, y0, y1) => {
+    if (!e.f) e.f = Array.from({ length: n }, () => ({ x: rnd(0, 1), y: rnd(y0, y1), f: rnd(0, TAU), v: rnd(.03, .09) }));
+    x.globalCompositeOperation = "lighter";
+    e.f.forEach(f => { f.x += Math.cos(t * .5 + f.f * 3) * f.v * dt * .4; f.y += Math.sin(t * .4 + f.f * 2) * f.v * dt * .3; if (f.x < 0) f.x = 1; if (f.x > 1) f.x = 0; if (f.y < y0) f.y = y1; if (f.y > y1) f.y = y0;
+      brilla(x, f.x * W, f.y * H, 12, "255,235,130", (.25 + .55 * Math.sin(t * 1.6 + f.f) ** 2).toFixed(2)); });
+    x.globalCompositeOperation = "source-over";
+  };
+
+  const DIB = {
+    /* 🎞️ cielo de la película: luciérnagas y estrellas fugaces sobre las colinas */
+    film(x, W, H, t, dt, e) { fugaz(x, W, H, dt, e); luciernagas(x, W, H, t, dt, e, 18, .55, .95); },
+    /* 📷 cuarto cálido: guirnalda de lucecitas, luces desenfocadas y motitas de polvo */
+    camara(x, W, H, t, dt, e) {
+      if (!e.b) { const col = ["255,170,200", "255,220,150", "190,160,255", "150,220,255"]; e.b = Array.from({ length: 18 }, () => ({ x: rnd(0, 1), y: rnd(.1, 1.1), r: rnd(20, 70), c: pick(col), f: rnd(0, TAU), v: rnd(.004, .012) }));
+        e.p = Array.from({ length: 40 }, () => ({ x: rnd(0, 1), y: rnd(0, 1), r: rnd(.8, 2.4), v: rnd(.01, .03), f: rnd(0, TAU) })); }
+      x.globalCompositeOperation = "lighter";
+      e.b.forEach(b => { b.y -= b.v * dt; if (b.y < -.1) { b.y = 1.1; b.x = rnd(0, 1); } brilla(x, b.x * W, b.y * H, b.r * (1 + .1 * Math.sin(t + b.f)), b.c, (.07 + .05 * Math.sin(t * .7 + b.f)).toFixed(3)); });
+      e.p.forEach(p => { p.y -= p.v * dt; if (p.y < -.02) { p.y = 1.02; p.x = rnd(0, 1); } p.x += Math.sin(t * .4 + p.f) * .0004; brilla(x, p.x * W, p.y * H, p.r * 3, "255,225,180", (.1 + .22 * Math.sin(t + p.f) ** 2).toFixed(2)); });
+      x.globalCompositeOperation = "source-over";
+      const col2 = ["255,120,160", "255,215,120", "140,200,255", "200,160,255"];
+      [[.02, 46], [.1, 36]].forEach(([y0, sag], k) => {
+        x.strokeStyle = "rgba(70,45,60,.85)"; x.lineWidth = 1.6; x.beginPath();
+        for (let i = 0; i <= 40; i++) { const u = i / 40, X = u * W, Y = H * y0 + Math.sin(u * Math.PI) * sag; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke();
+        for (let i = 1; i < 14; i++) { const u = i / 14, X = u * W, Y = H * y0 + Math.sin(u * Math.PI) * sag + 5, on = .55 + .45 * Math.sin(t * 2 + i * 1.7 + k), c = col2[(i + k) % 4];
+          x.globalCompositeOperation = "lighter"; brilla(x, X, Y + 4, 16, c, (.55 * on).toFixed(2)); x.globalCompositeOperation = "source-over";
+          x.fillStyle = `rgba(${c},${(.5 + .5 * on).toFixed(2)})`; x.beginPath(); x.ellipse(X, Y + 3, 3, 5, 0, 0, TAU); x.fill(); }
+      });
+    },
+    /* 🌷 noche rosada: estrellas arriba, nubes, luciérnagas, colinas y pasto que se mece (capa delantera aparte) */
+    jardinFondo(x, W, H, t, dt, e) {
+      estrellas(x, W, H, t, e, 70, "255,250,230", .5);
+      if (!e.c) e.c = [{ x: .15, y: .22, w: .4, v: .004 }, { x: .65, y: .12, w: .35, v: .003 }, { x: .9, y: .38, w: .3, v: .005 }];
+      e.c.forEach(c => { c.x += c.v * dt; if (c.x > 1.3) c.x = -.4; for (let k = 0; k < 4; k++) brilla(x, (c.x + k * c.w * .22) * W, c.y * H + Math.sin(k * 2) * 9, c.w * W * .26, "255,190,210", .1); });
+      fugaz(x, W, H, dt, e); luciernagas(x, W, H, t, dt, e, 22, .4, .9);
+    },
+    jardinFrente(x, W, H, t, dt, e) {
+      [[.77, "#3a5a6a", .012, 1.2, 0], [.83, "#2a5a4a", .014, 1.9, 1.5], [.9, "#1d4a3a", .012, 1.5, 3]].forEach(([y0, c, amp, fr, ph]) => {
+        x.fillStyle = c; x.beginPath(); x.moveTo(0, H);
+        for (let i = 0; i <= W + 12; i += 12) x.lineTo(i, H * y0 + Math.sin(i / W * fr * TAU + ph) * H * amp * 3);
+        x.lineTo(W, H); x.closePath(); x.fill();
+      });
+      if (!e.g) e.g = Array.from({ length: 150 }, () => ({ x: rnd(0, 1), y: rnd(.9, 1.01), h: rnd(12, 38), f: rnd(0, TAU), c: pick(["#2f7a4d", "#3f9a5f", "#1f5a3c", "#58a37a"]) }));
+      x.lineCap = "round"; x.lineWidth = 2;
+      e.g.forEach(g => { const bx = g.x * W, by = g.y * H, s = Math.sin(t * 1.3 + g.f + g.x * 5) * g.h * .3; x.strokeStyle = g.c; x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(bx + s * .4, by - g.h * .6, bx + s, by - g.h); x.stroke(); });
+    },
+    /* ✨ vía láctea inclinada, nebulosas que derivan, polvo estelar y cometas */
+    cielo(x, W, H, t, dt, e) {
+      if (!e.d) e.d = Array.from({ length: 220 }, () => ({ u: rnd(-.8, .8), v: (rnd(-1, 1) + rnd(-1, 1)) * .06, r: rnd(.3, 1.2), f: rnd(0, TAU) }));
+      x.save(); x.translate(W / 2, H / 2); x.rotate(-.5);
+      for (let i = -6; i <= 6; i++) brilla(x, i * W * .14, Math.sin(i * .8 + t * .05) * H * .03, H * .26, "150,140,230", .07);
+      e.d.forEach(s => { x.fillStyle = `rgba(230,225,255,${(.25 + .5 * Math.sin(t * 1.3 + s.f) ** 2).toFixed(2)})`; x.beginPath(); x.arc(s.u * W * 1.3, s.v * H, s.r, 0, TAU); x.fill(); });
+      x.restore();
+      [[.25, .3, "140,100,220"], [.78, .65, "255,120,180"], [.5, .15, "100,160,255"]].forEach(([px, py, c], i) => brilla(x, W * (px + .06 * Math.sin(t * .1 + i * 2)), H * (py + .04 * Math.cos(t * .13 + i)), Math.max(W, H) * .32, c, .09));
+      fugaz(x, W, H, dt, e);
+    },
+    /* 💌 luz de velas, resplandor que parpadea y pétalos de rosa que caen */
+    carta(x, W, H, t, dt, e) {
+      const fl = .85 + .1 * Math.sin(t * 9) * Math.sin(t * 3.1) + .05 * Math.sin(t * 17);
+      brilla(x, W * .5, H * .46, Math.max(W, H) * .5, "255,190,120", (.16 * fl).toFixed(3));
+      brilla(x, W * .1, H * .86, Math.max(W, H) * .22, "255,170,90", (.22 * fl).toFixed(3)); brilla(x, W * .9, H * .86, Math.max(W, H) * .22, "255,170,90", (.22 * (2 - fl - .8)).toFixed(3));
+      if (!e.p) e.p = Array.from({ length: 22 }, () => ({ x: rnd(0, 1), y: rnd(-.1, 1), s: rnd(5, 11), r: rnd(0, TAU), vr: rnd(-1.5, 1.5), vy: rnd(25, 55), f: rnd(0, TAU), c: pick(["255,120,160", "255,160,185", "230,80,130"]) }));
+      e.p.forEach(p => { p.y += p.vy * dt / H; p.r += p.vr * dt; if (p.y > 1.05) { p.y = -.05; p.x = rnd(0, 1); } const X = p.x * W + Math.sin(t * .8 + p.f) * 22, Y = p.y * H;
+        x.fillStyle = `rgba(${p.c},.6)`; x.beginPath(); x.ellipse(X, Y, p.s, p.s * (.35 + .65 * Math.abs(Math.sin(t + p.f))), p.r, 0, TAU); x.fill(); });
+    }
+  };
+
+  const CLASE16 = { camaraD16: "camara", tulipanD16: "jardin", destellosD16: "cielo", cartaD16: "carta" };
+  const MEJORAS16 = {
+    camara: ov => cv(ov, 0, DIB.camara),
+    jardin: ov => { cv(ov, 0, DIB.jardinFondo); cv(ov, 2, DIB.jardinFrente); },
+    cielo: ov => cv(ov, 0, DIB.cielo),
+    carta: ov => { ov.insertAdjacentHTML("afterbegin", '<i class="d16p-vela l" aria-hidden="true"><b></b></i><i class="d16p-vela r" aria-hidden="true"><b></b></i>'); cv(ov, 0, DIB.carta); }
+  };
+  Object.keys(CLASE16).forEach(k => {
+    const orig = FX[k]; if (typeof orig !== "function") return;
+    FX[k] = function () {
+      const r = orig.apply(this, arguments);
+      try { const l = document.querySelectorAll(".d16p.d16p-" + CLASE16[k]); const ov = l[l.length - 1]; if (ov) MEJORAS16[CLASE16[k]](ov); } catch (_) {}
+      return r;
+    };
+  });
+  const cine = FX.dia16Cine;
+  if (typeof cine === "function") FX.dia16Cine = function () {
+    const r = cine.apply(this, arguments);
+    try { const l = document.querySelectorAll(".d16-sky"); const sky = l[l.length - 1]; if (sky) cv(sky, 0, DIB.film, true); } catch (_) {}
+    return r;
+  };
 })();

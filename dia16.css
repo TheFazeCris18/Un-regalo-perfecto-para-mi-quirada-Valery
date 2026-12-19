@@ -171,3 +171,45 @@
 .d16p-btn.on{opacity:1;pointer-events:auto}
 
 @media (prefers-reduced-motion:reduce){.d16p *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* =====================================================================
+   MEJORAS VISUALES día 16 (fondos y animaciones extra)
+   ===================================================================== */
+.d16x-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ---------- película: aurora, luna que respira, estrellas en dos capas y colinas que se mecen ---------- */
+.d16-sky::before{content:"";position:absolute;inset:-20% -10% 35%;background:linear-gradient(100deg,transparent 20%,rgba(120,220,200,.13) 40%,rgba(180,120,255,.15) 60%,transparent 80%);filter:blur(30px);animation:d16xAuro 14s ease-in-out infinite alternate}
+@keyframes d16xAuro{from{transform:translateX(-8%) skewX(-8deg);opacity:.5}to{transform:translateX(8%) skewX(6deg);opacity:1}}
+.d16-moon{animation:d16xLuna 6s ease-in-out infinite alternate}
+@keyframes d16xLuna{from{box-shadow:0 0 28px #ffe4a866,0 0 90px #ffe4a833}to{box-shadow:0 0 44px #ffe4a8aa,0 0 130px #ffe4a855}}
+.d16-stars::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 8% 60%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 33% 52%,#ffe6a9 55%,transparent 60%),radial-gradient(2px 2px at 64% 58%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 92% 18%,#fff 55%,transparent 60%),radial-gradient(1.5px 1.5px at 48% 44%,#ffe6a9 55%,transparent 60%);animation:d16-twinkle 2.2s ease-in-out infinite alternate-reverse}
+.d16-hill-a{animation:d16xColina 9s ease-in-out infinite alternate}
+.d16-hill-b{animation:d16xColina 11s ease-in-out -4s infinite alternate-reverse}
+@keyframes d16xColina{from{translate:0 0}to{translate:0 -6px}}
+
+/* ---------- 📷 cámara: cuarto cálido con repisa de madera y brillo en el lente ---------- */
+.d16p-camara{background:radial-gradient(ellipse 90% 70% at 50% 30%,#4a3050 0%,#1c1229 58%,#0a0612 100%)}
+.d16p-camara::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9vh;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 110px),linear-gradient(180deg,#8a5a3c,#4c2b1b);box-shadow:0 -14px 30px rgba(0,0,0,.5)}
+.d16p-cam .lente::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.4) 50%,transparent 60%);animation:d16xGlint 5s ease-in-out infinite}
+@keyframes d16xGlint{0%,65%{transform:rotate(0);opacity:0}78%{opacity:1}100%{transform:rotate(180deg);opacity:0}}
+.d16p-pol.vuela:not(.pop){animation:d16xBal 5s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes d16xBal{from{rotate:-1.6deg}to{rotate:1.6deg}}
+
+/* ---------- 🌷 jardín: luna que respira, tulipanes abiertos con brillo ---------- */
+.d16p-jardin::before{display:none}
+.d16p-jardin::after{animation:d16xLuna2 6s ease-in-out infinite alternate}
+@keyframes d16xLuna2{from{box-shadow:0 0 50px #ffe9b0aa,0 0 120px #ffe9b055}to{box-shadow:0 0 70px #ffe9b0dd,0 0 170px #ffe9b077}}
+.d16p-tul.abierto svg{filter:drop-shadow(0 0 14px rgba(255,225,200,.6)) drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+
+/* ---------- ✨ destellos: aro de luz al encenderse ---------- */
+.d16p-wish.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,226,154,.8);animation:d16xAro 2.4s ease-out infinite;pointer-events:none}
+@keyframes d16xAro{from{transform:scale(.5);opacity:.9}to{transform:scale(2.2);opacity:0}}
+
+/* ---------- 💌 carta: escritorio de madera con velas ---------- */
+.d16p-carta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16vh;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 130px),linear-gradient(180deg,#7a4b30,#3a2014);box-shadow:0 -18px 40px rgba(0,0,0,.5)}
+.d16p-vela{position:absolute;bottom:9vh;z-index:3;width:26px;height:84px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#f3e6cf,#fff6e4 45%,#d8c4a0);box-shadow:0 8px 14px rgba(0,0,0,.5),0 0 40px rgba(255,170,90,.25);pointer-events:none}
+.d16p-vela.l{left:max(5%,calc(50% - 300px))}.d16p-vela.r{right:max(5%,calc(50% - 300px));height:64px}
+.d16p-vela b{position:absolute;left:50%;top:-24px;width:12px;height:24px;margin-left:-6px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff7c8,#ffb347 55%,rgba(255,120,40,.2));box-shadow:0 0 18px 6px rgba(255,170,80,.55);transform-origin:50% 100%;animation:d16xLlama .35s ease-in-out infinite alternate}
+.d16p-vela.r b{animation-duration:.45s}
+@keyframes d16xLlama{from{transform:scale(1,.92) rotate(-3deg)}to{transform:scale(.9,1.08) rotate(3deg)}}
