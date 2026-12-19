@@ -5286,12 +5286,18 @@ window.ADVENT_CONTENT = [
       "image": "media/personajes/cameos/bubble.svg"
     },
     "sceneName": "Una pequeña película para Valery",
-    "sceneIntro": "Pulsa el centro para comenzar una historia de felicidad, cariño y amor, hecha para ti.",
+    "sceneIntro": "Pulsa el centro para comenzar la historia… y toca los cuatro cuadritos: cada uno guarda un pequeño regalo.",
     "sceneItems": [
       "📷",
       "🌷",
       "✨",
       "💌"
+    ],
+    "propEffects": [
+      "camaraD16",
+      "tulipanD16",
+      "destellosD16",
+      "cartaD16"
     ],
     "coreEffect": "dia16Cine",
     "reactions": [

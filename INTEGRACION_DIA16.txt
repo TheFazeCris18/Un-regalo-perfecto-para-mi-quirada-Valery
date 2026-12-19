@@ -1,4 +1,4 @@
-INTEGRACIÓN DEL DÍA 16 - CALENDARIO DE VALERY  (versión "pequeña historia")
+INTEGRACIÓN DEL DÍA 16 - CALENDARIO DE VALERY  (versión 2: personajes y paisaje mejorados)
 
 QUÉ CAMBIÓ
 El día 16 ya no es una animación suelta: es una pequeña película romántica de ~108 s, sincronizada con la canción
@@ -35,3 +35,23 @@ INTERACCIÓN
 
 PUBLICACIÓN
 Sube la carpeta completa a GitHub (misma estructura). Si no ves el cambio, recarga con Ctrl+F5 en Brave.
+
+NOVEDADES DE LA VERSIÓN 2
+- Personajes nuevos en SVG: brazos, pies que caminan al compás, ojos con brillo que parpadean y miran al otro,
+  cejas, mejillas, boca que se abre, brote en la cabeza (azul) y moño con estrella (rosada).
+- Paisaje por capas: cielo con auroras suaves, estrellas que titilan, luna con halo, montañas con neblina,
+  colina con pastito, cerezo en flor que suelta pétalos, y todo se vuelve cálido (amanecer rosado) en el abrazo.
+- Animaciones: flores que brotan por donde caminan, salto de sorpresa al verse, saludo con la mano, intercambio de
+  una flor y una estrella (cap. III), abrazo con ojitos cerrados, faroles que suben, ondas de luz, corazón gigante de luces.
+- Archivos a subir: dia16.js, dia16.css, content.js, index.html (la música y las fotos no cambiaron).
+
+LOS CUATRO CUADRITOS DE LA ESCENA (animaciones base)
+Conectados en content.js > día 16 > "propEffects": ["camaraD16","tulipanD16","destellosD16","cartaD16"].
+Todo está dentro de dia16.js y dia16.css (al final de cada archivo, prefijo d16p-). Cada uno abre su propia pantalla,
+con la canción del día 16 suave de fondo (el botón 🔊 la silencia).
+- 📷 Cámara: cada toque dispara el flash, sale una foto instantánea que se revela poco a poco y se cuelga en la pared
+  (usa foto1..foto6.jpeg y los textos de RECUERDOS). Al tomar las 6, mensaje final.
+- 🌷 Jardín: 5 tulipanes que florecen al tocarlos, cada uno con una razón (constante TULIPANES). Al abrir todos, mariposas.
+- ✨ Destellos: 8 estrellas; al encenderlas todas se dibuja un corazón en el cielo (constante DESTELLOS). Hay estrellas fugaces.
+- 💌 Carta: se rompe el sello, se abre el sobre y la carta se escribe sola (constante CARTA; tocar la hoja acelera la escritura).
+Para cambiar frases: edita las constantes al inicio del bloque "cuadritos" en dia16.js.
