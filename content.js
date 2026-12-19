@@ -5317,6 +5317,9 @@ window.ADVENT_CONTENT = [
     "videos": [],
     "audio": "",
     "secretMessage": "Día 17: ¡Hola otra vez! Hoy quiero saber qué te gustaría hacer si pudieras elegir cualquier plan sencillo: escuchar música, descubrir un lugar nuevo o quedarte disfrutando de algo que te gusta.",
+    "sceneName": "El café de conversación",
+    "sceneIntro": "Toca el 🎭 del centro: Pomni te espera en el café con una pregunta.",
+    "coreEffect": "cafeConversacion17",
     "character": {
       "name": "Pomni",
       "image": "media/personajes/pomni-placeholder.svg",

@@ -1,0 +1,61 @@
+/* DÍA 17 · EL CAFÉ DE CONVERSACIÓN — ver dia17.js (se construye por partes). Reutiliza .d6-ov (dia6.css). Prefijo d17- */
+
+/* ---------- escena del café ---------- */
+.d17-cafe{background:radial-gradient(ellipse 100% 80% at 50% 38%,#4a2b3a 0%,#2a1625 55%,#120a14 100%);transition:filter 1.2s}
+.d17-cafe::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 30%,rgba(255,190,120,.2),transparent 45%);animation:d17Lampara 4s ease-in-out infinite alternate}
+.d17-cafe.calido::before{background:radial-gradient(circle at 50% 36%,rgba(255,170,110,.42),transparent 55%)}
+@keyframes d17Lampara{from{opacity:.65}to{opacity:1}}
+.d17-luces{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 4px);height:46px;z-index:3;display:flex;justify-content:space-around;pointer-events:none;border-top:2px solid rgba(90,60,60,.7);border-radius:0 0 50% 50%/0 0 30px 30px}
+.d17-luces b{width:9px;height:14px;margin-top:6px;border-radius:50% 50% 55% 55%;background:#ffd98a;box-shadow:0 0 12px 3px rgba(255,200,110,.75);animation:d17Bulbo 2.4s ease-in-out calc(var(--i) * .35s) infinite alternate}
+.d17-luces b:nth-child(2n){margin-top:16px;background:#ffb3c8;box-shadow:0 0 12px 3px rgba(255,150,190,.7)}
+@keyframes d17Bulbo{from{opacity:.45}to{opacity:1}}
+.d17-vent{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8vh);width:min(86vw,520px);height:30vh;transform:translateX(-50%);border:7px solid #7a4d3a;border-radius:20px;box-shadow:0 0 0 3px #3a2118,0 12px 40px rgba(0,0,0,.5),inset 0 0 30px rgba(0,0,0,.4);z-index:2;pointer-events:none}
+.d17-vent i{position:absolute;background:#7a4d3a;box-shadow:0 0 0 1px #3a2118}
+.d17-vent i:nth-child(1){left:50%;top:0;bottom:0;width:6px;transform:translateX(-50%)}.d17-vent i:nth-child(2){top:50%;left:0;right:0;height:6px;transform:translateY(-50%)}
+.d17-mesa{position:absolute;left:0;right:0;bottom:0;height:37vh;z-index:8;background:linear-gradient(180deg,#8a5a3c 0%,#6b412a 8%,#4c2b1b 100%);box-shadow:0 -10px 30px rgba(0,0,0,.5);pointer-events:none}
+.d17-mesa .borde{position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(#c58d62,#8a5a3c)}
+.d17-mesa .taza{position:absolute;top:-30px;width:56px;height:44px}.d17-mesa .taza.p{left:max(6%,calc(50% - 300px))}.d17-mesa .taza.v{right:max(6%,calc(50% - 300px))}
+.d17-mesa .plato{position:absolute;left:-8px;right:-8px;bottom:-4px;height:12px;border-radius:50%;background:#f4ead9;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.d17-mesa .tz{position:absolute;left:0;right:6px;bottom:2px;top:0;border-radius:6px 6px 22px 22px;background:linear-gradient(90deg,#fff4e6,#e8d5bd)}
+.d17-mesa .tz::before{content:"";position:absolute;left:3px;right:3px;top:3px;height:9px;border-radius:50%;background:#6b3b24}
+.d17-mesa .tz::after{content:"";position:absolute;right:-12px;top:10px;width:14px;height:18px;border:5px solid #f1dfc7;border-left:0;border-radius:0 12px 12px 0}
+.d17-mesa .taza.v .tz{background:linear-gradient(90deg,#ffe3ec,#f2bfd0)}.d17-mesa .taza.v .tz::after{border-color:#f2bfd0}
+.d17-mesa .galleta{position:absolute;top:-22px;left:50%;font-size:30px;transform:translateX(-50%) rotate(-12deg);display:none}
+@media(min-width:700px){.d17-mesa .galleta{display:block;left:calc(50% + 150px)}}
+
+/* ---------- Pomni ---------- */
+.d17-pomni{position:absolute;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 32vh);width:min(40vw,225px);transform:translateX(-50%);cursor:pointer;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.d17-pomni svg{width:100%;display:block;animation:d17Resp 3s ease-in-out infinite;transform-origin:50% 100%}
+.d17-svg [class*="a-"]{display:none}
+.d17-pomni[data-animo="normal"] .a-normal,.d17-pomni[data-animo="feliz"] .a-feliz,.d17-pomni[data-animo="nerviosa"] .a-nerviosa,.d17-pomni[data-animo="sonrojada"] .a-sonrojada,.d17-pomni[data-animo="sorprendida"] .a-sorprendida,.d17-pomni[data-animo="enamorada"] .a-enamorada{display:inline}
+.d17-gota{animation:d17Gota 1.4s ease-in infinite}
+@keyframes d17Gota{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.d17-pomni[data-animo="enamorada"] .a-enamorada path{transform-box:fill-box;transform-origin:center;animation:d17Late .8s ease-in-out infinite}
+@keyframes d17Late{50%{transform:scale(1.25)}}
+@keyframes d17Resp{50%{transform:translateY(-6px) scale(1.02)}}
+.d17-pomni.habla svg{animation:d17Habla .5s ease 2,d17Resp 3s ease-in-out 1s infinite}
+.d17-pomni.salta svg{animation:d17Salta .6s cubic-bezier(.3,1.6,.5,1),d17Resp 3s ease-in-out .6s infinite}
+@keyframes d17Habla{50%{transform:rotate(-4deg) scale(1.04)}}
+@keyframes d17Salta{40%{transform:translateY(-34px) rotate(6deg)}}
+
+/* ---------- diálogo y botones ---------- */
+.d17-dialogo{position:absolute;z-index:15;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2.5vh);transform:translateX(-50%);width:min(94vw,680px);padding:1.1rem 1.2rem 1.1rem;border-radius:18px;background:rgba(36,18,24,.92);border:2px solid #e6b980;box-shadow:0 0 0 4px rgba(255,200,140,.18),0 12px 40px rgba(0,0,0,.6)}
+.d17-dialogo b{display:inline-block;margin:-1.9rem 0 .4rem;padding:.15em .8em;border-radius:999px;background:linear-gradient(90deg,#ffb36b,#ff8fb8);color:#3a1a14;font:800 1rem/1.4 "DM Sans",system-ui,sans-serif}
+.d17-dialogo p{margin:0 0 .8rem;min-height:3.2em;color:#ffeed8;font:italic 600 clamp(1.05rem,3.4vw,1.35rem)/1.45 "Cormorant Garamond",Georgia,serif}
+.d17-op{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.d17-btn{border:1px solid #e6b980;border-radius:999px;padding:.6rem 1.1rem;background:rgba(255,214,160,.12);color:#ffeed8;font:600 .92rem "DM Sans",system-ui,sans-serif;cursor:pointer;animation:d17Entra .5s ease both;transition:background .2s,transform .2s}
+.d17-btn:hover,.d17-btn:focus-visible{background:rgba(255,214,160,.28);transform:translateY(-2px);outline:none}
+.d17-btn.plan{flex:1 1 100%;border-radius:14px;text-align:left;padding:.7rem 1rem;font-size:1rem}
+.d17-btn.otra{background:linear-gradient(90deg,#ffb36b,#ff8fb8);color:#3a1a14;border:0}
+@keyframes d17Entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- elementos que flotan ---------- */
+.d17-flota{position:absolute;z-index:12;pointer-events:none;font-style:normal;animation:d17Sube 4.6s ease-out forwards}
+.d17-flota.toque{animation-duration:1.7s;transform:translate(-50%,-50%)}
+@keyframes d17Sube{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-48vh) scale(1.2)}}
+.d17-flota.toque{--dx:0}
+@keyframes d17SubeToque{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-210%) scale(1.2)}}
+.d17-flota.toque{animation-name:d17SubeToque}
+
+@media(max-height:620px){.d17-pomni{width:min(30vw,150px)}.d17-vent{height:22vh}}
+@media(prefers-reduced-motion:reduce){.d17 *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
