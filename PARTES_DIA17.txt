@@ -4,12 +4,12 @@ PARTE 1 (HECHA) · 🎭 cuadrito central  → coreEffect "cafeConversacion17"
   Pomni te espera en un café lluvioso (ventana con lluvia y luces, mesa con dos tazas: una para ella y otra para Valery).
   Te hace la pregunta del día y hay tres caminos: 🎧 música / 🧭 lugar nuevo / 🛋️ plan tranquilo.
   Cada camino tiene su ambiente y dos frases de Cristhian; Pomni cambia de cara y recuerda la última elección.
-  Textos: constante CHARLA al inicio de dia17.js.  Música: constante MUSICA (por ahora musica-suave.mp3).
+  Textos: constante CHARLA al inicio de dia17.js.  Música: constante MUSICA (musica-dia-17.mp3, «Fall Into Me» de Forest Blakk).
 
-PARTE 2 (siguiente) · ☕ la taza        → elegir qué tomar (café, chocolate, té), verlo preparar y dibujar un corazón en la espuma con el dedo
-PARTE 3 · 💬 las burbujas de charla    → burbujas con temas; al tocarlas se abre la pregunta y la respuesta de Cristhian
-PARTE 4 · 💗 el corazón                → latido compartido: mantén el dedo y el corazón se llena de luz con mensajes
-PARTE 5 · 🌼 la margarita              → deshojarla: cada pétalo dice una frase y al final todos dicen «sí»
-PARTE 6 · música, pulido y revisión final
+PARTE 2 (HECHA) · ☕ la taza        → elegir qué tomar (café, chocolate, té), verlo preparar y dibujar un corazón en la espuma con el dedo
+PARTE 3 (HECHA) · 💬 las burbujas de charla    → burbujas con temas; al tocarlas se abre la pregunta y la respuesta de Cristhian
+PARTE 4 (HECHA) · 💗 el corazón                → latido compartido: mantén el dedo y el corazón se llena de luz con mensajes
+PARTE 5 (HECHA) · 🌼 la margarita              → deshojarla: cada pétalo dice una frase y al final todos dicen «sí»
+PARTE 6 (HECHA) · música, pulido y revisión final
 
 Archivos que se tocan en esta parte: dia17.js, dia17.css, content.js (día 17), index.html (enlaza dia17).

@@ -3,14 +3,14 @@
  *
  *   PARTE 1  coreEffect  "cafeConversacion17" → 🎭 el cuadrito central: Pomni te espera en un café y te hace la pregunta del día
  *                         (¿qué plan sencillo te alegraría el día?). Tres caminos según lo que elijas. Pomni recuerda tu última elección.
- *   PARTE 2  propEffects (☕) la taza de café          — pendiente
- *   PARTE 3  propEffects (💬) las burbujas de charla   — pendiente
- *   PARTE 4  propEffects (💗) el corazón               — pendiente
- *   PARTE 5  propEffects (🌼) la margarita             — pendiente
- *   PARTE 6  música, pulido y revisión final           — pendiente
+ *   PARTE 2  propEffects (☕) la taza de café          — HECHA (tazaD17)
+ *   PARTE 3  propEffects (💬) las burbujas de charla   — HECHA (burbujasD17)
+ *   PARTE 4  propEffects (💗) el corazón               — HECHA (corazonD17)
+ *   PARTE 5  propEffects (🌼) la margarita             — HECHA (margaritaD17)
+ *   PARTE 6  música, pulido y revisión final           — HECHA (cierre del día, memoria de la bebida)
  *
  * Los textos están en las constantes de abajo (PREGUNTA, CHARLA, PLANES...). Reutiliza dia6.js: va DESPUÉS de dia16.js en index.html.
- * La música de fondo es MUSICA (cámbiala cuando tengas la canción del día 17).
+ * La música de fondo es MUSICA (musica-dia-17.mp3, ya puesta).
  */
 (function () {
   "use strict";
@@ -19,29 +19,29 @@
   if (!U) { console.warn("dia17.js: falta dia6.js"); return; }
   const { el, rnd, pick, clamp, TAU, tono, ruido, campanita, arpegio, whoosh, abrirCapa, lienzo, esperar, alCerrar, audio } = U;
 
-  const MUSICA = "media/musica/musica-suave.mp3", VOL = .35;
+  const MUSICA = "media/musica/musica-dia-17.mp3", VOL = .35;
   const MEMORIA = "valery-d17-plan";
 
   /* ---------------- textos (edítalos a tu gusto) ----------------
      Cada paso: t = lo que dice Pomni · animo = su cara (normal, feliz, nerviosa, sonrojada, sorprendida, enamorada)
      op = botones [texto, siguiente paso] · guardar = recuerda lo que Valery eligió · ambiente = efecto de la escena */
   const CHARLA = {
-    inicio: { t: "¡Hola otra vez, Valery! Hoy tengo una pregunta… sencilla, pero Cristhian insistió en que te la hiciera yo.", animo: "nerviosa",
+    inicio: { t: "¡Hola otra vez, Valery! Llegué primero y te guardé la mesa junto a la ventana. Llueve bajito, hay dos tazas esperando… y una pregunta sencilla que Cristhian me pidió hacerte con mucho cariño.", animo: "nerviosa",
       op: [["Pregunta nomás 😄", "pregunta"], ["¿Qué estás tramando? 🤨", "trama"]] },
-    trama: { t: "¿Yo? ¡Nada, nada! Solo quiero saber qué plan sencillo te alegraría el día. Lo prometo.", animo: "sorprendida",
+    trama: { t: "¿Yo? ¡Nada, nada! Solo que hay preguntas pequeñas que, cuando las hace alguien que te quiere, se sienten como un abrazo.", animo: "sorprendida",
       op: [["Vale, te creo 😊", "pregunta"]] },
-    pregunta: { t: "Si pudieras elegir cualquier plan sencillo para hoy, ¿cuál sería?", animo: "normal",
+    pregunta: { t: "Si pudieras elegir cualquier plan sencillo para hoy, ¿cuál se sentiría como un pequeño regalo?", animo: "normal",
       op: [["🎧 Escuchar música", "musica", "escuchar música"], ["🧭 Descubrir un lugar nuevo", "lugar", "descubrir un lugar nuevo"], ["🛋️ Quedarme disfrutando de algo que me gusta", "casa", "quedarme disfrutando de algo que me gusta"]], guardar: true },
-    musica: { t: "¡Música! Una canción puede cambiarle el día a cualquiera. Cristhian dice que le encantaría compartir contigo una canción, cada uno con un audífono.", animo: "feliz", ambiente: "musica",
-      op: [["¿Y qué más dijo? 👀", "musica2"]] },
-    musica2: { t: "Dice que su parte favorita sería ver tu cara cuando llegue tu parte preferida de la canción.", animo: "sonrojada", op: [["Qué tierno 🥹", "cierre"]] },
-    lugar: { t: "¡Un lugar nuevo! Cristhian jura que cualquier sitio se vuelve especial si va contigo.", animo: "sorprendida", ambiente: "lugar",
-      op: [["¿Y qué más dijo? 👀", "lugar2"]] },
-    lugar2: { t: "Dice que su parte favorita sería descubrirlo juntos, sin prisa, y quedarse un ratito más de lo planeado.", animo: "feliz", op: [["Me encantaría 🥹", "cierre"]] },
-    casa: { t: "Un plan tranquilo… ¡qué buena elección! Cristhian opina que no hay nada mejor: tu calma, tu sonrisa y tiempo sin prisa.", animo: "enamorada", ambiente: "casa",
-      op: [["¿Y qué más dijo? 👀", "casa2"]] },
-    casa2: { t: "Dice que, si hace falta, él te acompaña con algo calentito en la mano y las mejores ganas de escucharte.", animo: "sonrojada", op: [["Qué lindo 🥹", "cierre"]] },
-    cierre: { t: "Listo, ya lo anoté: {eleccion}. Cristhian me pidió decirte algo más: cualquier plan, grande o sencillo, es mejor contigo. Gracias por responderme, Valery. ♥", animo: "enamorada", ambiente: "final", op: [] }
+    musica: { t: "¡Música! Hay canciones que se quedan a vivir en un recuerdo y, cuando suenan, el día entero se vuelve más suave.", animo: "feliz", ambiente: "musica",
+      op: [["¿Y Cristhian qué dijo? 👀", "musica2"]] },
+    musica2: { t: "Me dejó escrito: «Si pudiera elegir, compartiría contigo una canción, un audífono para cada uno, y miraría tu cara cuando llegue tu parte favorita. Esa sonrisa vale más que cualquier melodía.»", animo: "sonrojada", op: [["Qué tierno 🥹", "cierre"]] },
+    lugar: { t: "¡Un lugar nuevo! Dicen que los mejores viajes empiezan con un «vamos»… y las mejores compañías, con un «contigo».", animo: "sorprendida", ambiente: "lugar",
+      op: [["¿Y Cristhian qué dijo? 👀", "lugar2"]] },
+    lugar2: { t: "Me dejó escrito: «Cualquier lugar se vuelve especial si tú caminas a mi lado. Lo descubriría contigo sin prisa y nos quedaríamos un ratito más de lo planeado, porque a tu lado el tiempo siempre pasa demasiado rápido.»", animo: "feliz", op: [["Me encantaría 🥹", "cierre"]] },
+    casa: { t: "Un plan tranquilo… qué elección tan bonita. A veces la felicidad cabe en una manta, una taza tibia y buena compañía.", animo: "enamorada", ambiente: "casa",
+      op: [["¿Y Cristhian qué dijo? 👀", "casa2"]] },
+    casa2: { t: "Me dejó escrito: «Contigo aprendí que no hace falta ir lejos para sentirse en casa: me basta tu calma, tu risa y una conversación sin reloj. Me quedaría ahí, con algo calentito en la mano, escuchándote.»", animo: "sonrojada", op: [["Qué lindo 🥹", "cierre"]] },
+    cierre: { t: "Listo, ya lo anoté: {eleccion}. Y Cristhian me pidió que te dijera esto: «Cualquier plan, grande o sencillo, se vuelve un recuerdo bonito si es contigo, mi bella niña. Gracias por responderme y por dejarme ser parte de tus días.» ♥", animo: "enamorada", ambiente: "final", op: [] }
   };
   const RECUERDO = "La última vez me dijiste: «{eleccion}». ";
 
@@ -94,6 +94,24 @@
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
+
+  /* ---------- cierre del día: cuando Valery pasa por los 5 rincones aparece un mensaje especial (una sola vez) ---------- */
+  const VISITAS = "valery-d17-visitas", BEBIDA_MEM = "valery-d17-bebida";
+  const CIERRE_DIA = "Pasaste por el café, la taza, las burbujas, el corazón y la margarita. Cada rincón guardaba lo mismo: cuánto me alegra que estés en mi vida, Valery. Gracias por quedarte hasta el final de este día. Feliz día 17, mi bella niña. ♥";
+  function visita(clave, ov) {
+    let v = []; try { v = JSON.parse(localStorage.getItem(VISITAS) || "[]"); } catch (_) {}
+    if (v.includes(clave)) return; v.push(clave); try { localStorage.setItem(VISITAS, JSON.stringify(v)); } catch (_) {}
+    if (v.length >= 5 && !v.includes("cierre")) {
+      v.push("cierre"); try { localStorage.setItem(VISITAS, JSON.stringify(v)); } catch (_) {}
+      esperar(ov, () => {
+        const c = el("div", "d17-cierre", '<div class="caja"><span>✨ Día 17 completo ✨</span><p></p><button type="button" class="d17-btn">Seguir mirando 💗</button></div>');
+        c.querySelector("p").textContent = CIERRE_DIA; ov.appendChild(c); requestAnimationFrame(() => c.classList.add("on"));
+        arpegio(); campanita(5);
+        c.querySelector("button").onclick = () => { c.classList.remove("on"); setTimeout(() => c.remove(), 600); };
+      }, 7000);
+    }
+  }
+
   /* =====================================================================
      PARTE 1 · 🎭 EL CUADRITO CENTRAL: la charla de café con Pomni
      ===================================================================== */
@@ -139,9 +157,10 @@
       if (n.ambiente) ambiente(n.ambiente);
       let t = n.t.replace("{eleccion}", eleccion || mem.ultima || "tu plan");
       if (id === "inicio" && mem.ultima) t = RECUERDO.replace("{eleccion}", mem.ultima) + t;
+      if (id === "inicio") { let beb = ""; try { beb = localStorage.getItem(BEBIDA_MEM) || ""; } catch (_) {} if (beb) t = "Y, por cierto, te guardé tu " + beb + " calentito. " + t; }
       await escribe(txt, t); if (!ov.isConnected) return;
       if (!n.op.length) {
-        campanita(3);
+        campanita(3); visita("cafe", ov);
         const b = el("button", "d17-btn otra", "↺ Elegir otra vez"); b.type = "button"; b.onclick = () => { ov.classList.remove("calido"); S.calido = false; ir("inicio"); }; ops.appendChild(b); return;
       }
       n.op.forEach(([lab, sig, guarda], i) => {
@@ -162,5 +181,302 @@
       f.style.cssText = `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;--dx:${rnd(-30, 30).toFixed(0)}px`; ov.appendChild(f); setTimeout(() => f.remove(), 1800);
     });
     ir("inicio");
+  };
+
+  /* =====================================================================
+     PARTE 2 · ☕ LA TAZA: elige qué tomar, mira cómo se sirve y dibuja un corazón en la espuma con el dedo
+     ===================================================================== */
+  const BEBIDAS = {
+    cafe:   { nom: "Café", emo: "☕", liq: "#6b3b24", liq2: "#3f2012", espuma: "#e9cfae", trazo: "#fff3df", sirve: "Sirviendo un café recién hecho…",
+      final: "Contigo hasta el café más sencillo sabe a tarde bonita. Dibujaste un corazón en la espuma, y yo guardo uno tuyo desde hace tiempo, mi bella niña." },
+    choco:  { nom: "Chocolate caliente", emo: "🍫", liq: "#4a2418", liq2: "#2b120b", espuma: "#f3d9c8", trazo: "#ffd9e6", sirve: "Derritiendo el chocolate con mucho cariño…",
+      final: "Hay días que piden algo dulce, y tú eres de lo más dulce que me ha pasado. Ese corazón en la espuma es solo una muestra de lo que guardo para ti." },
+    te:     { nom: "Té", emo: "🍵", liq: "#c98a3c", liq2: "#8f5a1e", espuma: "#f7e7b8", trazo: "#fffbe6", sirve: "Dejando que el té repose, sin prisa…",
+      final: "Un té tibio, una conversación tranquila y tú: no le pediría nada más a la tarde. Gracias por quedarte un ratito conmigo, mi bella niña." }
+  };
+  const TAZA_PISTA = "Elige qué te apetece tomar mientras conversamos ☕";
+  const TAZA_DIBUJA = "Con el dedo, dibuja un corazón sobre la espuma ♥";
+  const TAZA_SEGUIR = "Casi… sigue el contorno, el corazón se está formando ✨";
+
+  FX.tazaD17 = function () {
+    const ov = abrirCapa("d17 d17-taza", "La taza de café de Valery"); musica();
+    const S = lienzo(ov, (cx, dt) => {
+      const r = tz.getBoundingClientRect(), o = ov.getBoundingClientRect();
+      if (S.humea && Math.random() < dt * 7) S.sys.rise(r.left - o.left + r.width / 2 + rnd(-r.width * .25, r.width * .25), r.top - o.top + r.height * .3, "#ffffff");
+      S.sys.draw(cx, dt);
+    });
+    const pista = el("p", "d6-pista", TAZA_PISTA);
+    const menu = el("div", "d17-t-menu");
+    Object.keys(BEBIDAS).forEach((k, i) => { const b = el("button", "d17-btn", BEBIDAS[k].emo + " " + BEBIDAS[k].nom); b.type = "button"; b.style.animationDelay = (i * .12) + "s"; b.onclick = () => servir(k); menu.appendChild(b); });
+    const tz = el("div", "d17-t-taza", '<i class="plato"></i><i class="asa"></i><i class="borde"></i><i class="liq"></i><i class="esp"></i>' +
+      '<svg class="guia" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 78 C20 56 22 30 40 29 Q50 29 50 40 Q50 29 60 29 C78 30 80 56 50 78Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/></svg>' +
+      '<canvas class="trazo" width="320" height="320"></canvas>');
+    const msg = el("div", "d17-dialogo d17-t-msg", '<b>Para ti</b><p aria-live="polite"></p><div class="d17-op"></div>');
+    ov.append(pista, tz, menu, msg);
+    const liq = tz.querySelector(".liq"), esp = tz.querySelector(".esp"), cv = tz.querySelector(".trazo"), c2 = cv.getContext("2d"), guia = tz.querySelector(".guia");
+    const txt = msg.querySelector("p"), ops = msg.querySelector(".d17-op");
+    let bebida = null, dibujando = false, largo = 0, hecho = false, ultimo = null, aviso = false;
+
+    function servir(k) {
+      bebida = BEBIDAS[k]; menu.classList.add("off"); audio(); try { localStorage.setItem(BEBIDA_MEM, bebida.nom.toLowerCase()); } catch (_) {}
+      tz.style.setProperty("--liq", bebida.liq); tz.style.setProperty("--liq2", bebida.liq2); tz.style.setProperty("--esp", bebida.espuma);
+      pista.textContent = bebida.sirve; tz.classList.add("sirve");
+      [0, 1, 2, 3, 4, 5].forEach(i => tono(300 + i * 40, i * .22, .3, "sine", .02));
+      ruido(0, 1.3, 900, 300, .05, "lowpass");
+      esperar(ov, () => { S.humea = true; tz.classList.add("espuma"); campanita(2); pista.textContent = TAZA_DIBUJA; guia.classList.add("on"); cv.classList.add("on"); }, 2000);
+    }
+    function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; }
+    cv.addEventListener("pointerdown", (e) => {
+      if (hecho) return; dibujando = true; ultimo = pos(e); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+      c2.strokeStyle = bebida.trazo; c2.lineWidth = 11; c2.lineCap = c2.lineJoin = "round"; c2.shadowColor = bebida.trazo; c2.shadowBlur = 6;
+      c2.beginPath(); c2.arc(ultimo[0], ultimo[1], .5, 0, TAU); c2.stroke(); guia.classList.add("tenue");
+    });
+    cv.addEventListener("pointermove", (e) => {
+      if (!dibujando || hecho) return; const p = pos(e);
+      c2.beginPath(); c2.moveTo(ultimo[0], ultimo[1]); c2.lineTo(p[0], p[1]); c2.stroke();
+      largo += Math.hypot(p[0] - ultimo[0], p[1] - ultimo[1]); ultimo = p;
+      if (Math.random() < .25) tono(rnd(700, 1000), 0, .05, "sine", .01);
+      if (largo > 300 && !aviso) { aviso = true; pista.textContent = TAZA_SEGUIR; }
+      if (largo > 620) terminar();
+    });
+    const suelta = () => { dibujando = false; };
+    cv.addEventListener("pointerup", suelta); cv.addEventListener("pointercancel", suelta);
+
+    async function terminar() {
+      hecho = true; dibujando = false; pista.classList.add("off"); guia.classList.remove("on"); cv.classList.add("brilla");
+      arpegio(); campanita(3);
+      const r = cv.getBoundingClientRect(), o = ov.getBoundingClientRect();
+      S.sys.burst(r.left - o.left + r.width / 2, r.top - o.top + r.height / 2, 100, [bebida.trazo, "#ff8fc7", "#ffd98a", "#fff"], 260, 40);
+      flotan(ov, ["💗", "✨", bebida.emo, "💕"], 16);
+      await escribe(txt, bebida.final); if (!ov.isConnected) return; visita("taza", ov);
+      const b = el("button", "d17-btn otra", "↺ Otra taza"); b.type = "button";
+      b.onclick = () => { hecho = false; largo = 0; aviso = false; c2.clearRect(0, 0, cv.width, cv.height); cv.classList.remove("on", "brilla"); guia.classList.remove("on", "tenue"); tz.classList.remove("sirve", "espuma"); S.humea = false; txt.textContent = ""; ops.innerHTML = ""; pista.classList.remove("off"); pista.textContent = TAZA_PISTA; menu.classList.remove("off"); };
+      ops.appendChild(b);
+    }
+    ov.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || e.target.closest(".trazo")) return;
+      const r = ov.getBoundingClientRect(), f = el("i", "d17-flota toque", pick(["☕", "💗", "✨", "🍪"]));
+      f.style.cssText = `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;--dx:${rnd(-30, 30).toFixed(0)}px`; ov.appendChild(f); setTimeout(() => f.remove(), 1800);
+    });
+  };
+
+
+  /* =====================================================================
+     PARTE 3 · 💬 LAS BURBUJAS DE CHARLA: cada burbuja es un tema; al tocarla Pomni pregunta y Cristhian responde
+     ===================================================================== */
+  const BURBUJAS = [
+    { emo: "🎧", tema: "Música", x: 17, y: 17,
+      q: "¿Qué canción te hace sonreír sin que sepas por qué?",
+      r: "A mí me pasa con las que me recuerdan a ti. Cada vez que suena una canción bonita, lo primero que pienso es en compartirla contigo." },
+    { emo: "🌧️", tema: "Lluvia", x: 62, y: 12,
+      q: "¿Qué haces cuando llueve y el día se pone lento?",
+      r: "Yo quisiera estar contigo escuchando la lluvia, sin hacer nada importante. Contigo hasta el silencio es buena compañía." },
+    { emo: "🍰", tema: "Dulces", x: 38, y: 33,
+      q: "¿Cuál es tu antojito favorito para un día cansado?",
+      r: "Sea cual sea, quiero invitártelo. Aunque creo que lo más dulce de mi día ya lo tengo: leer tu mensaje." },
+    { emo: "🌙", tema: "Soñar", x: 80, y: 36,
+      q: "Si pudieras estar en cualquier lugar esta noche, ¿dónde sería?",
+      r: "Yo diría que donde tú estés. Pero si buscas un rincón tranquilo, quiero que sea uno donde puedas descansar de todo y sentirte segura." },
+    { emo: "📚", tema: "Metas", x: 20, y: 52,
+      q: "¿Qué te gustaría lograr en este nuevo año?",
+      r: "Quiero que sepas que creo en ti: en tu esfuerzo, en tu paciencia y en todo lo que puedes lograr. Yo estaré ahí, aunque sea para recordarte que lo estás haciendo bien." },
+    { emo: "💗", tema: "Contigo", x: 62, y: 55,
+      q: "¿Qué es lo más bonito de un día cualquiera?",
+      r: "Que contigo deja de ser cualquiera. Un mensaje, una risa, un «aquí estoy»… y de pronto es un día que quiero recordar." }
+  ];
+  const BURBUJAS_PISTA = "Toca una burbuja para abrir una charla 💬";
+  const BURBUJAS_FINAL = "Seis charlas, y aun así siento que me quedaron mil por contarte. Quiero ser un lugar seguro para ti, mi bella niña: alguien en quien puedas confiar, descansar y reírte sin miedo. Déjate caer en mí cuando lo necesites; yo te sostengo. ♥";
+
+  FX.burbujasD17 = function () {
+    const ov = abrirCapa("d17 d17-burbujas", "Las burbujas de charla"); musica();
+    const S = lienzo(ov, (cx, dt) => {
+      if (Math.random() < dt * 3) S.sys.rise(rnd(0, S.W), S.H * 1.02, pick(["#ffd98a", "#ff8fb8", "#c3a6ff", "#fff4dd"]));
+      S.sys.draw(cx, dt);
+    });
+    const cont = el("div", "d6-cont", "💬 charlas 0/" + BURBUJAS.length);
+    const pista = el("p", "d6-pista", BURBUJAS_PISTA);
+    const campo = el("div", "d17-b-campo");
+    const chat = el("div", "d17-chat", '<div class="fila q"><small>Pomni</small><p></p></div><div class="fila r"><small>Cristhian</small><p></p></div>');
+    const fin = el("div", "d17-b-final", '<p></p>');
+    ov.append(cont, pista, campo, chat, fin);
+    const pq = chat.querySelector(".q p"), pr = chat.querySelector(".r p"), fq = chat.querySelector(".q"), fr = chat.querySelector(".r");
+    const leidas = new Set(); let ocupado = false;
+
+    BURBUJAS.forEach((b, i) => {
+      const bt = el("button", "d17-burb", '<span class="e">' + b.emo + '</span><small>' + b.tema + '</small>'); bt.type = "button";
+      bt.setAttribute("aria-label", "Charla sobre " + b.tema);
+      bt.style.cssText = `left:${b.x}%;top:${b.y}%;--d:${(i * .55).toFixed(2)}s;--t:${(4.2 + (i % 3) * .8).toFixed(1)}s`;
+      bt.onclick = () => abre(i, bt);
+      campo.appendChild(bt);
+    });
+
+    async function abre(i, bt) {
+      if (ocupado) return; ocupado = true; pista.classList.add("off"); fin.classList.remove("on");
+      const b = BURBUJAS[i], r = bt.getBoundingClientRect(), o = ov.getBoundingClientRect();
+      audio(); tono(900, 0, .12, "sine", .05, 320); campanita(i);
+      S.sys.burst(r.left - o.left + r.width / 2, r.top - o.top + r.height / 2, 34, ["#ffd98a", "#ff8fc7", "#fff4dd", "#c3a6ff"], 180, 30);
+      bt.classList.add("leida"); flotan(ov, [b.emo, "✨", "💗"], 5);
+      chat.classList.add("on"); fq.classList.remove("on"); fr.classList.remove("on"); pq.textContent = pr.textContent = "";
+      fq.classList.add("on"); await escribe(pq, b.q); if (!ov.isConnected) return;
+      await new Promise((ok) => { esperar(ov, ok, 500); alCerrar(ok); }); if (!ov.isConnected) return;
+      fr.classList.add("on"); tono(660, 0, .2, "triangle", .03); await escribe(pr, b.r); if (!ov.isConnected) return;
+      ocupado = false;
+      if (!leidas.has(i)) { leidas.add(i); cont.textContent = "💬 charlas " + leidas.size + "/" + BURBUJAS.length; if (leidas.size === BURBUJAS.length) esperar(ov, final, 2800); }
+    }
+    function final() {
+      if (ocupado) return; chat.classList.remove("on"); fin.querySelector("p").textContent = BURBUJAS_FINAL; fin.classList.add("on");
+      arpegio(); campanita(4); S.sys.burst(S.W / 2, S.H * .4, 120, ["#ffd98a", "#ff8fc7", "#fff4dd", "#c3a6ff"], 300, 60); flotan(ov, ["💗", "💖", "✨", "💕"], 18); visita("burbujas", ov);
+    }
+    ov.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const r = ov.getBoundingClientRect(), f = el("i", "d17-flota toque", pick(["💬", "💗", "✨", "☕"]));
+      f.style.cssText = `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;--dx:${rnd(-30, 30).toFixed(0)}px`; ov.appendChild(f); setTimeout(() => f.remove(), 1800);
+    });
+  };
+
+
+  /* =====================================================================
+     PARTE 4 · 💗 EL CORAZÓN: mantén el dedo y siente su latido; se llena de luz y va diciendo mensajes
+     ===================================================================== */
+  const CORAZON_PISTA = "Mantén el dedo en la pantalla y siente cómo late este corazón 💗";
+  const CORAZON_SIGUE = "No lo sueltes… sigue sosteniéndolo 💗";
+  const CORAZON_FRASES = [
+    "Así, quietecito… tu mano ya le está dando calor a este corazón.",
+    "Cada latido dice lo que a veces me cuesta decir en voz alta.",
+    "Contigo aprendí que querer también es quedarse, escuchar y cuidar.",
+    "Quiero ser ese lugar seguro al que puedas volver cuando el día pese. Aquí no tienes que demostrar nada.",
+    "Ya casi está lleno de luz… y todo lo que hay dentro lleva tu nombre."
+  ];
+  const CORAZON_FINAL = "Ya está lleno de luz. Este corazón late por ti, y yo, desde aquí, también. Gracias por dejarme enamorarme de ti una y otra vez, mi bella niña. ♥";
+
+  FX.corazonD17 = function () {
+    const ov = abrirCapa("d17 d17-corazon", "El corazón compartido"); musica();
+    const decir = U.narrador(ov);
+    const cont = el("div", "d6-cont", "💗 luz 0%");
+    const pista = el("p", "d6-pista", CORAZON_PISTA);
+    const btns = el("div", "d6-btns", '<button type="button" class="d6-btn">💗 Latir de nuevo</button>');
+    ov.append(cont, pista, btns);
+    const MARCAS = [.2, .4, .6, .8, 1];
+    let nivel = 0, piso = 0, sig = 0, agarra = false, hecho = false, fase = 0, ultN = -1, dubOk = true, ondaT = 2, soltoMsg = false;
+
+    const corazon = (c, s) => { c.beginPath(); c.moveTo(0, s * .9); c.bezierCurveTo(-s * 1.3, s * .1, -s * .9, -s * .9, 0, -s * .35); c.bezierCurveTo(s * .9, -s * .9, s * 1.3, s * .1, 0, s * .9); c.closePath(); };
+    function lub() { tono(72, 0, .2, "sine", .14, 44); tono(190, 0, .08, "sine", .03); }
+    function dub() { tono(62, 0, .16, "sine", .1, 40); }
+
+    const S = lienzo(ov, (cx, dt, t, S) => {
+      const W = S.W, H = S.H, hx = W / 2, hy = H * .4, s = Math.min(W * .34, H * .24);
+      if (agarra && !hecho) nivel = Math.min(1, nivel + dt * .125); else if (!hecho) nivel = Math.max(piso, nivel - dt * .04);
+      while (sig < MARCAS.length && nivel >= MARCAS[sig] - 1e-6) { const k = sig++; if (k < CORAZON_FRASES.length) { decir(CORAZON_FRASES[k]); campanita(k * 2); S.sys.burst(hx, hy, 40, ["#ffd98a", "#ff8fc7", "#fff4dd"], 220, 30); } if (k < MARCAS.length - 1) piso = MARCAS[k]; else final(); }
+      cont.textContent = "💗 luz " + Math.round(nivel * 100) + "%";
+      const bpm = 60 + nivel * 44; fase += dt * bpm / 60; const n = Math.floor(fase), f = fase - n;
+      if (n !== ultN) { ultN = n; dubOk = false; lub(); ondaT = 0; if (agarra && navigator.vibrate) { try { navigator.vibrate([28, 70, 18]); } catch (_) {} } }
+      if (!dubOk && f >= .3) { dubOk = true; dub(); }
+      const pulso = Math.exp(-f * 9) + (f > .3 ? .6 * Math.exp(-(f - .3) * 10) : 0), sc = 1 + .07 * pulso + (agarra ? .02 : 0);
+
+      const gl = cx.createRadialGradient(hx, hy, 0, hx, hy, s * 3);
+      gl.addColorStop(0, `rgba(255,120,170,${.1 + nivel * .4 + pulso * .08})`); gl.addColorStop(1, "rgba(255,120,170,0)"); cx.fillStyle = gl; cx.fillRect(0, 0, W, H);
+      ondaT = Math.min(2, ondaT + dt * 1.3);
+      if (ondaT < 1) { cx.save(); cx.strokeStyle = `rgba(255,170,205,${(1 - ondaT) * (.25 + nivel * .5)})`; cx.lineWidth = 3; cx.beginPath(); cx.arc(hx, hy + s * .1, s * (1 + ondaT * 1.1), 0, TAU); cx.stroke(); cx.restore(); }
+
+      cx.save(); cx.translate(hx, hy); cx.scale(sc, sc);
+      cx.save(); corazon(cx, s); cx.clip(); cx.fillStyle = "rgba(255,255,255,.07)"; cx.fillRect(-s * 1.4, -s, s * 2.8, s * 2);
+      if (nivel > 0) {
+        const yb = s * .9 - nivel * s * 1.65, g = cx.createLinearGradient(0, yb, 0, s * .9); g.addColorStop(0, "#ffe9b0"); g.addColorStop(.35, "#ff9ac2"); g.addColorStop(1, "#e8396f");
+        cx.fillStyle = g; cx.beginPath(); cx.moveTo(-s * 1.4, s); cx.lineTo(-s * 1.4, yb);
+        for (let x = -s * 1.4; x <= s * 1.4; x += 8) cx.lineTo(x, yb + Math.sin(x * .05 + t * 3) * 4 * (1 - nivel * .6));
+        cx.lineTo(s * 1.4, s); cx.closePath(); cx.fill();
+      }
+      cx.restore();
+      corazon(cx, s); cx.lineWidth = 4; cx.strokeStyle = `rgba(255,205,225,${.55 + nivel * .45})`; cx.shadowColor = "#ff8fc7"; cx.shadowBlur = 18 + nivel * 34 + pulso * 14; cx.stroke(); cx.shadowBlur = 0;
+      cx.restore();
+
+      if (Math.random() < dt * (agarra ? 14 : 3) * (.4 + nivel)) S.sys.rise(hx + rnd(-s * .8, s * .8), hy + rnd(-s * .2, s * .8), pick(["#ffd98a", "#ff8fc7", "#fff4dd"]));
+      if (hecho && Math.random() < dt * 8) S.sys.rise(rnd(0, W), H * 1.02, pick(["#ffd98a", "#ff8fc7", "#fff4dd", "#c3a6ff"]));
+      S.sys.draw(cx, dt);
+      if (!agarra && !hecho && nivel > 0 && !soltoMsg && sig > 0) { /* mensaje se queda en pantalla */ }
+    });
+
+    function final() {
+      hecho = true; ov.classList.add("fin"); decir(CORAZON_FINAL); arpegio(); campanita(5); btns.classList.add("on"); visita("corazon", ov);
+      S.sys.burst(S.W / 2, S.H * .4, 160, ["#ffd98a", "#ff8fc7", "#fff4dd", "#c3a6ff"], 340, 70); flotan(ov, ["💗", "💖", "✨", "💕"], 20);
+    }
+    const baja = () => { agarra = false; };
+    ov.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || hecho) return; agarra = true; audio(); pista.classList.add("off"); });
+    ov.addEventListener("pointerup", baja); ov.addEventListener("pointercancel", baja); ov.addEventListener("contextmenu", (e) => e.preventDefault());
+    window.addEventListener("pointerup", baja); alCerrar(() => window.removeEventListener("pointerup", baja));
+    btns.querySelector("button").addEventListener("click", () => { hecho = false; nivel = 0; piso = 0; sig = 0; ov.classList.remove("fin"); btns.classList.remove("on"); decir(""); pista.textContent = CORAZON_PISTA; pista.classList.remove("off"); });
+  };
+
+  /* =====================================================================
+     PARTE 5 · 🌼 LA MARGARITA: deshójala pétalo a pétalo; cada uno dice algo y al final todos dicen «sí»
+     ===================================================================== */
+  const MARGARITA = [
+    ["Me quiere", "Te pienso más veces de las que te cuento, y cada vez es con una sonrisa."],
+    ["Mucho", "Me haces querer ser mejor sin pedírmelo; solo con ser tú."],
+    ["Con ternura", "Contigo aprendí que la ternura no es debilidad: es la forma más valiente de querer."],
+    ["Sin prisa", "No tengo apuro por llegar a ningún lado si voy caminando a tu lado."],
+    ["En los días buenos", "Y en los malos también, para que nunca sientas que cargas todo sola."],
+    ["Tal como eres", "Con tu risa, tus dudas, tus mañanas lentas y tu forma de ser. No hay nada que arreglar."],
+    ["Una y otra vez", "Si pudiera elegir de nuevo, te elegiría; y otra vez; y otra vez más."],
+    ["Con toda mi calma", "Eres mi lugar seguro, y quiero ser el tuyo: aquí puedes descansar."],
+    ["Sí", "Y el último pétalo, igual que todos los demás, también dice que sí. ♥"]
+  ];
+  const MARGARITA_PISTA = "Toca los pétalos, uno por uno 🌼";
+  const MARGARITA_FINAL = "Todos los pétalos dijeron que sí. Y yo, mi bella niña, también: sí a quedarme, sí a cuidarte, sí a ti, una y otra vez. ♥";
+
+  FX.margaritaD17 = function () {
+    const ov = abrirCapa("d17 d17-margarita", "La margarita"); musica();
+    ov.insertAdjacentHTML("afterbegin", '<div class="d17-m-luna" aria-hidden="true"></div><div class="d17-m-suelo" aria-hidden="true"></div>');
+    const S = lienzo(ov, (cx, dt) => {
+      if (Math.random() < dt * 4) S.sys.rise(rnd(0, S.W), rnd(S.H * .5, S.H), pick(["#fff0a8", "#ffe28a", "#ffd0e8"]));
+      S.sys.draw(cx, dt);
+    });
+    const decir = U.narrador(ov), decirFin = decir;
+    const cont = el("div", "d6-cont", "🌼 pétalos 0/" + MARGARITA.length);
+    const pista = el("p", "d6-pista", MARGARITA_PISTA);
+    const flor = el("div", "d17-m-flor"), btns = el("div", "d6-btns", '<button type="button" class="d6-btn">🌼 Otra margarita</button>');
+    const pom = el("div", "d17-pomni d17-m-pom", POMNI_SVG); pom.dataset.animo = "normal";
+    ov.append(cont, pista, flor, pom, btns);
+    let quitados = 0;
+
+    function armar() {
+      flor.innerHTML = '<i class="tallo"></i><i class="hoja h1"></i><i class="hoja h2"></i>';
+      flor.classList.remove("fin"); quitados = 0; pom.dataset.animo = "normal"; pom.classList.remove("on");
+      const n = MARGARITA.length, ang = [...Array(n).keys()].map(i => i * 360 / n);
+      ang.forEach((a) => {
+        const p = el("button", "d17-m-pet", "<i></i>"); p.type = "button"; p.setAttribute("aria-label", "Un pétalo"); p.style.setProperty("--a", a + "deg"); flor.appendChild(p);
+        p.onclick = () => quita(p, a);
+      });
+      flor.appendChild(el("i", "d17-m-centro", "<b>♥</b>"));
+      cont.textContent = "🌼 pétalos 0/" + n; pista.textContent = MARGARITA_PISTA; pista.classList.remove("off"); btns.classList.remove("on"); decir("");
+    }
+    function quita(p, a) {
+      if (p.classList.contains("fuera")) return; p.classList.add("fuera"); pista.classList.add("off");
+      const k = quitados++, [lab, frase] = MARGARITA[Math.min(k, MARGARITA.length - 1)];
+      const r = p.querySelector("i").getBoundingClientRect(), o = ov.getBoundingClientRect(), x = r.left - o.left + r.width / 2, y = r.top - o.top + r.height / 2;
+      const pw = p.offsetWidth, ph = p.offsetHeight, c = el("i", "d17-m-caida"); c.style.cssText = `left:${x - pw / 2}px;top:${y - ph / 2}px;width:${pw}px;height:${ph}px`; ov.appendChild(c);
+      const dx = rnd(-S.W * .25, S.W * .25), rot = rnd(-200, 200);
+      const an = c.animate([{ transform: `rotate(${a}deg) translate(0,0)`, opacity: 1 }, { transform: `rotate(${a + rot}deg) translate(${dx}px,${S.H * .62}px)`, opacity: 0 }], { duration: 2800, easing: "ease-in" });
+      an.onfinish = () => c.remove(); alCerrar(() => { try { an.cancel(); } catch (_) {} });
+      audio(); tono(rnd(520, 760), 0, .25, "sine", .04, 380); campanita(k);
+      S.sys.burst(x, y, 18, ["#ffd1e3", "#fff", "#ffb0c8", "#ffe3a8"], 130, 40);
+      cont.textContent = "🌼 pétalos " + quitados + "/" + MARGARITA.length + " · " + lab; decir(frase);
+      if (quitados >= 5) pom.dataset.animo = "sonrojada"; if (quitados === 1) pom.classList.add("on");
+      if (quitados >= MARGARITA.length) esperar(ov, final, 3600);
+    }
+    function final() {
+      flor.classList.add("fin"); pom.dataset.animo = "enamorada"; decirFin(MARGARITA_FINAL); arpegio(); campanita(5); btns.classList.add("on"); ov.classList.add("fin");
+      S.sys.burst(S.W / 2, S.H * .36, 150, ["#ffd98a", "#ff8fc7", "#fff4dd", "#ffd1e3"], 330, 70);
+      flotan(ov, ["Sí ♥", "Sí ♥", "💗", "🌼", "🦋"], 22);
+      for (let i = 0; i < 4; i++) { const m = el("i", "d17-m-mar", "🦋"); m.style.cssText = `top:${rnd(12, 55).toFixed(0)}%;animation-delay:${(i * .9).toFixed(1)}s;--dy:${rnd(-70, 70).toFixed(0)}px`; ov.appendChild(m); setTimeout(() => m.remove(), 9000); }
+      visita("margarita", ov);
+    }
+    btns.querySelector("button").addEventListener("click", () => { ov.classList.remove("fin"); armar(); });
+    armar();
+    ov.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const r = ov.getBoundingClientRect(), f = el("i", "d17-flota toque", pick(["🌼", "💗", "✨", "🦋"]));
+      f.style.cssText = `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px;--dx:${rnd(-30, 30).toFixed(0)}px`; ov.appendChild(f); setTimeout(() => f.remove(), 1800);
+    });
   };
 })();

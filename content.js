@@ -5318,7 +5318,25 @@ window.ADVENT_CONTENT = [
     "audio": "",
     "secretMessage": "Día 17: ¡Hola otra vez! Hoy quiero saber qué te gustaría hacer si pudieras elegir cualquier plan sencillo: escuchar música, descubrir un lugar nuevo o quedarte disfrutando de algo que te gusta.",
     "sceneName": "El café de conversación",
-    "sceneIntro": "Toca el 🎭 del centro: Pomni te espera en el café con una pregunta.",
+    "sceneIntro": "Toca el 🎭 del centro: Pomni te espera con una pregunta… y los cuatro cuadritos guardan pequeños regalos.",
+    "sceneItems": [
+      "☕",
+      "💬",
+      "💗",
+      "🌼"
+    ],
+    "propEffects": [
+      "tazaD17",
+      "burbujasD17",
+      "corazonD17",
+      "margaritaD17"
+    ],
+    "reactions": [
+      "Una taza tibia y una conversación bonita.",
+      "Cada tema guarda una pequeña sorpresa.",
+      "Este latido es solo para ti.",
+      "Tantas razones para decir que sí."
+    ],
     "coreEffect": "cafeConversacion17",
     "character": {
       "name": "Pomni",

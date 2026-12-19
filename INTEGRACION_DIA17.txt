@@ -1,0 +1,28 @@
+INTEGRACIÓN DEL DÍA 17 - CALENDARIO DE VALERY  («El café de conversación» con Pomni)
+
+CANCIÓN
+«Fall Into Me» de Forest Blakk  ->  media/musica/musica-dia-17.mp3  (constante MUSICA al inicio de dia17.js).
+Suena suave de fondo en todas las pantallas del día (el botón 🔊 la silencia).
+
+ARCHIVOS A SUBIR (misma estructura de siempre)
+- dia17.js, dia17.css, content.js (día 17: sceneItems, propEffects, reactions), index.html (solo versión ?v=20261219e)
+- media/musica/musica-dia-17.mp3
+
+LOS CINCO RINCONES DEL DÍA
+ 🎭 centro  cafeConversacion17  Pomni te espera en un café lluvioso y pregunta qué plan sencillo te alegraría el día
+                                (música / lugar nuevo / plan tranquilo). Recuerda tu última elección.  Textos: constante CHARLA.
+ ☕ taza    tazaD17             Eliges café, chocolate o té, se sirve y dibujas un corazón en la espuma con el dedo.  Constante BEBIDAS.
+ 💬 burbujas burbujasD17        Seis burbujas con temas; Pomni pregunta y Cristhian responde en un chat. Mensaje final.  Constante BURBUJAS.
+ 💗 corazón corazonD17          Mantén el dedo: el corazón late, se llena de luz y dice 5 mensajes.  Constantes CORAZON_FRASES / CORAZON_FINAL.
+ 🌼 margarita margaritaD17      9 pétalos que se deshojan, cada uno con una frase; al final todos dicen «sí».  Constante MARGARITA.
+
+EXTRAS (parte 6)
+- Memoria de la bebida: la que elige en la taza aparece en el saludo de Pomni la próxima vez.
+- Cierre del día: cuando Valery termina los 5 rincones aparece (una sola vez) una tarjeta «Día 17 completo» con un mensaje.
+  Constante CIERRE_DIA. Para volver a verla al probar: en la consola del navegador escribe
+  localStorage.removeItem("valery-d17-visitas")
+- Pomni cambia de cara en la margarita (curiosa -> sonrojada -> enamorada).
+
+CÓMO EDITAR FRASES
+Todas están en constantes al inicio de cada parte en dia17.js. Mantén las comillas y los «» tal cual.
+Si no ves los cambios, recarga con Ctrl+F5.
