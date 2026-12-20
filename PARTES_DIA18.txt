@@ -1,0 +1,25 @@
+DÍA 18 · «El relicario del corazón» · canción: «Photograph» (Ed Sheeran)
+
+HECHO
+  PARTE 1  💗 (botón central) relicarioD18: relicario dorado en una cadena que se balancea. Al tocarlo se abre,
+           tu foto se «revela», suena la canción y aparecen 5 frases + mensaje final.
+
+  PARTE 2  🧵 hiloD18: arrastras la V y la C; el hilo nunca se rompe y al juntarlas se vuelve un corazón que late.
+  PARTE 3  🧭 brujulaD18: llevas la brújula por el mapa; la aguja siempre apunta a «C ♥»; al llegar a él, final con frases.
+  PARTE 4  🎡 ruedaD18: rueda con 6 cabinas (5 fotos nuevas + la del relicario); giras con el dedo, tocas una cabina y ves la cita.
+           Puedes guardar tus favoritas y al final un botón le escribe a Cristhian por WhatsApp cuál quiere primero.
+           (para que escriba directo a tu número: pon tu número en la constante WHATSAPP de dia18.js)
+  PARTE 5  💿 tocadiscosD18: tocadiscos de verdad. Arrastras la aguja sobre el disco (afuera = principio de la canción, adentro = final).
+           Si la levantas, la música se detiene. Al pasar por cada ♪ escondido se revela un mensaje (6 en total).
+
+  PARTE 6  🐰 jaxD18: Jax habla con ella (tierno y burlón) y la tarjeta «Día 18 completo» ya lleva foto. Pulido y revisión hechos.
+
+TODO EL DÍA 18 ESTÁ LISTO. Lee INTEGRACION_DIA18.txt.
+
+ARCHIVOS (copiar a la raíz de tu proyecto, reemplazando)
+  dia18.js, dia18.css, content.js, index.html
+  media/fotos/dia18-nosotros.jpg y dia18-cita1..5.jpg
+  media/musica/musica-dia-18.mp3
+
+TEXTOS: editables arriba de dia18.js (constantes RELI y CIERRE_DIA).
+Si subes la web a GitHub, recuerda subir también las dos carpetas media/.

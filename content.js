@@ -5357,19 +5357,41 @@ window.ADVENT_CONTENT = [
     }
   },
   {
-    "title": "Un corazón de buenos pensamientos",
-    "message": "Este corazón guarda palabras para los días en que hace falta un recordatorio amable. Tócalo para abrirlo. Recuerda que mereces tiempo para ti, respeto, tranquilidad y personas que celebren tus logros.",
+    "title": "El relicario del corazón",
+    "message": "Hay cosas que uno guarda cerca del corazón: una foto, una canción, un abrazo. Hoy te dejé un relicario para guardarte a ti, mi niña. Ábrelo, juega con el hilo, la brújula, la rueda y el tocadiscos, y recuerda que, esté donde esté, siempre estoy pensando en ti.",
     "type": "heart",
     "icon": "💗",
     "sound": "sparkle",
     "photos": [],
     "videos": [],
     "audio": "",
-    "secretMessage": "Día 18: Este corazón guarda palabras para los días en que hace falta un recordatorio amable.",
+    "secretMessage": "Día 18: Hay cosas que uno guarda cerca del corazón: una foto, una canción, un abrazo. Hoy te guardé a ti en un relicario.",
+    "sceneName": "El relicario del corazón",
+    "sceneIntro": "Toca el 💗 del centro: un relicario guarda una foto muy especial… y los cuatro cuadritos esconden pequeños regalos.",
+    "sceneItems": [
+      "🧵",
+      "🧭",
+      "🎡",
+      "💿"
+    ],
+    "propEffects": [
+      "hiloD18",
+      "brujulaD18",
+      "ruedaD18",
+      "tocadiscosD18"
+    ],
+    "coreEffect": "relicarioD18",
+    "guestEffect": "jaxD18",
+    "reactions": [
+      "Dicen que un hilo invisible une a quienes se quieren.",
+      "Siempre sabes hacia dónde volver.",
+      "Tantos días bonitos por vivir juntos.",
+      "Hay canciones que suenan a nosotros."
+    ],
     "guest": {
       "name": "Jax",
       "icon": "🐰",
-      "line": "Este corazón guarda un mensaje amable.",
+      "line": "Ejem… tengo algo que decirte sobre este día.",
       "image": "media/personajes/cameos/jax.svg"
     }
   },

@@ -1,0 +1,39 @@
+DÍA 18 · «El relicario del corazón» · canción «Photograph» (Ed Sheeran)
+=========================================================================
+
+1) QUÉ COPIAR A TU PROYECTO (reemplazando lo que ya exista)
+   dia18.js
+   dia18.css
+   content.js          (solo cambió el día 18; el resto está igual que el tuyo)
+   index.html          (solo se agregaron dos líneas: dia18.css y dia18.js, con ?v=20261220a)
+   media/fotos/dia18-nosotros.jpg
+   media/fotos/dia18-cita1.jpg ... dia18-cita5.jpg
+   media/musica/musica-dia-18.mp3
+
+2) ORDEN DE LOS SCRIPTS en index.html (ya está así en el que te mandé)
+   ... dia6.js, dia6-extra.js, ... dia16.js, dia17.js, dia18.js, character-3d.js
+   dia18.js DEBE ir después de dia6.js (usa sus ayudas).
+
+3) QUÉ HACE CADA PARTE
+   💗 centro   relicarioD18    relicario dorado que se abre y revela la foto de ustedes + 5 frases
+   🧵          hiloD18         arrastras la V y la C; el hilo no se rompe y al juntarlas forma un corazón
+   🧭          brujulaD18      la aguja siempre apunta a «C ♥»; al llegar a él, final
+   🎡          ruedaD18        6 cabinas con foto y una cita cada una; guardas favoritas; botón de WhatsApp
+   💿          tocadiscosD18   la aguja recorre el disco (afuera = inicio, adentro = final); 6 notas ♪ escondidas
+   🐰 Jax      jaxD18          Jax habla con ella (guestEffect); sabe cuántos rincones lleva visitados
+   ✨ cierre   al visitar los 5 rincones aparece una tarjeta «Día 18 completo» (una sola vez)
+
+4) PERSONALIZAR (todo en dia18.js)
+   - Frases del relicario: constante RELI (frases y final) · cierre del día: CIERRE_DIA
+   - Frases del hilo: HILO · de la brújula: BRU · citas de la rueda: CITAS · notas del disco: DISCO · Jax: JAX
+   - Tu número de WhatsApp (con código de país, ej. 51987654321) en la constante WHATSAPP: así el botón de la rueda te escribe directo.
+   - Volumen de la canción: constante VOL (0.35 por defecto).
+
+5) PROBAR
+   - Abre con Live Server, entra al día 18 y toca el 💗, luego cada cuadrito y a Jax.
+   - Para repetir el cierre del día, en la consola del navegador (F12): localStorage.removeItem("valery-d18-visitas")
+   - Si cambias algún archivo y no se nota, sube el número ?v= en index.html o fuerza recarga (Ctrl+F5).
+
+6) AL SUBIR A GITHUB
+   - Sube también las carpetas media/fotos y media/musica (la canción pesa unos 4 MB).
+   - Los datos que guarda el navegador (citas favoritas, rincones visitados) son de cada dispositivo.

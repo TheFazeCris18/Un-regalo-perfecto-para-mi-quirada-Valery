@@ -1,0 +1,182 @@
+/* DÍA 18 · EL RELICARIO DEL CORAZÓN — ver dia18.js (se construye por partes). Reutiliza .d6-ov (dia6.css). Prefijo d18- */
+.d18{--S:min(68vw,360px);--ch:clamp(110px,24vh,230px)}
+.d18-relicario{background:radial-gradient(ellipse 100% 80% at 50% 42%,#4a2336 0%,#2a1226 52%,#0f0712 100%)}
+.d18-relicario::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 50% 46%,rgba(255,170,120,.22),transparent 52%);transition:opacity 1.6s,background 1.6s}
+.d18-relicario.abierto::before{background:radial-gradient(circle at 50% 46%,rgba(255,190,130,.5),transparent 62%)}
+.d18-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* rayos de luz detrás del relicario */
+.d18-rayos{position:absolute;left:50%;top:calc(var(--ch) + var(--S) * .42);width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:1;pointer-events:none;opacity:0;transition:opacity 2s;
+  background:repeating-conic-gradient(from 0deg,rgba(255,215,150,.16) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 32%);mask:radial-gradient(circle,#000 0,transparent 32%);animation:d18Giro 70s linear infinite}
+.d18-relicario.abierto .d18-rayos{opacity:1}
+@keyframes d18Giro{to{transform:rotate(360deg)}}
+
+/* péndulo: cadena + relicario */
+.d18-pend{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) - 4px);width:var(--S);margin-left:calc(var(--S) / -2);z-index:5;transform-origin:50% 0;animation:d18Swing 5.5s ease-in-out infinite alternate}
+.d18-relicario.abierto .d18-pend{animation-duration:9s}
+@keyframes d18Swing{from{transform:rotate(2.4deg)}to{transform:rotate(-2.4deg)}}
+.d18-cadena{position:absolute;left:50%;top:0;width:12px;height:var(--ch);margin-left:-6px;
+  background:radial-gradient(ellipse 5px 7px at 50% 50%,transparent 55%,#e8c06a 60%,#a8741f 85%,transparent 90%) 0 0/12px 15px repeat-y;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.d18-argolla{position:absolute;left:50%;top:calc(var(--ch) - 14px);width:26px;height:26px;margin-left:-13px;border-radius:50%;border:5px solid #e8c06a;box-sizing:border-box;box-shadow:inset 0 0 0 1px #8a5a14,0 2px 5px rgba(0,0,0,.6);z-index:2}
+.d18-reli{position:relative;margin-top:var(--ch);width:var(--S);height:calc(var(--S) * .95);perspective:1100px;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,190,110,.25))}
+.d18-marco{position:absolute;inset:0;clip-path:url(#d18Cor);-webkit-clip-path:url(#d18Cor);
+  background:conic-gradient(from 20deg,#fff1b8,#d9a441,#8d5b14,#f6d780,#b87d22,#fff1b8)}
+.d18-int{position:absolute;left:5.5%;top:4.5%;width:89%;height:86%;clip-path:url(#d18Cor);-webkit-clip-path:url(#d18Cor);overflow:hidden;background:#2a1220}
+.d18-int.sinfoto{background:radial-gradient(circle at 50% 40%,#ff9fc0,#8a2f5d)}
+.d18-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;filter:sepia(1) brightness(.25) blur(7px);transform:scale(1.12);transition:filter 4.5s ease .5s,transform 6s ease .5s}
+.d18-reli.abierto .d18-foto{filter:sepia(.18) saturate(1.1) brightness(1.02) blur(0);transform:scale(1)}
+.d18-luz{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,rgba(255,240,210,.8) 30%,transparent 70%);opacity:0;pointer-events:none}
+.d18-reli.abierto .d18-luz{animation:d18Flash 1.8s ease-out .5s}
+@keyframes d18Flash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+
+/* puertas doradas */
+.d18-puerta{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.5,0,.2,1) .15s;will-change:transform}
+.d18-puerta.izq{left:0;transform-origin:0 50%}.d18-puerta.der{right:0;transform-origin:100% 50%}
+.d18-reli.abierto .d18-puerta.izq{transform:rotateY(-112deg)}
+.d18-reli.abierto .d18-puerta.der{transform:rotateY(112deg)}
+.d18-puerta .cara,.d18-puerta .dorso{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.d18-puerta .dorso{transform:rotateY(180deg)}
+.d18-puerta .lamina{position:absolute;top:0;bottom:0;width:200%;clip-path:url(#d18Cor);-webkit-clip-path:url(#d18Cor)}
+.d18-puerta.der .lamina{left:-100%}
+.d18-puerta .lamina.fr{background:
+  radial-gradient(circle at 50% 46%,transparent 0 24%,rgba(120,70,10,.28) 24.5% 25.5%,transparent 26% 33%,rgba(120,70,10,.22) 33.5% 34.5%,transparent 35%),
+  linear-gradient(125deg,#fff0b0 0%,#e2b050 22%,#9a6418 46%,#f0cc72 64%,#b57a24 82%,#f8dd8e 100%);
+  box-shadow:inset 0 0 0 6px rgba(255,235,170,.25)}
+.d18-puerta .lamina.dr{background:linear-gradient(125deg,#c99a42,#8a5a18 50%,#d4a850)}
+.d18-puerta .lamina b{position:absolute;top:44%;font:italic 700 clamp(1.5rem,7vw,2.3rem)/1 "Cormorant Garamond",Georgia,serif;color:#7a4a10;white-space:nowrap;letter-spacing:.06em;text-shadow:0 1px 0 rgba(255,240,190,.8),0 -1px 0 rgba(90,50,5,.5);transform:translateY(-50%)}
+.d18-puerta.izq .lamina b{left:100%;transform:translate(-50%,-50%)}
+.d18-puerta.der .lamina b{left:100%;transform:translate(-50%,-50%)}
+.d18-puerta.izq .lamina b{clip-path:inset(0 50% 0 0)}
+.d18-puerta.der .lamina b{clip-path:inset(0 0 0 50%)}
+.d18-puerta em{position:absolute;left:0;right:0;top:46%;text-align:center;transform:translateY(-50%);font:italic 600 clamp(.95rem,4vw,1.25rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#fff0c8;text-shadow:0 1px 2px #5a3408;padding:0 .4em}
+.d18-hit{position:absolute;inset:0;z-index:5;border:0;padding:0;background:transparent;cursor:pointer;clip-path:url(#d18Cor);-webkit-clip-path:url(#d18Cor);-webkit-tap-highlight-color:transparent}
+.d18-hit:disabled{pointer-events:none}
+.d18-relicario:not(.abierto) .d18-reli{animation:d18Late 2.8s ease-in-out infinite}
+@keyframes d18Late{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+/* mensaje final / partículas flotantes */
+.d18-flota{position:fixed;z-index:25;pointer-events:none;animation:d18Sube 4.6s ease-out forwards;opacity:0}
+@keyframes d18Sube{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-42vh) scale(1.15)}}
+.d18-relicario.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 15vh)}
+.d18-aviso{position:absolute;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:.4rem;padding:0 8vw;text-align:center}
+.d18-aviso span{font-size:3rem}.d18-aviso p{margin:0;font:italic 600 1.35rem/1.4 "Cormorant Garamond",Georgia,serif;color:#fff1dc;text-shadow:0 2px 10px #000}
+
+/* cierre del día */
+.d18-cierre{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(14,5,20,.8);opacity:0;transition:opacity .6s}
+.d18-cierre.on{opacity:1}
+.d18-cierre .caja{box-sizing:border-box;width:min(92vw,520px);padding:1.3rem 1.3rem 1.2rem;border-radius:22px;text-align:center;background:linear-gradient(160deg,rgba(78,32,60,.97),rgba(34,16,44,.97));border:2px solid #e6b980;box-shadow:0 0 0 5px rgba(255,200,140,.16),0 18px 60px rgba(0,0,0,.65),0 0 40px rgba(255,150,200,.3);transform:scale(.92);transition:transform .7s cubic-bezier(.2,1.2,.3,1)}
+.d18-cierre.on .caja{transform:scale(1)}
+.d18-cierre span{display:inline-block;margin-bottom:.6rem;padding:.2em .9em;border-radius:999px;background:linear-gradient(90deg,#ffb36b,#ff8fb8);color:#3a1a14;font:800 .85rem "DM Sans",system-ui,sans-serif;letter-spacing:.08em}
+.d18-cierre p{margin:0 0 1rem;font:italic 600 clamp(1.1rem,4.4vw,1.45rem)/1.4 "Cormorant Garamond",Georgia,serif;color:#fff1dc}
+.d18-btn{cursor:pointer;border:1px solid rgba(255,225,180,.75);background:linear-gradient(135deg,#8a2f5d,#4d1b46);color:#fff4dd;padding:.7em 1.3em;border-radius:999px;font:600 .95rem "DM Sans",sans-serif}
+
+@media(max-height:620px){.d18{--ch:clamp(70px,16vh,130px)}}
+@media(min-width:900px){.d18{--S:min(40vh,400px)}}
+@media(prefers-reduced-motion:reduce){.d18-pend,.d18-rayos,.d18-relicario:not(.abierto) .d18-reli{animation:none}.d18-foto{transition-duration:.01s}}
+
+/* ---------- PARTE 2 · el hilo rojo ---------- */
+.d18-hilo{background:radial-gradient(ellipse 100% 80% at 50% 50%,#3a1830 0%,#1f0e22 55%,#0a0610 100%)}
+.d18-ext{position:absolute;left:0;top:0;z-index:10;width:56px;height:56px;padding:0;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;
+  border:2px solid #ffd6df;background:radial-gradient(circle at 35% 30%,#ff9db3,#c2284f 72%);color:#fff;font:italic 700 1.5rem "Cormorant Garamond",Georgia,serif;
+  box-shadow:0 0 0 5px rgba(255,90,130,.18),0 0 24px rgba(255,80,120,.8);animation:d18Ext 1.8s ease-in-out infinite}
+.d18-ext.agarra{cursor:grabbing;animation:none;box-shadow:0 0 0 9px rgba(255,90,130,.25),0 0 34px rgba(255,120,150,.95)}
+@keyframes d18Ext{50%{box-shadow:0 0 0 11px rgba(255,90,130,.08),0 0 30px rgba(255,80,120,.95)}}
+.d18-hilo.unido .d18-ext{animation:none;pointer-events:none}
+.d18-hilo.unido .d18-ext.b{opacity:0}
+.d18-hilo.unido .d18-ext.a{font-size:0;background:radial-gradient(circle at 35% 30%,#fff,#ff8fa8 60%,#e0305e);transition:transform .1s}
+
+/* ---------- PARTE 3 · la brújula ---------- */
+.d18-brujula{background:radial-gradient(ellipse 100% 80% at 50% 45%,#2a1d3a 0%,#170f26 55%,#07050d 100%)}
+.d18-mapa{position:absolute;inset:-12%;z-index:0;pointer-events:none;opacity:.55;
+  background:linear-gradient(rgba(255,215,160,.09) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,rgba(255,215,160,.09) 1px,transparent 1px) 0 0/54px 54px,
+  radial-gradient(circle at 30% 70%,rgba(255,170,120,.08),transparent 40%),radial-gradient(circle at 75% 25%,rgba(255,130,190,.1),transparent 40%)}
+.d18-faro{position:absolute;left:0;top:0;width:64px;height:64px;z-index:8;pointer-events:none;display:grid;place-items:center;--g:.4}
+.d18-faro b{position:relative;z-index:2;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:italic 700 1rem "Cormorant Garamond",Georgia,serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ffb0cc,#c2284f 75%);border:2px solid #ffd6df;box-shadow:0 0 calc(14px + 26px * var(--g)) rgba(255,100,150,.9)}
+.d18-faro i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,150,190,.7);animation:d18Onda 2.6s ease-out infinite}
+.d18-faro i:nth-child(2){animation-delay:1.3s}
+@keyframes d18Onda{from{transform:scale(.8);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.d18-comp{--R:min(38vw,168px);position:absolute;left:0;top:0;z-index:10;width:var(--R);height:var(--R);border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+.d18-comp.agarra{cursor:grabbing}
+.d18-comp .aro{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#fff1b8,#d9a441,#8d5b14,#f6d780,#b87d22,#fff1b8)}
+.d18-comp .cara{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3b2540,#1b1024 80%);box-shadow:inset 0 0 14px #000;
+  background-image:repeating-conic-gradient(from -1deg,rgba(255,225,170,.8) 0 2deg,transparent 2deg 15deg),radial-gradient(circle at 50% 40%,#3b2540,#1b1024 80%)}
+.d18-comp .cara::after{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3b2540,#1b1024 85%)}
+.d18-comp .cara span{position:absolute;z-index:2;font:700 .85rem "Cormorant Garamond",Georgia,serif;color:#ffe2b0}
+.d18-comp .n{top:11%;left:50%;transform:translateX(-50%);color:#ff8fa8}.d18-comp .s{bottom:11%;left:50%;transform:translateX(-50%)}
+.d18-comp .e{right:13%;top:50%;transform:translateY(-50%)}.d18-comp .o{left:13%;top:50%;transform:translateY(-50%)}
+.d18-comp .aguja{position:absolute;left:50%;top:50%;width:0;height:0;z-index:3}
+.d18-comp .pun{position:absolute;left:-9px;top:calc(var(--R) * -.34);width:18px;height:calc(var(--R) * .34);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#ff4d6d,#c2284f);font-size:0}
+.d18-comp .cola{position:absolute;left:-9px;top:0;width:18px;height:calc(var(--R) * .3);clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#f0e3cc,#9c8d78)}
+.d18-comp .eje{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,#fff1b8,#8d5b14);box-shadow:0 0 0 2px #5a3408}
+.d18-comp .dist{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;padding:.25em .9em;border-radius:999px;background:rgba(14,7,26,.75);border:1px solid rgba(255,226,170,.4);font:italic 600 1rem "Cormorant Garamond",Georgia,serif;color:#fff0cf}
+.d18-comp .dist:empty{display:none}
+.d18-brujula.llego .d18-comp{filter:drop-shadow(0 0 26px rgba(255,160,200,.9))}
+.d18-brujula.llego .d18-faro b{animation:d18Late 1.2s ease-in-out infinite}
+.d18-brujula.fin .d18-comp,.d18-brujula.fin .d18-faro{opacity:.9}
+
+/* ---------- PARTE 4 · la rueda de las citas ---------- */
+.d18-rueda{background:linear-gradient(180deg,#1b1233 0%,#3a1a3e 55%,#6b2c4a 100%)}
+.d18-rueda::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;z-index:0;pointer-events:none;background:linear-gradient(transparent,rgba(255,140,120,.18))}
+.d18-cab{position:absolute;left:0;top:0;z-index:8;transform-origin:50% 0;cursor:pointer;touch-action:none;will-change:transform}
+.d18-cab .gancho{position:absolute;left:50%;top:-8px;width:2px;height:10px;margin-left:-1px;background:#ffe2b0}
+.d18-cab .marco{position:absolute;inset:0;padding:4px 4px 14px;border-radius:6px 6px 10px 10px;background:linear-gradient(#fff6e6,#f0dcc0);box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 14px rgba(255,190,120,.35);transition:box-shadow .4s}
+.d18-cab img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;pointer-events:none;background:#4a2a3a}
+.d18-cab .sello{position:absolute;right:-7px;top:-9px;font-size:1.05rem;opacity:0;transform:scale(.3);transition:.4s;filter:drop-shadow(0 0 6px #ff4d8d)}
+.d18-cab.guardada .sello{opacity:1;transform:scale(1)}
+.d18-cab.guardada .marco{box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 20px rgba(255,100,160,.85)}
+.d18-cont{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:20;padding:.25em .9em;border-radius:999px;background:rgba(14,7,26,.75);border:1px solid rgba(255,226,170,.4);font:italic 600 .95rem "Cormorant Garamond",Georgia,serif;color:#fff0cf;opacity:0;transition:opacity .5s;pointer-events:none}
+.d18-cont.on{opacity:1}
+.d18-card{position:absolute;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(10,4,20,.72);opacity:0;transition:opacity .45s}
+.d18-card.on{opacity:1}
+.d18-card .pol{box-sizing:border-box;width:min(86vw,360px);max-height:92vh;overflow:auto;padding:12px 12px 14px;border-radius:10px;text-align:center;background:linear-gradient(#fff7e8,#f1dfc4);color:#4a2a2e;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 40px rgba(255,170,120,.35);transform:scale(.88) rotate(-3deg);transition:transform .6s cubic-bezier(.2,1.2,.3,1)}
+.d18-card.on .pol{transform:scale(1) rotate(-1.2deg)}
+.d18-card .fotoc{height:min(40vh,330px);border-radius:4px;overflow:hidden;background:#3a2230}
+.d18-card .fotoc img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.d18-card h3{margin:.7rem 0 .3rem;font:italic 700 clamp(1.3rem,5.4vw,1.7rem)/1.15 "Cormorant Garamond",Georgia,serif;color:#8a2f5d}
+.d18-card p{margin:0 0 .8rem;font:500 clamp(1rem,4vw,1.15rem)/1.35 "Cormorant Garamond",Georgia,serif}
+.d18-card .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.d18-rueda.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 16vh)}
+
+/* ---------- PARTE 5 · nuestra canción (tocadiscos) ---------- */
+.d18-disco{background:radial-gradient(ellipse 100% 80% at 50% 40%,#3a1d33 0%,#1e1024 58%,#09050e 100%)}
+.d18-giro{--T:min(94vw,56vh,480px);position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 11vh);width:var(--T);height:calc(var(--T) * .9);margin-left:calc(var(--T) / -2);z-index:6;touch-action:none;cursor:grab}
+.d18-giro .plato{position:absolute;inset:0;border-radius:18px;background:linear-gradient(145deg,#5a3a2a,#2d1a14 70%);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,210,150,.18),inset 0 2px 0 rgba(255,230,190,.25)}
+.d18-giro .disco{position:absolute;left:calc(var(--T) * .42);top:calc(var(--T) * .47);width:calc(var(--T) * .74);height:calc(var(--T) * .74);margin:calc(var(--T) * -.37) 0 0 calc(var(--T) * -.37);border-radius:50%;
+  background:repeating-radial-gradient(circle,#0c0b10 0 1.5px,#1b1a24 1.5px 3px);box-shadow:0 0 0 3px #0a090d,0 8px 22px rgba(0,0,0,.7);will-change:transform}
+.d18-giro .eti{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#ffd1e0,#d63a72 70%,#8a1f4d);box-shadow:inset 0 0 0 3px rgba(255,235,200,.5)}
+.d18-giro .eti b{font:italic 700 clamp(.9rem,4vw,1.35rem)/1 "Cormorant Garamond",Georgia,serif;color:#fff}
+.d18-giro .eti small{font:600 clamp(.5rem,2vw,.7rem)/1.3 "DM Sans",sans-serif;color:#ffe9d0;letter-spacing:.12em;text-transform:uppercase}
+.d18-giro .ojo{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#1a1014}
+.d18-giro .marca{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;display:grid;place-items:center;font-style:normal;font-size:1rem;line-height:1;color:rgba(255,200,220,.55);text-shadow:0 0 6px rgba(255,150,190,.5);
+  --r:0;transform:rotate(var(--a)) translateX(calc(var(--T) * .37 * .6)) rotate(calc(var(--a) * -1));transition:color .5s,text-shadow .5s,font-size .5s}
+.d18-giro .marca.on{color:#fff;font-size:1.3rem;text-shadow:0 0 12px #ff5c9d,0 0 22px #ff5c9d}
+.d18-giro .brillo{position:absolute;left:calc(var(--T) * .42);top:calc(var(--T) * .47);width:calc(var(--T) * .74);height:calc(var(--T) * .74);margin:calc(var(--T) * -.37) 0 0 calc(var(--T) * -.37);border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 25deg,transparent 0 18%,rgba(255,255,255,.14) 24%,transparent 30% 68%,rgba(255,255,255,.11) 74%,transparent 80%)}
+.d18-giro .base{position:absolute;left:calc(var(--T) * .92 - 24px);top:calc(var(--T) * .1 - 24px);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#b87d22 70%);box-shadow:0 4px 10px rgba(0,0,0,.6),inset 0 0 0 4px rgba(90,52,8,.4)}
+.d18-giro .brazo{position:absolute;left:0;top:0;height:8px;border-radius:4px;transform-origin:0 50%;background:linear-gradient(#f4ecdc,#9c917d);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.d18-giro .cab{position:absolute;right:-12px;top:-6px;width:24px;height:20px;border-radius:4px;background:linear-gradient(#35303c,#16131a);border:1.5px solid #ffd98a}
+.d18-giro .cab::after{content:"";position:absolute;right:-1px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px #ffb36b}
+.d18-disco.sonando .cab::after{background:#ff7aa6;box-shadow:0 0 14px 3px #ff5c9d}
+.d18-eq{position:absolute;left:5%;bottom:5%;display:flex;gap:4px;align-items:flex-end;height:30px}
+.d18-eq i{width:5px;height:6px;border-radius:2px;background:linear-gradient(#ffd98a,#ff7aa6);animation:d18Eq .7s ease-in-out infinite alternate;animation-play-state:paused}
+.d18-eq i:nth-child(2){animation-delay:-.2s}.d18-eq i:nth-child(3){animation-delay:-.45s}.d18-eq i:nth-child(4){animation-delay:-.1s}.d18-eq i:nth-child(5){animation-delay:-.35s}
+.d18-disco.sonando .d18-eq i{animation-play-state:running}
+@keyframes d18Eq{from{height:5px}to{height:28px}}
+.d18-nota{position:absolute;z-index:9;pointer-events:none;font-style:normal;font-size:1.5rem;color:#ffd6e6;text-shadow:0 0 10px #ff5c9d;animation:d18Nota 3.4s ease-out forwards}
+@keyframes d18Nota{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1.2) rotate(18deg)}}
+.d18-disco.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 15vh)}
+
+/* ---------- PARTE 6 · Jax y pulido ---------- */
+.d18-jaxov{background:radial-gradient(ellipse 100% 80% at 50% 40%,#3a2350 0%,#1b1030 58%,#08050f 100%)}
+.d18-jax{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 12vh);width:min(62vw,300px);height:min(40vh,320px);transform:translateX(-50%);z-index:6;display:grid;place-items:center;animation:d18Flota 4s ease-in-out infinite alternate}
+.d18-jax img{position:relative;z-index:2;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
+.d18-jax .emo{display:none;position:relative;z-index:2;font-size:min(34vw,150px);font-weight:400}
+.d18-jax.emoji .emo{display:block}
+.d18-jax .aura{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,210,.4),transparent 68%);animation:d18Late 2.8s ease-in-out infinite}
+.d18-jax.habla{animation:d18Flota 4s ease-in-out infinite alternate,d18Habla .5s ease-in-out 3}
+@keyframes d18Flota{from{margin-top:0}to{margin-top:-10px}}
+@keyframes d18Habla{50%{transform:translateX(-50%) scale(1.05) rotate(-2deg)}}
+.d18-jaxov.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 15vh)}
+.d18-cierre .foto{display:block;width:min(46vw,190px);aspect-ratio:1;margin:.2rem auto .8rem;object-fit:cover;object-position:50% 26%;clip-path:url(#d18Cor);-webkit-clip-path:url(#d18Cor)}
+@media(max-height:640px){.d18-jax{height:30vh}}
