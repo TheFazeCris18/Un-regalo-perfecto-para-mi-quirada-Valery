@@ -5397,14 +5397,36 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "Pide un deseo",
-    "message": "Una estrella fugaz cruza el cielo en un instante. Cuando aparezca, piensa en algo que te gustaría intentar, aprender o vivir. No hace falta contárselo a nadie: algunos deseos pueden quedarse guardados para ti.",
+    "message": "Una estrella fugaz cruza el cielo en un instante, y dicen que se lleva un deseo. Hoy te dejé un cielo entero para ti, mi niña: atrapa las estrellas, abre los deseos que escribí para ti y pide también los tuyos. Algunos pueden quedarse guardados solo para ti.",
     "type": "star",
     "icon": "🌠",
     "sound": "sparkle",
     "photos": [],
     "videos": [],
     "audio": "",
-    "secretMessage": "Día 19: Una estrella fugaz cruza el cielo en un instante.",
+    "secretMessage": "Día 19: Cada estrella fugaz que cruza el cielo se lleva un deseo. Hoy los míos son todos para ti.",
+    "sceneName": "Lluvia de estrellas",
+    "sceneIntro": "Toca el 🌠 del centro: pasan estrellas fugaces cargadas de deseos. Los cuatro cuadritos guardan otros regalos.",
+    "sceneItems": [
+      "🏮",
+      "🌬️",
+      "📮",
+      "⏳"
+    ],
+    "propEffects": [
+      "linternaD19",
+      "dienteD19",
+      "capsulaD19",
+      "relojD19"
+    ],
+    "coreEffect": "estrellaD19",
+    "guestEffect": "ragathaD19",
+    "reactions": [
+      "Una luz que sube despacito, con un deseo adentro.",
+      "Cada semilla lleva un deseo para ti.",
+      "Hay cartas que se abren con el tiempo.",
+      "Mientras cae la arena, pienso en ti."
+    ],
     "guest": {
       "name": "Ragatha",
       "icon": "🧸",

@@ -1,0 +1,114 @@
+/* DÍA 19 · PIDE UN DESEO — ver dia19.js (se construye por partes). Reutiliza .d6-ov (dia6.css). Prefijo d19- */
+.d19-cielo{background:
+  radial-gradient(ellipse 120% 45% at 30% 38%,rgba(150,110,220,.2),transparent 62%),
+  radial-gradient(ellipse 90% 40% at 78% 60%,rgba(255,130,180,.12),transparent 60%),
+  linear-gradient(180deg,#070618 0%,#150d33 48%,#2f1642 78%,#4a1f4a 100%)}
+.d19-nodo{position:absolute;left:0;top:0;z-index:8;pointer-events:none;padding:3px 3px 8px;border-radius:5px;background:linear-gradient(#fff6e6,#efd9bb);box-shadow:0 4px 12px rgba(0,0,0,.5);
+  opacity:.38;filter:grayscale(.85) blur(1.2px) brightness(.8);transition:opacity .9s,filter .9s,box-shadow .9s,transform 0s}
+.d19-nodo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;border-radius:2px}
+.d19-nodo i{position:absolute;inset:-9px;border-radius:12px;border:2px solid rgba(255,225,170,.0);transition:border-color .9s}
+.d19-nodo.on{opacity:1;filter:none;box-shadow:0 0 0 2px rgba(255,225,170,.8),0 0 26px rgba(255,160,200,.9),0 6px 16px rgba(0,0,0,.5)}
+.d19-nodo.on i{border-color:rgba(255,225,170,.55);animation:d19Brilla 2.4s ease-in-out infinite}
+@keyframes d19Brilla{50%{inset:-14px;border-color:rgba(255,225,170,.1)}}
+.d19-cont{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:20;padding:.25em .9em;border-radius:999px;background:rgba(14,7,26,.75);border:1px solid rgba(255,226,170,.4);font:italic 600 .95rem "Cormorant Garamond",Georgia,serif;color:#fff0cf;pointer-events:none}
+.d19-flota{position:fixed;z-index:25;pointer-events:none;animation:d19Sube 4.6s ease-out forwards;opacity:0}
+@keyframes d19Sube{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-42vh) scale(1.15)}}
+.d19-cielo.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 15vh)}
+.d19-card{position:absolute;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(8,4,20,.72);opacity:0;transition:opacity .45s}
+.d19-card.on{opacity:1}
+.d19-card .pol{box-sizing:border-box;width:min(86vw,360px);max-height:92vh;overflow:auto;padding:12px 12px 14px;border-radius:10px;text-align:center;background:linear-gradient(#fff7e8,#f1dfc4);color:#4a2a2e;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 40px rgba(255,200,140,.4);transform:scale(.85) rotate(3deg);transition:transform .7s cubic-bezier(.2,1.2,.3,1)}
+.d19-card.on .pol{transform:scale(1) rotate(1deg)}
+.d19-card .fotoc{height:min(38vh,310px);border-radius:4px;overflow:hidden;background:#3a2230}
+.d19-card .fotoc img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.d19-card .num{display:block;margin:.7rem 0 .2rem;font:700 .8rem "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b0507a}
+.d19-card p{margin:0 0 .8rem;font:italic 600 clamp(1.05rem,4.3vw,1.3rem)/1.35 "Cormorant Garamond",Georgia,serif;color:#5a2840}
+.d19-btn{cursor:pointer;border:1px solid rgba(255,225,180,.75);background:linear-gradient(135deg,#8a2f5d,#4d1b46);color:#fff4dd;padding:.7em 1.3em;border-radius:999px;font:600 .95rem "DM Sans",sans-serif}
+.d19-aviso{position:absolute;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:.4rem;padding:0 8vw;text-align:center}
+.d19-aviso span{font-size:3rem}.d19-aviso p{margin:0;font:italic 600 1.35rem/1.4 "Cormorant Garamond",Georgia,serif;color:#fff1dc;text-shadow:0 2px 10px #000}
+.d19-cierre{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,5,22,.8);opacity:0;transition:opacity .6s}
+.d19-cierre.on{opacity:1}
+.d19-cierre .caja{box-sizing:border-box;width:min(92vw,520px);padding:1.3rem 1.3rem 1.2rem;border-radius:22px;text-align:center;background:linear-gradient(160deg,rgba(60,32,88,.97),rgba(26,14,48,.97));border:2px solid #e6b980;box-shadow:0 0 0 5px rgba(255,200,140,.16),0 18px 60px rgba(0,0,0,.65),0 0 40px rgba(255,150,200,.3);transform:scale(.92);transition:transform .7s cubic-bezier(.2,1.2,.3,1)}
+.d19-cierre.on .caja{transform:scale(1)}
+.d19-cierre span{display:inline-block;margin-bottom:.6rem;padding:.2em .9em;border-radius:999px;background:linear-gradient(90deg,#ffb36b,#ff8fb8);color:#3a1a14;font:800 .85rem "DM Sans",system-ui,sans-serif;letter-spacing:.08em}
+.d19-cierre .foto{display:block;width:min(46vw,190px);aspect-ratio:1;margin:.2rem auto .8rem;object-fit:cover;object-position:50% 26%;clip-path:url(#d19Cor);-webkit-clip-path:url(#d19Cor)}
+.d19-cierre p{margin:0 0 1rem;font:italic 600 clamp(1.1rem,4.4vw,1.45rem)/1.4 "Cormorant Garamond",Georgia,serif;color:#fff1dc}
+@media(prefers-reduced-motion:reduce){.d19-nodo.on i{animation:none}}
+
+/* ---------- PARTE 2 · linterna con mensaje ---------- */
+.d19-lago{background:linear-gradient(180deg,#080620,#1b1040 55%,#2a1744 60%,#0a0618)}
+.d19-escribe{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);transform:translateX(-50%);z-index:30;box-sizing:border-box;width:min(92vw,420px);padding:.9rem 1rem 1rem;border-radius:18px;text-align:center;
+  background:rgba(22,10,40,.86);border:1px solid rgba(255,226,170,.45);box-shadow:0 10px 40px rgba(0,0,0,.6);transition:opacity .5s,transform .5s}
+.d19-escribe.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.d19-escribe label{display:block;font:italic 700 1.25rem "Cormorant Garamond",Georgia,serif;color:#fff1dc}
+.d19-escribe small{display:block;margin:.1rem 0 .6rem;font:500 .8rem "DM Sans",system-ui,sans-serif;color:#d9c3e6}
+.d19-escribe .fila{display:flex;gap:8px}
+.d19-escribe input{flex:1;min-width:0;box-sizing:border-box;padding:.65em .9em;border-radius:999px;border:1px solid rgba(255,226,170,.5);background:rgba(255,255,255,.08);color:#fff;font:600 1rem "DM Sans",system-ui,sans-serif;outline:none}
+.d19-escribe input:focus{border-color:#ffd98a;box-shadow:0 0 0 3px rgba(255,217,138,.25)}
+.d19-escribe input::placeholder{color:rgba(255,240,220,.45)}
+.d19-escribe .sec{margin-top:.55rem;border:0;background:none;color:#e6cdf2;font:500 .85rem "DM Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:.4em}
+.d19-lago.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 15vh)}
+
+/* ---------- PARTE 3 · diente de león ---------- */
+.d19-prado{background:linear-gradient(180deg,#5b3a86,#c4608f 50%,#ffb07a 74%,#58803f 74%,#1f3a28)}
+.d19-prado.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 15vh)}
+
+/* ---------- PARTE 4 · cápsula del tiempo ---------- */
+.d19-capsula{background:linear-gradient(180deg,#050c1c,#102a4a 70%,#17341f 80%,#08140d)}
+.d19-zona{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2.5vh);transform:translate(-50%,24px);z-index:30;width:min(94vw,470px);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+.d19-zona.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.d19-zona.centro{bottom:12vh;display:grid;place-items:center;width:auto}
+.d19-capsula .papel{box-sizing:border-box;max-height:62vh;overflow:auto;padding:.9rem 1rem 1rem;border-radius:14px;background:linear-gradient(#fff7e8,#f1dfc4);color:#4a2a2e;box-shadow:0 14px 44px rgba(0,0,0,.65),0 0 30px rgba(255,200,140,.25)}
+.d19-capsula .papel.osc{background:rgba(20,12,40,.92);color:#fff1dc;border:1px solid rgba(255,226,170,.45)}
+.d19-capsula .papel h3{margin:0 0 .5rem;font:italic 700 1.3rem/1.2 "Cormorant Garamond",Georgia,serif;text-align:center}
+.d19-capsula .papel textarea{display:block;box-sizing:border-box;width:100%;resize:none;border:0;outline:none;padding:.2rem .1rem;background:repeating-linear-gradient(transparent 0 25px,rgba(150,90,70,.25) 25px 26px);color:#4a2a2e;font:italic 600 1.1rem/26px "Cormorant Garamond",Georgia,serif}
+.d19-capsula .meta{display:flex;justify-content:space-between;align-items:center;margin:.3rem 0 .5rem;font:500 .8rem "DM Sans",sans-serif;color:#7a4a50}
+.d19-capsula .idea{border:0;background:none;color:#8a2f5d;font:600 .85rem "DM Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:.3em 0}
+.d19-capsula .cuando b{display:block;margin-bottom:.3rem;font:700 .8rem "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a5a50}
+.d19-capsula .chips,.d19-capsula .rec{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:.8rem}
+.d19-capsula .chip{cursor:pointer;border:1px solid rgba(138,47,93,.5);background:rgba(255,255,255,.5);color:#6a2a46;padding:.45em .9em;border-radius:999px;font:600 .88rem "DM Sans",sans-serif;transition:.25s}
+.d19-capsula .osc .chip{background:rgba(255,255,255,.08);color:#fff1dc;border-color:rgba(255,226,170,.5)}
+.d19-capsula .chip.on{background:linear-gradient(135deg,#8a2f5d,#d6487a);color:#fff;border-color:#ffd6df;box-shadow:0 0 14px rgba(255,100,160,.5)}
+.d19-capsula .chip span{font-size:1.1rem}
+.d19-capsula .sig{display:block;margin:0 auto}
+.d19-capsula .sig:disabled{opacity:.45;cursor:default}
+.d19-sello{position:relative;width:104px;height:104px;border:0;border-radius:50%;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;
+  background:conic-gradient(#ffd98a var(--p,0deg),rgba(255,255,255,.14) 0);display:grid;place-items:center;box-shadow:0 0 30px rgba(255,100,150,.5);animation:d19Late 2s ease-in-out infinite}
+.d19-sello i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font-style:normal;font-size:2.4rem;color:#ffd6df;background:radial-gradient(circle at 35% 30%,#e8456f,#8a1230 75%);box-shadow:inset 0 3px 6px rgba(255,200,210,.5),inset 0 -4px 8px rgba(60,0,15,.6)}
+@keyframes d19Late{50%{transform:scale(1.06)}}
+.d19-carta{position:absolute;inset:0;z-index:58;display:grid;place-items:center;padding:14px;background:rgba(6,3,16,.78);opacity:0;transition:opacity .5s}
+.d19-carta.on{opacity:1}
+.d19-carta .hoja{box-sizing:border-box;width:min(92vw,480px);max-height:90vh;overflow:auto;padding:1.2rem 1.2rem 1rem;border-radius:6px;background:linear-gradient(#fff9ec,#f0dcbc);color:#4a2a2e;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 50px rgba(255,200,140,.35);transform:translateY(30px) rotate(-1deg);transition:transform .7s cubic-bezier(.2,1.1,.3,1)}
+.d19-carta.on .hoja{transform:none}
+.d19-carta h3{margin:0 0 .6rem;font:italic 700 clamp(1.3rem,5vw,1.6rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#8a2f5d}
+.d19-carta .cuerpo{white-space:pre-wrap;font:italic 600 clamp(1.05rem,4.1vw,1.22rem)/1.45 "Cormorant Garamond",Georgia,serif}
+.d19-carta .firma{margin:.8rem 0 0;white-space:pre-wrap;text-align:right;font:italic 700 1.15rem/1.35 "Cormorant Garamond",Georgia,serif;color:#8a2f5d}
+.d19-carta .extra{margin-top:.7rem;white-space:pre-wrap;font:500 .85rem/1.4 "DM Sans",sans-serif;color:#7a4a50}
+.d19-carta .bt{margin-top:1rem;text-align:center}
+.d19-capsula .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 19vh)}
+
+/* ---------- PARTE 5 · reloj de arena «cuando…» ---------- */
+.d19-reloj{background:linear-gradient(180deg,#1c0a1c,#3a1424 55%,#1a0a12)}
+.d19-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,10px);z-index:20;box-sizing:border-box;width:min(92vw,520px);padding:.8rem 1rem .9rem;border-radius:16px;text-align:center;background:rgba(24,10,26,.82);border:1px solid rgba(255,226,170,.4);box-shadow:0 10px 36px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .6s,transform .6s}
+.d19-msg.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.d19-msg b{display:block;margin-bottom:.3rem;font:italic 700 clamp(1.15rem,4.6vw,1.45rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#ffd98a}
+.d19-msg p{margin:0;min-height:3.2em;font:italic 600 clamp(1.05rem,4.2vw,1.3rem)/1.4 "Cormorant Garamond",Georgia,serif;color:#fff1dc}
+.d19-cuandos{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 4vh);transform:translateX(-50%);z-index:25;width:min(94vw,560px);display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.d19-reloj.fin .d19-cuandos{opacity:0;pointer-events:none}
+.d19-cuandos .cuando{cursor:pointer;border:1px solid rgba(255,226,170,.5);background:rgba(255,255,255,.08);color:#fff1dc;padding:.5em .9em;border-radius:999px;font:600 .88rem "DM Sans",sans-serif;transition:.3s;-webkit-tap-highlight-color:transparent}
+.d19-cuandos .cuando span{font-size:1.05rem}
+.d19-cuandos .cuando.sel{background:linear-gradient(135deg,#8a2f5d,#d6487a);border-color:#ffd6df;box-shadow:0 0 16px rgba(255,100,160,.55)}
+.d19-cuandos .cuando.leida{background:rgba(255,217,138,.16);border-color:rgba(255,217,138,.8)}
+.d19-cuandos .cuando.leida::after{content:" ♥";color:#ff8fb8}
+
+/* ---------- PARTE 6 · Ragatha ---------- */
+.d19-ragov{background:#241446}
+.d19-rag{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 12vh);width:min(62vw,300px);height:min(40vh,320px);transform:translateX(-50%);z-index:6;display:grid;place-items:center;animation:d19Flota 4s ease-in-out infinite alternate}
+.d19-rag img{position:relative;z-index:2;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
+.d19-rag .emo{display:none;position:relative;z-index:2;font-size:min(34vw,150px);font-weight:400}
+.d19-rag.emoji .emo{display:block}
+.d19-rag .aura{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,170,210,.4),transparent 68%);animation:d19Late 2.8s ease-in-out infinite}
+.d19-rag.habla{animation:d19Flota 4s ease-in-out infinite alternate,d19Habla .5s ease-in-out 3}
+@keyframes d19Flota{from{margin-top:0}to{margin-top:-10px}}
+@keyframes d19Habla{50%{transform:translateX(-50%) scale(1.05) rotate(-2deg)}}
+.d19-ragov.fin .d6-frase{bottom:calc(env(safe-area-inset-bottom,0px) + 15vh)}
+@media(max-height:640px){.d19-rag{height:30vh}}

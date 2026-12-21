@@ -1,0 +1,29 @@
+DÍA 19 · «Pide un deseo» · canción «Planeta de Papel» (Gabriel Rosales): media/musica/musica-dia-19.mp3
+
+HECHO
+  PARTE 1  🌠 (botón central) estrellaD19: cielo de noche con luna. Pasan estrellas fugaces doradas; si las toca, la estrella viaja hasta
+           una foto (se mezclan al azar las 6 fotos del día 18), la enciende y se abre una polaroid con un deseo tuyo.
+           Con las 6 estrellas se completa un corazón de fotos y sale el mensaje final.
+  PARTE 2  🏮 linternaD19: ella escribe un deseo (opcional, se guarda solo en su celular), mantiene pulsada la linterna para encender su llama
+           y la suelta sobre un lago. Después suben 5 linternas tuyas con un deseo cada una (la última, grande, con un corazón).
+  PARTE 3  🌬️ dienteD19: diente de león al atardecer. Pasa el dedo (o toca «Soplar») y las semillas vuelan; 6 semillas doradas llevan un deseo tuyo y,
+           donde caen, nacen flores. Al final solo queda un corazón en el centro y el prado florece con mariposas.
+  PARTE 4  📮 capsulaD19: cápsula del tiempo. Ella escribe una carta a su yo del futuro (con botón de ideas), elige cuándo abrirla (1 mes, 6 meses o 1 año),
+           pone recuerdos de hoy (y sus deseos de las linternas), entra la carta de Cristhian y sella con un sello de lacre (mantener pulsado).
+           Se entierra bajo un árbol que va creciendo; si vuelve antes de la fecha, la cápsula sigue enterrada; cuando llega el día, se desentierra
+           y lee su carta y la tuya. Todo queda en su celular.
+           Tu carta está en la constante CARTA_FUTURO de dia19.js (edítala). Para PROBAR la apertura sin esperar: PRUEBA_ABRIR_YA = true (luego ponlo en false).
+  PARTE 5  ⏳ relojD19: reloj de arena con 6 cartitas «cuando…» (cansada, dudes de ti, me extrañes, mal día, no puedas dormir, quieras sonreír).
+           Al tocar una, el reloj se voltea y, mientras cae la arena, el mensaje se escribe solo (tocar el mensaje lo completa).
+           Al leer las 6 sale «Y por último…», el reloj brilla en rosa y puedes volver a voltearlo. Textos en la constante CUANDO de dia19.js.
+
+  PARTE 6  🧸 ragathaD19: Ragatha habla (voz + texto), sabe cuántos rincones lleva y le cuenta de «Planeta de Papel»; tarjeta final «Día 19 completo».
+
+DÍA 19 COMPLETO. Ver INTEGRACION_DIA19.txt
+
+ARCHIVOS (copiar a la raíz de tu proyecto, reemplazando)
+  dia19.js, dia19.css, content.js, index.html
+  media/musica/musica-dia-19.mp3
+  (las fotos ya están en tu proyecto: media/fotos/dia18-nosotros.jpg y dia18-cita1..5.jpg)
+
+TEXTOS: editables arriba de dia19.js (constantes ESTRELLA y CIERRE_DIA).

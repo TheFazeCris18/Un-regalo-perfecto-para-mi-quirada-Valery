@@ -1,0 +1,40 @@
+DÍA 19 · «Pide un deseo» · canción «Planeta de Papel» (Gabriel Rosales)
+=========================================================================
+
+1) QUÉ COPIAR A TU PROYECTO (reemplazando lo que ya exista)
+   dia19.js
+   dia19.css
+   content.js          (solo cambió el día 19; el resto está igual que el tuyo)
+   index.html          (solo se agregaron dos líneas: dia19.css y dia19.js, con ?v=20261220a)
+   media/musica/musica-dia-19.mp3
+   (las fotos son las del día 18: media/fotos/dia18-nosotros.jpg y dia18-cita1..5.jpg; ya están en tu proyecto)
+
+2) ORDEN DE LOS SCRIPTS en index.html (ya está así)
+   ... dia17.js, dia18.js, dia19.js, character-3d.js
+   dia19.js DEBE ir después de dia6.js (usa sus ayudas).
+
+3) QUÉ HACE CADA PARTE
+   🌠 centro   estrellaD19   atrapa estrellas fugaces; cada una enciende una foto (al azar) de un corazón y abre un deseo; con 6 se completa
+   🏮          linternaD19   escribe un deseo, mantiene pulsada la linterna, la suelta al lago; luego suben 5 linternas tuyas
+   🌬️          dienteD19     sopla el diente de león; 6 semillas doradas llevan deseos; nacen flores y mariposas
+   📮          capsulaD19    carta a su yo del futuro + recuerdos + tu carta; sello de lacre; se entierra y se abre en 1 mes, 6 meses o 1 año
+   ⏳          relojD19      reloj de arena con 6 cartitas «cuando…»; al leer las 6, final
+   🧸 Ragatha  ragathaD19    habla con ella (guestEffect); sabe cuántos rincones lleva y le cuenta de «Planeta de Papel»
+   ✨ cierre   al visitar los 5 rincones aparece la tarjeta «Día 19 completo» (una sola vez)
+
+4) PERSONALIZAR (todo arriba o dentro de dia19.js)
+   ESTRELLA (6 deseos) · LINT (deseos de las 5 linternas) · DIENTE (6 deseos) · CAP (textos de la cápsula)
+   CARTA_FUTURO  → TU carta que ella leerá cuando se abra la cápsula (¡escríbela con calma!)
+   CUANDO (6 cartitas) · RAGATHA (lo que dice) · CIERRE_DIA (tarjeta final) · VOL (volumen, 0.35)
+
+5) PROBAR
+   - La cápsula se abre en 1 mes, 6 meses o 1 año. Para probar la apertura: PRUEBA_ABRIR_YA = true (y luego vuelve a ponerlo en false).
+   - Para repetir cosas, en la consola del navegador (F12):
+       localStorage.removeItem("valery-d19-visitas")   → vuelve a salir la tarjeta de cierre
+       localStorage.removeItem("valery-d19-capsula")   → entierra otra cápsula
+       localStorage.removeItem("valery-d19-deseos")    → borra los deseos de las linternas
+   - Si cambias un archivo y no se nota, sube el número ?v= en index.html o fuerza recarga (Ctrl+F5).
+
+6) AL SUBIR A GITHUB
+   - Sube también media/musica (la canción pesa unos 4 MB).
+   - Lo que ella escribe (deseos, cápsula, rincones visitados) se guarda solo en SU navegador: por eso no lo verás tú.
