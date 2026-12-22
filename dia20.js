@@ -741,3 +741,48 @@
   FX.cofreD20 = FX.cofreD20 || pendiente("Llave y cofre");
   FX.sombrasD20 = FX.sombrasD20 || pendiente("Teatrito de sombras");
 })();
+
+/* Reemplaza el minijuego antiguo del día 20 por «¿Dónde quedó mi corazón?» */
+(function () {
+  "use strict";
+  const PREMIOS = ["Lo encontraste, mi niña. Igual ya era tuyo, solo te lo quería ver buscar con esa carita.", "Otra vez lo hallaste. Será que mi corazón se deja encontrar solito cuando eres tú.", "Y ya no lo escondo más: quédatelo, que contigo está bien cuidado. Te quiero muchísimo. ♥"];
+  function juego() {
+    const g = document.createElement("div"); g.className = "d20-caja";
+    g.innerHTML = '<h3>¿Dónde quedó mi corazón?</h3><p aria-live="polite">Míralo bien antes de que las cajitas empiecen a bailar.</p><div class="mesa"></div><button type="button" class="d20-btn">💝 Empezar</button>';
+    const msg = g.querySelector("p"), mesa = g.querySelector(".mesa"), ir = g.querySelector(".d20-btn");
+    let ronda = 0, con = 1, listo = false; const pos = [0, 1, 2];
+    const cajas = pos.map(i => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Cajita"); b.innerHTML = "<span>💗</span><b>🎁</b>"; mesa.appendChild(b); return b; });
+    const acomoda = () => cajas.forEach((b, i) => b.style.left = pos[i] * 34 + "%");
+    const ver = (i, si) => cajas[i].classList.toggle("abre", si);
+    acomoda();
+    ir.onclick = () => {
+      ir.hidden = true; listo = false; cajas.forEach((b, i) => { b.classList.toggle("tiene", i === con); ver(i, false); }); ver(con, true); msg.textContent = "Aquí está… no lo pierdas de vista.";
+      setTimeout(() => {
+        ver(con, false); msg.textContent = "Bailan las cajitas…"; let k = 0; const total = 5 + ronda * 2;
+        const paso = () => {
+          if (k++ >= total) { listo = true; msg.textContent = "¿Dónde quedó? Toca una cajita."; return; }
+          const a = Math.floor(Math.random() * 3), c = (a + 1 + Math.floor(Math.random() * 2)) % 3; [pos[a], pos[c]] = [pos[c], pos[a]]; acomoda(); setTimeout(paso, 520 - ronda * 90);
+        };
+        setTimeout(paso, 400);
+      }, 1300);
+    };
+    cajas.forEach((b, i) => b.onclick = () => {
+      if (!listo) return; ver(i, true);
+      if (i !== con) { msg.textContent = "Casi, mi niña. Prueba otra cajita, yo te espero."; return; }
+      listo = false; msg.textContent = PREMIOS[ronda]; ronda = (ronda + 1) % 3; ir.textContent = ronda ? "💝 Otra ronda" : "💝 Jugar de nuevo"; ir.hidden = false;
+      if (navigator.vibrate) navigator.vibrate(60);
+    });
+    return g;
+  }
+  function cambia() {
+    if (!document.body.textContent.includes("La búsqueda escondida")) return;
+    const media = [...document.querySelectorAll("button")].find(b => b.textContent.trim() === "🧦");
+    if (!media || !media.parentElement.textContent.includes("🎁")) return;
+    const caja = media.parentElement.parentElement;
+    if (caja.dataset.d20) return;
+    caja.dataset.d20 = "1"; caja.style.display = "none"; caja.after(juego());
+    [...caja.parentElement.children].forEach(n => { if (n !== caja && /minijuego/i.test(n.textContent) && !n.querySelector("button")) n.style.display = "none"; });
+  }
+  new MutationObserver(cambia).observe(document.documentElement, { childList: true, subtree: true });
+  cambia();
+})();
