@@ -1,0 +1,31 @@
+DÍA 20 · «La búsqueda escondida» · canción «Te elijo en la lluvia» (Hindakky): media/musica/musica-dia-20.mp3
+
+HECHO
+  PARTE 1  🔎 (botón central) habitacionD20: habitación a oscuras. Con el dedo (o el mouse) mueves una linterna; si te quedas sobre una cosa que brilla
+           (bobocha, palmeras, flor junto a la ventana, luna, carro, taxi del estacionamiento, bolsa de la Plaza, regla de clase: 8 en total) se abre una polaroid con una foto y un recuerdo tuyo.
+           Con los 8 se enciende la lámpara y sale el mensaje final. Si pasa mucho rato sin hallar nada, un brillito dorado da una pista.
+           Secreto: una estrella fugaz cruza la ventana de vez en cuando; si la toca, sale una frase escondida. Lo hallado se guarda en su celular.
+           Al final hay un botón «Ver todos los recuerdos» (álbum) y tocar un recuerdo ya hallado lo vuelve a abrir.
+           Textos y posiciones en la constante HAB de dia20.js (cada objeto: emoji, x, y, foto, título y mensaje).
+
+  PARTE 2  ✨ luciernagasD20: bosque de noche con luciérnagas que siguen el dedo. El botón ✍️ las junta y escriben con luz una palabra tuya
+           (Valery, mi niña, gracias, eres luz, te elijo, te quiero) con una frase debajo; al final dibujan un corazón y ella puede
+           escribirles cualquier palabra (hasta 12 letras). Textos en la constante LUCI; la canción de este rincón en MUSICA_LUCI (por ahora la misma).
+
+  PARTE 3  🧩 rompecabezasD20: 3 fotos de ustedes (abrazo, selfie en el carro, ella en clase), cada una en 12 piezas con encajes. Se arrastran, se pegan
+           solas al acercarse, 👁️ da una pista, al completar sale tu frase. Lo armado se guarda. Textos en la constante PUZ.
+  (la ventana de la habitación ahora tiene lluvia, por la canción «Te elijo en la lluvia»)
+
+  PARTE 4  🗝️ cofreD20: jardín con lluvia; la llave está bajo una de 6 cosas (frío/tibio, brillo a los 15 s), se arrastra al cofre y sale tu carta.
+           Secreto: el barquito de papel. Textos en la constante COF.
+
+  PARTE 5  🎭 sombrasD20: se abre el telón y se arrastran las dos sombras; al juntarse aparecen paraguas y corazón. Secreto: la luna. Textos en SOM.
+
+  PARTE 6  🎭 gangleD20: Gangle cuenta los rincones, lee frases (constante GAN) y permite volver a ver el cierre.
+
+ARCHIVOS (copiar a la raíz de tu proyecto, reemplazando)
+  dia20.js, dia20.css, content.js, index.html
+  media/musica/musica-dia-20.mp3   (tu canción, ya viene en el zip)
+  media/fotos/dia20-noche.jpg, dia20-parqueo.jpg, dia20-clase.jpg, dia20-abrazo.jpg  (fotos nuevas, vienen en el zip)
+  (las demás fotos son las del día 18 y ya están en tu proyecto)
+NOTA: el día 20 es de tipo "game" en content.js, así que al abrir su tarjeta puede salir también el minijuego antiguo de app.js; la escena nueva es la del centro 🔎.

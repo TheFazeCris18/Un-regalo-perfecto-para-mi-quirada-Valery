@@ -5436,14 +5436,36 @@ window.ADVENT_CONTENT = [
   },
   {
     "title": "La búsqueda escondida",
-    "message": "¡Hay pequeños objetos escondidos por aquí! Observa con atención y encuentra el que te indique la pista. Cuando lo descubras, aparecerá una felicitación especial. ¡A jugar!",
+    "message": "Mi querida Valery, hoy te escondí pequeños recuerdos nuestros. Búscalos con calma, y cada vez que encuentres uno quiero que sonrías y te acuerdes de que te quiero muchísimo.",
     "type": "game",
     "icon": "🔎",
     "sound": "pop",
     "photos": [],
     "videos": [],
     "audio": "",
-    "secretMessage": "Día 20: ¡Hay pequeños objetos escondidos por aquí! Observa con atención y encuentra el que te indique la pista.",
+    "secretMessage": "Día 20: Escondí recuerdos nuestros en la oscuridad; búscalos con calma, que todos son para ti.",
+    "sceneName": "La habitación a oscuras",
+    "sceneIntro": "Toca el 🔎 del centro y mueve la luz con el dedo: ocho recuerdos nuestros se esconden en la habitación. Los cuatro cuadritos guardan otros regalos.",
+    "sceneItems": [
+      "✨",
+      "🧩",
+      "🗝️",
+      "🎭"
+    ],
+    "propEffects": [
+      "luciernagasD20",
+      "rompecabezasD20",
+      "cofreD20",
+      "sombrasD20"
+    ],
+    "coreEffect": "habitacionD20",
+    "guestEffect": "gangleD20",
+    "reactions": [
+      "Las luciérnagas saben escribir con luz.",
+      "Una foto que se arma pieza por pieza.",
+      "Toda llave abre algo bonito.",
+      "Dos sombras que se juntan hacen un corazón."
+    ],
     "guest": {
       "name": "Gangle",
       "icon": "🎭",

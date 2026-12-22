@@ -1,0 +1,4 @@
+DÍA 20 · INTEGRACIÓN
+1. Copia dia20.js, dia20.css, content.js, index.html, PARTES_DIA20.txt y la carpeta media/ a la raíz (reemplazando).
+2. Mantén dia6.js, dia6.css y las fotos del día 18.
+3. Recarga con Ctrl+F5 y prueba los 5 rincones y Gangle.
