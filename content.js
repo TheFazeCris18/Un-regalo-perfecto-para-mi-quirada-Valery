@@ -5506,6 +5506,12 @@ window.ADVENT_CONTENT = [
     "videos": [],
     "audio": "",
     "secretMessage": "Día 22: Te espera un pequeño paisaje de invierno.",
+    "sceneName": "El pueblito de invierno",
+    "sceneIntro": "Un mundo chiquito que se enciende cuando lo tocas.",
+    "sceneItems": ["⛄", "⛸️", "🌌", "🚂"],
+    "propEffects": ["munecoD22", "pistaD22", "auroraD22", "trenD22"],
+    "coreEffect": "bolaD22", "guestEffect": "zoobleD22",
+    "reactions": ["Un abrazo hecho de nieve.", "Huellas de luz sobre el hielo.", "Un cielo pintado para ti.", "El viaje sigue a tu lado."],
     "guest": {
       "name": "Zooble",
       "icon": "🧩",

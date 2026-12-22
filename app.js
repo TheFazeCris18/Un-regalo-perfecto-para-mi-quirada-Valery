@@ -295,7 +295,7 @@
       const world=document.createElement("div");world.className="mini-world";world.innerHTML="<span>🏠</span><span>🌲</span><span>🎄</span><span>❄️</span>";
       world.addEventListener("pointermove",e=>{const r=world.getBoundingClientRect();world.style.setProperty("--tiltX",`${((e.clientY-r.top)/r.height-.5)*10}deg`);world.style.setProperty("--tiltY",`${((e.clientX-r.left)/r.width-.5)*-12}deg`);});
       world.addEventListener("click",()=>{result.textContent="¡Has explorado un rincón del pequeño mundo navideño!";result.classList.add("activity-reveal");});
-      activity.appendChild(world);
+      activity.appendChild(world); if (gift.coreEffect) world.remove();
     } else if (type === "countdown") {
       addButton("Ver mensaje de espera", gift.secretMessage || "Cada día que pasa nos acerca un poquito más a Navidad. 🎄", "⏳");
     } else if (type === "finale") {
