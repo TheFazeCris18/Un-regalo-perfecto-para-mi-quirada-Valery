@@ -5483,6 +5483,12 @@ window.ADVENT_CONTENT = [
     "videos": [],
     "audio": "",
     "secretMessage": "Día 21: Valery, quería reservar un día para decir algo sencillo: espero que encuentres razones para sentirte orgullosa de lo que haces, paciencia cuando algo cueste y personas con quienes puedas ser tú misma.",
+    "sceneName": "El laboratorio de las palabras",
+    "sceneIntro": "Hay mensajes que solo aparecen con un poquito de calor.",
+    "sceneItems": ["🫙", "✈️", "🌱", "📮"],
+    "propEffects": ["frascoD21", "avionD21", "plantaD21", "buzonD21"],
+    "coreEffect": "tintaD21", "guestEffect": "kingerD21",
+    "reactions": ["Estrellitas guardadas para ti.", "Un avioncito que sabe volver.", "Las cosas bonitas crecen despacio.", "Una carta que te espera."],
     "guest": {
       "name": "Kinger",
       "icon": "♟️",

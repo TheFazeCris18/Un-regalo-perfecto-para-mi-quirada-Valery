@@ -1,0 +1,4 @@
+DÍA 21 · INTEGRACIÓN
+1. Descomprime y sube dia21.js, dia21.css, content.js, index.html y la carpeta media/ a la raíz.
+2. Conserva dia6.js, dia6.css, dia20.*, app.js y las fotos anteriores.
+3. Recarga con Ctrl+F5.
