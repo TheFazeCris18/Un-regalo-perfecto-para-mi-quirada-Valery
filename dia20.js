@@ -343,13 +343,14 @@
       for (; step < 14; step += 1) { out.length = 0; for (let y = 0; y < ch; y += step) for (let x = 0; x < cw; x += step) if (d[(y * cw + x) * 4 + 3] > 130) out.push([x, y + H * .36 - ch / 2]); if (out.length <= NF - 10) break; }
       return out;
     };
+    let nitida = () => {}; esperar(ov, () => { nitida = juegaLuces(ov); }, 0);
     function escribe(txt, sub, fnFin) {
       if (fase !== "libre" || !vivo) return; fase = "junta"; tFase = 0; btns.classList.remove("on"); panel.classList.remove("on"); pista.classList.add("off"); audio(); decir("");
       const pts = puntos(txt), orden = ff.map((_, i) => i).sort(() => Math.random() - .5);
       ff.forEach(f => { f.tx = -1; f.ty = -1; });
       pts.forEach((p, i) => { const f = ff[orden[i]]; f.tx = p[0]; f.ty = p[1]; });
       whoosh(); campanita(idx % 5 + 1); try { navigator.vibrate && navigator.vibrate(25); } catch (_) {}
-      esperar(ov, () => { if (sub) decir(sub); arpegio(); }, 2600);
+      esperar(ov, () => { if (sub) decir(sub); arpegio(); if (vivo) nitida(txt); }, 2600);
       esperar(ov, () => { suelta(fnFin); }, 2600 + Math.max(4200, (sub ? sub.length : 0) * 62));
     }
     function suelta(fnFin) {
@@ -690,6 +691,45 @@
     if (n >= 5) boton(GAN.cierre, () => cierraDia(ov, 0));
     dice();
   };
+
+  /* ===== FONDOS Y ANIMACIONES: paisaje nocturno detrás de cada rincón ===== */
+  function paisaje(cont, lluvia) {
+    const f = el("div", "d20-fondo"), az = (a, b) => a + Math.random() * (b - a);
+    let h = '<i class="luna20"></i><i class="fugaz"></i>';
+    for (let i = 0; i < 60; i++) h += `<i class="est" style="left:${az(0, 100)}%;top:${az(0, 65)}%;animation-delay:-${az(0, 4)}s;scale:${az(.4, 1.3)}"></i>`;
+    for (let i = 0; i < 14; i++) h += `<i class="${lluvia ? "petalo" : "orbe"}" style="left:${az(0, 100)}%;animation-delay:-${az(0, 12)}s;animation-duration:${az(9, 16)}s"></i>`;
+    h += '<svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path fill="#3b2a63" d="M0 70Q70 20 150 62T300 50T400 66V140H0Z"/><path fill="#241a47" d="M0 100Q90 55 190 96T400 84V140H0Z"/><path fill="#140f2d" d="M0 122Q110 98 220 118T400 112V140H0Z"/>';
+    for (const [x, y] of [[52, 112], [70, 108], [300, 110], [322, 116], [350, 108]]) h += `<path fill="#0d0a20" d="M${x - 9} ${y + 14}V${y}l9-9 9 9v14Z"/><rect class="vent" x="${x - 3}" y="${y + 2}" width="6" height="6" fill="#ffd27a"/>`;
+    f.innerHTML = h + "</svg>"; cont.prepend(f);
+  }
+  ["habitacionD20", "luciernagasD20", "rompecabezasD20", "cofreD20", "sombrasD20", "gangleD20"].forEach(n => {
+    const original = FX[n]; if (!original) return;
+    FX[n] = function () {
+      const r = original.apply(this, arguments), capas = document.querySelectorAll(".d20"), ov = capas[capas.length - 1];
+      if (ov && /hab|luci|puz/.test(ov.className) && !ov.querySelector(".d20-ambiente")) {
+        const m = el("div", "d20-ambiente"); let h = '<b></b>';
+        for (let i = 0; i < 11; i++) h += `<i style="left:${i * 10}%;top:${Math.sin(i / 10 * Math.PI * 2) ** 2 * 14}px;animation-delay:-${i * .37}s"></i>`;
+        for (let i = 0; i < 12; i++) h += `<span style="left:${Math.random() * 100}%;animation-delay:-${Math.random() * 14}s">${i % 3 ? "✦" : "♥"}</span>`;
+        m.innerHTML = h; ov.appendChild(m);
+      }
+      if (ov && !ov.querySelector(".d20-fondo")) { paisaje(ov, /cof|som/.test(ov.className)); const j = ov.querySelector(".d20-jardin"); if (j) paisaje(j, true); }
+      return r;
+    };
+  });
+
+  /* ===== LUCIÉRNAGAS: palabra nítida, cazar la dorada y destellos al tocar ===== */
+  const DORADAS = ["Esta lucecita dice que me encanta tu sonrisa, mi niña.", "Esta otra dice que contigo me siento muy tranquilo.", "Dice que estoy orgulloso de ti, de verdad.", "Dice que ojalá descanses bonito hoy.", "Y esta última dice que te quiero muchísimo, mi bella niña. ♥"];
+  function juegaLuces(ov) {
+    const panel = ov.querySelector(".d20-escribe"), nota = el("p", "d20-nota"), nit = el("div", "d20-palabra"), oro = el("button", "d20-oro", "✦");
+    oro.type = "button"; oro.setAttribute("aria-label", "Luciérnaga dorada"); nota.setAttribute("aria-live", "polite"); nota.textContent = "Atrapa la luciérnaga dorada ✦ 0 / 5"; ov.append(nit, nota, oro);
+    let n = 0, t = 0;
+    const vuela = () => { oro.style.left = 10 + Math.random() * 78 + "%"; oro.style.top = 17 + Math.random() * 40 + "%"; };
+    const chispas = (x, y, s) => { for (let i = 0; i < 9; i++) { const c = el("i", "d20-chispa", s); c.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(i * .7) * 70}px;--dy:${Math.sin(i * .7) * 70}px`; ov.appendChild(c); setTimeout(() => c.remove(), 900); } };
+    vuela(); const iv = setInterval(vuela, 2600); alCerrar(() => clearInterval(iv));
+    oro.onclick = () => { const r = oro.getBoundingClientRect(); chispas(r.x + r.width / 2, r.y + r.height / 2, "✦"); nota.textContent = DORADAS[n % 5] + " ✦ " + Math.min(++n, 5) + " / 5"; campanita(4); if (n === 5) { arpegio(); flotan(ov, ["💛", "✨"], 18); } vuela(); };
+    ov.addEventListener("pointerdown", e => { if (!e.target.closest("button,input") && Date.now() - t > 250) { t = Date.now(); chispas(e.clientX, e.clientY, "♥"); } });
+    return (txt) => { nit.textContent = txt; nit.style.fontSize = Math.min(150, innerWidth * .82 / (txt.length * .5)) + "px"; nit.classList.remove("on"); void nit.offsetWidth; nit.classList.add("on"); };
+  }
 
   /* ---- PARTES 2 a 6: todavía se están preparando ---- */
   const pendiente = (txt) => function () {

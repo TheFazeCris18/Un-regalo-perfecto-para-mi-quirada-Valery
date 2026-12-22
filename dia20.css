@@ -93,3 +93,53 @@
 .d20-gang p{font:italic 21px/1.5 Georgia,serif;min-height:4.5em}
 .d20-gang p.on{animation:d20sale .9s}
 .d20-gang button{min-height:44px;margin:4px}
+
+/* fondos y animaciones */
+.d20{isolation:isolate}
+.d20-fondo{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 105%,#e8859a,transparent 55%),linear-gradient(#0a0f2c,#2c1f55 55%,#713a72)}
+.d20-fondo svg{position:absolute;left:0;bottom:0;width:100%;height:32%}
+.d20-fondo i{position:absolute;border-radius:50%}
+.d20-fondo .luna20{width:74px;height:74px;right:9%;top:9%;background:radial-gradient(circle at 35% 35%,#fffdf0,#ffe3a6);box-shadow:0 0 30px 10px #ffe3a655,0 0 90px 40px #ffb9c433;animation:d20luna 6s ease-in-out infinite alternate}
+.d20-fondo .est{width:3px;height:3px;background:#fff;box-shadow:0 0 6px #fff;animation:d20brilla 4s ease-in-out infinite}
+.d20-fondo .fugaz{left:-20%;top:14%;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);animation:d20fugaz 7s ease-in infinite}
+.d20-fondo .orbe{bottom:-12px;width:9px;height:9px;background:#ffe9a8;box-shadow:0 0 14px 4px #ffd27a99;animation:d20orbe linear infinite}
+.d20-fondo .petalo{top:-14px;width:11px;height:8px;border-radius:80% 0;background:#ffb3c8cc;animation:d20petalo linear infinite}
+.d20-fondo .vent{animation:d20brilla 3s ease-in-out infinite}
+.d20-jardin .d20-fondo{z-index:0}
+.d20-jardin button{z-index:1}
+.d20-jardin .cosa{animation:d20mece 3s ease-in-out infinite alternate}
+.d20-jardin .cofre{animation:d20late 2.4s ease-in-out infinite}
+.d20-teatro{box-shadow:0 0 50px #ffb9a055}
+.d20-teatro .fig svg{animation:d20vaiven 2.8s ease-in-out infinite alternate}
+.d20-gang,.d20-carta>div{animation:d20entra .8s cubic-bezier(.2,1.3,.4,1) both;box-shadow:0 0 40px #ff9fbd66}
+.d20-gang span{display:inline-block;animation:d20vaiven 2s ease-in-out infinite alternate}
+@keyframes d20luna{to{translate:0 14px}}
+@keyframes d20brilla{50%{opacity:.25}}
+@keyframes d20fugaz{0%,70%{translate:0 0;opacity:0;rotate:18deg}75%{opacity:1}90%,100%{translate:110vw 36vh;opacity:0;rotate:18deg}}
+@keyframes d20orbe{from{translate:0 0;opacity:0}20%{opacity:1}to{translate:30px -85vh;opacity:0}}
+@keyframes d20petalo{to{translate:-60px 100vh;rotate:540deg}}
+@keyframes d20vaiven{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+@keyframes d20late{50%{scale:1.07}}
+@keyframes d20entra{from{opacity:0;scale:.8}}
+@media (prefers-reduced-motion:reduce){.d20-fondo *,.d20-jardin button,.d20-teatro svg,.d20-gang,.d20-gang span{animation:none!important}.d20-fondo .fugaz,.d20-fondo .petalo,.d20-fondo .orbe{display:none}}
+@keyframes d20mece{from{transform:translate(-50%,-50%) rotate(-5deg)}to{transform:translate(-50%,-56%) rotate(5deg)}}
+.d20-ambiente{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.d20-ambiente b{position:absolute;inset:-20%;mix-blend-mode:screen;opacity:.55;background:radial-gradient(ellipse at 20% 30%,#7b4bd899,transparent 40%),radial-gradient(ellipse at 80% 65%,#e0608a88,transparent 40%),radial-gradient(ellipse at 50% 95%,#ffb36b77,transparent 35%);animation:d20aurora 9s ease-in-out infinite alternate}
+.d20-ambiente i{position:absolute;margin-top:6px;width:9px;height:12px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 14px 5px #ffc56b88;animation:d20brilla 2.6s ease-in-out infinite}
+.d20-ambiente span{position:absolute;bottom:-20px;color:#ffd1e0;text-shadow:0 0 10px #ff8fb8;animation:d20orbe 14s linear infinite}
+@keyframes d20aurora{to{translate:8% -5%;scale:1.12}}
+@media (prefers-reduced-motion:reduce){.d20-ambiente *{animation:none!important}.d20-ambiente span{display:none}}
+
+/* luciérnagas y ajustes */
+.d20-palabra{position:absolute;left:0;right:0;top:36%;translate:0 -50%;z-index:24;text-align:center;font:800 clamp(52px,14vw,150px)/1 Georgia,serif;color:#fbffd9;text-shadow:0 0 4px #000,0 0 12px #c8ff6a,0 0 34px #9fe84a;opacity:0;pointer-events:none}
+.d20-palabra.on{animation:d20nitida 5s ease forwards}
+@keyframes d20nitida{0%{opacity:0;scale:.9}15%,80%{opacity:1;scale:1}100%{opacity:0;scale:1.05}}
+.d20-nota{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:23;margin:0;text-align:center;font:italic 600 16px/1.4 Georgia,serif;color:#fff3b0;text-shadow:0 1px 6px #000;pointer-events:none}
+.d20-oro{position:absolute;z-index:27;width:52px;height:52px;border:0;background:none;color:#ffd34d;font-size:30px;text-shadow:0 0 12px #ffc400,0 0 30px #ffb300;transition:left 2.4s ease-in-out,top 2.4s ease-in-out;cursor:pointer}
+.d20-chispa{position:fixed;z-index:30;pointer-events:none;color:#ffe58a;font-style:normal;text-shadow:0 0 8px #ffb300;animation:d20chispa .9s ease-out forwards}
+@keyframes d20chispa{to{translate:var(--dx) var(--dy);opacity:0}}
+.d20 .d6-pista{left:10px!important;right:124px!important;transform:none!important;width:auto!important;max-width:none!important;font-size:14px!important}
+.d20-jardin,.d20-teatro{bottom:33%!important}
+.d20-teatro .paraguas{top:23%}
+@media (prefers-reduced-motion:reduce){.d20-oro{transition:none}.d20-chispa{display:none}}
+.d20-palabra{padding:70px 0;background:radial-gradient(closest-side,#071524 62%,#071524e6 75%,transparent)}
