@@ -6,7 +6,7 @@
   const CARTA = [
     ["Mi queridísima Valery, mi hermosa niña:",
      "Me gustan tus ocurrencias, tu manera de hablar, tus expresiones y hasta esas pequeñas manías que quizás tú no notas, pero que para mí te hacen especial.",
-     "Me gusta escucharte cuando me cuentas tus cosas y verte emocionada. No necesito que pase algo extraordinario, con tenerte conmigo ya soy feliz."],
+     "Me gusta escucharte cuando me cuentas tus cosas y verte emocionada. No hace falta que pase algo extraordinario: tu compañía me basta para ser feliz."],
     ["Gracias por ser parte de mi vida y por dejarme entrar a la tuya.",
      "Al principio fue algo difícil, porque yo te veía como algo inalcanzable, pero por primera vez decidí ser fuerte y tomar la decisión más importante hasta ahora: hablarte siendo yo mismo."],
     ["Tenía miedo de que me rechazaras por mi edad, por mi forma de ser o por cómo soy físicamente.",
@@ -77,11 +77,11 @@
   const ESTRELLAS = [
     ["Me llenas de orgullo", "Me llena de orgullo que nunca te dejas caer ante las adversidades que se presentan. Ves la forma de salir de ahí victoriosamente, y haces que me inspire a ser como tú, mi amor."],
     ["Tu forma de ser", "Me encanta tu forma de ser, la manera en como planeas varias cosas a la vez, y cómo ves otras soluciones cuando un problema no se puede solucionar de una manera."],
-    ["Que me quieras de verdad", "Que me quieras de verdad es algo que me llena de felicidad, mi amor. Gracias por ser parte de mi vida y por dejarme entrar a la tuya."],
-    ["El día que me animé", "Al principio fue difícil porque yo te veía como algo inalcanzable, pero decidí por primera vez ser fuerte y tomar la decisión más importante hasta ahora: hablarte siendo yo mismo."],
-    ["El miedo que tenía", "Tenía miedo de que me rechaces por mi edad, por mi forma de ser o por como soy físicamente, pero me demostraste que todo eso te gusta de mí, y muchas cosas más que tal vez yo no sepa, y está bien."],
-    ["Tus abrazos", "Me gusta todo de ti: tu sonrisa, tu mirada, tus labios, tus abrazos, esos que me tranquilizan cuando mi mundo está alterado. Llegas y haces que todo se tranquilice."],
-    ["Mi inspiración", "Haces que mis temores desaparezcan y que tenga más seguridad en mí. Eres mi inspiración más fuerte y me inspiras a ser cada vez mejor. Y haces muchas cosas más, mi amor, que pronto descubrirás."],
+    ["Tu risa", "Cuando te ríes con ganas se me olvida lo que me estaba preocupando. Ojalá hoy te pase algo tan lindo que te saque esa risa."],
+    ["Tus historias", "Cuéntame todo, hasta lo que creas que no tiene importancia. Viniendo de ti, hasta lo más pequeñito me interesa."],
+    ["Tus ocurrencias", "Sales con cada cosa que no me la espero, y ahí me quedo sonriendo como tonto. Qué bonito es tenerte."],
+    ["Lo que sueñas", "Quiero estar ahí cuando logres eso que tanto quieres, aplaudiéndote más fuerte que nadie."],
+    ["Un día cualquiera", "No necesito fechas especiales contigo. Un martes cansado, si te veo, ya se vuelve un buen día."],
     ["Por ser tú", "Estoy orgulloso de ti por ser tú misma siempre. Cuenta con mi apoyo cuando lo necesites, y gracias por tenerme esa confianza que no quiero perder."],
     ["Tu fuerza de voluntad", "A pesar de los problemas, poco a poco los entiendes y los vas sobrellevando. Esa fuerza de voluntad le gana a la mía, aunque tú no lo creas."]
   ];
@@ -112,10 +112,10 @@
 
   /* PARTE 3 · avioncitos: ella lanza cómo se siente y vuelve uno con la respuesta */
   const ANIMOS = [
-    ["😮‍💨 Cansada", ["Descansa, mi niña. Lo que hiciste hoy ya vale muchísimo, y mañana seguimos con calma.", "Cierra los ojitos un ratito. Ojalá pudiera darte ese abrazo que tranquiliza."]],
-    ["😟 Preocupada", ["No tienes que resolver todo hoy. Cuéntame, que yo estoy para escucharte, mi amor.", "Tú siempre encuentras otra salida. Y mientras la buscas, aquí estoy a tu lado."]],
+    ["😮‍💨 Cansada", ["Descansa, mi niña. Lo que hiciste hoy ya vale muchísimo, y mañana seguimos con calma.", "Suelta el celular en un ratito y cierra esos ojitos bonitos. Mañana me cuentas qué soñaste."]],
+    ["😟 Preocupada", ["No tienes que resolver todo hoy. Cuéntame, que yo estoy para escucharte, mi amor.", "Vamos por partes, ¿sí? Dime cuál es el primer pedacito del problema y lo pensamos los dos."]],
     ["😊 Feliz", ["¡Qué bonito! Cuéntame todo, que verte emocionada me hace feliz a mí también.", "Guarda esa sonrisa, que es de las cosas que más me gustan de ti."]],
-    ["🥱 Con sueño", ["A dormir, mi bella niña. Que sueñes lindo, y si apareces conmigo, mejor.", "Taparte bien y descansar. Mañana te quiero igualito, o un poquito más."]]
+    ["🥱 Con sueño", ["A dormir, mi bella niña. Que sueñes lindo, y si apareces conmigo, mejor.", "Abrígate rico, mi dormilona. El mundo puede esperar hasta que despiertes."]]
   ];
   FX.avionD21 = function () {
     const ov = U.abrirCapa("d21 d21-cielo", "Avioncitos de papel"), decir = U.narrador(ov);
@@ -153,7 +153,7 @@
     "Has pasado días difíciles y aquí sigues. Eso es crecer, aunque no lo notes.",
     "Ten paciencia contigo, como la tienes con las personas que quieres.",
     "Si un día no puedes regarla, yo te ayudo. Para eso estoy, mi amor.",
-    "Floreciste. Así te veo yo: hermosa, fuerte y siendo tú misma. ❤️"
+    "Floreció. Y me hizo pensar en ti, que te pones más linda cuando crees en ti misma. 🌸"
   ];
   FX.plantaD21 = function () {
     const ov = U.abrirCapa("d21 d21-jar", "La plantita paciente"), decir = U.narrador(ov);
@@ -185,9 +185,9 @@
   const BUZON = [
     ["📚", "antes de un examen", "Respira, mi niña. Tú has estudiado, y aunque algo no salga como esperas, tú siempre ves otra solución. Yo confío en ti con todo mi corazón. ¡Ánimos!"],
     ["🕊️", "si discutimos", "Mi amor, aunque estemos molestos, te sigo queriendo. Hablemos con calma cuando los dos queramos. No quiero ganar yo, quiero que estemos bien los dos."],
-    ["🌙", "si no puedes dormir", "Deja los pendientes para mañana, mi bella niña. Piensa en algo bonito, como un abrazo de esos que tranquilizan, y descansa."],
+    ["🌙", "si no puedes dormir", "Respira despacito conmigo y deja que la noche haga lo suyo. Los pendientes no se van a escapar, y tú mereces descansar, preciosa."],
     ["🫂", "si me extrañas", "Yo seguro también te estoy extrañando. Escríbeme sin pena, que saber de ti me alegra el día."],
-    ["🌧️", "si tienes un mal día", "No tienes que ser fuerte todo el tiempo. Cuéntame o quédate calladita a mi lado, como te haga sentir mejor. Aquí estoy."]
+    ["🌧️", "si tienes un mal día", "Hoy se vale llorar, renegar o no querer hablar. Nada de eso cambia lo bonita que eres para mí."]
   ];
   FX.buzonD21 = function () {
     const ov = U.abrirCapa("d21 d21-noche", "El buzón para después"), decir = U.narrador(ov);
@@ -216,7 +216,7 @@
     ov.append(meta, luna, lista); cuenta(); decir("Estas cartas son para después, mi niña. Ábrela cuando la necesites.");
   };
   /* PARTE 6 · Kinger, despistado y tierno, y el cierre del día */
-  const KINGER = ["¿Quién anda ahí? Ah, eres tú, Valery. ¡Qué bueno! …¿De qué estábamos hablando?", "Guardé algo importante y no recuerdo dónde. Ah, sí: en el corazón de Cristhian. Ahí estás tú.", "Yo me olvido de muchas cosas, pero cuando alguien quiere de verdad, eso no se olvida.", "Consejo de un rey: cuida a quien te tranquiliza cuando tu mundo está alterado. Y déjate cuidar también."];
+  const KINGER = ["¿Quién anda ahí? Ah, eres tú, Valery. ¡Qué bueno! …¿De qué estábamos hablando?", "Guardé algo importante y no recuerdo dónde. Ah, sí: en el corazón de Cristhian. Ahí estás tú.", "Yo me olvido de muchas cosas, pero cuando alguien quiere de verdad, eso no se olvida.", "Consejo de un rey: cuando encuentres a alguien que te hace reír, guárdale un sitio… ¿dónde dejé el mío?"];
   const VIS = "valery-d21-visitas", RINCONES = ["tintaD21", "frascoD21", "avionD21", "plantaD21", "buzonD21"];
   const visitas = () => { try { return JSON.parse(localStorage.getItem(VIS) || "[]"); } catch (_) { return []; } };
   RINCONES.forEach(k => { const f = FX[k]; FX[k] = function () { const v = visitas(); if (!v.includes(k)) { v.push(k); try { localStorage.setItem(VIS, JSON.stringify(v)); } catch (_) {} } return f.apply(this, arguments); }; });
