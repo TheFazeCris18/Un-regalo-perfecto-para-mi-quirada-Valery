@@ -97,3 +97,15 @@
 @keyframes d22mece{from{rotate:-6deg}to{rotate:6deg}}
 @keyframes d22salta{40%{translate:-50% -26px;rotate:14deg}}
 @media (prefers-reduced-motion:reduce){.d22-zooble,.d22-secreto,.d22-cierre>div{animation:none}}
+/* álbum */
+.d22-fondo img.d22-vuela{position:absolute;bottom:-110px;width:64px;height:78px;object-fit:cover;border:4px solid #fff;border-bottom-width:14px;opacity:.55;animation:d22sube 22s linear infinite}
+.d22-abrir{position:absolute;left:10px;top:14px;z-index:16;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #fff8;background:#2a1a4ccc;color:#fff;font:600 14px Georgia,serif;cursor:pointer}
+.d22-album{position:absolute;inset:0;z-index:40;overflow:auto;padding:70px 12px 30px;background:#0a0d26f2;text-align:center}
+.d22-album>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;margin-top:14px}
+.d22-album>div button{padding:6px 6px 20px;border:0;background:#fff;box-shadow:0 0 14px #ffb6cf88;rotate:-3deg;cursor:pointer;animation:d22llega .6s}
+.d22-album>div button:nth-child(even){rotate:3deg}
+.d22-album img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.d22-album button.grande{position:fixed;z-index:41;left:50%;top:50%;translate:-50% -50%;rotate:0deg;width:min(86vw,46vh,420px);padding:10px 10px 56px}
+.d22-album button.grande:after{content:attr(data-t);position:absolute;left:8px;right:8px;bottom:16px;color:#4a2438;font:italic 16px Georgia,serif}
+.d22:has(.d22-album) .d6-frase{display:none}
+@media (prefers-reduced-motion:reduce){.d22-fondo img.d22-vuela{display:none}}

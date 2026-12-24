@@ -13,10 +13,23 @@
   const pino = (x, y) => `<path fill="#1f6b5c" d="M${x} ${y - 42}l15 24h-7l12 18h-40l12-18h-7Z"/>`;
   const muneco = (id, c) => `<g id="${id}" class="yo"><path fill="${c}" d="M-9 0l4-19h10l4 19Z"/><circle cy="-26" r="8" fill="#f1c9a5"/><path fill="#2a1a22" d="M-8-27q8-13 16 0q-8-5-16 0Z"/></g>`;
   const FOTOS = [
-    ["media/fotos/dia20-noche.jpg", "Esa noche yo quería quedarme un ratito más contigo."],
+    ["media/fotos/dia20-noche.jpg", "Esa noche la radio sonaba bajito y yo no tenía apuro por llegar."],
     ["media/fotos/dia20-clase.jpg", "Mírate, mi niña. No sabes lo orgulloso que me siento de ti."],
-    ["media/fotos/dia20-abrazo.jpg", "Y aquí, a tu lado, es donde quiero estar. ❤️"]
+    ["media/fotos/dia20-abrazo.jpg", "Mírame la cara: así se ve alguien tranquilito. ❤️"]
   ];
+  /* ÁLBUM · fotos de todo el calendario, flotando y en grande */
+  const ALBUM = ["media/fotos/foto1.jpeg", "media/fotos/foto2.jpeg", "media/fotos/foto3.jpeg", "media/fotos/foto4.jpeg", "media/fotos/foto5.jpeg", "media/fotos/foto6.jpeg", "media/fotos/dia7-nosotros.jpg", "media/fotos/dia9-rompecabezas.jpg", "media/fotos/dia10-buganvilias.jpg", "media/fotos/dia11-final.jpg", "media/fotos/dia12-foto.jpg", "media/fotos/dia13-cofre.jpg", "media/fotos/dia14-foto.jpg", "media/fotos/dia18-nosotros.jpg", "media/fotos/dia18-cita1.jpg", "media/fotos/dia18-cita2.jpg", "media/fotos/dia18-cita3.jpg", "media/fotos/dia18-cita4.jpg", "media/fotos/dia18-cita5.jpg", "media/fotos/dia20-abrazo.jpg", "media/fotos/dia20-clase.jpg", "media/fotos/dia20-noche.jpg", "media/fotos/dia20-parqueo.jpg", "media/videos/dia5-poster.jpg"];
+  const PIES = ["Este me saca una sonrisa.", "Aquí me quedaría un ratito más.", "Qué bonito haberlo vivido contigo.", "Para mirarlo cuando me extrañes.", "Un pedacito de nosotros. 💗", "Todavía nos faltan muchas fotos."];
+  function album(ov, fondo) {
+    ALBUM.slice().sort(() => Math.random() - .5).slice(0, 7).forEach((src, i) => { const m = el("img", "d22-vuela"); m.alt = ""; m.src = src; m.onerror = () => m.remove(); m.style.cssText = `left:${(i * 14 + rnd(0, 6)) % 88}%;animation-delay:-${i * 3.1}s`; fondo.appendChild(m); });
+    const abre = el("button", "d22-abrir", "📷 Álbum"); abre.type = "button";
+    abre.onclick = () => {
+      const a = el("div", "d22-album", '<button type="button" class="d20-btn">Cerrar álbum</button><div></div>'), rej = a.lastChild; a.firstChild.onclick = () => a.remove();
+      ALBUM.forEach((src, i) => { const b = el("button"), m = el("img"); b.type = "button"; m.src = src; m.alt = "Recuerdo " + (i + 1); m.loading = "lazy"; m.onerror = () => b.remove(); b.appendChild(m); b.onclick = () => { if (b.classList.toggle("grande")) { b.dataset.t = PIES[i % PIES.length]; U.campanita(3); } }; rej.appendChild(b); });
+      ov.appendChild(a);
+    };
+    ov.appendChild(abre);
+  }
   function paisaje(ov) {
     const f = el("div", "d22-fondo", '<b class="aurora"></b><b class="luna22"></b><i class="fugaz"></i>');
     for (let i = 0; i < 45; i++) { const e = el("i", "est"); e.style.cssText = `left:${rnd(0, 100)}%;top:${rnd(0, 60)}%;animation-delay:-${rnd(0, 4)}s`; f.appendChild(e); }
@@ -28,7 +41,7 @@
     let l = ""; for (let i = 0; i < 13; i++) l += `<i class="foco" style="left:${i * 8.3}%;top:${Math.sin(i / 12 * Math.PI * 3) ** 2 * 16}px;animation-delay:-${i * .3}s"></i>`;
     for (let i = 0; i < 10; i++) l += `<i class="cora" style="left:${rnd(0, 96)}%;animation-delay:-${rnd(0, 12)}s">♥</i>`;
     f.insertAdjacentHTML("beforeend", l);
-    ov.appendChild(f);
+    ov.appendChild(f); album(ov, f);
   }
   function recuerdo(ov, k, clase) {
     const b = el("button", "d22-foto " + clase, `<img alt="Recuerdo" src="${FOTOS[k][0]}">`); b.type = "button"; b.querySelector("img").onerror = () => b.remove();
@@ -83,7 +96,7 @@
     ["🙂 La carita", "Les pongo una sonrisa, porque así me dejas tú cuando pienso en ti."],
     ["🧣 La bufanda", "Para que no tengas frío, mi niña. Si pudiera, te abrigaba yo."],
     ["🎩 El sombrero", "Listos. Mira qué lindos quedamos los dos juntitos."],
-    ["🫂 Que se abracen", "Ese abrazo que tranquiliza cuando el mundo está alterado, ese eres tú para mí. Te amo muchísimo. ❤️"]
+    ["🫂 Que se abracen", "¡Se abrazaron! Guárdame uno igual para cuando nos veamos, ¿ya? 🫂"]
   ];
   const mono = (x, id, buf) => `<g class="mono ${id}" transform="translate(${x} 0)"><g class="p p1"><circle cy="190" r="42"/></g><g class="p p2"><circle cy="128" r="31"/><path stroke="#6b432b" stroke-width="4" d="M-28 126l-24-16M28 126l24-16"/></g><g class="p p3"><circle cy="80" r="24"/><g fill="#222"><circle cx="-8" cy="74" r="3"/><circle cx="8" cy="74" r="3"/></g><path fill="#ff8a30" d="M0 80l18 5-18 4Z"/><path fill="none" stroke="#222" stroke-width="2.5" d="M-9 91q9 7 18 0"/></g><g class="p p4" fill="${buf}"><rect x="-22" y="98" width="44" height="11" rx="5"/><rect x="6" y="104" width="11" height="30" rx="4"/></g><g class="p p5" fill="#33244f"><rect x="-27" y="55" width="54" height="7" rx="3"/><rect x="-17" y="28" width="34" height="30" rx="4"/><rect x="-17" y="49" width="34" height="6" fill="${buf}"/></g></g>`;
   FX.munecoD22 = function () {
@@ -123,7 +136,7 @@
     const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const punto = p => { luz.push([p, t.length ? t[t.length - 1] : p, 1]); t.push(p); pat.style.left = p[0] + "px"; pat.style.top = p[1] + "px"; chispas.push([p[0], p[1], rnd(-1, 1), rnd(-1.5, .5), 1]); };
     function logra() {
-      decir("¡Un corazón! Así de grande y más es lo que siento por ti, mi queridísima Valery. Te amo muchísimo. ❤️"); U.arpegio(); U.campanita(5); meta.textContent = "💗 ¡Lo lograste!"; pista.classList.add("amor");
+      decir("¡Te salió un corazón! El mío ya lo tenías dibujado desde hace rato, preciosa. 💗"); U.arpegio(); U.campanita(5); meta.textContent = "💗 ¡Lo lograste!"; pista.classList.add("amor");
       for (let i = 0; i < 90; i++) chispas.push([cv.width / 2, cv.height / 2, rnd(-4, 4), rnd(-5, 3), 1]);
       if (!ov.querySelector(".d22-foto")) recuerdo(ov, 2, "f2");
     }
@@ -169,7 +182,7 @@
       const r = cv.getBoundingClientRect(), u = trazos[trazos.length - 1], px = e.clientX - r.left, py = e.clientY - r.top; if (u && u[2] === color && Math.hypot(px - u[0], py - u[1]) < 16) return; trazos.push([px, py, color, rnd(0, 6)]); if (trazos.length > 260) trazos.shift();
       if (!usados.has(color) && trazos.filter(t => t[2] === color).length > 8) {
         usados.add(color); meta.textContent = "🌌 " + usados.size + " de 5 colores"; decir(COLORES[color][2]); U.campanita(4); paleta.children[color].textContent = "✓";
-        if (usados.size === 5) { cv.classList.add("lleno"); U.arpegio(); U.esperar(ov, () => { decir("Mira el cielo que hiciste, mi amor. Así de bonito se ve mi mundo desde que estás tú. ❤️"); if (!ov.querySelector(".d22-foto")) recuerdo(ov, 0, "f0"); }, 4500); }
+        if (usados.size === 5) { cv.classList.add("lleno"); U.arpegio(); U.esperar(ov, () => { decir("Qué cielo tan lindo pintaste. Me quedaría mirándolo contigo, sin decir nada, abrigaditos. 🌌"); if (!ov.querySelector(".d22-foto")) recuerdo(ov, 0, "f0"); }, 4500); }
       }
     };
     cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); pintando = true; pinta(e); };
@@ -190,7 +203,7 @@
     ["💬 Me animé", "Aquí decidí ser fuerte y hablarte siendo yo mismo. Qué bueno que lo hice, mi niña."],
     ["🫂 Tus abrazos", "Esta parada es mi favorita, porque tus abrazos me tranquilizan todo."],
     ["🌷 Hoy", "Hoy sigo descubriendo cosas de ti, y cada una me da otra razón para quererte."],
-    ["💗 Lo que viene", "Este viaje no termina aquí. Quiero seguirlo a tu lado, aprendiendo juntos en cada etapa. Te amo mucho, mi amor."]
+    ["💗 Lo que viene", "Última parada por hoy. El próximo boleto lo escogemos juntos: tú dices a dónde y yo te sigo, mi niña."]
   ];
   const vagon = c => `<div class="vagon" style="--c:${c}"><i></i><i></i><b></b><b></b></div>`;
   FX.trenD22 = function () {
