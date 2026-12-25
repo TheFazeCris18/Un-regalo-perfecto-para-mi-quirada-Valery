@@ -1,0 +1,29 @@
+.d23b{background:linear-gradient(#050b1c,#0b1a33 60%,#10243a)}
+.d23b-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.d23b-arbol{position:absolute;left:50%;top:18%;width:min(86vw,420px);aspect-ratio:1;transform:translateX(-50%);z-index:3}
+.d23b-arbol svg{width:100%;height:100%;filter:drop-shadow(0 0 18px #0008)}
+.d23b-estrella{position:absolute;left:50%;top:-2%;transform:translateX(-50%);font-size:34px;color:#554;font-style:normal;transition:.6s}
+.d23b-arbol.completo .d23b-estrella{color:#ffe27a;text-shadow:0 0 24px #ffd45c,0 0 50px #ffb347;animation:d23bp 1.6s ease-in-out infinite}
+.d23b-arbol.completo svg{filter:drop-shadow(0 0 28px #ffd45c66)}
+.d23b-bola{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#667,#223);box-shadow:inset 0 0 0 2px #fff2;cursor:pointer;animation:d23bt 2.4s ease-in-out infinite;touch-action:manipulation}
+.d23b-bola.on{background:radial-gradient(circle at 35% 30%,#fff,var(--c));box-shadow:0 0 18px var(--c),0 0 40px var(--c);animation:d23bp 1.8s ease-in-out infinite}
+.d23b-cuenta{position:absolute;top:64px;left:0;right:0;margin:0;text-align:center;z-index:6;color:#cfe4ff;font:600 14px "DM Sans",sans-serif;letter-spacing:.04em}
+.d23b-cinta{position:absolute;left:0;right:0;top:56%;height:14px;background:#2b3b55;z-index:2;box-shadow:0 6px 0 #1a2538}
+.d23b-trineo{position:absolute;right:8%;bottom:22%;font-size:54px;z-index:4;transition:transform .4s}
+.d23b-trineo.rebota{transform:translateY(-12px) rotate(-6deg)}.d23b-trineo.parte{animation:d23bv 2.4s ease-in forwards}
+.d23b-regalo{position:absolute;left:-60px;top:calc(56% - 54px);width:60px;height:60px;border:0;border-radius:12px;background:var(--c);font-size:30px;z-index:5;cursor:pointer;box-shadow:0 0 16px var(--c);animation:d23bc 5s linear forwards;touch-action:manipulation}
+.d23b-regalo.env{border:3px solid #fff;box-shadow:0 0 0 4px #ffffff55,0 0 26px #fff}
+.d23b-regalo.vuela{animation:d23bf .9s ease-in forwards!important}
+@keyframes d23bc{to{left:calc(50% - 30px)}}
+@keyframes d23bf{from{transform:translate(0,0) scale(1)}to{transform:translate(calc(40vw - 30px),22vh) scale(.5)}}
+@keyframes d23bv{to{transform:translate(120vw,-40vh) rotate(-12deg)}}
+@keyframes d23bp{50%{filter:brightness(1.4);transform:scale(1.08)}}
+@keyframes d23bt{50%{box-shadow:inset 0 0 0 2px #fff6,0 0 10px #fff4}}
+@media (prefers-reduced-motion:reduce){.d23b-bola,.d23b-arbol.completo .d23b-estrella{animation:none!important}}
+
+.d23b-cae{position:absolute;top:-30px;z-index:2;font-style:normal;opacity:.8;pointer-events:none;animation:d23bd linear forwards}
+.d23b-obj{position:absolute;z-index:5;border:0;background:none;font-size:56px;margin:-30px;cursor:pointer;filter:drop-shadow(0 0 14px #ffd45c);animation:d23bb 2.2s ease-in-out infinite;touch-action:manipulation}
+.d23b-obj.pop{animation:d23bo .35s ease-out forwards}
+@keyframes d23bd{to{transform:translateY(105vh) rotate(260deg)}}
+@keyframes d23bb{50%{transform:translateY(-12px) scale(1.08)}}
+@keyframes d23bo{to{transform:scale(2);opacity:0}}

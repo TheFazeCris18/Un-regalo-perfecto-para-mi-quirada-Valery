@@ -4,40 +4,48 @@
   const FX = window.ValeryFX, U = FX._d6, { el } = U;
   const ABRE = Date.UTC(2026, 11, 25, 5, 0, 0);
   const ESC = [
-    [4, "Toda película bonita empieza con una sonrisa, y la mía empieza con la tuya, esa que me cambia el día entero sin que tengas que hacer nada más."],
-    ["25-3", "Mírate riéndote así bajo el sol, mi bella niña, con toda la feria detrás. Ese día podía haber mil luces y juegos, pero yo no podía dejar de mirarte a ti."],
-    [6, "Aquí salimos en las cosas sencillas, mi niña, que para mí son las más grandes, porque contigo hasta un ratito cualquiera se vuelve un recuerdo que quiero cuidar."],
-    ["25-4", "Un poco de pizza, el carrito y tú mirándome de ladito. No necesito un lugar elegante para sentirme feliz, me basta con compartir mi ratito contigo."],
-    ["25-2", "Esta salió movidita y con mi dedo colado, pero la quiero igual, porque ahí estás tú, haciéndome tu señal y sonriendo bonito."],
-    [1, "Hay escenas en las que no te das cuenta de que te estoy mirando, y en todas ellas yo estoy pensando lo afortunado que soy."],
-    [3, "Si pudiera poner pausa en algún momento, sería en uno así, contigo cerquita, sin apuro y sin querer estar en ningún otro lugar."],
-    ["25-5", "Ese pulgarcito arriba me saca una sonrisa siempre. Ojalá yo sepa hacerte sentir así de bien muchas veces más, mi niña."],
+    [4, "¡Luces, cámara y esa sonrisa tuya! Con ella empieza mi película favorita, mi amor, porque cuando te ríes así todo se me pone de fiesta por dentro."],
+    ["25-3", "Mírate brillando más que el sol y que toda la feria junta. ¡Qué bonito es verte feliz! Ojalá me toque provocarte muchísimas risas como esta."],
+    [6, "Tú, un postre gigante y yo encantado de la vida. ¡Qué rico es compartir contigo! Aunque lo más dulce de esa mesa, sin ninguna duda, eras tú."],
+    ["25-4", "Pizza, carrito y la mejor compañía del mundo. ¿Para qué pedir más? Contigo cualquier sitio se vuelve mi lugar preferido, mi niña hermosa."],
+    ["25-2", "¡Foto movida y con dedo invitado! Igual me encanta, porque salió como somos: sin poses, con risas y con esas ganas tan bonitas de estar juntos."],
+    [1, "Calladita con tu celular y yo mirándote como tonto, feliz de la vida. Hasta cuando no haces nada, mi amor, consigues enamorarme un poquito más."],
+    [3, "Cabecita con cabecita, así quiero ver muchas películas más. La mejor parte nunca estuvo en la pantalla, siempre estuvo sentada a mi ladito."],
+    ["25-5", "¡Pulgar arriba para nosotros! Porque nos queremos, nos cuidamos y todavía tenemos un montón de aventuras lindas esperándonos, mi bella niña."],
     ["fryda"],
-    [2, "Mi querida Valery, gracias por estar, por sonreírme y por dejarme quererte de la manera más sincera que sé."],
-    ["25-1", "Juntos otra vez, cabecita con cabecita. Quiero seguir acumulando fotos así contigo, muchísimas, hasta que no nos alcance la memoria del celular."],
-    [5, "Y si esta película tuviera que tener un título, sería tu nombre, porque mi Navidad más bonita eres tú."]
+    [2, "¡Miren qué pareja tan bonita! Mi querida Valery, contigo sonrío con todo, y esa alegría que me das es el regalo más lindo que pude recibir."],
+    ["25-1", "Otra juntitos, y que vengan mil más. Quiero celebrar contigo los días grandes y también los chiquitos, abrazándote fuerte en cada uno de ellos."],
+    [5, "Y para el final, ese besito que me llena el corazón. ¡Feliz Navidad, mi amor! Te amo muchísimo, hoy y todos los días que sigan viniendo."]
   ];
   function pelicula() {
     const ov = U.abrirCapa("d25", "Nuestra película");
     const son = new Audio("media/musica/musica-dia-25.mp3"); son.loop = true; son.volume = .35;
     const iv = setInterval(() => { son.muted = U.silencio(); }, 400); U.alCerrar(() => { clearInterval(iv); son.pause(); });
     const cont = el("div", "d25-cont"); ov.appendChild(cont);
+    const fondo = el("div", "d25-fondo"); fondo.setAttribute("aria-hidden", "true"); ov.insertBefore(fondo, cont);
+    const az = (a, b) => a + Math.random() * (b - a);
+    const piezas = (c, n, t) => Array.from({ length: n }, (_, i) => `<i class="${c}" style="left:${az(2, 94)}%;top:${az(5, 85)}%;--r:${-az(0, 9)}s;--d:${az(5, 10)}s;--h:${i * 47 % 360}">${t || ""}</i>`).join("");
+    function escena(e) {
+      if (fondo.dataset.e === e) return; fondo.dataset.e = e; fondo.className = "d25-fondo " + e;
+      fondo.innerHTML = piezas("copo", 24, "❄") + piezas("luz", 14) + (e === "cine" ? piezas("corazon", 10, "💗") : piezas("fuego", e === "fiesta" ? 12 : 6)) + (e === "juego" ? '<span class="a">🎄</span><span class="b">🎁</span>' : "");
+    }
+    escena("portada");
     let k = -1, giro = 0;
-    cont.innerHTML = `<div class="d25-pantalla"><h3>Mi Navidad eres tú</h3></div><p class="d25-sub" aria-live="polite">Feliz Navidad, mi bella niña. Gira la manivela con tu dedito para que empiece nuestra película.</p><button type="button" class="d25-rueda" aria-label="Manivela del proyector"><i></i></button>`;
+    cont.innerHTML = `<div class="d25-pantalla"><div class="d25-portada"><b>🎄✨</b><h2>¡Feliz Navidad, mi amor!</h2><h3>Mi Navidad eres tú</h3><b>💝</b></div></div><p class="d25-sub" aria-live="polite">¡Despierta, que hoy es Navidad! Preparé una película donde la protagonista eres tú. Gira la manivela con tu dedito y que empiece la función 🎬</p><button type="button" class="d25-rueda" aria-label="Manivela del proyector"><i></i></button>`;
     const pant = cont.querySelector(".d25-pantalla"), sub = cont.querySelector(".d25-sub"), rueda = cont.querySelector(".d25-rueda"), aspa = rueda.querySelector("i");
     function avanza() {
       if (!U.silencio() && son.paused) son.play().catch(() => {});
-      if (++k >= ESC.length) return final();
+      if (++k >= ESC.length) return FX.amorD25(ov, cont, final, escena);
       const [n, t] = ESC[k]; U.campanita(k);
       if (n === "fryda") {
-        pant.innerHTML = `<h3>Intermedio</h3><button type="button" class="d25-fryda" aria-label="Fryda">🐕</button>`;
-        sub.textContent = "Alguien se metió en la película… tócala antes de que se vaya 🐾";
-        pant.querySelector("button").onclick = () => { sub.textContent = "¡Fryda quería salir en nuestra película! Gira la manivela para seguir."; U.arpegio(); };
-      } else { pant.innerHTML = `<img src="media/fotos/${String(n).includes('-') ? 'dia' + n : 'dia24-' + n}.jpg" alt="Escena ${k + 1}">`; sub.textContent = t; }
+        escena("juego"); cont.hidden = true;
+        const sala = el("div", "d24-cont d25-sala"); ov.appendChild(sala);
+        FX.frydaD24(ov, sala, () => { sala.remove(); cont.hidden = false; escena("cine"); avanza(); }, true);
+      } else { escena("cine"); pant.innerHTML = `<img class="e${k % 4}" src="media/fotos/${String(n).includes('-') ? 'dia' + n : 'dia24-' + n}.jpg" alt="Escena ${k + 1}">`; sub.textContent = t; }
     }
     function final() {
-      U.arpegio();
-      cont.innerHTML = `<p class="d25-sub">La siguiente escena todavía no la filmamos, es la que nos falta vivir. ¿Qué quieres que grabemos juntos?</p><textarea rows="5" aria-label="Nuestra próxima escena" placeholder="Escríbelo aquí…"></textarea><button type="button" class="d25-btn">Enviármelo por WhatsApp 💚</button><p class="d25-sub">Te quiero muchísimo. Continuará… ❤️</p>`;
+      U.arpegio(); escena("fiesta");
+      cont.innerHTML = `<h2 class="d25-titulo">¡Feliz Navidad, mi amor!</h2><p class="d25-sub">La siguiente escena todavía no la filmamos, es la que nos falta vivir. ¿Qué quieres que grabemos juntos?</p><textarea rows="5" aria-label="Nuestra próxima escena" placeholder="Escríbelo aquí…"></textarea><button type="button" class="d25-btn">Enviármelo por WhatsApp 💚</button><p class="d25-sub">¡Feliz Navidad, mi amor! Te amo muchísimo. Continuará… ❤️</p><p class="d25-sub">Protagonista: mi querida Valery · Con Fryda 🐾 · Hecho con todo mi corazón</p>`;
       const a = cont.querySelector("textarea");
       try { a.value = localStorage.getItem("valery-d25-escena") || ""; } catch (e) {}
       a.oninput = () => { try { localStorage.setItem("valery-d25-escena", a.value); } catch (e) {} };

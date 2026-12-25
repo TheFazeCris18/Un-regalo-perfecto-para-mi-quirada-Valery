@@ -22,9 +22,10 @@
       [0, .25].forEach(d => { const o = C.createOscillator(), g = C.createGain(), t = C.currentTime + d; o.type = "sawtooth"; o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(260, t + .15); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .17); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t + .18); });
     } catch (e) {}
   }
-  FX.frydaD24 = function (ov, cont, seguir) {
+  FX.frydaD24 = function (ov, cont, seguir, navidad) {
+    const nav = s => navidad ? s.replace(/Nochebuena/g, "Navidad") : s;
     let vivo = true, amor = 0; U.alCerrar(() => { vivo = false; });
-    cont.innerHTML = `<p class="d24-txt" aria-live="polite">Fryda te estaba esperando. Acaríciale la cabeza o el lomo 🐾</p><div class="d24-amor"><i></i></div><div class="d24-escena"></div><div class="d24-juegos">${Object.keys(J).map(k => `<button type="button" data-a="${k}">${J[k][0]}</button>`).join("")}<button type="button" data-a="voz">🎤 Llamar</button><button type="button" data-a="seguir">Seguir 💗</button></div>`;
+    cont.innerHTML = `<p class="d24-txt" aria-live="polite">${navidad ? "¡Feliz Navidad, mi amor! Fryda se coló en nuestra película con muchas ganas de jugar contigo 🐾" : "Fryda te estaba esperando. Acaríciale la cabeza o el lomo 🐾"}</p><div class="d24-amor"><i></i></div><div class="d24-escena"></div><div class="d24-juegos">${Object.keys(J).map(k => `<button type="button" data-a="${k}">${J[k][0]}</button>`).join("")}<button type="button" data-a="voz">🎤 Llamar</button><button type="button" data-a="seguir">Seguir 💗</button></div>`;
     const txt = cont.querySelector("p"), caja = cont.querySelector(".d24-escena"), barra = cont.querySelector(".d24-amor i"), q = a => cont.querySelector(`[data-a="${a}"]`);
     q("seguir").onclick = () => { vivo = false; seguir(); };
     carga().then(monta).catch(() => { txt.textContent = "Fryda no pudo cargar. Revisa tu internet y vuelve a abrir el regalo."; });
@@ -78,7 +79,7 @@
       const pelota = bola(esc, M(0xc8e83a), 0, .2, 0, .2), hueso = G(esc, 0, 0, 0);
       [-.2, .2].forEach(x => [-.06, .06].forEach(y => bola(hueso, claro, x, y, 0, .09))); bola(hueso, claro, 0, 0, 0, .22, .06, .06);
       let modo = "", t0 = 0, ahora = 0, mira = [0, 0];
-      const di = s => { txt.textContent = s; };
+      const di = s => { txt.textContent = nav(s); };
       const carino = () => {
         amor = Math.min(amor + 1, 6); barra.style.width = amor / 6 * 100 + "%";
         const c = el("i", "d24-cae", "💗"); c.style.left = 20 + Math.random() * 60 + "%"; ov.appendChild(c); setTimeout(() => c.remove(), 4000);
