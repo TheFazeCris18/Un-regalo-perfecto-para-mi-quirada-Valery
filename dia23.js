@@ -228,6 +228,7 @@
   ];
   const CIERRE = "Cada cuadrito es un día que me acercó un poquito más a ti, mi niña, y esta película todavía no termina: lo mejor lo seguimos filmando juntos.";
   const FOTO20 = "media/fotos/dia20-noche.jpg";
+  const FOTOS = [...[1, 2, 3, 4, 5, 6].map(n => `media/fotos/dia24-${n}.jpg`), ...[1, 2, 3, 4, 5].map(n => `media/fotos/dia25-${n}.jpg`)];
   function fondoCine(ov, P) {
     const c = el("canvas", "d23-bg"); ov.insertBefore(c, ov.firstChild); const x = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
     const g = document.createElement("canvas"); g.width = g.height = 96; const gx = g.getContext("2d"), im = gx.createImageData(96, 96);
@@ -270,7 +271,9 @@
     const intro = () => { proy.className = "d23-proy cambia"; proy.replaceChildren(el("span", "ico", "🎞️"), el("span", "tit", "Nuestros días"), el("span", "lin", "Cada cuadrito es un día que abriste. Desliza la tira, o toca uno, y te cuento qué pensaba yo en ese momento.")); };
     const proyecta = (i) => {
       const d = G[i] || {}, futuro = i > 22, num = el("span", "num", i === 22 ? "HOY · DÍA 23" : futuro ? "DÍA " + (i + 1) + " · POR FILMAR" : "DÍA " + (i + 1));
-      let ico; if (i === 19) { ico = el("span", "foto", '<img alt="" src="' + FOTO20 + '">'); ico.querySelector("img").onerror = () => { ico.replaceWith(el("span", "ico", d.icon || "🔎")); }; } else ico = el("span", "ico", futuro ? "✨" : d.icon || "✦");
+      const dibujo = () => el("span", "ico", futuro ? "✨" : d.icon || "✦");
+      let ico = dibujo();
+      if (!futuro) { ico = el("span", "foto d23-recuerdo", '<img alt="Un recuerdo de nosotros" src="' + (i === 19 ? FOTO20 : FOTOS[i % FOTOS.length]) + '">'); ico.querySelector("img").onerror = () => ico.replaceWith(dibujo()); }
       const tit = el("span", "tit"), lin = el("span", "lin"); tit.textContent = futuro ? "Todavía en blanco" : d.title || ""; lin.textContent = LIN[i];
       proy.className = "d23-proy"; void proy.offsetWidth; proy.className = "d23-proy cambia"; proy.replaceChildren(num, ico, tit, lin);
       if (fr[i].classList.contains("dormido")) proy.appendChild(el("span", "nota", "Este día lo dejaste dormido, mi niña, pero acá sigue esperándote."));

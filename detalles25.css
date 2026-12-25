@@ -1,0 +1,6 @@
+:where(.d24-cont,.d25-cont) > :where(*){animation:det-entra .8s ease backwards}
+.det-fila{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.d25-cont:has(.det-fila){justify-content:safe center;overflow:auto;gap:8px}
+.d25-cont:has(.det-fila) > *{flex-shrink:0}
+@keyframes det-entra{from{opacity:0;transform:translateY(18px) scale(.97);filter:brightness(1.8) blur(4px)}}
+@media (prefers-reduced-motion:reduce){:where(.d24-cont,.d25-cont) > :where(*){animation:none}}

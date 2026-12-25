@@ -16,7 +16,7 @@
     const ov = U.abrirCapa("d24", "El regalo grande");
     const son = new Audio("media/musica/musica-dia-24.mp3"); son.loop = true; son.volume = .35;
     const toca = () => { if (!U.silencio() && son.paused) son.play().catch(() => {}); }; toca();
-    const iv = setInterval(() => { son.muted = U.silencio(); }, 400); U.alCerrar(() => { clearInterval(iv); son.pause(); });
+    const iv = setInterval(() => { son.muted = U.silencio() || !!window.vozFryda; }, 400); U.alCerrar(() => { clearInterval(iv); son.pause(); });
     const cont = el("div", "d24-cont"); ov.appendChild(cont); FX.fondoD24(ov, cont);
     function lluvia(cant) { for (let i = 0; i < cant; i++) { const c = el("i", "d24-cae", i % 3 ? "❄" : "💗"); c.style.cssText = `left:${rnd(0, 96)}%;animation-delay:${rnd(0, 1.5)}s`; ov.appendChild(c); setTimeout(() => c.remove(), 6000); } }
     function regalo() {

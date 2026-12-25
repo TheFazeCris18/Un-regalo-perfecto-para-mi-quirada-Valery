@@ -183,3 +183,6 @@
 @keyframes d23parpa{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
 @keyframes d23llama2{from{transform:scale(1,.92) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.d23-fa .bal,.d23-fa.enc .luz,.d23-fa .llama{animation:none!important}.d23-fa{transition:none}}
+
+.d23-proy .foto.d23-recuerdo{display:block;flex:0 1 auto;min-height:70px;width:92%;height:34vh;margin:4px 0;padding:0;border:0;background:none;box-shadow:none;rotate:0deg;transform:none}
+.d23-proy .foto.d23-recuerdo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}

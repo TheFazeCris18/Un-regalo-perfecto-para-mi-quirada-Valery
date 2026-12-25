@@ -5,7 +5,7 @@
   const CDN = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
   const carga = () => window.THREE ? Promise.resolve() : new Promise((ok, mal) => { const s = document.createElement("script"); s.src = CDN; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
   const J = { /* botón, segundos, frase */
-    llama: ["📣 ¡Fryda!", 3, "¡Te escuchó! Viene corriendo, moviendo la colita solo para ti."],
+    llama: ["📣 ¡Fryda!", 4, "¡Te escuchó! Viene corriendo, moviendo la colita solo para ti."],
     sienta: ["🐕 Siéntate", 5, "Mírala qué obediente, sentadita y esperando tu cariño."],
     pata: ["🐾 Patita", 4, "Te da su patita, como diciendo que contigo se siente segura."],
     vuelta: ["🌀 Vuelta", 2.2, "¡Una vueltita para ti! Quiere verte sonreír."],
@@ -19,7 +19,7 @@
     if (U.silencio()) return;
     try {
       const C = guau.c || (guau.c = new (window.AudioContext || window.webkitAudioContext)());
-      [0, .25].forEach(d => { const o = C.createOscillator(), g = C.createGain(), t = C.currentTime + d; o.type = "sawtooth"; o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(260, t + .15); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .17); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t + .18); });
+      C.resume(); [0, .32].forEach(d => { const o = C.createOscillator(), g = C.createGain(), f = C.createBiquadFilter(), t = C.currentTime + d; f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 1.2; o.type = "square"; o.frequency.setValueAtTime(380, t); o.frequency.linearRampToValueAtTime(680, t + .04); o.frequency.exponentialRampToValueAtTime(230, t + .2); g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.45, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(f); f.connect(g); g.connect(C.destination); o.start(t); o.stop(t + .24); });
     } catch (e) {}
   }
   FX.frydaD24 = function (ov, cont, seguir, navidad) {
@@ -36,6 +36,7 @@
       const esc = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, .1, 60); cam.position.set(0, 2.8, 8.4); cam.lookAt(0, 1.3, 0);
       esc.add(new T.HemisphereLight(0xfff6ee, 0x44385e, .85));
       const sol = new T.DirectionalLight(0xffe8c0, .65); sol.position.set(3, 6, 4); sol.castShadow = true; esc.add(sol);
+      const borde = new T.DirectionalLight(0xff9fd0, .55); borde.position.set(-4, 3, -5); esc.add(borde);
       const M = c => new T.MeshLambertMaterial({ color: c });
       const gris = M(0x7f8288), plata = M(0xa9abad), claro = M(0xdedad1), oscuro = M(0x52545b), negro = M(0x131116), rosa = M(0xff7f96), rojo = M(0xd63a63), oro = M(0xffd15c), blanco = M(0xffffff);
       const geo = new T.SphereGeometry(1, 20, 16), pelo = new T.ConeGeometry(1, 1, 5);
@@ -43,11 +44,14 @@
       const bola = (p, m, x, y, z, a, b, c) => { const o = malla(p, geo, m, x, y, z); o.scale.set(a, b || a, c || a); return o; };
       /* mechones de pelo sobre una forma */
       const felpa = (p, m, x, y, z, a, b, c, n, largo) => {
-        for (let i = 0; i < n; i++) {
-          const v = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - v * v), f = i * 2.4, d = new T.Vector3(Math.cos(f) * r, v, Math.sin(f) * r);
-          const o = malla(p, pelo, m, x + d.x * a, y + d.y * b, z + d.z * c); o.scale.set(.045, largo, .045); o.castShadow = false;
-          o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.add(new T.Vector3(0, -.8, -.5)).normalize());
+        const N = n * 4, im = new T.InstancedMesh(pelo, M(0xffffff), N), u = new T.Object3D(), col = new T.Color(), arriba = new T.Vector3(0, 1, 0);
+        for (let i = 0; i < N; i++) {
+          const v = 1 - 2 * (i + .5) / N, q = Math.sqrt(1 - v * v), f = i * 2.39996, d = new T.Vector3(Math.cos(f) * q, v, Math.sin(f) * q);
+          u.position.set(x + d.x * a, y + d.y * b, z + d.z * c); u.scale.set(.024, largo * (.55 + Math.random() * .6), .024);
+          u.quaternion.setFromUnitVectors(arriba, d.add(new T.Vector3((Math.random() - .5) * .4, -.9, -.5)).normalize()); u.updateMatrix();
+          im.setMatrixAt(i, u.matrix); im.setColorAt(i, col.copy(m.color).multiplyScalar(.82 + Math.random() * .36));
         }
+        p.add(im);
       };
       const G = (p, x, y, z) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
       const suelo = malla(esc, new T.CircleGeometry(3.4, 48), M(0xe6edfb), 0, 0, 0); suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true;
@@ -66,13 +70,14 @@
       bola(cab, gris, 0, .02, 0, .53, .5, .48); felpa(cab, gris, 0, .06, -.06, .5, .46, .44, 120, .15);
       bola(cab, plata, 0, -.16, .45, .29, .23, .36); bola(cab, negro, 0, -.03, .82, .13, .095, .09); bola(cab, blanco, -.04, .01, .9, .022);
       const boca = G(cab, 0, -.34, .42); bola(boca, oscuro, 0, -.04, .08, .17, .06, .22); felpa(boca, claro, 0, -.1, .12, .17, .1, .2, 45, .2);
+      bola(cab, claro, 0, -.13, .6, .21, .16, .22); [-.05, .05].forEach(x => bola(cab, oscuro, x, -.05, .905, .024, .018, .012)); bola(cab, oscuro, 0, -.19, .815, .012, .07, .012);
       const lengua = bola(boca, rosa, 0, -.04, .28, .09, .03, .15);
       const ojos = [], orejas = [];
       [-1, 1].forEach(s => {
         bola(cab, claro, s * .19, -.25, .64, .19, .17, .2); felpa(cab, claro, s * .2, -.32, .62, .17, .2, .17, 55, .25);
         felpa(cab, claro, s * .23, .25, .42, .17, .06, .08, 30, .2);
         const ojo = G(cab, s * .22, .09, .45); bola(ojo, negro, 0, 0, 0, .085); bola(ojo, M(0x6b4326), 0, -.015, .045, .05); bola(ojo, negro, 0, -.015, .08, .03); bola(ojo, blanco, -.025, .03, .085, .02); ojos.push(ojo);
-        const or = G(cab, s * .36, .38, 0); bola(or, gris, s * .06, .08, 0, .17, .17, .08); bola(or, oscuro, s * .2, -.02, .09, .15, .25, .06).rotation.z = s * .6; orejas.push(or);
+        const or = G(cab, s * .34, .4, 0); const base = malla(or, new T.ConeGeometry(.2, .3, 4), gris, s * .05, .1, 0); base.scale.z = .45; base.rotation.z = -s * .45; const solapa = malla(or, new T.ConeGeometry(.17, .38, 4), oscuro, s * .2, .06, .12); solapa.scale.z = .35; solapa.rotation.set(-.35, 0, Math.PI + s * .55); felpa(or, oscuro, s * .14, .14, .04, .14, .07, .07, 14, .08); orejas.push(or);
       });
       const gorro = G(cab, .12, .5, -.02); gorro.visible = false; gorro.rotation.z = -.3;
       malla(gorro, new T.ConeGeometry(.3, .6, 20), rojo, 0, .28, 0); bola(gorro, blanco, 0, 0, 0, .33, .09, .33); bola(gorro, blanco, 0, .6, 0, .1);
@@ -89,17 +94,29 @@
       const haz = (m, frase) => {
         modo = m; t0 = ahora; di(frase || J[m][2]);
         if (m === "gorro") gorro.visible = !gorro.visible;
-        if (m === "ladra" || m === "llama") guau(); else U.campanita(3);
+        if (m === "ladra") guau(); else if (m === "llama") setTimeout(() => { if (vivo) guau(); }, 1300); else U.campanita(3);
         carino();
       };
       Object.keys(J).forEach(k => { q(k).onclick = () => haz(k); });
+      let escucha = null, sordo = 0;
+      const calla = () => { const x = escucha; escucha = null; window.vozFryda = false; q("voz").textContent = "🎤 Llamar"; if (x) x.abort(); };
+      U.alCerrar(calla); q("seguir").addEventListener("click", calla);
       q("voz").onclick = () => {
+        if (escucha) { calla(); return di("Dejé de escuchar. Toca el micrófono cuando quieras volver a llamarla."); }
         const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!R) return di("Este navegador no me deja escucharte, usa el botón ¡Fryda! 💗");
-        const r = new R(); r.lang = "es-PE"; r.maxAlternatives = 5;
-        r.onresult = e => [...e.results[0]].some(a => /fr[iy]+da|frida/i.test(a.transcript)) ? haz("llama") : di("Fryda ladeó la cabecita… llámala otra vez por su nombre.");
-        r.onerror = () => di("No pude escucharte, usa el botón ¡Fryda! 💗");
-        di("Te escucho… di «Fryda»"); r.start();
+        if (!R) return di("Este navegador no me deja escucharte. Ábrelo en Chrome, o usa el botón ¡Fryda! 💗");
+        try { (guau.c || (guau.c = new (window.AudioContext || window.webkitAudioContext)())).resume(); } catch (e) {}
+        const x = new R(); x.lang = "es-PE"; x.continuous = true; x.interimResults = false;
+        x.onresult = e => {
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (!e.results[i].isFinal || Date.now() < sordo) continue;
+            sordo = Date.now() + 2600; const dicho = e.results[i][0].transcript.trim();
+            haz("llama", /fr[iy]+da|fri[td]a/i.test(dicho) ? "¡Reconoció su nombre! Fryda corre hacia ti y te ladra feliz 🐶" : "Te escuchó: «" + dicho + "». Mira, se acerca y te responde con un guau 🐶");
+          }
+        };
+        x.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|network/.test(e.error)) { calla(); di("No pude usar el micrófono. Dale permiso en el navegador, o usa el botón ¡Fryda! 💗"); } };
+        x.onend = () => { if (escucha === x && vivo && caja.isConnected) setTimeout(() => { if (escucha === x) try { x.start(); } catch (e) {} }, 250); };
+        escucha = x; window.vozFryda = true; q("voz").textContent = "🔴 Escuchando"; di("Te estoy escuchando… llámala: «¡Fryda, ven!»"); x.start();
       };
       const rayo = new T.Raycaster(), lienzo = ren.domElement;
       const punto = e => { const r = lienzo.getBoundingClientRect(); return new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); };
@@ -126,7 +143,7 @@
         va(torso.position, "y", dur ? .55 : sent ? .95 : 1.15 + Math.sin(ahora * 2.4) * .015);
         patas.forEach((p, i) => {
           const atras = i > 1;
-          let rx = corre ? Math.sin(k * 15 + (i % 3 ? Math.PI : 0)) * .7 : 0;
+          let rx = corre && !(modo === "llama" && k > 1.2) ? Math.sin(k * 15 + (i % 3 ? Math.PI : 0)) * .7 : 0;
           if (sent && atras) rx = -1.45; if (dur) rx = -1.5;
           if (modo === "pata" && i === 1) rx = -1.35 + Math.sin(k * 7) * .15;
           va(p.rotation, "x", rx); va(p.position, "y", dur ? .35 : sent ? (atras ? .32 : 1.12) : 1.05);
@@ -139,9 +156,9 @@
         ojos.forEach(o => va(o.scale, "y", cierra ? .1 : 1));
         orejas.forEach((o, i) => va(o.rotation, "z", (i ? 1 : -1) * (corre ? Math.sin(k * 15) * .3 : modo === "ladra" ? -.25 : 0)));
         cola.rotation.z = Math.sin(ahora * (dur ? 1.5 : modo ? 20 : 7)) * (dur ? .1 : .55);
-        boca.rotation.x = modo === "ladra" ? Math.abs(Math.sin(k * 12.5)) * .5 : 0;
+        boca.rotation.x = modo === "ladra" || (modo === "llama" && k > 1.3 && k < 2.1) ? Math.abs(Math.sin(k * 12.5)) * .5 : 0;
         lengua.visible = !dur; lengua.position.z = .28 + Math.sin(ahora * 10) * .02;
-        perra.position.z = modo === "llama" ? fase * 1.4 : 0;
+        va(perra.position, "z", modo === "llama" ? 1.7 : 0);
         perra.position.x = modo === "pelota" ? fase * 1.3 : 0;
         perra.position.y = modo === "panza" ? Math.abs(Math.sin(k * 8)) * .25 : modo === "vuelta" ? Math.sin(Math.min(k / 2, 1) * Math.PI) * .4 : 0;
         perra.rotation.y = modo === "vuelta" ? Math.min(k / 2, 1) * Math.PI * 2 - .4 : modo === "pelota" ? (k < 2 ? 1.1 : -1.1) : modo === "panza" ? -.4 + Math.sin(k * 14) * .2 : sent ? -.6 : dur ? -.9 : -.4;

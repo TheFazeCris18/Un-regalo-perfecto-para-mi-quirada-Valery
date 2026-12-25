@@ -20,7 +20,7 @@
   function pelicula() {
     const ov = U.abrirCapa("d25", "Nuestra película");
     const son = new Audio("media/musica/musica-dia-25.mp3"); son.loop = true; son.volume = .35;
-    const iv = setInterval(() => { son.muted = U.silencio(); }, 400); U.alCerrar(() => { clearInterval(iv); son.pause(); });
+    const iv = setInterval(() => { son.muted = U.silencio() || !!window.vozFryda; }, 400); U.alCerrar(() => { clearInterval(iv); son.pause(); });
     const cont = el("div", "d25-cont"); ov.appendChild(cont);
     const fondo = el("div", "d25-fondo"); fondo.setAttribute("aria-hidden", "true"); ov.insertBefore(fondo, cont);
     const az = (a, b) => a + Math.random() * (b - a);
