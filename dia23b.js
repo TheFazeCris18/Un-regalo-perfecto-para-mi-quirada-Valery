@@ -61,6 +61,7 @@
       for (let k = 0; k < 70; k++) { const a = rnd(0, TAU), s = rnd(60, 260); P.push({ x: ov.clientWidth / 2, y: ov.clientHeight * .25, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: rnd(1.2, 2.4), s: rnd(1.6, 3.4), c: rgb(pick(COL)) }); }
       cuenta.textContent = "★ el árbol está encendido ★";
       decir("Mira qué bonito quedó, mi niña. Cada luz es algo tuyo que me hace feliz, y todavía me faltaron muchas.");
+      setTimeout(() => { if (vivo) FX.granFinal(ov, { e: ["🎄", "⭐", "💡"], titulo: "Nuestro árbol encendido", texto: "Trece luces y ninguna alcanza para todo lo que me haces sentir. Gracias por iluminar mis días, mi niña." }); }, 4500);
     }
   };
 
@@ -87,6 +88,7 @@
     function cierre() {
       if (!vivo) return; U.arpegio(); bolsa.classList.add("parte"); sdd("valery-d23-caine", "1");
       decir("¡Listo, todo entregado! Día 23 completo 🎄 Mañana es Nochebuena, pero esta noche ya hiciste feliz a quien te quiere.");
+      setTimeout(() => { if (vivo) FX.granFinal(ov, { e: ["🎁", "🎀", "🌟"], titulo: "¡Función cumplida!", texto: "Todos los regalos llegaron a su trineo. Y el que más quiero entregarte es mi cariño, hoy y siempre." }); }, 4500);
       for (let k = 0; k < 60; k++) { const a = rnd(0, TAU), s = rnd(50, 220); P.push({ x: ov.clientWidth / 2, y: ov.clientHeight * .5, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, l: rnd(1, 2.2), s: rnd(1.5, 3), c: rgb(pick(COL)) }); }
     }
   };
@@ -104,7 +106,7 @@
         if (!vivo || n >= o.l.length) return; const b = el("button", "d23b-obj", o.e[n % o.e.length]); b.type = "button"; b.style.left = rnd(14, 74) + "%"; b.style.top = rnd(24, 54) + "%"; b.setAttribute("aria-label", o.aria || "Toca");
         b.onclick = () => { const r = b.getBoundingClientRect(), q = ov.getBoundingClientRect(); for (let k = 0; k < 14; k++) { const a = rnd(0, TAU), v = rnd(40, 150); P.push({ x: r.left - q.left + r.width / 2, y: r.top - q.top + r.height / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, l: rnd(.8, 1.5), s: rnd(1.5, 3), c: rgb(pick(COL)) }); }
           U.campanita(n % 6); if (navigator.vibrate) navigator.vibrate(15); b.classList.add("pop"); setTimeout(() => b.remove(), 350); decir(o.l[n]); n++; cnt.textContent = n + " / " + o.l.length;
-          if (n >= o.l.length) { setTimeout(() => { if (!vivo) return; U.arpegio(); decir(o.fin); }, 2600); } else setTimeout(poner, 900); };
+          if (n >= o.l.length) { setTimeout(() => { if (!vivo) return; U.arpegio(); decir(o.fin); setTimeout(() => { if (vivo) FX.granFinal(ov, { e: o.e, titulo: aria, texto: o.fin }); }, 2200); }, 2600); } else setTimeout(poner, 900); };
         ov.appendChild(b); };
       setTimeout(poner, 1500);
     };
