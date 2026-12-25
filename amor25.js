@@ -3,14 +3,14 @@
   "use strict";
   const FX = window.ValeryFX, U = FX._d6;
   const RAZONES = [
-    "Amo la paz que siento cuando sé que estás bien, porque tu tranquilidad se volvió parte de la mía.",
-    "Amo tu forma de mirar, mi Valery, porque en tus ojitos encuentro un lugar donde siempre quiero volver.",
-    "Amo escucharte, aunque me cuentes la cosita más pequeña, porque todo lo que viene de ti me importa.",
-    "Amo que seas tal como eres, con tus risas, tus silencios y tus ocurrencias; no te cambiaría nada.",
-    "Amo tomar tu mano y sentir que no necesito decir nada para que sepas que estoy contigo.",
-    "Amo las ganas que me das de ser mejor, para darte el cariño bonito que tú te mereces.",
-    "Amo imaginar lo que viene, porque en todos mis planes hay un espacio enorme con tu nombre.",
-    "Y te amo a ti, entera, más de lo que me alcanzan las palabras. Eres mi regalo más grande."
+    "Amo cómo tu risa me desarma: llego cansado, preocupado, lo que sea, y basta escucharla para volver a estar bien.",
+    "Amo tus ojitos cuando me miran sin decir nada, porque ahí entiendo todo lo que las palabras no alcanzan.",
+    "Amo que me cuentes tu día, desde lo más grande hasta lo más chiquito, como si yo fuera tu lugar seguro.",
+    "Amo tus besitos, los que avisan y los que llegan de sorpresa, porque cada uno me recuerda la suerte que tengo.",
+    "Amo tu esfuerzo y tu valentía, incluso cuando dudas de ti, porque yo nunca he dudado de todo lo que puedes.",
+    "Amo tus manos junto a las mías, porque desde ahí cualquier problema se ve mucho más pequeño.",
+    "Amo la forma en que te detienes a mirar lo bonito, y me enseñas a verlo yo también.",
+    "Y te amo por ser tú, sin condiciones ni adornos. Eres el amor de mi vida, y te elegiría mil veces más."
   ];
   const P = [[50, 32], [68, 12], [90, 22], [82, 55], [50, 90], [18, 55], [10, 22], [32, 12]];
   FX.amorD25 = function (ov, cont, seguir, escena) {

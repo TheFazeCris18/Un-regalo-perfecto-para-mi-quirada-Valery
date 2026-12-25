@@ -200,35 +200,35 @@
      ===================================================================== */
   const TIRA = "valery-d23-tira";
   const LIN = [
-    "Empecé con una carta porque hay cosas que se dicen mejor con calma, y contigo siempre quise decirlas bien.",
-    "Entre todas esas fotos, tu sonrisa es lo que más se me queda, mi niña.",
-    "Quería que tuvieras un ratito de calma, y que esa música te abrazara un poquito de parte mía.",
-    "Quería que, aunque tu día estuviera lleno de cosas, llegara algo que te hiciera sonreír antes de seguir.",
-    "Ese día me imaginé la función a oscuras y a ti mirándola, y con eso ya me bastaba.",
-    "Desde que llegaste, mis días se sienten más claros, y esa caja de luz era mi forma de decírtelo.",
-    "Una compañerita para que la aventura fuera más bonita, aunque yo sé que contigo ya lo era.",
-    "Escondí palabras bajo un sello porque lo importante se abre con cuidado, igual que yo contigo.",
-    "Cada pieza era un pedacito de lo que siento, y me encantaba imaginarte juntándolas una por una.",
-    "Esa noche de estrellas y buganvilias la guardo como si fuera nuestra, mi niña.",
-    "Quise que Pomni te hiciera compañía un ratito, aunque la voz que más me gusta escuchar es la tuya.",
-    "Un mundo chiquito y tranquilo, como esas pausas bonitas que me dan ganas de tener contigo.",
-    "Lo bonito no se abre con prisa, y contigo yo tengo toda la paciencia del mundo.",
-    "Sin pasos perfectos ni nada medido: solo tú, la música y las luces, como me gusta verte, feliz.",
-    "Cada deseo de ese árbol era para ti: tranquilidad, valentía y mucha gente buena a tu lado.",
-    "Dos lucecitas que se encuentran… y yo pensando que ojalá todo encuentro bonito se parezca al nuestro.",
-    "Quería saber qué plan sencillo te haría feliz, porque contigo hasta lo más sencillo se vuelve especial.",
-    "Te guardé cerca del corazón, mi niña, porque ahí es donde siempre estás.",
-    "Si una estrella se lleva los deseos, que se lleve todos los tuyos y te los devuelva cumplidos.",
-    "Escondí recuerdos nuestros para que te acordaras de lo mucho que te quiero, y sonrieras al encontrarlos.",
-    "Quería que supieras lo orgullosa que puedes sentirte de ti, porque yo lo estoy desde hace tiempo.",
-    "Un pueblito de invierno para ti, y adentro, bien guardadito, todo lo que siento.",
-    "Y hoy estás aquí, recorriendo todo esto conmigo, y no sé cómo explicarte lo feliz que me hace.",
-    "Este cuadrito todavía está en blanco, pero ya tiene ganas de llenarse.",
-    "Y este también. Todavía queda historia por filmar, mi niña."
+    "Todo gran amor tiene una primera escena. En la nuestra haces la señal de paz y sonríes bajito, sin saber que ya eras mi lugar favorito del mundo.",
+    "Me pusiste dos vasos delante y el viento te despeinó sin permiso. Yo solo pensaba: que me toque compartir contigo todos los sabores que la vida tenga guardados.",
+    "Hay personas que iluminan una fiesta entera; tú iluminas hasta un ascensor. Bastó esa media sonrisa de rojo para que yo quisiera quedarme entre pisos.",
+    "Un salón, un panetón y el ruido de siempre. Y en medio de todo, esta certeza calladita: la Navidad sabe distinto desde que existes en mis días.",
+    "Tus besos quedaron pintados en mi cara como medallas. Que se borre el labial, amor, pero que nunca se borren las ganas de reírnos así.",
+    "Si me preguntan cómo se ve la felicidad, enseño esta foto: tú de lila al otro lado de la mesa y yo sonriendo como quien se ganó el premio mayor.",
+    "Guardas árboles en tu celular; yo te guardo a ti mirándolos. Quiero una vida entera para descubrir todo lo que tus ojos encuentran bonito.",
+    "Cierras los ojitos y sonríes, y el mundo se me pone en pausa. Mi mayor antojo, amor mío, siempre será verte así de contenta.",
+    "Entre tantas butacas, yo solo necesitaba una: la que estaba junto a ti. Ninguna película tiene un final que me guste más que tu cabecita cerca de la mía.",
+    "Tú mirabas la pantalla del celular y yo te miraba a ti. Hay amores que se declaran con grandes discursos; el mío también se declara entre tacos y papitas.",
+    "Aquella huaca ha visto pasar siglos, y aun así apuesto a que pocas veces vio algo tan lindo como tu risa despeinada por el viento.",
+    "Ni el cielo más despejado ni el jardín entero pudieron competir contigo. Eres esa belleza serena que uno mira y agradece en silencio.",
+    "Las buganvilias florecen un tiempo; lo que siento por ti florece todo el año, y cada vez con más color.",
+    "Dos bandejas, dos platitos de arroz, dos personas felices. Me encanta esa palabra cuando habla de nosotros: dos.",
+    "Con el escudo de la facultad en el pecho y el cansancio encima, sigues siendo preciosa. Algún día celebraremos tus logros, y yo estaré aplaudiendo más fuerte que nadie.",
+    "Apoyé la cabeza en tu hombro y sentí que había llegado a casa. No era un lugar, amor: eras tú.",
+    "Te seguí unos pasos atrás, mirando tu blusa roja y tu cabello. Te seguiría así cualquier camino, hasta que me des la mano y lo andemos a la par.",
+    "Perlitas en el vaso, rojo en las uñas y tú en tu mundo. Qué suerte la mía, que me dejas vivir en él.",
+    "Casi no había luz, y no hizo falta. Entre colores y sombras, tu carita junto a la mía brillaba más que todo lo demás.",
+    "Debajo de esa carpa de rayas me apoyé en ti y sonreí sin esfuerzo. Contigo la alegría no se posa ni se ensaya: simplemente sucede.",
+    "Mira esos ojitos tranquilos junto a los míos. Si pudiera pedirle algo al tiempo, sería seguir encontrándolos a mi lado, año tras año.",
+    "Volteaste sonriendo y me robaste el corazón otra vez. Puedes hacerlo las veces que quieras; es tuyo y no lo pienso reclamar.",
+    "Un beso tuyo en mi mejilla y el resto de la feria dejó de existir. Eres el amor de mi vida, y te quiero muchísimo más de lo que cabe en toda esta película.",
+    "Este cuadrito está en blanco porque lo más bonito aún no nos ha pasado.",
+    "Aquí guardo sitio para mañana, y para todas las mañanas en las que quiero seguir eligiéndote."
   ];
-  const CIERRE = "Cada cuadrito es un día que me acercó un poquito más a ti, mi niña, y esta película todavía no termina: lo mejor lo seguimos filmando juntos.";
-  const FOTO20 = "media/fotos/dia20-noche.jpg";
-  const FOTOS = [...[1, 2, 3, 4, 5, 6].map(n => `media/fotos/dia24-${n}.jpg`), ...[1, 2, 3, 4, 5].map(n => `media/fotos/dia25-${n}.jpg`)];
+  const CIERRE = "Veintitrés recuerdos y una sola verdad: eres el amor de mi vida. Gracias por existir, por quedarte y por dejarme quererte tanto. Esta película no tiene final, porque quiero seguir filmándola contigo. Te quiero muchísimo. 💗";
+  /* La foto N va en el día N; los cuadritos 24 y 25 quedan en blanco. */
+  const FOTOS = Object.fromEntries(Array.from({ length: 23 }, (_, i) => [i + 1, `media/fotos/d23-${i + 1}.jpg`]));
   function fondoCine(ov, P) {
     const c = el("canvas", "d23-bg"); ov.insertBefore(c, ov.firstChild); const x = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
     const g = document.createElement("canvas"); g.width = g.height = 96; const gx = g.getContext("2d"), im = gx.createImageData(96, 96);
@@ -273,7 +273,7 @@
       const d = G[i] || {}, futuro = i > 22, num = el("span", "num", i === 22 ? "HOY · DÍA 23" : futuro ? "DÍA " + (i + 1) + " · POR FILMAR" : "DÍA " + (i + 1));
       const dibujo = () => el("span", "ico", futuro ? "✨" : d.icon || "✦");
       let ico = dibujo();
-      if (!futuro) { ico = el("span", "foto d23-recuerdo", '<img alt="Un recuerdo de nosotros" src="' + (i === 19 ? FOTO20 : FOTOS[i % FOTOS.length]) + '">'); ico.querySelector("img").onerror = () => ico.replaceWith(dibujo()); }
+      if (!futuro && FOTOS[i + 1]) { ico = el("span", "foto d23-recuerdo", '<img alt="Un recuerdo de nosotros" src="' + FOTOS[i + 1] + '">'); ico.querySelector("img").onerror = () => ico.replaceWith(dibujo()); }
       const tit = el("span", "tit"), lin = el("span", "lin"); tit.textContent = futuro ? "Todavía en blanco" : d.title || ""; lin.textContent = LIN[i];
       proy.className = "d23-proy"; void proy.offsetWidth; proy.className = "d23-proy cambia"; proy.replaceChildren(num, ico, tit, lin);
       if (fr[i].classList.contains("dormido")) proy.appendChild(el("span", "nota", "Este día lo dejaste dormido, mi niña, pero acá sigue esperándote."));

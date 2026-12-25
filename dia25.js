@@ -4,18 +4,33 @@
   const FX = window.ValeryFX, U = FX._d6, { el } = U;
   const ABRE = Date.UTC(2026, 11, 25, 5, 0, 0);
   const ESC = [
-    [4, "¡Luces, cámara y esa sonrisa tuya! Con ella empieza mi película favorita, mi amor, porque cuando te ríes así todo se me pone de fiesta por dentro."],
-    ["25-3", "Mírate brillando más que el sol y que toda la feria junta. ¡Qué bonito es verte feliz! Ojalá me toque provocarte muchísimas risas como esta."],
-    [6, "Tú, un postre gigante y yo encantado de la vida. ¡Qué rico es compartir contigo! Aunque lo más dulce de esa mesa, sin ninguna duda, eras tú."],
-    ["25-4", "Pizza, carrito y la mejor compañía del mundo. ¿Para qué pedir más? Contigo cualquier sitio se vuelve mi lugar preferido, mi niña hermosa."],
-    ["25-2", "¡Foto movida y con dedo invitado! Igual me encanta, porque salió como somos: sin poses, con risas y con esas ganas tan bonitas de estar juntos."],
-    [1, "Calladita con tu celular y yo mirándote como tonto, feliz de la vida. Hasta cuando no haces nada, mi amor, consigues enamorarme un poquito más."],
-    [3, "Cabecita con cabecita, así quiero ver muchas películas más. La mejor parte nunca estuvo en la pantalla, siempre estuvo sentada a mi ladito."],
-    ["25-5", "¡Pulgar arriba para nosotros! Porque nos queremos, nos cuidamos y todavía tenemos un montón de aventuras lindas esperándonos, mi bella niña."],
+    ["dia24-4", "Se abre el telón y apareces tú, volteando con esa sonrisa. Desde esa escena ya sabía que no querría mirar ninguna otra película."],
+    ["d25x-14", "Señal de paz, lentes rosaditos y yo asomando a tu lado. Quién diría que en un pedacito de pasto cabía tanta felicidad."],
+    ["d25x-18", "Caminabas delante con tu mochila y tu ganchito, sin posar. Así de sencilla me encantas: de espaldas también reconocería al amor de mi vida."],
+    ["d25x-17", "Entre palmeras y amigos, tú sonreías mirando a lo lejos. Había mucha gente alrededor, pero mis ojos ya habían elegido dónde quedarse."],
+    ["d25x-11", "Tú distraída en el pasto y yo sonriendo como bobo. Estar cerquita, sin hacer nada especial, es uno de mis planes preferidos."],
+    ["d25x-9", "Mirando el mar con la carita en tu mano. Daría lo que fuera por saber qué pensabas, y ojalá en alguna de esas olas estuviera yo."],
+    ["d25x-10", "Flores encendidas y tú cuidándolas con la mirada. Tienes una ternura que hace que todo lo que tocas parezca más bonito."],
+    ["d25x-15", "Me acercas los dos vasos y sonríes. Lo mío, lo tuyo… me gusta cómo poquito a poco todo se va volviendo nuestro."],
+    ["d25x-16", "Bajando la escalera, con la Navidad colgada en los techos. Yo no miraba las vitrinas: la única joya que me importaba iba delante de mí."],
+    ["d25x-20", "Te veo adelantarte de rojo y sonrío. Camina tranquila, mi amor, que yo siempre voy a querer llegar a donde tú vayas."],
+    ["dia25-2", "Foto movida y con dedo invitado, y aun así la adoro. Lo nuestro no necesita salir perfecto para ser perfecto para mí."],
+    ["d25x-7", "Estiro el brazo para que entremos los dos. Si pudiera, lo estiraría hasta atrapar también cada tarde que nos falta."],
+    ["dia24-6", "Tres cerezas sobre un postre gigante y tú pensando por dónde empezar. Yo, en cambio, lo tenía claro: mi parte dulce eres tú."],
+    ["dia24-1", "Tu carita iluminada por el celular antes de la función. Se apagaron las luces y tú seguiste siendo lo más brillante de la sala."],
+    ["dia24-3", "Cabecita con cabecita, y todo en su sitio. Hay abrazos que no usan los brazos y este es uno de mis favoritos."],
+    ["d25x-5", "Me recosté en ti durante el camino. Ni siquiera saliste completa en la foto, pero la paz que me diste sí quedó entera."],
+    ["d25x-19", "De noche, la radio prendida y los dos en el espejito. Algunas canciones se olvidan; ir a tu lado, jamás."],
+    ["d25x-6", "Casi a oscuras y sonriendo igual. No me hace falta luz para saber que a tu lado estoy donde quiero estar."],
+    ["d25x-8", "Mi cara quedó firmada con tus labios y tu risa lo dice todo. Fírmame cuantas veces quieras, que soy tuyo."],
+    ["d25x-13", "Con el sol en la cara, esperando para entrar. Contigo hasta hacer la fila tiene algo de aventura."],
+    ["dia25-3", "La feria tenía luces, juegos y colores, y ninguno le ganó a tu sonrisa. Quiero verte así de feliz muchísimas veces más."],
+    ["dia25-4", "Pizza en el carrito y la rueda de la fortuna de fondo. Mi fortuna ya me había tocado: estaba sentada comiendo conmigo."],
+    ["dia25-5", "Pulgar arriba bajo la carpa. Yo también doy mi voto: repetir contigo esta tarde, y todas las que la vida nos preste."],
     ["fryda"],
-    [2, "¡Miren qué pareja tan bonita! Mi querida Valery, contigo sonrío con todo, y esa alegría que me das es el regalo más lindo que pude recibir."],
-    ["25-1", "Otra juntitos, y que vengan mil más. Quiero celebrar contigo los días grandes y también los chiquitos, abrazándote fuerte en cada uno de ellos."],
-    [5, "Y para el final, ese besito que me llena el corazón. ¡Feliz Navidad, mi amor! Te amo muchísimo, hoy y todos los días que sigan viniendo."]
+    ["dia24-2", "¡Qué pareja tan bonita salió aquí! Tus ojos, tu risa y mi cabeza en tu hombro: este es mi retrato de la felicidad."],
+    ["dia25-1", "Tu mirada serena pegadita a la mía. Quiero envejecer encontrando esos ojos y sintiendo lo mismo que hoy."],
+    ["dia24-5", "Y la última escena es un besito. Feliz Navidad, amor de mi vida. Te amo muchísimo, hoy y en cada película que nos quede por filmar."]
   ];
   function pelicula() {
     const ov = U.abrirCapa("d25", "Nuestra película");
@@ -41,7 +56,7 @@
         escena("juego"); cont.hidden = true;
         const sala = el("div", "d24-cont d25-sala"); ov.appendChild(sala);
         FX.frydaD24(ov, sala, () => { sala.remove(); cont.hidden = false; escena("cine"); avanza(); }, true);
-      } else { escena("cine"); pant.innerHTML = `<img class="e${k % 4}" src="media/fotos/${String(n).includes('-') ? 'dia' + n : 'dia24-' + n}.jpg" alt="Escena ${k + 1}">`; sub.textContent = t; }
+      } else { escena("cine"); pant.innerHTML = `<img class="e${k % 4}" src="media/fotos/${n}.jpg" alt="Escena ${k + 1}">`; sub.textContent = t; const sig = ESC[k + 1]; if (sig && sig[1]) new Image().src = `media/fotos/${sig[0]}.jpg`; }
     }
     function final() {
       U.arpegio(); escena("fiesta");
