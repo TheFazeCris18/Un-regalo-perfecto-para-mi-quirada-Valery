@@ -9,3 +9,76 @@ html,body{margin:0;height:100%;background:#12002b}
 .gf-carta{border-color:#c77dff;box-shadow:0 0 60px #9d4edd}.gf-carta h3{color:#e0aaff}.gf-b{background:linear-gradient(90deg,#7b2cbf,#c77dff)}
 @keyframes sube{to{transform:translateY(-120vh)}}
 @keyframes mar{to{opacity:.25}}
+.haces{position:absolute!important;inset:0;overflow:hidden;pointer-events:none}
+.haces i{position:absolute;top:-10%;width:26vw;height:120%;transform-origin:top;background:linear-gradient(#e0aaffaa,transparent 85%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);mix-blend-mode:screen;animation:haz 4s ease-in-out infinite alternate}
+.haces i:nth-child(1){left:-5%}.haces i:nth-child(2){left:22%;animation-delay:-2s}.haces i:nth-child(3){left:52%;animation-delay:-1s}.haces i:nth-child(4){left:79%;animation-delay:-3s}
+.portada{display:flex;flex-direction:column;align-items:center;gap:1.6vh;width:100%;z-index:2}
+.portada .arriba{margin:0;letter-spacing:.45em;font-size:12px;color:#e0aaff}
+.portada h2{margin:0;font:900 min(10vw,7vh)/1 "DM Sans",Arial,sans-serif;background:linear-gradient(90deg,#fff,#c77dff,#ff9be8,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #9d4edd);animation:d31oro 4s linear infinite}
+.portada figure{margin:0;position:relative}
+.banda{width:min(94vw,62vh);border:3px solid #e0aaff;border-radius:18px;overflow:hidden;box-shadow:0 0 45px #9d4edd;animation:d31gira 1s both}
+.banda img{height:auto!important}
+.ella{animation:flota 3s ease-in-out infinite}
+.ella img{width:min(46vw,24vh)!important;height:min(46vw,24vh)!important;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 6px #9d4edd,0 0 55px #ff9be8}
+.ella span{position:absolute;top:-4vh;left:0;right:0;font-size:4.5vh;z-index:1}
+.ella figcaption{margin-top:10px;font:900 22px "DM Sans",Arial,sans-serif;letter-spacing:.3em}.ella small{display:block;font-size:12px;letter-spacing:.05em;color:#e0aaff}
+.barras{position:absolute!important;left:0;right:0;bottom:0;height:13vh;pointer-events:none}
+.barras i{position:absolute;bottom:-2vh;width:8px;height:9vh;border-radius:6px;background:#555;transform-origin:bottom;animation:onda 1s ease-in-out infinite alternate}
+.barras i::before{content:"";position:absolute;top:-20px;left:-8px;width:24px;height:24px;border-radius:50%;background:#e0aaff;box-shadow:0 0 22px 9px #9d4edd}
+.d31-esc>.frase{position:absolute;left:4%;right:4%;bottom:7vh;margin:0;padding:12px 16px;border-radius:18px;background:#1b0636d9;border:1px solid #c77dff;font:italic 700 clamp(22px,6vw,34px) "Cormorant Garamond",serif;z-index:5;animation:d31sube .5s both}
+@keyframes haz{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes flota{50%{transform:translateY(-8px)}}
+@keyframes onda{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.polvo{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.d31-esc>.escena{position:absolute;inset:0;overflow:hidden;animation:t-zoom .8s ease-out both}
+.escena .fondo{position:absolute;inset:0;filter:blur(26px) brightness(.5) saturate(1.5);animation:deriva 6s ease-out both}
+.escena .marco{position:absolute;left:5%;right:5%;top:5vh;bottom:23vh;animation:flota 3s ease-in-out infinite}
+.escena .marco img{object-fit:contain;filter:drop-shadow(0 0 22px #c77dff)}
+.marco.k0 img{animation:kb0 3.5s ease-out both}.marco.k1 img{animation:kb1 3.5s ease-out both}.marco.k2 img{animation:kb2 3.5s ease-out both}
+.escena .frase{position:absolute;left:4%;right:4%;bottom:6vh;margin:0;padding:14px 16px;border-radius:20px;background:#1b0636cc;border:1px solid #c77dff;box-shadow:0 0 30px #9d4edd;font:italic 700 clamp(23px,6.4vw,36px)/1.25 "Cormorant Garamond",serif}
+.frase span{display:inline-block;animation:palabra .5s cubic-bezier(.2,1.6,.4,1) both}
+.barrido{position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:barrido 1.3s .3s ease-in-out both}
+.d31-esc>.escena.t1{animation-name:t-circulo}.d31-esc>.escena.t2{animation-name:t-cortina}.d31-esc>.escena.t3{animation-name:t-giro}.d31-esc>.escena.t4{animation-name:t-rombo}.d31-esc>.escena.t5{animation-name:t-sube}
+@keyframes t-zoom{from{opacity:0;transform:scale(1.5);filter:blur(14px)}}
+@keyframes t-circulo{from{clip-path:circle(0)}to{clip-path:circle(125%)}}
+@keyframes t-cortina{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+@keyframes t-giro{from{opacity:0;transform:perspective(900px) rotateY(95deg) scale(.7)}}
+@keyframes t-rombo{from{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%)}to{clip-path:polygon(50% -60%,170% 50%,50% 160%,-70% 50%)}}
+@keyframes t-sube{from{transform:translateY(100%) rotate(8deg)}}
+@keyframes kb0{from{transform:scale(.86)}to{transform:scale(1.07)}}
+@keyframes kb1{from{transform:scale(1.1) translateX(-4%)}to{transform:scale(1) translateX(3%)}}
+@keyframes kb2{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.07) rotate(2deg)}}
+@keyframes deriva{from{transform:scale(1.6)}to{transform:scale(1.2)}}
+@keyframes palabra{from{opacity:0;transform:translateY(22px) scale(.6);filter:blur(6px)}}
+@keyframes barrido{to{left:140%}}
+.polvo{-webkit-mask-image:linear-gradient(#000 68%,transparent 75%);mask-image:linear-gradient(#000 68%,transparent 75%)}
+.d31-esc::after{display:none}
+.capitulo{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px;z-index:2}
+.capitulo small{letter-spacing:.5em;color:#e0aaff;animation:d31sube .6s both}
+.capitulo h2{margin:0;font:italic 700 clamp(40px,12vw,80px) "Cormorant Garamond",serif;text-shadow:0 0 30px #c77dff;animation:t-zoom 1.2s both}
+.capitulo i{font-size:40px;font-style:normal;animation:flota 2s ease-in-out infinite}
+.luz{width:150px;height:150px;border-radius:50%;border:4px solid #e0aaff;background:#3c096c;font-size:64px;cursor:pointer;box-shadow:0 0 30px #9d4edd;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .3s,box-shadow .3s,background .3s}
+.luz.on{transform:scale(1.35);background:#c77dff;box-shadow:0 0 120px 60px #c77dff;transition-duration:2.5s}
+.gf-carta .pregunta{min-height:0;margin:16px 0 8px;font-size:24px;color:#e0aaff}
+.si{display:inline-block;padding:12px 26px;border-radius:99px;background:#fff;color:#5a189a;font:700 16px "DM Sans",sans-serif;text-decoration:none}
+.capitulo{animation:d31zoom .9s ease-out both}.capitulo p{margin:0;letter-spacing:.5em;color:#e0aaff}
+.capitulo h2{font:700 italic clamp(38px,11vw,76px) "Cormorant Garamond",serif;margin:14px;text-shadow:0 0 30px #c77dff}
+.capitulo i{display:block;height:2px;width:60vw;margin:auto;background:linear-gradient(90deg,transparent,#fff,transparent);animation:d31barra 1.4s both}
+.luz{width:150px;height:150px;border-radius:50%;border:3px solid #e0aaff;background:#3c096c;font-size:66px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 25px #9d4edd;transition:transform 2.2s,box-shadow 2.2s;margin:30px}
+.luz.cargando{transform:scale(1.35);box-shadow:0 0 90px 40px #c77dff}
+.portada{gap:1.3vh}
+.reloj p{margin:0 0 8px;font:italic 700 20px "Cormorant Garamond",serif;color:#ffe3ff;text-shadow:0 0 14px #ff9be8}
+.reloj>div{display:flex;gap:2.4vw;justify-content:center}
+.esfera{position:relative;width:min(20vw,92px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;filter:drop-shadow(0 0 10px #c77dff)}
+.esfera::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-2;background:conic-gradient(#fff,#ff9be8,#9d4edd calc(var(--p)*360deg),#ffffff1f 0)}
+.esfera::after{content:"";position:absolute;inset:5px;border-radius:50%;z-index:-1;background:radial-gradient(circle at 35% 25%,#6a24b8,#1b0636 75%)}
+.esfera b{font:900 clamp(24px,7.4vw,34px)/1 "DM Sans",Arial,sans-serif;text-shadow:0 0 12px #ff9be8}
+.esfera b.late{animation:late .6s ease-out}
+.esfera small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#e0aaff}
+.orbita{position:absolute;left:50%;top:min(23vw,12vh);width:0;height:0;animation:orbita 12s linear infinite;z-index:2}
+.orbita i{position:absolute;font-style:normal;font-size:20px;margin:-12px;transform:rotate(calc(var(--n)*60deg)) translateY(max(-29vw,-15vh))}
+.orbita i:nth-child(2){--n:1}.orbita i:nth-child(3){--n:2}.orbita i:nth-child(4){--n:3}.orbita i:nth-child(5){--n:4}.orbita i:nth-child(6){--n:5}
+@keyframes late{from{transform:scale(1.45);color:#ff9be8}}
+@keyframes orbita{to{rotate:360deg}}
+.orbita i:first-child{--n:0}
+.barras{height:7vh!important}.barras i{height:5vh;bottom:-3vh}
