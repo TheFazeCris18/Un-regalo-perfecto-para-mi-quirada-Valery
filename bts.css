@@ -1,0 +1,11 @@
+html,body{margin:0;height:100%;background:#12002b}
+.d31,.d31-esc{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#4c1590,#12002b 70%)}
+.d31-esc::after{content:"💜  ✨  💜      ✨  💜  ✨";position:absolute;left:0;right:0;bottom:-10vh;font-size:26px;word-spacing:6vw;pointer-events:none;animation:sube 7s linear infinite;z-index:4}
+.d31-esc::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#e0aaff 2px,transparent 3px),radial-gradient(#fff 1px,transparent 2px);background-size:73px 89px,47px 59px;animation:mar 2s ease-in-out infinite alternate;z-index:0}
+.d31-esc>*{position:relative}.d31-esc>.d31-full,.d31-esc>.d31-vent,.d31-esc>.d31-flash,.d31-esc>.d31-barra,.d31-esc>.d31-cian,.d31-esc>.d31-grid{position:absolute}
+.d31-cian{background:linear-gradient(135deg,#7b2cbf,#c77dff)}.d31-barra{background:#c77dff}
+.d31-ini button{background:linear-gradient(90deg,#7b2cbf,#c77dff)}
+.d31-num{text-shadow:0 0 40px #c77dff}.d31-pie{color:#e0aaff}.d31-polaroid{border:6px solid #c77dff}
+.gf-carta{border-color:#c77dff;box-shadow:0 0 60px #9d4edd}.gf-carta h3{color:#e0aaff}.gf-b{background:linear-gradient(90deg,#7b2cbf,#c77dff)}
+@keyframes sube{to{transform:translateY(-120vh)}}
+@keyframes mar{to{opacity:.25}}

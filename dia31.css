@@ -1,0 +1,38 @@
+.d31-casilla{display:block;width:min(100%,520px);margin:14px auto;padding:18px;border:2px solid #ffd98a;border-radius:16px;background:#2a1240;color:#fff;font:700 22px "Cormorant Garamond",serif;cursor:pointer}
+.d31-casilla.lista{background:linear-gradient(120deg,#ff4fa3,#7b2ff7,#ffb23f,#ff4fa3);background-size:300%;animation:d31oro 4s linear infinite;box-shadow:0 0 28px #ffd27a}
+.d31{background:#000}
+.d31-esc{position:absolute;inset:0;z-index:1;overflow:hidden;background:#05030a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"DM Sans",sans-serif;text-align:center}
+.d31-esc img{width:100%;height:100%;object-fit:cover;display:block}
+.d31-ini b{font-size:64px}.d31-ini h2{font:700 40px "Cormorant Garamond",serif;margin:8px}
+.d31-ini button{border:0;border-radius:99px;padding:15px 30px;background:linear-gradient(90deg,#ff4fa3,#ff9a3f);color:#fff;font:700 17px "DM Sans",sans-serif;cursor:pointer}
+.d31-num{margin:0;font:900 30vmin/1 "DM Sans",sans-serif;letter-spacing:-.05em;animation:d31zoom 1.5s ease-out both}
+.glitch{animation:d31glitch .18s steps(2) 8,d31zoom 2s both}
+.salta{font-size:42vmin;animation:d31salta .5s cubic-bezier(.2,1.6,.4,1) both}
+.d31-peq{margin:8px;font-weight:700;letter-spacing:.5em;font-size:4vmin;animation:d31sube .5s both}
+.d31-barra{position:absolute;left:0;right:0;top:50%;height:9vmin;margin-top:-4.5vmin;background:#3ffcff;mix-blend-mode:difference;z-index:2;animation:d31barra 1.2s ease-in-out both}
+.d31-cian{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:#3ffcff;color:#fff;font-weight:700;letter-spacing:.3em;animation:d31abre .5s both}
+.d31-cian h2{font-size:32vmin;margin:0;letter-spacing:-.04em;text-shadow:0 6px 30px #0b7c8066}
+.d31-full{position:absolute;inset:0;overflow:hidden}
+.d31-full img{position:absolute;inset:0;object-fit:contain}
+.d31-full .fondo{object-fit:cover;filter:blur(24px) brightness(.55);transform:scale(1.2)}
+.d31-full.zoom img{object-fit:cover;animation:d31zoom .48s ease-out both}
+.a0{animation:d31zoom .9s ease-out both}.a1{animation:d31izq .4s ease-out both}.a2{animation:d31sube .4s ease-out both}.a3{animation:d31gira .45s ease-out both}
+.d31-flash{position:absolute;inset:0;background:var(--c);z-index:3;pointer-events:none;animation:d31flash .35s ease-out forwards}
+.d31-vent{position:absolute;width:48%;height:32%;border:5px solid var(--c);box-shadow:0 12px 30px #000a;rotate:var(--g);animation:d31salta .35s cubic-bezier(.2,1.5,.4,1) both}
+.d31-grid{position:absolute;inset:0;display:grid;grid-template:repeat(var(--f),minmax(0,1fr))/repeat(var(--c),minmax(0,1fr));gap:5px}
+.d31-grid div{min-height:0;overflow:hidden;animation:d31salta .4s both}
+.d31-polaroid{width:min(80vw,54vh);padding:12px 12px 4px;background:#fffaf0;color:#3a1c33;rotate:var(--g);box-shadow:0 20px 50px #000c;animation:d31gira .8s ease-out both}
+.d31-polaroid img{height:auto;aspect-ratio:4/5}.d31-polaroid p{font:italic 700 25px "Cormorant Garamond",serif;margin:10px}
+.d31-cora{width:min(96vw,70vh);display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.d31-cora div{aspect-ratio:1;overflow:hidden;border-radius:5px;animation:d31salta .4s both}
+.d31-pie{font:italic 700 26px "Cormorant Garamond",serif;color:#ffd98a}
+@keyframes d31oro{to{background-position:300%}}
+@keyframes d31zoom{from{transform:scale(1.35);opacity:.2}}
+@keyframes d31izq{from{transform:translateX(100%)}}
+@keyframes d31sube{from{transform:translateY(60%);opacity:0}}
+@keyframes d31gira{from{transform:scale(.4) rotate(-14deg);opacity:0}}
+@keyframes d31salta{from{transform:scale(0);opacity:0}}
+@keyframes d31glitch{50%{transform:translateX(9px) skewX(-12deg);text-shadow:-9px 0 #f0f,9px 0 #0ff}}
+@keyframes d31barra{from{transform:scaleX(0)}}
+@keyframes d31abre{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+@keyframes d31flash{from{opacity:.85}to{opacity:0}}
