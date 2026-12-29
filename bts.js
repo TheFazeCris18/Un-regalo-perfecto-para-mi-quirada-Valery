@@ -19,13 +19,14 @@
     const carga = Promise.all(RUTAS.map(r => new Promise(ok => { const i = new Image(); i.onload = () => { fotos.push(r); ok(); }; i.onerror = ok; i.src = r; })))
       .then(() => fotos.sort((a, b) => RUTAS.indexOf(a) - RUTAS.indexOf(b)));
     esc.innerHTML = '<div class="haces"><i></i><i></i><i></i><i></i></div><div class="d31-ini portada"><p class="arriba">✦ EL CONCIERTO DE ✦</p><h2>NUESTRO AMOR</h2><figure class="banda"><img src="media/bts-banda.jpg" alt="BTS"></figure><figure class="ella"><span>👑</span><div class="orbita"><i>💜</i><i>✨</i><i>💜</i><i>⭐</i><i>💜</i><i>✨</i></div><img src="media/fotos/dia24-4.jpg" alt="Valery"><figcaption>VALERY<small>mi artista favorita 💜</small></figcaption></figure><button type="button" disabled>Cargando recuerdos…</button></div><div class="barras"><i style="left:2%;animation-delay:-0.00s"></i><i style="left:11%;animation-delay:-0.27s"></i><i style="left:20%;animation-delay:-0.54s"></i><i style="left:29%;animation-delay:-0.81s"></i><i style="left:38%;animation-delay:-1.08s"></i><i style="left:47%;animation-delay:-1.35s"></i><i style="left:56%;animation-delay:-1.62s"></i><i style="left:65%;animation-delay:-1.89s"></i><i style="left:74%;animation-delay:-2.16s"></i><i style="left:83%;animation-delay:-2.43s"></i><i style="left:92%;animation-delay:-2.70s"></i></div>';
+    if (window.fondoPortada) window.fondoPortada(esc);
     const boton = esc.querySelector("button");
     const ABRE = Date.UTC(2027, 0, 1, 5, 0, 0);       /* 1 ene 2027, 00:00 de Lima */
     carga.then(() => {
       (function candado() {
         const f = /[?&]probar31/.test(location.search) ? 0 : ABRE - Date.now();
         if (!boton.isConnected) return;
-        if (f <= 0) { const r = esc.querySelector(".reloj"); if (r) r.remove(); boton.hidden = false; if (window.abrirCarta) window.abrirCarta(); boton.disabled = false; boton.textContent = "▶ Comenzar"; return; }
+        if (f <= 0) { const r = esc.querySelector(".reloj"); if (r) r.remove(); boton.hidden = false; boton.disabled = false; boton.textContent = "¿Estás lista, mi amor? 💜"; boton.classList.add("lista"); return; }
         const t = Math.ceil(f / 1000);
         let r = esc.querySelector(".reloj");
         if (!r) {
@@ -42,7 +43,7 @@
         setTimeout(candado, 500);
       })();
     });
-    boton.onclick = () => { son.currentTime = INICIO; son.muted = U.silencio(); son.play().catch(() => {}); pelicula(); };
+    boton.onclick = () => { if (window.abrirCarta && boton.classList.contains("lista")) { boton.classList.remove("lista"); boton.textContent = "▶ Comenzar"; window.abrirCarta(); return; } son.currentTime = INICIO; son.muted = U.silencio(); son.play().catch(() => {}); pelicula(); };
 
     function pelicula() {
       let estalla = null;

@@ -1,0 +1,5 @@
+.d31-esc>.cielo{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.d31-esc:has(.cielo)::before,.d31-esc:has(.cielo) .barras{display:none}
+.d31-esc:has(.cielo) .haces{opacity:.35}
+.portada .lista{font-size:20px;padding:18px 34px;background:linear-gradient(90deg,#c4122f,#ff4fa3,#9d4edd,#c4122f);background-size:300%;box-shadow:0 0 30px #ff6fb5,0 0 70px #9d4edd;animation:d31oro 4s linear infinite,pulso 1.3s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.08)}}

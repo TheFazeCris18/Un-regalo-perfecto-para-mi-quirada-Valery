@@ -18,7 +18,8 @@
   let abierta = false, sigue = true;
   /* canción de la portada: empieza al primer toque y se apaga al comenzar la cinemática */
   document.addEventListener("click", e => {
-    if (e.target.closest(".d31-ini button")) { sigue = false; intro.pause(); }
+    const b = e.target.closest(".d31-ini button");
+    if (b) { if (!b.classList.contains("lista")) { sigue = false; intro.pause(); } }
     else if (sigue && !abierta && !e.target.closest(".sobre")) toca(intro);
   }, true);
 
