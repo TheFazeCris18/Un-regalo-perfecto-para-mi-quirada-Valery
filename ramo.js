@@ -92,6 +92,8 @@ window.abrirRamo = function (alTerminar) {
     }
     fuegos = fuegos.filter(f => (f.l -= dt) > 0);
     fuegos.forEach(f => { f.x += f.vx * dt; f.y += (f.vy + 25) * dt; c.fillStyle = `hsla(${f.col},100%,68%,${Math.min(1, f.l)})`; c.beginPath(); c.arc(f.x, f.y, 2.5, 0, TAU); c.fill(); });
+    const brillo = c.createRadialGradient(cx, cy - R * .3, 0, cx, cy - R * .3, R * 2);   /* halo del ramo */
+    brillo.addColorStop(0, `rgba(255,150,110,${.2 * suave((t - 4) / 3)})`); brillo.addColorStop(1, "rgba(255,120,120,0)"); c.fillStyle = brillo; c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = "source-over";
     const lazo = suave((t - 7.8) / 1);
     if (lazo) {
