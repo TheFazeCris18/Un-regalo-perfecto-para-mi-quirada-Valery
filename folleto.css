@@ -1,0 +1,34 @@
+.sobre [hidden]{display:none!important}
+.sobre .hoja{margin:auto!important;flex-shrink:0;height:auto;width:min(94vw,1080px);padding:44px 38px 34px;border-width:14px;border-style:solid;border-color:#b50f2c;border-radius:14px;align-items:start;gap:30px;
+ background:var(--fibra),linear-gradient(90deg,transparent 46%,#6b3a1f22 49.6%,#3d1e0c44 50%,#fff 50.5%,transparent 54%),radial-gradient(ellipse at 25% 10%,#fffefb,#f6e6d4);
+ box-shadow:0 0 0 2px #f2cf63,inset 0 0 0 2px #c99b3f,inset 0 0 0 7px #fff8ec,inset 0 0 0 9px #c99b3f88,inset 0 0 60px #9b643033,0 2px 0 14px #7c0a1f,0 50px 70px -10px #000e;animation:abrir 1.3s cubic-bezier(.2,1,.3,1) both;transform-origin:left center}
+.sobre .hoja::before,.sobre .hoja::after{display:none}
+.hoja h2{font-size:40px;color:#9d0d2a;border-bottom:2px solid #c99b3f;display:inline-block}
+.hoja section:first-child>p:first-of-type{color:#9d0d2a;font-size:27px}
+.hoja ul{list-style:none;padding:0}.hoja li{border-bottom:1px dashed #c99b3f88;padding:2px 0 2px 30px;position:relative}
+.hoja li::before{content:"❤";position:absolute;left:4px;color:#c4122f}
+.vale{transform:rotate(-1.5deg);box-shadow:0 8px 14px #0002}.firma{font-size:28px;text-align:right}
+.esquina{position:absolute;font:40px/1 serif;color:#b8862c}.esquina.a{left:14px;top:10px}.esquina.b{right:14px;top:10px;transform:scaleX(-1)}.esquina.c{left:14px;bottom:10px;transform:scaleY(-1)}.esquina.d{right:14px;bottom:10px;transform:scale(-1)}
+.timbre{position:absolute;right:52px;top:16px;width:74px;padding:6px 0;text-align:center;font:700 11px/1.3 "DM Sans",Arial,sans-serif;color:#fff;background:#b50f2c;border:4px dotted #fff8ec;transform:rotate(7deg);box-shadow:0 5px 10px #0004}
+.sobre .arbol{width:210px;margin:auto;cursor:pointer;position:sticky;top:20px;-webkit-tap-highlight-color:transparent;user-select:none}
+.arbol svg{width:100%;overflow:visible;filter:drop-shadow(10px 14px 8px #0005)}
+.copa{transform-origin:100px 290px;animation:mecer 3s ease-in-out infinite alternate}
+.foco{fill:hsl(var(--h) 100% 62%);filter:drop-shadow(0 0 5px hsl(var(--h) 100% 62%));animation:parpadeo 1.3s ease-in-out infinite}
+.estrella{transform-origin:100px 42px;animation:estrella 2s ease-in-out infinite}
+.regalos{display:flex;justify-content:center;gap:14px;margin-top:-22px;position:relative}.regalos i{font-style:normal;font-size:34px;animation:latido 1.6s ease-in-out infinite}.regalos i:nth-child(2){animation-delay:-.5s}
+.globo{text-align:center;color:#9d0d2a;font-weight:700}
+.arbol.saltar svg{animation:saltar .9s}.arbol.girar svg{animation:girar3d 1.1s}.arbol.temblar svg{animation:temblar .8s}.arbol.brillar svg{animation:brillar 1.4s}.arbol.crecer svg{animation:crecer 1s}
+.arbol .foco{transition:filter .3s}.arbol svg circle{filter:hue-rotate(var(--tono,0deg)) drop-shadow(0 0 5px #fff8)}
+.chispa{position:fixed;z-index:60;pointer-events:none;font-style:normal;animation:chispa 1.5s ease-out both}
+@media(max-width:700px){.sobre .hoja{padding:58px 20px 30px}.sobre .arbol{position:relative;top:0}}
+@keyframes abrir{from{opacity:0;transform:perspective(1400px) rotateY(-70deg) scale(.8)}}
+@keyframes mecer{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes estrella{50%{transform:scale(1.2) rotate(12deg)}}
+@keyframes saltar{30%{transform:translateY(-45px) scale(1.05,.95)}60%{transform:scale(1.1,.88)}}
+@keyframes girar3d{to{transform:rotateY(720deg)}}
+@keyframes temblar{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes brillar{50%{filter:brightness(1.7) drop-shadow(0 0 30px #ffd93d)}}
+@keyframes crecer{50%{transform:scale(1.25)}}
+@keyframes chispa{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+.arbol .regalos i{width:auto!important;height:auto;margin:0;background:none;clip-path:none;animation:latido 1.6s ease-in-out infinite}
+@media(max-width:700px){.sobre .hoja{background:var(--fibra),radial-gradient(ellipse at 25% 10%,#fffefb,#f6e6d4)}}

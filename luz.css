@@ -18,7 +18,7 @@
 .tapa .sello{width:78px;height:78px;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 34% 28%,#fff3bd,#e0ab35 38%,#8a5a09 92%);box-shadow:0 6px 10px #0009,inset 0 0 0 7px #c8922488,inset 3px 4px 6px #fff8,inset -4px -6px 9px #5a360099}
 .sobre .hoja{background:var(--fibra),linear-gradient(90deg,transparent 49.3%,#0000000f 49.8%,#fff9 50.3%,transparent 51%),radial-gradient(ellipse at 30% 0,#fffefa,#f7e9da);box-shadow:0 0 0 3px #f2cf63,inset 0 0 50px #a5723b33,0 40px 60px -20px #000d,0 0 100px #ffb06a66}
 .foto{position:relative}.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#fff6,transparent 40%)}
-.ramo canvas{filter:saturate(1.04) contrast(1.1)}
+.ramo canvas{filter:none}
 .d31-full img,.escena .marco img,.d31-polaroid img{filter:saturate(1.12) contrast(1.06)}
 @keyframes rayo{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 @keyframes bokeh{from{opacity:.1;transform:translate(0,0) scale(.8)}to{opacity:.6;transform:translate(18px,-35px) scale(1.15)}}
