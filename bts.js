@@ -25,7 +25,7 @@
       (function candado() {
         const f = /[?&]probar31/.test(location.search) ? 0 : ABRE - Date.now();
         if (!boton.isConnected) return;
-        if (f <= 0) { const r = esc.querySelector(".reloj"); if (r) r.remove(); boton.hidden = false; boton.disabled = false; boton.textContent = "▶ Comenzar"; return; }
+        if (f <= 0) { const r = esc.querySelector(".reloj"); if (r) r.remove(); boton.hidden = false; if (window.abrirCarta) window.abrirCarta(); boton.disabled = false; boton.textContent = "▶ Comenzar"; return; }
         const t = Math.ceil(f / 1000);
         let r = esc.querySelector(".reloj");
         if (!r) {

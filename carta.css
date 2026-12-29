@@ -1,0 +1,40 @@
+.sobre{position:fixed;inset:0;z-index:50;overflow:auto;display:flex;background:radial-gradient(circle,#4c1590,#12002b);font-family:"Cormorant Garamond",Georgia,serif;text-align:center}
+.sobre>*{margin:auto}.sobre [hidden]{display:none}
+.tapa{width:min(80vw,340px);aspect-ratio:3/4;border:0;border-radius:10px;background:#c4122f;color:#fff;font:900 34px/1.25 "DM Sans",Arial,sans-serif;cursor:pointer;box-shadow:0 20px 60px #000b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:late 1s,flota 3s 1s ease-in-out infinite}
+.tapa i{width:42%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:repeating-linear-gradient(170deg,#6a24b8 0 18px,#c77dff 18px 26px)}
+.tapa small{font-size:14px;font-weight:400}
+.hoja{box-sizing:border-box;width:min(94vw,900px);margin:20px auto!important;padding:20px;background:#fffdf8;color:#2b1730;border:10px solid #c4122f;border-radius:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;text-align:left;font-size:19px;animation:abre .9s ease-out both;transform-origin:left}
+.hoja h2{margin:0 0 8px;font-size:30px}.hoja li{margin:5px 0}
+.arbol{width:150px;margin:auto;text-align:center}
+.arbol b{display:block;color:#f5c400;font-size:40px;line-height:1;animation:late 1s 1.6s backwards}
+.arbol i{display:block;height:65px;margin:-14px auto 0;background:linear-gradient(90deg,#0f5b30,#1f8a4c 50%,#0b4524 50%,#197a41);clip-path:polygon(50% 0,100% 100%,0 100%);animation:crece .7s .8s backwards;transform-origin:top}
+.arbol i:nth-of-type(1){width:80px}.arbol i:nth-of-type(2){width:115px;animation-delay:1s}.arbol i:nth-of-type(3){width:150px;animation-delay:1.2s}
+.arbol u{display:block;width:22px;height:34px;margin:auto;background:#3b2418}.arbol em{font-style:normal;font-size:26px}
+.firma{font-style:italic;font-weight:700}
+.seguir{border:0;border-radius:99px;padding:12px 26px;background:linear-gradient(90deg,#7b2cbf,#c77dff);color:#fff;font:700 16px "DM Sans",Arial,sans-serif;cursor:pointer}
+@media(max-width:700px){.hoja{grid-template-columns:1fr}}
+@keyframes abre{from{transform:perspective(1200px) rotateY(-95deg);opacity:0}}
+@keyframes crece{from{transform:scaleX(0);opacity:0}}
+.sobre.ramo{background:#07040c;overflow:hidden}.ramo canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.ramo .pie{position:absolute;left:0;right:0;bottom:4vh;color:#fff;animation:crece 1s}.ramo .pie h2{font:italic 700 34px "Cormorant Garamond",serif;margin:0 0 10px;text-shadow:0 0 20px #ff5468}
+.sobre .tapa{position:relative;width:min(86vw,380px);aspect-ratio:3/2;background:#8d0b22;border-radius:12px;box-shadow:0 0 60px #c77dff,0 20px 60px #000;perspective:900px;overflow:visible;animation:flota 3s ease-in-out infinite;display:block}
+.tapa b,.tapa u,.tapa .sello,.tapa small{position:absolute}
+.tapa .frente{inset:0;background:linear-gradient(160deg,#d81b3c,#a30d29);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3;border-radius:12px}
+.tapa .solapa{inset:0 0 40% 0;background:#c41435;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s;z-index:4}
+.tapa .papel{inset:8% 7% 10%;background:#fffdf8;color:#7b2cbf;border-radius:6px;text-decoration:none;font:700 30px "Dancing Script",cursive;padding-top:12px;z-index:2;transition:transform .9s .7s cubic-bezier(.3,1.5,.5,1)}
+.tapa .sello{left:50%;top:57%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe39a,#b8860b);display:grid;place-items:center;font-size:30px;z-index:5;animation:latido 1.2s ease-in-out infinite;transition:scale .5s,opacity .5s}
+.tapa small{left:0;right:0;bottom:-44px;font:700 24px "Dancing Script",cursive;color:#ffe3ff}
+.tapa.abierto{animation:none}.abierto .solapa{transform:rotateX(180deg);z-index:1}.abierto .papel{transform:translateY(-62%)}.abierto .sello{scale:3;opacity:0}
+.sobre .hoja{position:relative;font:600 21px/1.35 "Dancing Script",cursive;box-shadow:0 0 0 3px #f2cf63,0 0 70px #c77dff}
+.sobre .lluvia{position:fixed;inset:0;margin:0;overflow:hidden;pointer-events:none;z-index:2}
+.lluvia i{position:absolute;top:-30px;font-style:normal;color:#fff;animation:caer 9s linear infinite}
+.hoja p,.hoja li{animation:tinta 1.3s both}
+.arbol{position:relative}.arbol b{filter:drop-shadow(0 0 14px #ffd83d)}
+.focos s{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;border-radius:50%;background:hsl(var(--h) 100% 65%);box-shadow:0 0 10px 3px hsl(var(--h) 100% 65%);animation:parpadeo 1.4s ease-in-out infinite;z-index:1}
+.ramo .pie p{margin:0 0 12px;font-size:14px;opacity:.85}
+@keyframes latido{50%{transform:scale(1.15)}}
+@keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes tinta{from{opacity:0;clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes parpadeo{50%{opacity:.25}}
+.sobre .hoja,.sobre .tapa{z-index:3}
+.sobre .lluvia{z-index:1}
