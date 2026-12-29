@@ -38,3 +38,9 @@
 @keyframes parpadeo{50%{opacity:.25}}
 .sobre .hoja,.sobre .tapa{z-index:3}
 .sobre .lluvia{z-index:1}
+.sobre .hoja{background:radial-gradient(#ff8fab33 2px,transparent 3px) 0 0/34px 34px,linear-gradient(#fffdf8,#fff0f3)}
+.hoja::before,.hoja::after{content:"🌹🌸🌷";position:absolute;font-size:24px;top:-4px;left:2px}.hoja::after{top:auto;left:auto;bottom:-2px;right:2px}
+.cinta{display:block;width:90px;height:22px;margin:0 auto -12px;background:#ffb3c6cc;rotate:-4deg;position:relative;z-index:1}
+.foto{margin:0 auto 14px;width:60%;padding:8px 8px 2px;background:#fff;box-shadow:0 6px 18px #0004;rotate:-3deg;text-align:center}.foto img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.vale{border:2px dashed #e0315a;border-radius:14px;padding:10px 12px;background:#ffe5ec;text-align:center}
+.pd{color:#c4122f}.latidos{text-align:center;font-size:22px;margin:8px 0 14px;animation:latido 1.3s ease-in-out infinite}.seguir{display:block;margin:auto}
