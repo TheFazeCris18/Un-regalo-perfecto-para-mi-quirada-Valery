@@ -94,8 +94,7 @@
         voz.onplaying = () => { son.volume = .15; }; voz.onended = () => { son.volume = 1; };
         voz.play().catch(() => {});
         U.alCerrar(() => voz.pause());
-        FX.granFinal(ov, { e: ["💜", "✨", "💜", "🌙"], titulo: "¿Pasas el 2027 conmigo?", texto: "Gracias por ser lo más bonito de mi 2026. No sé qué traiga el año nuevo, pero quiero vivirlo contigo, mi Valery. Borahae." });
-        setTimeout(() => { const b = ov.querySelector(".gf-b"); if (!b) return; b.textContent = "Sí, quiero 💜"; b.onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent("Sí, quiero pasar el 2027 contigo 💜"), "_blank", "noopener"); }, 3900);
+        finalUnico(ov, fotos);
       }
 
       /* partículas por encima de toda la cinemática */

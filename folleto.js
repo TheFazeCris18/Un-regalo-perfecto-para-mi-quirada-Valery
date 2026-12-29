@@ -1,6 +1,7 @@
 /* Tarjeta: arbolito interactivo y adornos */
 window.adornarCarta = function (s) {
   "use strict";
+  if (window.fondoCarta) window.fondoCarta(s);
   const hoja = s.querySelector(".hoja"), arbol = s.querySelector(".arbol");
   const az = (a, b) => a + Math.random() * (b - a);
   const piso = [[44, 88, 46], [72, 138, 62], [108, 192, 78], [150, 250, 94]];   /* [arriba, abajo, medio ancho] */

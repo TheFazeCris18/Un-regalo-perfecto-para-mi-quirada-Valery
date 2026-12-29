@@ -1,5 +1,18 @@
-.d31-esc>.cielo{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.d31-esc:has(.cielo)::before,.d31-esc:has(.cielo) .barras{display:none}
-.d31-esc:has(.cielo) .haces{opacity:.35}
+.concierto{position:absolute!important;inset:0;overflow:hidden;background:#04070d;z-index:0}
+.concierto img{position:absolute;display:block}
+.concierto .lejos{inset:-5%;width:110%;height:110%;object-fit:cover;filter:blur(18px) brightness(.55)}
+.concierto .escenario{inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) contrast(1.1);animation:acercar 14s ease-in-out infinite alternate}
+@media(max-aspect-ratio:1/1){.concierto .escenario{top:auto;height:44%;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 80%,transparent)}}
+.concierto i{position:absolute;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #9fd4ff;animation:titila 2.4s ease-in-out infinite}
+.concierto b{position:absolute;pointer-events:none}
+.humo{left:-30%;bottom:8%;width:90%;height:40%;background:radial-gradient(closest-side,#9fc4dd55,transparent);animation:humo 12s ease-in-out infinite alternate}
+.humo.dos{left:40%;bottom:25%;animation-duration:17s;animation-direction:alternate-reverse}
+.sombra{inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,#0009),linear-gradient(#000a,transparent 30%)}
+.d31-esc:has(.concierto)::before,.d31-esc:has(.concierto) .barras,.portada .banda{display:none}
+.d31-esc:has(.concierto) .haces{opacity:.2}
+.sobre>.paisaje{position:fixed;inset:0;width:100%;height:100%;margin:0!important;z-index:0}
 .portada .lista{font-size:20px;padding:18px 34px;background:linear-gradient(90deg,#c4122f,#ff4fa3,#9d4edd,#c4122f);background-size:300%;box-shadow:0 0 30px #ff6fb5,0 0 70px #9d4edd;animation:d31oro 4s linear infinite,pulso 1.3s ease-in-out infinite}
 @keyframes pulso{50%{transform:scale(1.08)}}
+@keyframes titila{50%{opacity:.15}}
+@keyframes humo{to{transform:translateX(35%) scale(1.3)}}
+@keyframes acercar{to{transform:scale(1.07)}}
