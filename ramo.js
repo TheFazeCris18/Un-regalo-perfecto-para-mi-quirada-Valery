@@ -4,7 +4,7 @@ window.abrirRamo = function (alTerminar) {
   const TAU = Math.PI * 2, az = (a, b) => a + Math.random() * (b - a);
   const suave = v => { v = Math.max(0, Math.min(1, v)); return 1 - (1 - v) ** 3; };
   const caja = document.createElement("div"); caja.className = "sobre ramo";
-  caja.innerHTML = '<canvas></canvas><div class="pie" hidden><h2>Para ti, mi Valery</h2><p>Flores que nunca se marchitan. Desliza para girarlas.</p><button type="button" class="seguir">Continuar 💜</button></div>';
+  caja.innerHTML = '<canvas></canvas><div class="pie" hidden><h2>Para ti, mi Valery</h2><p>Como mi amor por ti, estas flores no se marchitan.</p><button type="button" class="seguir">Continuar 💜</button></div>';
   document.body.appendChild(caja);
   const cv = caja.querySelector("canvas"), c = cv.getContext("2d"), pie = caja.querySelector(".pie");
   caja.querySelector(".seguir").onclick = () => { caja.remove(); alTerminar(); };

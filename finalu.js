@@ -49,7 +49,7 @@ window.finalUnico = function (ov, fotos) {
     requestAnimationFrame(dibuja);
   })(t0);
   function pregunta() {
-    g.insertAdjacentHTML("beforeend", '<div class="fu-carta"><h3>¿Pasas el 2027 conmigo?</h3><p>Eres mi estrella favorita en todo este universo, mi Valery. Gracias por mi 2026; quiero vivir el año nuevo contigo.</p><button type="button" class="gf-b">Sí, quiero 💜</button></div>');
+    g.insertAdjacentHTML("beforeend", '<div class="fu-carta"><h3>¿Pasas el 2027 conmigo?</h3><p>Entre todas las estrellas, mi corazón te eligió a ti. Gracias por mi 2026; déjame quererte bonito todo el año que viene.</p><button type="button" class="gf-b">Sí, quiero 💜</button></div>');
     g.querySelector(".gf-b").onclick = e => {
       e.target.textContent = "Te amo 💜"; GUION.push([0, "SÍ 💜"]); paso = -1;
       window.open("https://wa.me/?text=" + encodeURIComponent("Sí, quiero pasar el 2027 contigo 💜"), "_blank", "noopener");

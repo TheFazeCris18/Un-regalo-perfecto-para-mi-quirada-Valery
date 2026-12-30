@@ -1,0 +1,24 @@
+.epico{position:fixed;inset:0;z-index:101;pointer-events:none;overflow:hidden}
+.epico b{position:absolute;display:block}
+.negro{inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 45%,#000000b0 100%)}
+.destello{left:-20%;right:-20%;top:14%;height:3px;background:linear-gradient(90deg,transparent,#bfe3ff,#fff,#d9b3ff,transparent);filter:blur(2px);box-shadow:0 0 30px 6px #9d6bff66;mix-blend-mode:screen;animation:flare 9s ease-in-out infinite}
+.destello.dos{top:78%;animation-delay:-4.5s;animation-duration:13s}
+.haz{top:-30%;bottom:-30%;width:22%;left:-40%;rotate:18deg;background:linear-gradient(90deg,transparent,#fff3,transparent);mix-blend-mode:soft-light;animation:hazc 11s ease-in-out infinite}
+.sobre:not(.ramo) .paisaje,.ramo canvas{filter:contrast(1.14) saturate(1.08)}
+.d31-full img,.escena .marco img{filter:contrast(1.14) saturate(1.14) drop-shadow(0 18px 30px #000) drop-shadow(0 0 22px #c77dff)}
+.portada h2{filter:drop-shadow(0 4px 2px #000) drop-shadow(0 0 22px #c77dff)}
+.toque{position:fixed;z-index:120;pointer-events:none;text-shadow:0 0 10px currentColor;animation:toque .9s ease-out both}
+.prologo{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,#2a0b52,#05010d 65%,#000);overflow:hidden;transition:opacity .9s}
+.prologo.sale{opacity:0;pointer-events:none}
+.cosmos{position:absolute;inset:0;animation:viaje 16s ease-in forwards}
+.cosmos i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #c99bff;animation:titila 3s infinite}
+.aurora{position:absolute;left:-20%;right:-20%;bottom:-25%;height:60%;background:radial-gradient(closest-side,#ff5ca855,#7b2cbf33,transparent);animation:respira 5s ease-in-out infinite alternate}
+.prologo p{position:relative;margin:0 8vw;max-width:720px;text-align:center;color:#fff4fb;font:italic 700 clamp(26px,6vw,46px)/1.35 "Cormorant Garamond",serif;text-shadow:0 0 24px #c77dff}
+.prologo p.ve{animation:verso 3.8s both}
+.prologo button{position:absolute;right:18px;bottom:22px;background:none;border:1px solid #fff5;border-radius:99px;color:#fffc;padding:9px 16px;cursor:pointer}
+@keyframes flare{0%,100%{opacity:0;transform:translateX(-15%)}50%{opacity:.55;transform:translateX(15%)}}
+@keyframes hazc{0%,55%{left:-40%}100%{left:130%}}
+@keyframes toque{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@keyframes verso{0%{opacity:0;filter:blur(12px);transform:translateY(24px) scale(.96)}20%,82%{opacity:1;filter:none;transform:none}100%{opacity:0;filter:blur(8px);transform:translateY(-18px)}}
+@keyframes viaje{to{transform:scale(1.7)}}
+@keyframes respira{to{transform:scale(1.25);opacity:.6}}

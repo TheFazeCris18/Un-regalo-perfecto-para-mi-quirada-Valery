@@ -16,3 +16,31 @@
 @keyframes titila{50%{opacity:.15}}
 @keyframes humo{to{transform:translateX(35%) scale(1.3)}}
 @keyframes acercar{to{transform:scale(1.07)}}
+/* escenario completo: los siete integrantes visibles y sin nada encima */
+.concierto .escenario{filter:brightness(.95) contrast(1.08);animation:none;object-position:center}
+.concierto .humo{opacity:.45}.concierto .sombra{background:linear-gradient(#0008,transparent 22%,transparent 85%,#0008)}
+.d31-esc:has(.concierto) .haces{opacity:.08}
+body:has(.concierto):not(:has(.sobre)) .cine i,body:has(.concierto):not(:has(.sobre)) .rayos{display:none}
+.d31-esc:has(.concierto) .portada{height:100%;box-sizing:border-box;justify-content:flex-start;padding:3vh 0;gap:1vh}
+.d31-esc:has(.concierto) .portada>button,.d31-esc:has(.concierto) .portada>.reloj{margin-top:auto}
+.d31-esc:has(.concierto) .reloj+button{margin-top:0}
+.d31-esc:has(.concierto) .ella img{width:min(36vw,17vh)!important;height:min(36vw,17vh)!important}
+.d31-esc:has(.concierto) .ella figcaption{margin-top:4px;font-size:18px;text-shadow:0 2px 8px #000}
+.d31-esc:has(.concierto) .orbita{top:min(18vw,8.5vh);scale:.75}
+@media(max-aspect-ratio:1/1){.concierto .escenario{top:44%;bottom:auto;height:auto;width:100%;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.d31-esc:has(.concierto) .ella img{width:min(46vw,21vh)!important;height:min(46vw,21vh)!important}.d31-esc:has(.concierto) .orbita{top:min(23vw,10.5vh);scale:.9}}
+.d31-esc:has(.concierto) .ella{margin-top:3vh}.d31-esc:has(.concierto) .orbita i{font-size:16px}
+/* cámara y luces al ritmo */
+.concierto .escenario{scale:calc(1 + var(--g,0) * .025);filter:brightness(calc(.93 + var(--g,0) * .28)) contrast(1.08) saturate(calc(1 + var(--g,0) * .4));animation:camara 16s ease-in-out infinite alternate}
+.focos-ritmo{inset:0;mix-blend-mode:screen;opacity:calc(.12 + var(--g,0) * .8);background:conic-gradient(from 150deg at 15% -5%,transparent,#4fc3ff88 18deg,transparent 38deg),conic-gradient(from 170deg at 50% -5%,transparent,#c77dff99 14deg,transparent 30deg),conic-gradient(from 160deg at 85% -5%,transparent,#ff6fc888 18deg,transparent 38deg);animation:barre 5s ease-in-out infinite alternate}
+.concierto i{scale:calc(1 + var(--g,0) * 1.2)}
+.portada .lista{border:2px solid #ffffffaa;font-size:21px;letter-spacing:.02em;text-shadow:0 2px 6px #0007}
+@keyframes camara{from{transform:translateX(-.8%) scale(1.02)}to{transform:translateX(.8%) scale(1.045)}}
+@keyframes barre{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+/* videoclip */
+.concierto .video{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.8vh);aspect-ratio:16/9;opacity:0;pointer-events:none;transition:opacity 1.2s}
+.concierto .video iframe{width:100%;height:100%;border:0}
+.convideo .video{opacity:1}.convideo .escenario,.convideo .humo{display:none}
+.convideo .concierto i{display:none}.convideo .focos-ritmo{opacity:calc(var(--g,0) * .3)}
+@media(min-aspect-ratio:1/1){.d31-esc.convideo .portada>figure.ella{position:absolute;left:3vw;bottom:5vh;margin:0}.d31-esc.convideo .portada h2{font-size:7vh}}
+@media(max-aspect-ratio:1/1){.concierto .video{width:100vw;top:auto;translate:-50% 0;bottom:14vh}}

@@ -2,7 +2,7 @@
 window.fondoPortada = function (esc) {
   const az = (a, b) => a + Math.random() * (b - a);
   const luces = Array.from({ length: 70 }, () => `<i style="left:${az(0, 100)}%;top:${az(0, 100)}%;width:${az(2, 6)}px;animation-delay:-${az(0, 3)}s"></i>`).join("");
-  esc.insertAdjacentHTML("afterbegin", `<div class="concierto"><img class="lejos" src="media/concierto.jpg" alt=""><img class="escenario" src="media/concierto.jpg" alt=""><b class="humo"></b><b class="humo dos"></b>${luces}<b class="sombra"></b></div>`);
+  esc.insertAdjacentHTML("afterbegin", `<div class="concierto"><img class="lejos" src="media/concierto.jpg" alt=""><img class="escenario" src="media/concierto.jpg" alt=""><b class="focos-ritmo"></b><b class="humo"></b><b class="humo dos"></b>${luces}<b class="sombra"></b></div>`);
 };
 window.fondoCarta = function (s) {
   const cv = document.createElement("canvas"); cv.className = "paisaje"; s.prepend(cv);
@@ -35,3 +35,57 @@ window.fondoCarta = function (s) {
     requestAnimationFrame(paso);
   });
 };
+
+/* el escenario late con la música de la portada */
+(function () {
+  let ctx, datos, ana, audio;
+  const original = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    if (/musica-intro/.test(this.src) && location.protocol !== "file:") {
+      try {
+        if (audio !== this) { ctx = ctx || new AudioContext(); ana = ctx.createAnalyser(); ana.fftSize = 256; datos = new Uint8Array(ana.frequencyBinCount); ctx.createMediaElementSource(this).connect(ana); ana.connect(ctx.destination); audio = this; }
+        ctx.resume();
+      } catch (e) {}
+    }
+    return original.apply(this, arguments);
+  };
+  let media = 0, golpe = 0;
+  requestAnimationFrame(function late(ms) {
+    requestAnimationFrame(late);
+    const esc = document.querySelector(".concierto"); if (!esc) return;
+    if (audio && !audio.paused) {
+      ana.getByteFrequencyData(datos);
+      const grave = (datos[1] + datos[2] + datos[3] + datos[4]) / 1020;
+      golpe = Math.max(golpe * .9, Math.min(1, Math.max(0, grave - media) * 5)); media += (grave - media) * .05;
+    } else golpe = Math.pow(1 - (ms % 975) / 975, 4) * .7;          /* sin sonido: compás suave */
+    esc.style.setProperty("--g", golpe.toFixed(3));
+  });
+})();
+
+/* videoclip de YouTube como fondo: completo, en bucle y sin sonido */
+(function () {
+  const ID = "gJEADAGw4xY";
+  const base = window.fondoPortada;
+  let api;
+  const cargar = () => api || (api = new Promise(ok => {
+    window.onYouTubeIframeAPIReady = ok;
+    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+  }));
+  window.fondoPortada = function (esc) {
+    base(esc);
+    const fondo = esc.querySelector(".concierto"), marco = document.createElement("div"), hueco = document.createElement("div");
+    marco.className = "video"; marco.appendChild(hueco); fondo.querySelector(".escenario").after(marco);
+    cargar().then(() => {
+      if (!marco.isConnected) return;
+      new YT.Player(hueco, {
+        videoId: ID,
+        playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: ID, playsinline: 1, rel: 0, disablekb: 1, fs: 0 },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); document.addEventListener("click", () => { if (marco.isConnected) e.target.playVideo(); }, true); },
+          onStateChange: e => { if (e.data === 1) esc.classList.add("convideo"); },
+          onError: () => { marco.remove(); esc.classList.remove("convideo"); }        /* queda la foto */
+        }
+      });
+    });
+  };
+})();
