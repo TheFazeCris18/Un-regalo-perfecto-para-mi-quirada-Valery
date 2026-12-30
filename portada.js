@@ -2,7 +2,7 @@
 window.fondoPortada = function (esc) {
   const az = (a, b) => a + Math.random() * (b - a);
   const luces = Array.from({ length: 70 }, () => `<i style="left:${az(0, 100)}%;top:${az(0, 100)}%;width:${az(2, 6)}px;animation-delay:-${az(0, 3)}s"></i>`).join("");
-  esc.insertAdjacentHTML("afterbegin", `<div class="concierto"><img class="lejos" src="media/concierto.jpg" alt=""><img class="escenario" src="media/concierto.jpg" alt=""><b class="focos-ritmo"></b><b class="humo"></b><b class="humo dos"></b>${luces}<b class="sombra"></b></div>`);
+  esc.insertAdjacentHTML("afterbegin", `<div class="concierto"><img class="lejos" src="concierto.jpg" alt=""><img class="escenario" src="concierto.jpg" alt=""><b class="focos-ritmo"></b><b class="humo"></b><b class="humo dos"></b>${luces}<b class="sombra"></b></div>`);
 };
 window.fondoCarta = function (s) {
   const cv = document.createElement("canvas"); cv.className = "paisaje"; s.prepend(cv);
@@ -83,7 +83,10 @@ window.fondoCarta = function (s) {
         events: {
           onReady: e => { e.target.mute(); e.target.playVideo(); document.addEventListener("click", () => { if (marco.isConnected) e.target.playVideo(); }, true); },
           onStateChange: e => { if (e.data === 1) esc.classList.add("convideo"); },
-          onError: () => { marco.remove(); esc.classList.remove("convideo"); }        /* queda la foto */
+          onError: e => {                                                            /* queda la foto */
+            marco.remove(); esc.classList.remove("convideo");
+            if (/probar31/.test(location.search)) esc.insertAdjacentHTML("beforeend", `<p style="position:absolute;left:10px;bottom:4px;z-index:9;font:12px sans-serif;color:#fff">YouTube no permite este video (error ${e.data})</p>`);
+          }
         }
       });
     });

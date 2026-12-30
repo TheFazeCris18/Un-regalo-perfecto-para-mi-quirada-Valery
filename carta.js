@@ -19,9 +19,15 @@
   /* canción de la portada: empieza al primer toque y se apaga al comenzar la cinemática */
   document.addEventListener("click", e => {
     const b = e.target.closest(".d31-ini button");
-    if (b) { if (!b.classList.contains("lista")) { sigue = false; intro.pause(); } }
+    if (b) { if (b.classList.contains("lista")) toca(intro); else { sigue = false; intro.pause(); } }
     else if (sigue && !abierta && !e.target.closest(".sobre")) toca(intro);
   }, true);
+
+  const aviso = document.createElement("button"); aviso.type = "button"; aviso.textContent = "🔊 Toca para escuchar";
+  aviso.style.cssText = "position:fixed;top:12px;right:12px;z-index:130;border:1px solid #fff8;border-radius:99px;padding:9px 14px;background:#2a0b52dd;color:#fff;font:600 14px sans-serif;cursor:pointer";
+  document.body.appendChild(aviso);
+  intro.onplaying = cancion.onplaying = () => { aviso.hidden = true; };
+  intro.onerror = () => { aviso.hidden = false; aviso.textContent = "No se encontró musica-intro.mp3"; };
 
   window.abrirCarta = function () {
     abierta = true; intro.pause();
