@@ -1,0 +1,24 @@
+.hoja li{cursor:pointer;transition:transform .2s,background .3s}.hoja li:hover,.hoja li:active{transform:translateX(8px);background:#ffd6e4aa}
+.hoja li::after{content:"tócame ✨";margin-left:8px;font:600 11px sans-serif;color:#b14bd6;opacity:.8}.hoja li.vista::after{content:"💜"}
+.arbol .regalos i{cursor:pointer}
+.amigo{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;background:#12002bcc;animation:apagar .3s both}
+.tarjeta{box-sizing:border-box;width:min(90vw,390px);max-height:92vh;overflow:auto;padding:18px;text-align:center;border-radius:26px;background:radial-gradient(circle at 50% 20%,#fff,#ffe9f4);color:#3a1446;box-shadow:0 0 70px #c77dff;animation:entra .6s cubic-bezier(.2,1.5,.4,1) both}
+.tarjeta h4{margin:4px 0;font:700 24px "Dancing Script",cursive;color:#9d0d6a}.tarjeta p{min-height:5.6em;font:italic 700 20px/1.4 "Cormorant Garamond",serif}
+.tarjeta button{border:0;border-radius:99px;padding:11px 20px;background:linear-gradient(90deg,#7b2cbf,#e0489a);color:#fff;font:700 15px sans-serif;cursor:pointer}
+.bicho{width:190px;margin:auto;filter:drop-shadow(0 12px 14px #0004)}.bicho svg{width:100%;overflow:visible;transform-origin:50% 90%}
+.bicho .ojos{transform-origin:100px 124px;animation:parpadeo-ojos 3s infinite}.habla .boca{transform-origin:100px 150px;animation:habla .28s infinite alternate}
+.brazo{transform-origin:100px 130px}.brazo.der{animation:saluda 1s ease-in-out infinite alternate}
+.gira svg{animation:g1 2.4s ease-in-out infinite}.flota svg{animation:g2 3s ease-in-out infinite}.mece svg{animation:g3 1.6s ease-in-out infinite alternate}.crece svg{animation:g4 2s ease-in-out infinite}.salta svg{animation:g5 .7s ease-in-out infinite}.columpia svg{animation:g6 2.2s ease-in-out infinite alternate}.abraza .brazo.izq{animation:abz-i 1.4s infinite alternate}.abraza .brazo.der{animation:abz-d 1.4s infinite alternate}
+.caja{position:relative;width:170px;height:190px;margin:auto}.caja b{position:absolute;left:0;right:0}
+.base{bottom:0;height:90px;border-radius:8px;background:linear-gradient(90deg,transparent 42%,#e0315a 42% 58%,transparent 58%),#ffc24a}
+.tapa-r{bottom:86px;height:30px;border-radius:6px;background:linear-gradient(90deg,transparent 42%,#e0315a 42% 58%,transparent 58%),#ffd36e;animation:abre-caja .8s .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.premio{bottom:40px;font-size:80px;opacity:0;animation:sube-premio 1s .8s cubic-bezier(.3,1.5,.5,1) forwards}
+.magia{position:fixed;z-index:115;pointer-events:none;font-style:normal;animation:magia 1.8s ease-out both}
+.orbe{position:fixed;z-index:115;width:9px;height:9px;border-radius:50%;background:#ffe27a;box-shadow:0 0 14px 5px #ffb3e6;pointer-events:none;animation:orbe 2s ease-in-out both}
+@keyframes apagar{from{opacity:0}}@keyframes entra{from{transform:scale(.3) translateY(120px);opacity:0}}
+@keyframes parpadeo-ojos{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes habla{from{transform:scaleY(.35)}}@keyframes saluda{to{transform:rotate(-28deg)}}
+@keyframes g1{50%{transform:rotate(360deg) scale(.9)}100%{transform:rotate(360deg)}}@keyframes g2{50%{transform:translate(12px,-18px)}}@keyframes g3{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}@keyframes g4{50%{transform:scale(1.08,1.14)}}@keyframes g5{50%{transform:translateY(-30px) scale(.95,1.06)}}@keyframes g6{from{transform:translateX(-16px) rotate(-12deg)}to{transform:translateX(16px) rotate(12deg)}}
+@keyframes abz-i{to{transform:rotate(-45deg) translateX(22px)}}@keyframes abz-d{to{transform:rotate(45deg) translateX(-22px)}}
+@keyframes abre-caja{to{transform:translate(70px,-70px) rotate(40deg)}}@keyframes sube-premio{from{transform:translateY(40px) scale(.2)}to{opacity:1;transform:translateY(-55px)}}
+@keyframes magia{to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
+@keyframes orbe{0%{opacity:0;transform:rotate(var(--a)) translateX(0)}30%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a) + 300deg)) translateX(150px)}}
