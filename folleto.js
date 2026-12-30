@@ -15,7 +15,7 @@ window.adornarCarta = function (s) {
     <ellipse cx="100" cy="292" rx="70" ry="13" fill="#d9435f55"/><g class="copa"><rect x="88" y="245" width="24" height="46" rx="3" fill="#4a2a18"/>${capas}${focos}<path class="estrella" d="M100 8l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#ffd93d" stroke="#c8920f" stroke-width="2"/></g></svg>
     <div class="regalos"><i>🎁</i><i>🎁</i><i>🎁</i></div><p class="globo" aria-live="polite">Toca el arbolito ✨</p>`;
   arbol.setAttribute("role", "button"); arbol.tabIndex = 0;
-  const frases = ["Mi deseo: seguir contigo 💜", "Un abrazo guardado para ti 🤗", "Eres mi mejor regalo ❤️", "Te debo mil besos 😘", "Brillas más que este árbol ✨"];
+  const frases = ["Mi único deseo: que sigas siendo feliz a mi lado 💜", "Guardé para ti un abrazo donde cabe todo mi cariño 🤗", "Ningún regalo se compara con tenerte en mi vida ❤️", "Cada beso que te debo lleva un te amo dentro 😘", "Este árbol brilla mucho, pero tú me iluminas más ✨"];
   const efectos = ["saltar", "girar", "temblar", "brillar", "crecer"];
   let n = 0;
   const lluvia = (simbolos, cuantos) => {

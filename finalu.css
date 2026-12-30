@@ -3,3 +3,9 @@
 .fu-carta h3{margin:0 0 6px;font:700 clamp(24px,7vw,34px) "Dancing Script","Cormorant Garamond",cursive;color:#ffb8ec}
 .fu-carta p{margin:0 0 12px;font:italic 600 17px/1.4 "Cormorant Garamond",serif}
 @keyframes fusube{from{opacity:0;transform:translateY(120%)}}
+.fu-nota{position:absolute;left:8%;right:8%;top:20%;max-width:380px;margin:auto;z-index:3;padding:22px;text-align:center;color:#fff3ff;border:1px solid #ffd98a;border-radius:22px;background:#1a0832ee;box-shadow:0 0 60px #c77dff;animation:nota .6s cubic-bezier(.2,1.5,.4,1) both}
+.fu-nota b{font-size:54px}.fu-nota h3{margin:6px 0;font:700 28px "Dancing Script",cursive;color:#ffd98a}.fu-nota p{font:italic 600 19px/1.45 "Cormorant Garamond",serif}
+.fu-nota button{border:0;border-radius:99px;padding:10px 20px;background:#9d4edd;color:#fff;font-weight:700;cursor:pointer}
+@keyframes nota{from{opacity:0;transform:scale(.4)}}
+.foto-g{top:12%}.foto-g img{display:block;width:100%;max-height:48vh;object-fit:contain;border-radius:14px}
+.gf.fu canvas{pointer-events:auto}.gf.fu canvas.cielo-fin{pointer-events:none}

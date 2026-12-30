@@ -2,14 +2,7 @@
 (function () {
   const az = (a, b) => a + Math.random() * (b - a);
   /* [nombre, color, adorno, animación, lluvia, frase] */
-  const AMIGOS = [
-    ["Lumi, la estrellita", "#ffd54a", "estrella", "gira", "✨", "¡Tilín, tilín! Ser tu equipo es mi brillo favorito. Yo cuido los detalles y tú me cuidas la sonrisa."],
-    ["Nubi, la nubecita", "#bfe6ff", "nube", "flota", "☁️", "Despacito y conversando… así se va toda tormenta. Siempre habrá un ratito para escucharnos, mi cielo."],
-    ["Gotita", "#6fc3ff", "gota", "mece", "💧", "Si el día pesa, déjalo caer en mí. No hace falta que seas fuerte todo el tiempo: aquí estoy."],
-    ["Brotecito", "#8fe08a", "brote", "crece", "🌱", "¡Mira cómo crecen tus sueños! Yo los riego con aplausos, hoy, mañana y cuando den flores."],
-    ["Chispi", "#ff8a4c", "llama", "salta", "🎉", "¡Ja, ja! ¡Prohibido apagar las risas! Haré mil tonterías con tal de ver esa carita feliz."],
-    ["Lunita", "#c9a6ff", "luna", "columpia", "🌙", "Shhh… te digo un secreto: te elijo de verdad, cada noche y cada mañana, sin dudarlo."],
-    ["Algodoncito", "#ffb3d1", "moño", "abraza", "💗", "Ven, un abrazo suavecito. Tratarte bonito no es un detalle: es mi manera de amarte."]];
+  const AMIGOS = [["", "#ffd54a", "", "gira", "✨", "Prometo ser tu equipo en lo grande y en lo pequeño, y cuidar esos detalles que hacen que te sientas amada."], ["", "#bfe6ff", "", "flota", "🤍", "Cuando no estemos de acuerdo, te tomaré de la mano y conversaremos: nunca seremos tú contra mí."], ["", "#6fc3ff", "", "mece", "💧", "Cuando el día te pese, apoya tu corazón en el mío. Te escucharé sin prisa, las veces que haga falta."], ["", "#8fe08a", "", "crece", "🌱", "Tus sueños tienen en mí a su primer aplauso. Vuela alto, mi amor, que yo celebro cada paso tuyo."], ["", "#ff8a4c", "", "salta", "🎉", "Guardaré tu risa como mi canción favorita y haré lo posible para que nunca deje de sonar."], ["", "#c9a6ff", "", "columpia", "🌙", "Te elijo con la verdad en la mano, en los días fáciles y en los difíciles, hoy y todas las mañanas."], ["", "#ffb3d1", "", "abraza", "💗", "Mi ternura es para ti: en cada palabra, en cada abrazo y en la forma en que aprendo a amarte."]];
   const ADORNOS = {
     estrella: '<path d="M100 8l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#fff3a8"/>',
     nube: '<g fill="#fff"><circle cx="72" cy="52" r="20"/><circle cx="100" cy="40" r="27"/><circle cx="130" cy="52" r="20"/></g>',
@@ -31,24 +24,36 @@
     d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); };
   }
 
+  function tarjetaFirmada() {
+    const p = document.querySelector(".amigo p");
+    if (p) p.insertAdjacentHTML("afterend", '<em class="firma-t">— con todo mi amor, Cristhian</em>');
+  }
   const REGALOS = [
-    ["🎈", ["🎈", "🎈", "💜"], "Un globo por cada vez que me haces volar. Son tantos que ya toco el cielo contigo."],
-    ["🌹", ["🌹", "🌸", "🌷"], "Una rosa que no se marchita, como las ganas que tengo de cuidarte."],
-    ["💍", ["💫", "✨", "⭐"], "Aquí guardo una promesa: quererte con paciencia, respeto y todo mi corazón."]];
+    ["faroles", ["🏮", "✨", "💛"], ["Solté un farol por cada deseo, y en todos estabas tú: verte feliz, cuidarte y seguir caminando a tu lado.", "Si mis ganas de quererte fueran luces, esta noche nadie en la ciudad podría dormir de tanto brillo."]],
+    ["rosa", ["🌹", "🌸", "❤️"], ["No te regalo una rosa que se apaga, te regalo una que se abre cada vez que pienso en ti.", "Como esta flor, mi amor por ti se abre despacio, sin apuro, para durar."]],
+    ["anillo", ["💫", "⭐", "💜"], ["Dentro no hay oro: hay mi promesa de respetarte, cuidarte y elegirte con todo el corazón.", "Si el universo me diera a escoger otra vez, volvería a buscar tu mirada entre todas las estrellas."]]];
+  const vueltas = [0, 0, 0];
+  function premio(tipo) {
+    if (tipo === "faroles") return `<div class="gran faroles">${Array.from({ length: 11 }, (_, i) => `<b style="left:${5 + (i * 37) % 88}%;animation-delay:${i * .22}s;scale:${.6 + (i % 4) * .18}"></b>`).join("")}</div>`;
+    if (tipo === "rosa") return `<div class="gran flor">${Array.from({ length: 24 }, (_, i) => `<b style="--a:${i * 47}deg;--s:${1.25 - i * .042};animation-delay:${(23 - i) * .07}s"></b>`).join("")}</div>`;
+    return `<div class="gran joya"><s></s><b class="anillo"></b><b class="gema"></b>${Array.from({ length: 10 }, (_, i) => `<i style="--a:${i * 36}deg;animation-delay:-${i * .3}s">✦</i>`).join("")}</div>`;
+  }
   let toques = 0;
   document.addEventListener("click", e => {
     const li = e.target.closest(".hoja li");
     if (li) {
       const n = [...li.parentNode.children].indexOf(li) % 7, [nombre, color, adorno, anim, s, frase] = AMIGOS[n];
       li.classList.add("vista");
-      escena(anim, `<div class="bicho" style="--c:${color}">${dibujo(color, adorno)}</div><h4>${nombre}</h4>`, frase);
+      escena("foto-bts " + anim, `<div class="retrato" style="--c:${color}"><img src="bts-${n + 1}.jpg" alt=""></div><h4>Promesa ${n + 1} de 7</h4>`, frase);
+      tarjetaFirmada();
       return lluvia([s, "💜", "✨"], innerWidth / 2, innerHeight * .35, 26);
     }
     const g = e.target.closest(".regalos i");
     if (g) {
       e.stopPropagation();
-      const [obj, s, frase] = REGALOS[[...g.parentNode.children].indexOf(g) % 3];
-      escena("regalo", `<div class="caja"><b class="premio">${obj}</b><b class="tapa-r"></b><b class="base"></b></div>`, frase);
+      const n = [...g.parentNode.children].indexOf(g) % 3, [tipo, s, frases] = REGALOS[n];
+      escena("regalo " + tipo, premio(tipo), frases[vueltas[n]++ % frases.length]);
+      tarjetaFirmada();
       return lluvia(s, innerWidth / 2, innerHeight * .4, 34);
     }
     if (e.target.closest(".arbol svg")) {                       /* además de su animación, cada toque trae algo distinto */

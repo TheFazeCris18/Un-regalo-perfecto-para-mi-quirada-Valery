@@ -22,3 +22,19 @@
 @keyframes abre-caja{to{transform:translate(70px,-70px) rotate(40deg)}}@keyframes sube-premio{from{transform:translateY(40px) scale(.2)}to{opacity:1;transform:translateY(-55px)}}
 @keyframes magia{to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
 @keyframes orbe{0%{opacity:0;transform:rotate(var(--a)) translateX(0)}30%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a) + 300deg)) translateX(150px)}}
+.retrato{width:190px;height:240px;margin:auto;padding:5px;border-radius:120px 120px 20px 20px;background:conic-gradient(from var(--g,0deg),var(--c),#fff,#c77dff,var(--c));box-shadow:0 0 45px var(--c);animation:aparece 1s cubic-bezier(.2,1.4,.4,1) both,flotar 3s 1s ease-in-out infinite}
+.retrato img{width:100%;height:100%;object-fit:cover;border-radius:116px 116px 16px 16px;display:block}
+.firma-t{display:block;margin:0 0 10px;font:600 20px "Dancing Script",cursive;color:#9d0d6a}
+.gran{position:relative;height:230px;margin:-4px 0 6px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 80%,#6a1b8a,#160330 70%)}
+.gran b,.gran i,.gran s{position:absolute}
+.faroles b{bottom:-70px;width:34px;height:46px;border-radius:45% 45% 30% 30%;background:radial-gradient(circle at 50% 80%,#fff6c9,#ffb03a 55%,#d8501a);box-shadow:0 0 28px 8px #ffa63a88;animation:farol 4.5s ease-in infinite both}
+.flor b{left:50%;top:50%;width:92px;height:80px;margin:-40px -46px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 85%,#5c0012,#d80f31 60%,#ff6c80);box-shadow:inset 0 3px 6px #ffb3bd88,0 4px 9px #0007;animation:abrir-rosa 1.4s cubic-bezier(.2,1.3,.4,1) both}
+.joya s{inset:-60%;background:repeating-conic-gradient(#ffe7a022 0 8deg,transparent 8deg 22deg);animation:g-rayos 12s linear infinite}
+.anillo{left:50%;top:58%;width:110px;height:110px;margin:-55px;border-radius:50%;border:13px solid #f4c655;box-shadow:inset 0 0 0 3px #fff3b0,0 0 30px #ffd76a;box-sizing:border-box;animation:girar-anillo 3s linear infinite}
+.gema{left:50%;top:18%;width:42px;height:42px;margin-left:-21px;background:linear-gradient(135deg,#fff,#c7a6ff 45%,#7ad7ff);clip-path:polygon(50% 100%,0 35%,22% 8%,78% 8%,100% 35%);filter:drop-shadow(0 0 12px #fff);animation:flotar 2s ease-in-out infinite}
+.joya i{left:50%;top:50%;margin:-10px;color:#fff;font-style:normal;text-shadow:0 0 10px #fff;animation:estrellas 3s linear infinite}
+@keyframes aparece{from{opacity:0;transform:scale(.2) rotateY(180deg)}}@keyframes flotar{50%{transform:translateY(-9px)}}
+@keyframes farol{15%{opacity:1}to{transform:translate(18px,-330px);opacity:0}}
+@keyframes abrir-rosa{from{transform:rotate(0) scale(0)}to{transform:rotate(var(--a)) translateY(calc(var(--s) * -22px)) scale(var(--s))}}
+@keyframes g-rayos{to{transform:rotate(360deg)}}@keyframes girar-anillo{to{transform:rotateY(360deg)}}
+@keyframes estrellas{from{transform:rotate(var(--a)) translateX(40px);opacity:0}40%{opacity:1}to{transform:rotate(calc(var(--a) + 120deg)) translateX(130px);opacity:0}}
