@@ -119,7 +119,7 @@
       (function reloj() {
         if (!vivo || !ov.isConnected) return;
         son.muted = U.silencio();
-        const ahora = !son.paused && son.currentTime > INICIO ? son.currentTime - INICIO : (performance.now() - t0) / 1000;
+        const ahora = (performance.now() - t0) / 1000;       /* reloj propio: nunca retrocede */
         while (i < ev.length && ev[i][0] <= ahora) ev[i++][1]();
         if (i < ev.length) requestAnimationFrame(reloj);
       })();

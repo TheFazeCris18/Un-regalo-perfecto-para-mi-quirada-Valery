@@ -52,7 +52,7 @@
     if (g) {
       e.stopPropagation();
       const n = [...g.parentNode.children].indexOf(g) % 3, [tipo, s, frases] = REGALOS[n];
-      escena("regalo " + tipo, premio(tipo), frases[vueltas[n]++ % frases.length]);
+      escena("regalo r-" + tipo, premio(tipo), frases[vueltas[n]++ % frases.length]);
       tarjetaFirmada();
       return lluvia(s, innerWidth / 2, innerHeight * .4, 34);
     }
