@@ -62,33 +62,16 @@ window.fondoCarta = function (s) {
   });
 })();
 
-/* videoclip de YouTube como fondo: completo, en bucle y sin sonido */
+/* video de fondo en la portada: completo, en bucle y sin sonido */
 (function () {
-  const ID = "gJEADAGw4xY";
   const base = window.fondoPortada;
-  let api;
-  const cargar = () => api || (api = new Promise(ok => {
-    window.onYouTubeIframeAPIReady = ok;
-    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
-  }));
   window.fondoPortada = function (esc) {
     base(esc);
-    const fondo = esc.querySelector(".concierto"), marco = document.createElement("div"), hueco = document.createElement("div");
-    marco.className = "video"; marco.appendChild(hueco); fondo.querySelector(".escenario").after(marco);
-    cargar().then(() => {
-      if (!marco.isConnected) return;
-      new YT.Player(hueco, {
-        videoId: ID,
-        playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: ID, playsinline: 1, rel: 0, disablekb: 1, fs: 0 },
-        events: {
-          onReady: e => { e.target.mute(); e.target.playVideo(); document.addEventListener("click", () => { if (marco.isConnected) e.target.playVideo(); }, true); },
-          onStateChange: e => { if (e.data === 1) esc.classList.add("convideo"); },
-          onError: e => {                                                            /* queda la foto */
-            marco.remove(); esc.classList.remove("convideo");
-            if (/probar31/.test(location.search)) esc.insertAdjacentHTML("beforeend", `<p style="position:absolute;left:10px;bottom:4px;z-index:9;font:12px sans-serif;color:#fff">YouTube no permite este video (error ${e.data})</p>`);
-          }
-        }
-      });
-    });
+    const fondo = esc.querySelector(".concierto"), marco = document.createElement("div"), v = document.createElement("video");
+    marco.className = "video"; v.src = "fondo.mp4"; v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute("playsinline", "");
+    marco.appendChild(v); fondo.querySelector(".escenario").after(marco);
+    v.onplaying = () => esc.classList.add("convideo"); v.onerror = () => marco.remove();
+    const toca = () => { if (v.isConnected) v.play().catch(() => {}); };
+    toca(); document.addEventListener("click", toca, true);
   };
 })();

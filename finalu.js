@@ -5,7 +5,7 @@ window.finalUnico = function (ov, fotos) {
   const g = document.createElement("div"); g.className = "gf fu"; g.innerHTML = "<canvas></canvas>"; ov.appendChild(g);
   const cv = g.firstChild, c = cv.getContext("2d");
   const N = 1500, P = Array.from({ length: N }, (_, i) => ({ x: 0, y: 0, a: az(0, TAU), r: Math.sqrt(Math.random()), f: az(0, TAU), col: ["#fff", "#e0aaff", "#ff9be8", "#ffd98a"][i % 4], s: az(1, 2.6) }));
-  const img = fotos.filter((_, i) => i % Math.max(1, Math.floor(fotos.length / 14)) === 0).slice(0, 14).map(r => { const i = new Image(); i.src = r; return i; });
+  const img = fotos.map(r => { const i = new Image(); i.src = r; i.pepito = r === "nueva-3.jpg"; return i; });   /* todas las fotos */
   /* puntos que forman cada palabra */
   const molde = document.createElement("canvas"), m = molde.getContext("2d", { willReadFrequently: true });
   function puntos(texto, W, H) {
@@ -40,19 +40,32 @@ window.finalUnico = function (ov, fotos) {
     c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
     /* sus recuerdos orbitando como planetas */
     const entra = Math.min(1, Math.max(0, (t - 9) / 3));
-    if (entra) img.map((im, i) => ({ im, a: i / img.length * TAU + t * .28 })).sort((a, b) => Math.sin(a.a) - Math.sin(b.a)).forEach(({ im, a }) => {
-      if (!im.naturalWidth) return;
-      const z = Math.sin(a), r = Math.min(W, H) * .065 * (1 + z * .45) * entra, x = W / 2 + Math.cos(a) * W * .42 * (2 - entra), y = H * .48 + z * H * .08 - Math.cos(a) * H * .03, l = Math.min(im.naturalWidth, im.naturalHeight);
-      c.save(); c.shadowColor = "#e0aaff"; c.shadowBlur = 22; c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, r + 2.5, 0, TAU); c.fill(); c.shadowBlur = 0; c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.globalAlpha = .75 + .25 * z; c.drawImage(im, (im.naturalWidth - l) / 2, (im.naturalHeight - l) / 2, l, l, x - r, y - r, r * 2, r * 2); c.restore();
-    });
+    /* un sistema solar de recuerdos: tres órbitas */
+    if (entra) {
+      const porAnillo = Math.ceil(img.length / 3);
+      [0, 1, 2].forEach(k => { c.strokeStyle = "rgba(224,170,255,.22)"; c.lineWidth = 1; c.beginPath(); c.ellipse(W / 2, H * .48, W * (.2 + k * .13), H * (.06 + k * .05), 0, 0, TAU); c.stroke(); });
+      img.map((im, i) => { const k = i % 3; return { im, k, a: Math.floor(i / 3) / porAnillo * TAU + t * [.42, -.3, .2][k] + k }; }).sort((a, b) => (a.im.pepito - b.im.pepito) || Math.sin(a.a) - Math.sin(b.a)).forEach(({ im, k, a }) => {
+        if (!im.naturalWidth) return;
+        const z = Math.sin(a), r = Math.min(W, H) * (im.pepito ? .065 : .042) * (1 + z * .4) * entra, x = W / 2 + Math.cos(a) * W * (.2 + k * .13) * (2 - entra), y = H * .48 + z * H * (.06 + k * .05), l = Math.min(im.naturalWidth, im.naturalHeight);
+        c.save(); c.fillStyle = im.pepito ? "#ffd98a" : "#e9ccff"; c.beginPath(); c.arc(x, y, r + 2, 0, TAU); c.fill(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.globalAlpha = .75 + .25 * z; c.drawImage(im, (im.naturalWidth - l) / 2, (im.naturalHeight - l) / 2, l, l, x - r, y - r, r * 2, r * 2); c.restore();
+        if (im.pepito) { c.fillStyle = "#ffe9b0"; c.font = "700 14px sans-serif"; c.textAlign = "center"; c.fillText("Pepito 💛", x, y + r + 16); }
+      });
+    }
     if (t > 17 && !carta) { carta = true; pregunta(); }
     requestAnimationFrame(dibuja);
   })(t0);
   function pregunta() {
     g.insertAdjacentHTML("beforeend", '<div class="fu-carta"><h3>¿Pasas el 2027 conmigo?</h3><p>Entre todas las estrellas, mi corazón te eligió a ti. Gracias por mi 2026; déjame quererte bonito todo el año que viene.</p><button type="button" class="gf-b">Sí, quiero 💜</button></div>');
-    g.querySelector(".gf-b").onclick = e => {
-      e.target.textContent = "Te amo 💜"; GUION.push([0, "SÍ 💜"]); paso = -1;
-      window.open("https://wa.me/?text=" + encodeURIComponent("Sí, quiero pasar el 2027 contigo 💜"), "_blank", "noopener");
+    g.querySelector(".gf-b").onclick = () => {
+      GUION.push([0, "SÍ 💜"]); paso = -1;
+      const caja = g.querySelector(".fu-carta");
+      caja.innerHTML = '<h3>Ahora te leo yo, mi amor 💌</h3><p>Escribe todo lo que sientes en este momento.</p><textarea rows="5" placeholder="Mi amor, yo siento que…"></textarea><button type="button" class="gf-b">Enviar mi mensaje 💜</button>';
+      const area = caja.querySelector("textarea");
+      caja.querySelector("button").onclick = () => {
+        const texto = area.value.trim();
+        if (!texto) { area.focus(); return; }
+        window.open("https://wa.me/?text=" + encodeURIComponent("Sí, quiero pasar el 2027 contigo 💜\n\n" + texto), "_blank", "noopener");
+      };
     };
   }
 };
