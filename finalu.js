@@ -4,81 +4,64 @@ window.finalUnico = function (ov, fotos) {
   const TAU = Math.PI * 2, az = (a, b) => a + Math.random() * (b - a);
   const g = document.createElement("div"); g.className = "gf fu"; g.dataset.fuegos = 1; g.innerHTML = "<canvas></canvas>"; ov.appendChild(g);
   const cv = g.firstChild, c = cv.getContext("2d");
-  const FRASES = ["Siempre juntos 💕", "Contigo todo brilla ✨", "Eres mi estrella favorita ⭐", "Mi hogar eres tú 🏡", "Te amo con toda el alma 💗", "Mi sueño hecho realidad 🌙", "Gracias por este año 🤍", "Hoy, mañana y siempre 💛", "Mi deseo de medianoche 💫", "2027 a tu lado 🥂", "Mil momentos juntos 📸", "Eres mi paz 🕊️", "Brindo por nuestro amor 🍾", "Te elijo siempre 💍"];
-  const NOTAS = [["Gracias por este año", "Gracias por cada risa, cada abrazo y cada día en que me elegiste. Contigo el 2026 valió la pena."], ["Promesas para 2027", "Cuidarte, escucharte, respetarte y celebrar tus sueños como si fueran míos."], ["Mi deseo de medianoche", "Que nunca te falten motivos para sonreír, y que me dejes ser uno de ellos."], ["Un secreto", "Todavía me late fuerte el corazón cuando sé que voy a verte."]];
-  const estrellas = Array.from({ length: 1700 }, (_, i) => { const r = Math.pow(Math.random(), 1.6), a = (i % 3) * TAU / 3 + r * 6 + az(-.35, .35); return { x: Math.cos(a) * r, y: az(-.03, .03) * (1.2 - r), z: Math.sin(a) * r, col: r < .18 ? "#fff3d0" : ["#c99bff", "#ff9bd8", "#9fc8ff", "#fff"][i % 4], s: az(.5, 2.1) }; });
-  const fondo = Array.from({ length: 260 }, () => [Math.random(), Math.random(), az(.3, 1.5), az(0, TAU)]);
-  const corazon = Array.from({ length: 650 }, () => { const t = az(0, TAU), k = Math.pow(Math.random(), .25); return { x: k * Math.sin(t) ** 3, y: -k * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16, f: az(0, TAU) }; });
-  const flot = [];
-  FRASES.forEach((t, i) => flot.push({ t, a: i / FRASES.length * TAU, r: az(.62, 1.05), y: az(-.48, .55), texto: 1 }));
-  ["❄️", "🌹", "🧸", "🎁", "💌", "❄️", "🌺", "🔴", "🎁", "❄️", "💌", "🌹"].forEach((t, i) => flot.push({ t, a: i / 12 * TAU + .2, r: az(.5, .85), y: az(-.3, .4), n: i % 4 }));
-  const img = fotos.map(r => { const i = new Image(); i.src = r; i.pepito = r === "nueva-3.jpg"; return i; });
-  img.forEach((i, k) => flot.push({ im: i, k, a: k * 2.39996, r: [.52, .82, 1.12][k % 3], y: [-.06, .2, .46][k % 3] + az(-.04, .04) }));
-  let W, H, giro = 0, previo = null, mov = 0, toques = [], fuegos = [], sig = 0, carta = false, antes = 0;
-  const t0 = performance.now();
-  cv.style.touchAction = "none";
-  cv.onpointerdown = e => { previo = e.clientX; mov = 0; };
-  cv.onpointermove = e => { if (previo !== null) { giro += (e.clientX - previo) * .006; mov += Math.abs(e.clientX - previo); previo = e.clientX; } };
-  cv.onpointerup = cv.onpointercancel = () => { previo = null; };
-  cv.onclick = e => {
-    if (mov > 10) return;
-    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, o = toques.find(p => Math.hypot(p.x - x, p.y - y) < p.r);
-    for (let i = 0; i < 36; i++) { const a = i / 36 * TAU, v = az(60, 170); fuegos.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, l: az(.6, 1.3), h: az(300, 370), e: i % 3 === 0 }); }
-    if (!o) return;
-    if (o.im) {                                                  /* la foto en grande */
-      g.querySelectorAll(".fu-nota").forEach(n => n.remove());
-      const d = document.createElement("div"); d.className = "fu-nota foto-g"; d.innerHTML = `<img src="${o.im.src}" alt=""><p>${o.im.pepito ? "Pepito, el que tú bautizaste 💛" : FRASES[o.k % FRASES.length]}</p><button type="button">Cerrar 💜</button>`; g.appendChild(d); d.querySelector("button").onclick = () => d.remove(); return;
-    }
-    g.querySelectorAll(".fu-nota").forEach(n => n.remove());
-    const [t, p] = NOTAS[o.n], d = document.createElement("div"); d.className = "fu-nota"; d.innerHTML = `<b>❄️</b><h3>${t}</h3><p>${p}</p><button type="button">Cerrar 💜</button>`; g.appendChild(d); d.querySelector("button").onclick = () => d.remove();
+  const FRASES = ["Aquí empieza mi parte favorita: tú", "Guardé este instante para volver a quererlo", "Tu ternura me desarma sin que lo notes", "Eres la dulzura que le faltaba a mis días", "Mírate: así de bonita te ve mi corazón", "Quiero cuidar esa sonrisa como algo sagrado", "En ti encontré un cariño que abriga", "Cada gesto tuyo me enseña a querer mejor", "Si pudiera, abrazaría este recuerdo", "Tienes la magia de volver especial lo sencillo", "Mi alma descansa cuando te piensa", "Qué suave se siente la vida contigo", "Te llevo en el pecho como una canción", "No hay versión de ti que no me enamore", "Tu nombre me sabe a hogar", "Ese día mi amor creció otro poquito", "Gracias por regalarme tu tiempo", "Eres mi pedacito de cielo en la tierra", "Me derrito cuando eres tú sin intentarlo", "Quiero ser el lugar donde te sientas segura", "Tus ojos cuentan historias que quiero escuchar", "Contigo aprendí que el amor también es calma", "Eres el detalle más lindo de mi año", "Mi cariño te sigue a donde vayas", "Hay besos que aún te debo, y los pienso", "Cuánta paz cabe en una tarde contigo", "Ojalá sientas lo mucho que te valoro", "Eres mi ternura favorita", "De tu mano, lo difícil pesa menos", "Me gustas en silencio y a carcajadas", "Qué orgullo decir que te quiero", "Tu alegría es mi recompensa", "Por ti vale la pena esperar y cuidar", "Eres poema aunque yo no sepa escribirlo", "Mi deseo es verte florecer", "Te amo con paciencia y sin condiciones", "Un minuto a tu lado endulza la semana", "Qué bonito coincidir en esta vida", "Tu abrazo me devuelve las fuerzas", "Eres la razón de mi sonrisa distraída", "Prometo tratarte siempre con delicadeza", "Te admiro más de lo que alcanzo a decir", "Contigo, hasta el cansancio se siente bonito", "Mi amor por ti no necesita ocasión", "Eres el regalo que no sabía pedir", "Que nunca te falte mi mano", "Te elijo con el corazón entero", "Lo nuestro se cuida con amor, y lo cuidaré", "Gracias por existir, mi niña hermosa", "Y esta historia recién comienza: te amo"];
+  const SUSURROS = ["Ven, mira lo que guardé para ti", "Despacito, cada recuerdo tiene su momento", "Eres mi galaxia entera", "Aquí todo gira alrededor de ti", "Mi amor cabe en este universo y sobra", "Toca un cuadrito, mi vida", "Cada lucecita es un te quiero", "Qué bonito es soñarte", "Tú le das color a mi cielo", "Te quiero hasta la última estrella"];
+  const fondo = Array.from({ length: 140 }, () => [Math.random(), Math.random(), az(.4, 1.6), az(0, TAU)]);
+  const galaxia = Array.from({ length: 450 }, (_, i) => { const r = Math.pow(Math.random(), 1.5); return { r, a: (i % 3) * TAU / 3 + r * 6 + az(-.3, .3), col: ["#c99bff", "#ff9bd8", "#9fc8ff", "#fff"][i % 4], s: az(1, 2.6) }; });
+  let n = 0, carta = false, W, H, antes = 0;
+  g.insertAdjacentHTML("beforeend", '<h2 class="fu-oro">Nuestro universo</h2><p class="fu-susurro"></p><div class="fu-cajas">' + Array.from({ length: 6 }, (_, i) => `<button type="button" style="animation-delay:${i * .25}s,${-i * .5}s" aria-label="Abrir un recuerdo">💌</button>`).join("") + '</div><p class="fu-cuenta">Toca un cuadrito para abrir un recuerdo</p><button type="button" class="fu-ir" hidden>Tengo una pregunta para ti 💍</button>');
+  const oro = g.querySelector(".fu-oro"), susurro = g.querySelector(".fu-susurro"), cuenta = g.querySelector(".fu-cuenta"), ir = g.querySelector(".fu-ir");
+  let s = 0, o = 0;
+  const TITULOS = ["Nuestro universo", "Te amo", "Feliz Año Nuevo 2027", "Valery, mi amor"];
+  const gira = () => {
+    if (!g.isConnected) return;
+    susurro.textContent = s < SUSURROS.length ? SUSURROS[s++] : ""; susurro.classList.remove("ve"); void susurro.offsetWidth; susurro.classList.add("ve");
+    oro.textContent = TITULOS[o++ % TITULOS.length]; oro.classList.remove("ve"); void oro.offsetWidth; oro.classList.add("ve");
+    setTimeout(gira, 4600);
   };
-  function punto(x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  gira();
+  const terminar = () => { if (carta) return; carta = true; g.querySelectorAll(".fu-nota,.fu-cajas,.fu-cuenta,.fu-susurro").forEach(e => e.remove()); ir.remove(); pregunta(); };
+  ir.onclick = terminar;
+  g.querySelectorAll(".fu-cajas button").forEach(b => b.onclick = () => {
+    if (n >= fotos.length) return terminar();
+    const i = n++, pepito = fotos[i] === "nueva-3.jpg";
+    const d = document.createElement("div"); d.className = "fu-nota foto-g";
+    d.innerHTML = `<img src="${fotos[i]}" alt=""><p>${pepito ? "Pepito, el pequeño que tú bautizaste con tanto cariño" : FRASES[i]} 💗</p><small>${n} de ${fotos.length}</small><br><button type="button">Guardar en mi corazón 💜</button>`;
+    g.appendChild(d);
+    d.querySelector("button").onclick = () => { d.remove(); cuenta.textContent = `Llevas ${n} de ${fotos.length} recuerdos`; if (n >= 3) ir.hidden = false; if (n >= fotos.length) terminar(); };
+  });
+  /* brillos dibujados una sola vez: se ven intensos y pesan poco */
+  const brillo = col => { const k = document.createElement("canvas"); k.width = k.height = 128; const q = k.getContext("2d"), r = q.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, col); r.addColorStop(1, "transparent"); q.fillStyle = r; q.fillRect(0, 0, 128, 128); return k; };
+  const nubes = ["#ff3fa466", "#4f7bff55", "#a53cff66", "#ff9a3c44"].map(brillo), nucleo = brillo("#fff4dcee"), rosado = brillo("#ff9bd855");
+  const brazos = Array.from({ length: 1100 }, (_, i) => { const r = Math.pow(Math.random(), 1.6), a = (i % 4) * TAU / 4 + r * 5.5 + az(-.3, .3); return { x: Math.cos(a) * r, z: Math.sin(a) * r, y: az(-.04, .04) * (1.1 - r), col: r < .2 ? "#fff1cc" : ["#d3a8ff", "#ff93d4", "#8fc4ff", "#ffffff"][i % 4], s: az(1, 2.8) }; });
+  const corazon = Array.from({ length: 380 }, () => { const t = az(0, TAU), k = Math.pow(Math.random(), .25); return { x: k * Math.sin(t) ** 3, y: -k * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16, f: az(0, TAU) }; });
+  let giro = 0, previo = null, chispas = [], inicio = 0;
+  cv.style.touchAction = "none";
+  cv.onpointerdown = e => { previo = e.clientX; const b = cv.getBoundingClientRect(); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, v = az(50, 150); chispas.push({ x: e.clientX - b.left, y: e.clientY - b.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: az(.5, 1) }); } };
+  cv.onpointermove = e => { if (previo !== null) { giro += (e.clientX - previo) * .007; previo = e.clientX; } };
+  cv.onpointerup = cv.onpointercancel = () => { previo = null; };
   (function dibuja(ms) {
     if (!g.isConnected) return; requestAnimationFrame(dibuja);
-    const t = Math.max(0, (ms - t0) / 1000), d = Math.min(.05, t - antes); antes = t;
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    if (W !== cv.clientWidth || H !== cv.clientHeight) { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
-    const X = W / 2, Y = H * .46, R = Math.min(W * .62, H * .55);
-    if (t < 2.6) {                                              /* viaje de entrada */
-      c.fillStyle = "rgba(6,2,18,.3)"; c.fillRect(0, 0, W, H);
-      fondo.forEach(([a, b, , f]) => { const ang = a * TAU, q = (b + t * .9) % 1, r1 = q * q * Math.max(W, H), r0 = r1 * .7; c.strokeStyle = `rgba(230,215,255,${q})`; c.lineWidth = q * 2.5; c.beginPath(); c.moveTo(X + Math.cos(ang) * r0, Y + Math.sin(ang) * r0); c.lineTo(X + Math.cos(ang) * r1, Y + Math.sin(ang) * r1); c.stroke(); });
-      return;
-    }
-    const nace = Math.min(1, (t - 2.6) / 2.5), ang = t * .16 + giro;
-    const f = c.createRadialGradient(X, Y, 0, X, Y, Math.max(W, H) * .8); f.addColorStop(0, "#3a1560"); f.addColorStop(.45, "#14062b"); f.addColorStop(1, "#03010a"); c.fillStyle = f; c.fillRect(0, 0, W, H);
-    fondo.forEach(([a, b, s, k]) => punto(a * W, b * H, s, `rgba(255,245,255,${.2 + .7 * Math.sin(t * 1.5 + k) ** 2})`));
+    if (ms - antes < 32 || g.querySelector(".fu-nota")) return;                /* 30 cuadros; en pausa con una foto abierta */
+    const d = Math.min(.05, (ms - antes) / 1000); antes = ms; inicio = inicio || ms;
+    if (W !== cv.clientWidth || H !== cv.clientHeight) { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; }
+    const t = (ms - inicio) / 1000, X = W / 2, Y = H * .47, R = Math.min(W * .6, H * .5), nace = 1 - Math.pow(1 - Math.min(1, t / 3), 3);
+    const luz = (img, x, y, r) => c.drawImage(img, x - r, y - r, r * 2, r * 2);
+    c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.fillStyle = "#07021a"; c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = "lighter";
-    ["#ff3fa433", "#4f7bff2e", "#a53cff38", "#ff9a3c22"].forEach((col, i) => { const x = X + Math.cos(t * .11 + i * 1.6) * W * .38, y = H * (.25 + i * .18) + Math.sin(t * .17 + i) * 40, rr = Math.max(W, H) * .32, nb = c.createRadialGradient(x, y, 0, x, y, rr); nb.addColorStop(0, col); nb.addColorStop(1, "transparent"); c.fillStyle = nb; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); });
-    [0, 1.7, 3.1].forEach((des, i) => { const q = ((t + des) % 4.2) / .9; if (q > 1) return; const x = W * (1.05 - q * (.7 + i * .2)), y = H * (.04 + i * .17 + q * .2), tr = c.createLinearGradient(x, y, x + 130, y - 40); tr.addColorStop(0, "#fff"); tr.addColorStop(1, "transparent"); c.strokeStyle = tr; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 130, y - 40); c.stroke(); });
-    const cos = Math.cos(ang), sin = Math.sin(ang);
-    const proyecta = (x, y, z) => { const rx = x * cos - z * sin, rz = x * sin + z * cos, p = 2.4 / (2.4 + rz); return [X + rx * R * p * nace, Y + (y + rz * .3) * R * p * nace, p, rz]; };
-    c.globalCompositeOperation = "lighter";
-    [.52, .82, 1.12].forEach((rad, k) => { c.strokeStyle = "rgba(230,190,255,.28)"; c.lineWidth = 1.2; c.beginPath(); for (let i = 0; i <= 80; i++) { const a = i / 80 * TAU, [x, y] = proyecta(Math.cos(a) * rad, [-.06, .2, .46][k], Math.sin(a) * rad); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); });
-    estrellas.forEach(s => { const [x, y, p] = proyecta(s.x, s.y, s.z); c.globalAlpha = .75; punto(x, y, s.s * p, s.col); });
-    const n = c.createRadialGradient(X, Y, 0, X, Y, R * .32); n.addColorStop(0, "#fff6dccc"); n.addColorStop(.35, "#ffb8ee55"); n.addColorStop(1, "transparent"); c.globalAlpha = 1; c.fillStyle = n; c.fillRect(X - R, Y - R, R * 2, R * 2);
-    const lat = 1 + .07 * Math.pow(Math.max(0, Math.sin(t * 4)), 6), hr = R * .25 * lat * nace, hy = Y - R * .4;
-    corazon.forEach(p => { c.globalAlpha = .45 + .5 * Math.sin(t * 3 + p.f) ** 2; punto(X + p.x * hr, hy + p.y * hr, 1.6, "#ff6fc4"); });
-    if (t > 5 && (sig -= d) <= 0) { sig = az(.4, 1); const x = az(.1, .9) * W, y = az(.05, .4) * H, h = az(0, 360); for (let i = 0; i < 55; i++) { const a = i / 55 * TAU, v = az(30, 150); fuegos.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: az(.7, 1.5), h }); } }
-    fuegos = fuegos.filter(p => (p.l -= d) > 0); fuegos.forEach(p => { p.x += p.vx * d; p.y += (p.vy += 45 * d) * d; c.globalAlpha = Math.min(1, p.l); if (p.e) { c.fillStyle = `hsl(${p.h},100%,70%)`; c.font = "18px serif"; c.textAlign = "center"; c.fillText("\u2665\uFE0E", p.x, p.y); } else punto(p.x, p.y, 1.8, `hsl(${p.h},100%,72%)`); });
-    c.globalCompositeOperation = "source-over"; toques = [];
-    flot.map(o => ({ o, q: proyecta(Math.cos(o.a) * o.r, o.y + Math.sin(t + o.a * 3) * .025, Math.sin(o.a) * o.r) })).sort((a, b) => b.q[3] - a.q[3]).forEach(({ o, q: [x, y, p, z] }) => {
-      c.globalAlpha = Math.max(.25, Math.min(1, p * p * .8)) * nace * (o.texto ? Math.max(0, Math.min(1, (y - H * .22) / 40)) : 1);
-      if (o.texto) { c.font = `600 ${Math.min(17, 11.5 * p)}px sans-serif`; c.textAlign = "center"; c.fillStyle = "#ffe9fb"; c.shadowColor = "#ff6fd8"; c.shadowBlur = 10; c.fillText(o.t, x, y); c.shadowBlur = 0; }
-      else if (o.im) { if (!o.im.naturalWidth) return; const r = R * (o.im.pepito ? .095 : .068) * p, l = Math.min(o.im.naturalWidth, o.im.naturalHeight); punto(x, y, r + 1.5, o.im.pepito ? "#ffd98a" : "#f0d6ff"); c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.drawImage(o.im, (o.im.naturalWidth - l) / 2, (o.im.naturalHeight - l) / 2, l, l, x - r, y - r, r * 2, r * 2); c.restore(); if (z < .35) toques.unshift({ x, y, r: Math.max(20, r), im: o.im, k: o.k }); if (o.im.pepito) { c.font = "700 13px sans-serif"; c.textAlign = "center"; c.fillStyle = "#ffe9b0"; c.fillText("Pepito 💛", x, y + r + 15); } }
-      else { const s = R * .11 * p; c.font = `${s}px serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(o.t, x, y); c.textBaseline = "alphabetic"; toques.unshift({ x, y, r: Math.max(24, s * .7), n: o.n }); }
-    });
-    if (t > 4.5) {                                              /* letras doradas */
-      const fase = Math.floor((t - 4.5) / 5) % 3, k = ((t - 4.5) % 5) / 5, txt = [["FELIZ AÑO NUEVO", "2027"], ["TE AMO"], ["VALERY", "mi amor"]][fase];
-      c.globalAlpha = Math.min(1, k * 5, (1 - k) * 5); c.textAlign = "center"; c.shadowColor = "#ffb52e"; c.shadowBlur = 22;
-      const oro = c.createLinearGradient(0, H * .08, 0, H * .22); oro.addColorStop(0, "#fff7cf"); oro.addColorStop(.5, "#ffd35a"); oro.addColorStop(1, "#c98a12"); c.fillStyle = oro;
-      txt.forEach((l, i) => { let s = Math.min(W * .13, 64) * (i ? .9 : 1); c.font = `700 ${s}px "Cormorant Garamond",serif`; const m = c.measureText(l).width; if (m > W * .92) c.font = `700 ${s * W * .92 / m}px "Cormorant Garamond",serif`; c.fillText(l, X, H * .11 + i * s); });
-      c.shadowBlur = 0;
-    }
+    nubes.forEach((n, i) => luz(n, X + Math.cos(t * .13 + i * 1.6) * W * .36, H * (.2 + i * .2) + Math.sin(t * .2 + i) * 40, Math.max(W, H) * .33));
+    fondo.forEach(([a, b, r, k]) => { c.globalAlpha = .3 + .7 * Math.sin(t * 1.5 + k) ** 2; c.fillStyle = "#fff"; c.fillRect(a * W, b * H, r, r); });
+    const ang = t * .22 + giro, cos = Math.cos(ang), sin = Math.sin(ang);
+    c.globalAlpha = .9;
+    brazos.forEach(p => { const rx = p.x * cos - p.z * sin, rz = p.x * sin + p.z * cos, k = 2.4 / (2.4 + rz); c.fillStyle = p.col; c.fillRect(X + rx * R * k * nace, Y + (p.y + rz * .34) * R * k * nace, p.s * k, p.s * k); });
+    c.globalAlpha = 1; luz(nucleo, X, Y, R * (.3 + .02 * Math.sin(t * 3)) * nace);
+    const lat = 1 + .1 * Math.pow(Math.max(0, Math.sin(t * 4)), 6), hr = R * .2 * lat * nace, hy = Y - R * .46;
+    luz(rosado, X, hy, hr * 2);
+    c.fillStyle = "#ff74c8"; corazon.forEach(p => { c.globalAlpha = .45 + .55 * Math.sin(t * 3 + p.f) ** 2; c.fillRect(X + p.x * hr, hy + p.y * hr, 2.4, 2.4); });
+    [0, 1.9, 3.3].forEach((des, i) => { const q = ((t + des) % 4) / .8; if (q > 1) return; const x = W * (1.05 - q * (.7 + i * .2)), y = H * (.05 + i * .18 + q * .2); c.globalAlpha = 1 - q; c.strokeStyle = "#fff"; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 110, y - 34); c.stroke(); luz(nucleo, x, y, 14); });
+    c.fillStyle = "#ffd1ec"; chispas = chispas.filter(p => (p.l -= d) > 0); chispas.forEach(p => { p.x += p.vx * d; p.y += (p.vy += 60 * d) * d; c.globalAlpha = Math.min(1, p.l); c.fillRect(p.x, p.y, 3.4, 3.4); });
     c.globalAlpha = 1;
-    if (t > 8) { c.textAlign = "center"; c.font = "600 12px sans-serif"; c.fillStyle = "#fff9"; if (!carta) c.fillText("Desliza para girar · toca las fotos y adornos ✨", X, H - 14); }
-    if (t > 22 && !carta) { carta = true; pregunta(); }
-  })(t0);
+  })(0);
   function pregunta() {
     g.insertAdjacentHTML("beforeend", '<div class="fu-carta"><h3>¿Pasas el 2027 conmigo?</h3><p>Entre todas las estrellas, mi corazón te eligió a ti. Déjame quererte bonito todo el año que viene.</p><button type="button" class="gf-b">Sí, quiero 💜</button></div>');
     g.querySelector(".gf-b").onclick = () => {
