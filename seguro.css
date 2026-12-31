@@ -1,3 +1,7 @@
 .ligero .grano,.ligero .cine i,.ligero .rayos.dos,.ligero .destello,.ligero .haz{display:none}
 .ligero .rayos{filter:none;opacity:.08;animation:none}
 .ligero .d31-full img,.ligero .escena .marco img{filter:none}
+/* pantalla de la luz: sin capas pesadas */
+body:has(.d31-esc .luz) .cine,body:has(.d31-esc .luz) .epico,body:has(.d31-esc .luz) .polvo{display:none}
+.d31-esc:has(.luz)::before,.d31-esc:has(.luz)::after{display:none}
+.luz{box-shadow:0 0 25px #9d4edd;transition:transform 2.2s}.luz.cargando{box-shadow:0 0 40px 14px #c77dff}

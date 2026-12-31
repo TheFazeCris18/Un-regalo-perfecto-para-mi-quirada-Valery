@@ -25,3 +25,4 @@ body:has(.gf.fu) .cine,body:has(.gf.fu) .epico,body:has(.gf.fu) .polvo{display:n
 .fu-cuenta{bottom:12vh}.fu-susurro{top:17vh}
 .foto-g{animation:fu-abre .7s cubic-bezier(.2,1.3,.4,1) both!important}
 @keyframes fu-abre{from{opacity:0;transform:perspective(900px) rotateY(95deg) scale(.4)}}
+.fu-cajas{display:none}.fu-susurro{display:none}
