@@ -1,0 +1,72 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nuestro primer mes</title><link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#23305e;color:#fff6e3;font-family:"Gochi Hand",cursive;touch-action:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#23305ee6;overflow:auto}
+#menu[hidden]{display:none}h1{font-size:clamp(40px,11vw,70px);margin:0;font-weight:400}p{font-size:21px;max-width:440px;margin:0}
+button{font:24px "Gochi Hand",cursive;border:0;padding:12px 26px;border-radius:6px 16px 8px 18px;background:#fff6e3;color:#23305e;box-shadow:5px 6px 0 #ff6b8b;cursor:pointer;min-width:250px}
+button:disabled{opacity:.45;cursor:default}
+</style></head><body><canvas id="c"></canvas><div id="menu"></div>
+<script>
+/* CAMBIA AQUÍ: tus canciones (en la carpeta musica) y tus mensajes */
+const NIVELES=[
+ {nombre:"La primera mirada",cancion:"musica/juego-1.mp3",bpm:100,premio:"Desde ese primer momento, quise saber más de ti."},
+ {nombre:"Nuestras risas",cancion:"musica/juego-2.mp3",bpm:116,premio:"Mi sonido favorito es tu risa junto a la mía."},
+ {nombre:"Un mes contigo",cancion:"musica/juego-3.mp3",bpm:128,premio:"Feliz primer mes, Valery. Quiero muchos más a tu lado. Te amo."}];
+const ABRE=Date.UTC(2027,0,4,5);                       /* 4 de enero, 00:00 de Lima */
+const $=s=>document.querySelector(s),c=$("#c").getContext("2d"),menu=$("#menu");
+const COL=["#ff6b8b","#6fd6c4","#ffd166","#b99cff"],ICO=["♥","★","✿","☾"],TECLAS={ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3,d:0,f:1,j:2,k:3};
+let W,H,ac,nodo,notas=[],t0,jugando=false,puntos,combo,vida,aciertos,nivel=0,logrados=0,aviso="",avisoT=0,pulso=[0,0,0,0],papeles=[],dur=0;
+const ahora=()=>ac?ac.currentTime-t0:0;
+function talla(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.canvas.width=W*d;c.canvas.height=H*d;c.setTransform(d,0,0,d,0,0)}addEventListener("resize",talla);talla();
+
+/* ritmo de prueba, si todavía no subiste la canción */
+function prueba(bpm){const r=ac.sampleRate,b=60/bpm,s=ac.createBuffer(1,r*b*64,r),x=s.getChannelData(0),mel=[0,4,7,12,9,7,4,2];
+ for(let n=0;n<128;n++){const ini=Math.floor(n*b/2*r),f=262*2**(mel[(n+(n>>4))%8]/12);for(let i=0;i<r*.22&&ini+i<x.length;i++){const t=i/r;x[ini+i]+=Math.sin(6.283*f*t)*Math.exp(-t*14)*.25+(n%2?0:Math.sin(6.283*70*t)*Math.exp(-t*20)*.5)}}return s}
+/* las flechas salen de los golpes de la propia canción */
+function mapa(buf,bpm){const x=buf.getChannelData(0),p=1024,e=[];for(let i=0;i+p<x.length;i+=p){let s=0;for(let j=0;j<p;j+=4)s+=x[i+j]**2;e.push(Math.sqrt(s))}
+ const paso=p/buf.sampleRate,min=30/bpm,out=[];let ult=-9,prev=0;
+ for(let i=2;i<e.length-2;i++){const t=i*paso,a=Math.max(0,i-40),med=e.slice(a,i+40).reduce((s,v)=>s+v,0)/(Math.min(e.length,i+40)-a);
+  if(t>2&&t<buf.duration-1&&t-ult>=min&&e[i]-e[i-2]>med*.15&&e[i]>med){let l=(Math.floor(e[i]*997)+out.length)%4;if(l===prev&&t-ult<.5)l=(l+1)%4;out.push({t,l});ult=t;prev=l}}
+ if(out.length<20)for(let t=2,i=0;t<buf.duration-1;t+=60/bpm,i++)out.push({t,l:[0,2,1,3,2,0,3,1][i%8]});return out}
+async function jugar(i){nivel=i;const n=NIVELES[i];ac=ac||new AudioContext();await ac.resume();menu.innerHTML="<p>Preparando la canción…</p>";
+ let buf;try{const r=await fetch(n.cancion);if(!r.ok)throw 0;buf=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){buf=prueba(n.bpm)}
+ notas=mapa(buf,n.bpm);dur=buf.duration;puntos=combo=aciertos=0;vida=.5;papeles=[];menu.hidden=true;
+ nodo=ac.createBufferSource();nodo.buffer=buf;nodo.connect(ac.destination);t0=ac.currentTime+1.5;nodo.start(t0);jugando=true}
+function toca(l){if(!jugando)return;pulso[l]=1;const t=ahora(),n=notas.find(o=>!o.h&&o.l===l&&Math.abs(o.t-t)<.18);
+ if(!n)return;n.h=1;const d=Math.abs(n.t-t);aviso=d<.07?"¡Perfecto, mi amor!":"¡Muy bien!";avisoT=1;combo++;aciertos++;puntos+=d<.07?100:60;vida=Math.min(1,vida+.035);
+ for(let i=0;i<8;i++)papeles.push({x:W/2,y:H*.3,vx:(Math.random()-.5)*300,vy:-Math.random()*250,l:1,s:ICO[l],c:COL[l]})}
+addEventListener("keydown",e=>{const l=TECLAS[e.key]??TECLAS[e.key.toLowerCase()];if(l!==undefined&&!e.repeat){e.preventDefault();toca(l)}});
+const pista=()=>{const a=Math.min(W,440);return{x:(W-a)/2,a:a/4}};
+addEventListener("pointerdown",e=>{const p=pista(),l=Math.floor((e.clientX-p.x)/p.a);if(l>=0&&l<4)toca(l)});
+
+/* muñecos de papel recortado */
+function forma(col,f){c.save();c.shadowColor="#0005";c.shadowOffsetX=4;c.shadowOffsetY=6;c.fillStyle=col;c.beginPath();f();c.fill();c.restore()}
+function muneco(x,y,s,ropa,pelo,largo,t,salta){c.save();c.translate(x,y-Math.abs(Math.sin(t*5))*8-salta*14);c.scale(s,s);c.rotate(Math.sin(t*2.5)*.06);
+ if(largo)forma(pelo,()=>c.roundRect(-46,-118,92,112,40));forma(ropa,()=>{c.moveTo(-26,-30);c.lineTo(26,-30);c.lineTo(44,48);c.lineTo(-44,48)});
+ forma("#3a2b52",()=>{c.rect(-28,46,18,26);c.rect(10,46,18,26)});forma("#e8b08a",()=>c.arc(0,-66,40,0,7));forma(pelo,()=>c.arc(0,-76,43,3.15,6.28));
+ c.fillStyle="#2a1830";c.beginPath();c.arc(-14,-66,4,0,7);c.arc(14,-66,4,0,7);c.fill();c.beginPath();c.ellipse(0,-48,8,3+salta*8,0,0,7);c.fill();
+ c.strokeStyle="#2a1830";c.lineWidth=2.5;c.beginPath();c.arc(-14,-66,11,0,7);c.moveTo(25,-66);c.arc(14,-66,11,0,7);c.stroke();c.restore()}
+let antes=0;
+function cuadro(ms){requestAnimationFrame(cuadro);const s=ms/1000,d=Math.min(.05,s-antes);antes=s;const t=jugando?ahora():s;
+ c.fillStyle="#23305e";c.fillRect(0,0,W,H);forma("#fff1b8",()=>c.arc(W*.83,H*.12,34,0,7));
+ for(let i=0;i<26;i++){c.fillStyle="#fff6e3";c.globalAlpha=.3+.6*Math.sin(s*1.5+i)**2;c.fillText("✦",(i*137)%W,(i*89)%(H*.5))}c.globalAlpha=1;
+ forma("#384a86",()=>{c.moveTo(0,H);for(let x=0;x<=W+60;x+=60)c.lineTo(x,H*.72+Math.sin(x/90)*30);c.lineTo(W,H)});
+ const p=pista(),meta=H*.82,e=Math.min(1,W/800+.25),m=(W-p.a*4)/2>130;
+ const y=m?H*.7:H*.34,xa=m?p.x/2:W*.2,xb=m?W-p.x/2:W*.8;
+ muneco(xa,y,e,"#6fd6c4","#1d1530",0,t,jugando&&vida>.4?pulso[0]+pulso[1]:0);muneco(xb,y,e,"#ff6b8b","#241326",1,t+.6,pulso[2]+pulso[3]);
+ for(let l=0;l<4;l++){const x=p.x+p.a*(l+.5);c.fillStyle="#0002";c.fillRect(x-p.a*.45,0,p.a*.9,H);forma(pulso[l]>.2?COL[l]:"#fff6e355",()=>c.arc(x,meta,p.a*.34*(1+pulso[l]*.15),0,7));c.fillStyle="#23305e";c.font=p.a*.4+"px serif";c.textAlign="center";c.textBaseline="middle";c.fillText(ICO[l],x,meta);pulso[l]=Math.max(0,pulso[l]-d*5)}
+ if(jugando){for(const n of notas){const dt=n.t-t;if(n.h)continue;if(dt<-.18){n.h=1;combo=0;vida=Math.max(0,vida-.04);aviso="¡Casi! Sigue";avisoT=1;continue}if(dt>1.6)break;const x=p.x+p.a*(n.l+.5),yy=meta-dt*meta/1.5;forma(COL[n.l],()=>c.arc(x,yy,p.a*.3,0,7));c.fillStyle="#fff";c.font=p.a*.38+"px serif";c.fillText(ICO[n.l],x,yy)}
+  c.fillStyle="#fff6e3";c.font='26px "Gochi Hand",cursive';c.fillText(`${puntos} puntos · racha ${combo}`,W/2,28);c.fillStyle="#0004";c.fillRect(W*.2,48,W*.6,10);c.fillStyle="#ff6b8b";c.fillRect(W*.2,48,W*.6*vida,10);
+  if(avisoT>0){avisoT-=d*1.5;c.globalAlpha=Math.max(0,avisoT);c.font='34px "Gochi Hand",cursive';c.fillStyle="#fff6e3";c.fillText(aviso,W/2,H*.3);c.globalAlpha=1}
+  if(t>dur)fin()}
+ papeles=papeles.filter(o=>(o.l-=d)>0);for(const o of papeles){o.vy+=400*d;o.x+=o.vx*d;o.y+=o.vy*d;c.globalAlpha=o.l;c.fillStyle=o.c;c.font="22px serif";c.fillText(o.s,o.x,o.y)}c.globalAlpha=1}
+function fin(){jugando=false;const pc=Math.round(aciertos/notas.length*100),gana=pc>=40;if(gana)logrados=Math.max(logrados,nivel+1);
+ menu.hidden=false;menu.innerHTML=`<h1>${gana?["","♥","♥♥","♥♥♥"][pc>85?3:pc>65?2:1]:"¡Casi!"}</h1><p>${gana?NIVELES[nivel].premio:"Te faltó poquito. Inténtalo otra vez, yo te espero."}</p><p>Acertaste ${pc} de cada 100</p><button id="sig">${gana&&nivel<2?"Siguiente canción":"Volver al inicio"}</button>`;
+ $("#sig").onclick=()=>gana&&nivel<2?jugar(nivel+1):inicio()}
+function inicio(){const cerrado=Date.now()<ABRE&&!/[?&]probar/.test(location.search);
+ menu.hidden=false;menu.innerHTML=`<h1>Nuestro primer mes</h1><p>${cerrado?"Este juego despierta el 4 de enero.":"Toca los círculos cuando las figuras lleguen a ellos. En computadora usa las flechas."}</p>`+NIVELES.map((n,i)=>`<button ${cerrado||i>logrados?"disabled":""} data-i="${i}">${cerrado||i>logrados?"🔒 ":""}${n.nombre}</button>`).join("");
+ menu.querySelectorAll("button").forEach(b=>b.onclick=()=>jugar(+b.dataset.i))}
+inicio();requestAnimationFrame(cuadro);
+</script></body></html>
